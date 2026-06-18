@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — My Learning + Memberships (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-session.css" />
+<link rel="stylesheet" href="../client/app-you.css" />
+<link rel="stylesheet" href="../client/app-you-sections.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/you-hub-data.jsx"></script>
+<script type="text/babel" src="../client/you-learning-data.jsx"></script>
+<script type="text/babel" src="../client/you-memberships-data.jsx"></script>
+<script type="text/babel" src="../client/app-you.jsx"></script>
+<script type="text/babel" src="../client/app-you-learning.jsx"></script>
+<script type="text/babel" src="../client/app-you-memberships.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, YouLearning, YouMemberships } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function App(){
+  return (
+    <DesignCanvas title="Heelar — My Learning + Memberships (native translation)"
+      subtitle={<>The two “things you’re actively in” sections of the You hub, translated as siblings. <strong>My Learning</strong> = what you study/walk — a <strong>course (a library · purple · % + lessons)</strong> and a <strong>journey (a path · terracotta · chapter stepper)</strong> stay visually distinct, one continue-next obvious, opening into Course home / Journey map. <strong>Memberships</strong> = the <strong>circles you belong to (teal)</strong>, rhythm-surfaced (next gathering), each a door into its Circle home. Calmest, not busiest.</>}
+      defaultZoom={0.5}>
+      <DCSection id="learning" title="My Learning" subtitle="Course (library/purple · bar + lessons) vs Journey (path/terracotta · chapter stepper) kept distinct, with one obvious continue-next. A 0% just-enrolled item invites (no streak); completed items go quiet (course surfaces its credential). Tapping pushes into Course home / Journey map.">
+        <DCArtboard id="lrn-full" label="In progress · mixed (course + journey)" width={404} height={858}><Phone><YouLearning mode="full" /></Phone></DCArtboard>
+        <DCArtboard id="lrn-withdrawn" label="Practitioner withdrew · refund if owed" width={404} height={858}><Phone><YouLearning mode="full" withdrawn={true} /></Phone></DCArtboard>
+        <DCArtboard id="lrn-empty" label="Empty · nothing to study yet" width={404} height={858}><Phone><YouLearning mode="empty" /></Phone></DCArtboard>
+        <DCArtboard id="lrn-loading" label="Loading · skeleton" width={404} height={858}><Phone><YouLearning mode="loading" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="memberships" title="Memberships — the circles you belong to" subtitle="Belonging, not a list of products — each card is rhythm-surfaced (next gathering) and a door into its Circle home. Cards carry their state: gathering soon (rises, join near), just joined (calm anticipation before the first), seat held/paused (dignified, not lapsed), application pending (clear, not charged).">
+        <DCArtboard id="mb-full" label="Full · soon / joined / paused / pending" width={404} height={858}><Phone><YouMemberships mode="full" /></Phone></DCArtboard>
+        <DCArtboard id="mb-one" label="One circle · not lonely" width={404} height={858}><Phone><YouMemberships mode="one" /></Phone></DCArtboard>
+        <DCArtboard id="mb-empty" label="Empty · pointer to circles" width={404} height={858}><Phone><YouMemberships mode="empty" /></Phone></DCArtboard>
+        <DCArtboard id="mb-loading" label="Loading · skeleton" width={404} height={858}><Phone><YouMemberships mode="loading" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mb-v5" title="V5 · membership management (leaving is easy on purpose)" subtitle="The brand-critical cancel flow — plain confirmation, one optional note, no retention ladder, no guilt gate. Pause defines itself (billing AND access pause; space goes read-only). Per-circle mute. The circle-closing notice with its 30-day readable grace, and the welcome-back on return.">
+        <DCArtboard id="mb-manage" label="Manage · mute / pause / cancel" width={404} height={858}><Phone><YouMemberships mode="one" sheet="manage" /></Phone></DCArtboard>
+        <DCArtboard id="mb-cancel" label="1 · Cancel — plain, one note, no ladder" width={404} height={858}><Phone><YouMemberships mode="one" sheet="cancel" /></Phone></DCArtboard>
+        <DCArtboard id="mb-pause" label="2 · Pause — duration + allowance + read-only" width={404} height={858}><Phone><YouMemberships mode="one" sheet="pause" /></Phone></DCArtboard>
+        <DCArtboard id="mb-closing" label="5 · Circle closes — 30-day readable grace" width={404} height={858}><Phone><YouMemberships mode="closing" /></Phone></DCArtboard>
+        <DCArtboard id="mb-returned" label="2 · Welcome back from pause" width={404} height={858}><Phone><YouMemberships mode="returned" /></Phone></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

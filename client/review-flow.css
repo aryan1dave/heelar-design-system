@@ -1,0 +1,219 @@
+/* ════════════════════════════════════════════════════════════
+   HEELAR — Leave a review (client-side CREATE path)
+   The seam-closer: the practitioner already READS + REPLIES; this lets
+   the client WRITE. An invitation to reflect — never a 5-star nag.
+   Maps to creator.review (rating · body · author · target).
+   One component, two containers: mobile = drag-dismiss bottom sheet;
+   desktop = centred modal. Dark flips via the semantic tokens.
+   ════════════════════════════════════════════════════════════ */
+
+.rv-stage { position:absolute; inset:0; overflow:hidden; font-family:var(--font-body);
+  background:var(--bg-ground); color:var(--fg-1); display:flex; }
+.rv-stage * { box-sizing:border-box; }
+
+/* the dimmed bookings page behind (context, not interactive) */
+.rv-back { position:absolute; inset:0; padding:22px 18px; opacity:.5; filter:saturate(.85);
+  pointer-events:none; -webkit-user-select:none; user-select:none; }
+.rv-back.desk { padding:34px 40px; }
+.rv-back-eye { font-size:11px; letter-spacing:.04em; color:var(--fg-4); margin-bottom:14px; }
+.rv-back-row { display:flex; gap:13px; align-items:center; padding:14px; border-radius:var(--radius-3xl);
+  background:var(--bg-surface); box-shadow:var(--shadow-card); margin-bottom:12px; }
+.rv-back.desk .rv-back-row { max-width:680px; }
+.rv-back-thumb { width:52px; height:52px; border-radius:14px; object-fit:cover; flex:0 0 auto; }
+.rv-back-tt { font-size:14px; font-weight:600; color:var(--fg-1); }
+.rv-back-mt { font-size:12px; color:var(--fg-4); margin-top:3px; }
+
+.rv-scrim { position:absolute; inset:0; background:rgba(26,23,16,.46); z-index:1; }
+
+/* ── shared surface (sheet & modal share .rv inner styling) ─────────── */
+.rv { position:relative; z-index:2; background:var(--bg-surface); color:var(--fg-1);
+  display:flex; flex-direction:column; box-shadow:var(--shadow-float); }
+.rv-scroll { overflow:auto; -webkit-overflow-scrolling:touch; }
+.rv-scroll::-webkit-scrollbar { width:0; height:0; }
+
+/* MOBILE — bottom sheet */
+.rv-stage.mobile { align-items:flex-end; }
+.rv-stage.mobile .rv { width:100%; border-radius:26px 26px 0 0; max-height:94%; }
+.rv-grip { display:flex; justify-content:center; padding:10px 0 2px; flex:0 0 auto; }
+.rv-grip span { width:38px; height:4px; border-radius:var(--radius-full); background:var(--fill-subtle); }
+
+/* DESKTOP — centred modal */
+.rv-stage.desktop { align-items:center; justify-content:center; padding:40px; }
+.rv-stage.desktop .rv { width:560px; max-width:100%; max-height:88%; border-radius:var(--radius-3xl); }
+.rv-stage.desktop .rv-grip { display:none; }
+
+@keyframes rv-rise { from{ transform:translateY(28px); opacity:0; } to{ transform:none; opacity:1; } }
+@keyframes rv-zoom { from{ transform:scale(.97); opacity:0; } to{ transform:none; opacity:1; } }
+
+/* close (desktop top-right; mobile uses grip + ghost) */
+.rv-x { position:absolute; top:14px; right:14px; z-index:4; width:34px; height:34px; border:0;
+  border-radius:var(--radius-full); background:var(--bg-mute); color:var(--fg-3); cursor:pointer;
+  display:grid; place-items:center; transition:background var(--dur-fast) var(--ease); }
+.rv-x:hover { background:var(--border-soft); }
+.rv-x svg { width:17px; height:17px; }
+.rv-stage.mobile .rv-x { display:none; }
+
+/* ── practitioner header ─────────────────────────────────────────── */
+.rv-head { display:flex; gap:14px; align-items:center; padding:18px 22px 16px; flex:0 0 auto; }
+.rv-stage.desktop .rv-head { padding:24px 28px 18px; }
+.rv-face { width:54px; height:54px; border-radius:var(--radius-full); object-fit:cover; flex:0 0 auto;
+  box-shadow:0 0 0 3px var(--accent-session-soft); }
+.rv-head-tx { min-width:0; }
+.rv-head-eye { display:flex; align-items:center; gap:7px; font-size:11px; letter-spacing:.04em;
+  color:var(--fg-4); margin-bottom:4px; }
+.rv-tdot { width:7px; height:7px; border-radius:var(--radius-full); background:var(--accent-session); flex:0 0 auto; }
+.rv-name { font-family:var(--font-heart); font-style:italic; font-size:20px; font-weight:500;
+  line-height:1.15; color:var(--fg-1); }
+.rv-meta { font-size:12.5px; color:var(--fg-4); margin-top:3px; }
+
+.rv-body { padding:4px 22px 20px; }
+.rv-stage.desktop .rv-body { padding:4px 28px 24px; }
+
+/* ── INVITATION ──────────────────────────────────────────────────── */
+.rv-inv-lead { font-family:var(--font-heart); font-style:italic; font-size:17px; line-height:1.5;
+  color:var(--fg-2); margin:8px 0 12px; text-wrap:pretty; }
+.rv-inv-lead em { font-style:italic; color:var(--accent-session); }
+.rv-inv-body { font-size:14.5px; line-height:1.6; color:var(--fg-3); margin:0 0 6px; text-wrap:pretty; }
+.rv-inv-why { display:flex; gap:10px; margin:18px 0 4px; }
+.rv-inv-chip { flex:1; display:flex; gap:9px; align-items:flex-start; padding:12px 13px;
+  border-radius:var(--radius-lg); background:var(--bg-subtle); }
+.rv-inv-chip svg { width:17px; height:17px; color:var(--accent-session); flex:0 0 auto; margin-top:1px; }
+.rv-inv-chip span { font-size:12.5px; line-height:1.4; color:var(--fg-3); }
+
+/* ── RATING ──────────────────────────────────────────────────────── */
+.rv-rate { margin:6px 0 4px; }
+.rv-rate-q { font-size:13px; font-weight:600; color:var(--fg-2); margin-bottom:11px; }
+.rv-stars { display:flex; gap:8px; }
+.rv-star { width:40px; height:40px; border:0; background:0; padding:0; cursor:pointer; color:var(--fill-subtle);
+  transition:transform var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.rv-star svg { width:100%; height:100%; display:block; }
+.rv-star.on { color:var(--accent-session); }
+.rv-star:hover { transform:scale(var(--press-scale)); }
+.rv-star:active { transform:scale(.94); }
+.rv-rate-word { font-size:12.5px; font-style:italic; font-family:var(--font-heart); color:var(--fg-4);
+  margin-top:10px; min-height:18px; }
+
+/* ── REFLECTION FIELD ────────────────────────────────────────────── */
+.rv-field { margin:20px 0 4px; }
+.rv-field-l { font-size:13px; font-weight:600; color:var(--fg-2); margin-bottom:9px;
+  display:flex; align-items:center; gap:7px; }
+.rv-field-l .opt { font-weight:400; color:var(--fg-5); font-size:12px; }
+.rv-ta { width:100%; min-height:118px; resize:none; border-radius:var(--radius-lg);
+  border:1px solid var(--border-soft); background:var(--bg-page); color:var(--fg-1);
+  padding:14px 15px; font-family:var(--font-heart); font-style:italic; font-size:15px; line-height:1.6;
+  transition:border-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease); }
+.rv-ta::placeholder { color:var(--fg-5); font-style:italic; }
+.rv-ta:focus { outline:0; border-color:var(--accent-session);
+  box-shadow:inset 0 0 0 3px var(--accent-session-soft); }
+.rv-count { font-size:11.5px; color:var(--fg-5); margin-top:7px; text-align:right; }
+
+/* ── RESONANCE TAGS ──────────────────────────────────────────────── */
+.rv-tags { margin:18px 0 4px; }
+.rv-tags-l { font-size:13px; font-weight:600; color:var(--fg-2); margin-bottom:10px;
+  display:flex; align-items:center; gap:7px; }
+.rv-tags-l .opt { font-weight:400; color:var(--fg-5); font-size:12px; }
+.rv-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.rv-chip { display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:var(--radius-full);
+  border:1px solid var(--border-soft); background:var(--bg-surface); color:var(--fg-3);
+  font-size:12.5px; font-weight:500; cursor:pointer;
+  transition:all var(--dur-fast) var(--ease); }
+.rv-chip:hover { border-color:var(--border-medium); }
+.rv-chip.on { background:var(--accent-session-soft); border-color:var(--accent-session);
+  color:var(--accent-session); font-weight:600; }
+.rv-chip svg { width:13px; height:13px; }
+
+/* ── editable / withdraw note ────────────────────────────────────── */
+.rv-editnote { display:flex; align-items:center; gap:8px; margin-top:16px; font-size:12px; color:var(--fg-4); }
+.rv-editnote svg { width:14px; height:14px; color:var(--fg-4); flex:0 0 auto; }
+
+/* ── author's hidden review — their words stay theirs, the arithmetic is public ── */
+.rv-hiddenchip { display:inline-flex; align-items:center; gap:7px; margin:4px 0 12px; padding:7px 13px;
+  border-radius:var(--radius-full); background:var(--error-soft); border:1px solid color-mix(in srgb, var(--amber) 28%, transparent);
+  color:var(--amber); font-size:12px; font-weight:600; }
+.rv-hiddenchip svg { width:14px; height:14px; flex:0 0 auto; }
+.rv-hiddennote { display:flex; align-items:flex-start; gap:8px; margin-top:14px; font-size:12.5px; line-height:1.55; color:var(--fg-3); text-wrap:pretty; }
+.rv-hiddennote svg { width:14px; height:14px; color:var(--royale-green); flex:0 0 auto; margin-top:2px; }
+
+/* ── footer / actions ────────────────────────────────────────────── */
+.rv-foot { padding:14px 22px calc(14px + env(safe-area-inset-bottom,0px)); flex:0 0 auto;
+  border-top:1px solid var(--border-soft); background:var(--bg-surface);
+  display:flex; flex-direction:column; gap:10px; }
+.rv-stage.desktop .rv-foot { padding:16px 28px 20px; flex-direction:row-reverse; }
+.rv-btn { width:100%; padding:15px; border:0; border-radius:var(--radius-full); cursor:pointer;
+  font-family:var(--font-body); font-size:15px; font-weight:600; display:flex; align-items:center;
+  justify-content:center; gap:8px; transition:transform var(--dur-base) var(--ease), background var(--dur-fast) var(--ease); }
+.rv-btn svg { width:18px; height:18px; }
+.rv-btn:active { transform:scale(.97); }
+.rv-btn.primary { background:var(--accent-session); color:var(--fg-on-green); }
+.rv-btn.primary:hover { background:var(--green-800); }
+.rv-btn.primary:disabled { background:var(--fill-subtle); color:var(--fg-5); cursor:default; transform:none; }
+.rv-btn.ghost { background:0; color:var(--fg-3); font-weight:500; }
+.rv-btn.ghost:hover { color:var(--fg-1); }
+.rv-stage.desktop .rv-btn { width:auto; padding:13px 26px; }
+.rv-stage.desktop .rv-btn.ghost { padding:13px 18px; }
+
+/* withdraw is a calm, low-emphasis amber-framed action (no red) */
+.rv-btn.withdraw { background:0; color:var(--amber); font-weight:500; }
+.rv-btn.withdraw:hover { background:var(--error-soft); }
+
+/* ── SUBMITTING ──────────────────────────────────────────────────── */
+.rv-load { padding:54px 30px 60px; text-align:center; display:flex; flex-direction:column; align-items:center; }
+.rv-load-star { width:46px; height:46px; color:var(--accent-session); margin-bottom:20px; }
+.rv-load-star svg { width:100%; height:100%; }
+@media (prefers-reduced-motion: no-preference){ .rv-load-star { animation:rv-breathe 3s var(--ease) infinite; } }
+@keyframes rv-breathe { 0%,100%{ opacity:.55; transform:scale(.96); } 50%{ opacity:1; transform:scale(1.02); } }
+.rv-load-t { font-family:var(--font-heart); font-style:italic; font-size:16px; color:var(--fg-2); }
+
+/* ── SUBMITTED (quiet thank-you) ─────────────────────────────────── */
+.rv-done { padding:40px 26px 30px; text-align:center; display:flex; flex-direction:column; align-items:center; }
+.rv-done-mark { width:62px; height:62px; border-radius:var(--radius-full); background:var(--accent-session-soft);
+  display:grid; place-items:center; margin-bottom:20px; }
+.rv-done-mark svg { width:30px; height:30px; color:var(--accent-session); }
+.rv-done-h { font-family:var(--font-heart); font-style:italic; font-size:21px; font-weight:500;
+  line-height:1.3; color:var(--fg-1); margin:0 0 10px; text-wrap:balance; }
+.rv-done-h em { font-style:italic; color:var(--accent-session); }
+.rv-done-sub { font-size:14px; line-height:1.6; color:var(--fg-3); margin:0 0 4px; max-width:34ch; text-wrap:pretty; }
+.rv-done-recap { margin-top:22px; width:100%; padding:16px; border-radius:var(--radius-lg);
+  background:var(--bg-subtle); text-align:left; }
+.rv-done-recap-stars { display:flex; gap:4px; color:var(--accent-session); margin-bottom:9px; }
+.rv-done-recap-stars svg { width:15px; height:15px; }
+.rv-done-recap-quote { font-family:var(--font-heart); font-style:italic; font-size:14.5px; line-height:1.55;
+  color:var(--fg-2); }
+
+/* ── ALREADY REVIEWED (read · edit · withdraw) ───────────────────── */
+.rv-existing { margin:8px 0 4px; padding:18px; border-radius:var(--radius-3xl);
+  background:var(--bg-subtle); }
+.rv-existing-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:13px; }
+.rv-existing-stars { display:flex; gap:4px; color:var(--accent-session); }
+.rv-existing-stars svg { width:18px; height:18px; }
+.rv-existing-when { font-size:12px; color:var(--fg-4); }
+.rv-existing-quote { font-family:var(--font-heart); font-style:italic; font-size:16px; line-height:1.6;
+  color:var(--fg-1); margin:0 0 14px; text-wrap:pretty; }
+.rv-existing-tags { display:flex; flex-wrap:wrap; gap:7px; }
+.rv-existing-tag { font-size:11.5px; font-weight:500; padding:5px 11px; border-radius:var(--radius-full);
+  background:var(--accent-session-soft); color:var(--accent-session); }
+/* practitioner reply (closes the loop visibly) */
+.rv-reply { margin-top:14px; padding:14px 15px; border-radius:var(--radius-lg);
+  background:var(--bg-surface); border:1px solid var(--border-soft); }
+.rv-reply-top { display:flex; align-items:center; gap:9px; margin-bottom:7px; }
+.rv-reply-av { width:26px; height:26px; border-radius:var(--radius-full); object-fit:cover; }
+.rv-reply-who { font-size:12.5px; font-weight:600; color:var(--fg-2); }
+.rv-reply-who em { font-weight:400; font-style:normal; color:var(--fg-4); }
+.rv-reply-body { font-size:13.5px; line-height:1.55; color:var(--fg-3); text-wrap:pretty; }
+
+/* ── ERROR (calm · amber, never red) ─────────────────────────────── */
+.rv-err { padding:36px 26px 26px; text-align:center; display:flex; flex-direction:column; align-items:center; }
+.rv-err-mark { width:58px; height:58px; border-radius:var(--radius-full); background:var(--error-soft);
+  display:grid; place-items:center; margin-bottom:18px; }
+.rv-err-mark svg { width:27px; height:27px; color:var(--amber); }
+.rv-err-h { font-size:18px; font-weight:600; color:var(--fg-1); margin:0 0 9px; }
+.rv-err-sub { font-size:14px; line-height:1.6; color:var(--fg-3); margin:0; max-width:32ch; text-wrap:pretty; }
+.rv-err-saved { display:flex; align-items:center; gap:8px; margin-top:18px; padding:10px 14px;
+  border-radius:var(--radius-full); background:var(--bg-subtle); font-size:12.5px; color:var(--fg-3); }
+.rv-err-saved svg { width:15px; height:15px; color:var(--accent-session); }
+
+/* withdraw confirm inline */
+.rv-withdraw-confirm { margin:8px 0 4px; padding:18px; border-radius:var(--radius-3xl);
+  background:var(--error-soft); border:1px solid color-mix(in srgb, var(--amber) 30%, transparent); }
+.rv-withdraw-confirm h4 { font-size:15px; font-weight:600; color:var(--fg-1); margin:0 0 8px; }
+.rv-withdraw-confirm p { font-size:13.5px; line-height:1.55; color:var(--fg-3); margin:0; }

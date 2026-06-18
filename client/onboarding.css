@@ -1,0 +1,162 @@
+/* ════════════════════════════════════════════════════════════
+   Heelar — Onboarding + Auth · the front door.
+   Warm threshold, one calm thing per screen. In the Today /
+   detail-page design language. Reuses .checkin styles from today.css.
+   ════════════════════════════════════════════════════════════ */
+.ob-host { position:relative; width:100%; height:100%; background:var(--sand-100); font-family:var(--font-body); color:var(--ink-900); overflow:hidden; display:flex; flex-direction:column; }
+.ob-host * { box-sizing:border-box; }
+
+/* ── WELCOME — full-bleed warm photography threshold ── */
+.ob-welcome { position:relative; flex:1; display:flex; align-items:flex-end; overflow:hidden; }
+.ob-welcome-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.ob-welcome-veil { position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,40,24,.12) 0%, rgba(13,32,20,.32) 46%, rgba(9,26,16,.86) 100%); }
+.ob-welcome-body { position:relative; z-index:2; padding:48px 36px 46px; max-width:620px; }
+.ob-host:not(.is-mobile) .ob-welcome-body { padding:64px 72px 64px; }
+.ob-mark { display:inline-grid; place-items:center; width:46px; height:46px; color:#fff; margin-bottom:26px; opacity:.95; } .ob-mark svg { width:30px; height:30px; }
+.ob-welcome-line { font-family:var(--font-body); font-weight:300; font-size:clamp(28px,4.4vw,42px); line-height:1.14; letter-spacing:-.022em; color:#fff; margin:0 0 16px; text-wrap:balance; }
+.ob-welcome-line em { font-family:var(--font-heart,Georgia,serif); font-style:italic; font-weight:500; }
+.ob-welcome-sub { font-size:15px; line-height:1.6; color:rgba(255,255,255,.84); margin:0 0 30px; max-width:46ch; text-wrap:pretty; }
+
+/* CTAs */
+.ob-cta { display:inline-flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:16px 28px; border-radius:100px; background:var(--royale-green); color:#fff; font-family:inherit; font-size:15px; font-weight:600; border:0; cursor:pointer; transition:transform .25s var(--ease,ease), background .2s; }
+.ob-cta:hover { transform:translateY(-2px); background:var(--green-800); } .ob-cta svg { width:17px; height:17px; }
+.ob-cta.light { background:#fff; color:var(--royale-green); width:auto; min-width:240px; } .ob-cta.light:hover { background:#f3efe6; }
+.ob-cta.ghost { background:transparent; border:1px solid var(--sand-300); color:var(--ink-700); margin-top:18px; } .ob-cta.ghost:hover { background:transparent; border-color:var(--royale-green); color:var(--royale-green); transform:translateY(-2px); }
+.ob-textlink { display:block; width:100%; margin-top:16px; background:0; border:0; cursor:pointer; font-family:inherit; font-size:13.5px; font-weight:500; color:rgba(255,255,255,.78); transition:color .2s; } .ob-textlink:hover { color:#fff; }
+
+/* ── shared calm frame ── */
+.ob-frame { flex:1; display:flex; flex-direction:column; min-height:0; position:relative; }
+/* a faint North Star decorative motif holds the calm space (DS: 5–12% opacity) */
+.ob-frame::after { content:''; position:absolute; right:-90px; bottom:-90px; width:340px; height:340px; z-index:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath d='M512.544 0C512.544 0 526.976 123.282 577.803 235.746C601.374 287.9 663.51 359.07 701.284 393.96C803.783 488.634 1024 505.18 1024 505.18C1024 505.18 841.894 551.407 730.907 611.252C667.978 653.332 633.289 709.039 610.526 752.886C556.123 857.678 512.277 1024 512.277 1024C512.277 1024 496.665 860.718 425.828 751.767C392.382 700.327 352.853 644.903 298.785 611.809C167.551 531.482 0 504.95 0 504.95C0 504.95 200.95 488.691 297.598 415.867C360.722 368.302 387.94 344.925 427.103 275.683C480.425 181.409 512.544 0 512.544 0Z' fill='%230f4e29'/%3E%3C/svg%3E") center/contain no-repeat;
+  opacity:.05; pointer-events:none; }
+.ob-topbar, .ob-stage { position:relative; z-index:1; }
+.ob-topbar { display:flex; align-items:center; justify-content:space-between; padding:18px 22px 6px; }
+.ob-back { width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:var(--sand-50); border:1px solid var(--sand-200); color:var(--ink-800); cursor:pointer; transition:background .2s; } .ob-back:hover { background:var(--sand-200); } .ob-back svg { width:18px; height:18px; }
+.ob-back-spacer { width:38px; }
+.ob-prog { display:flex; gap:6px; }
+.ob-prog-tick { width:26px; height:3px; border-radius:3px; background:var(--sand-300); transition:background .4s var(--ease,ease); }
+.ob-prog-tick.on { background:var(--royale-green); }
+
+.ob-stage { flex:1; display:flex; align-items:center; justify-content:center; padding:18px 30px 40px; min-height:0; overflow-y:auto; }
+.ob-stage.center { align-items:center; }
+.ob-card { width:100%; max-width:420px; display:flex; flex-direction:column; align-items:flex-start; text-align:left; }
+.ob-stage.center .ob-card { align-items:center; text-align:center; }
+.ob-stage.wide .ob-card { max-width:520px; }
+/* the check-in screen gets a warm ground — this is the felt moment */
+.ob-host .ob-stage.wide { background:linear-gradient(180deg, var(--sand-100) 0%, var(--green-50) 100%); }
+
+.ob-step-mark { display:inline-grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--green-50); color:var(--royale-green); margin-bottom:22px; } .ob-step-mark svg { width:22px; height:22px; }
+.ob-step-mark.sm { width:38px; height:38px; margin-bottom:16px; } .ob-step-mark.sm svg { width:19px; height:19px; }
+.ob-h { font-family:var(--font-body); font-weight:300; font-size:clamp(24px,3.4vw,30px); line-height:1.16; letter-spacing:-.022em; color:var(--ink-900); margin:0 0 12px; text-wrap:balance; }
+.ob-sub { font-size:14.5px; line-height:1.6; color:var(--ink-700); margin:0 0 26px; text-wrap:pretty; } .ob-sub strong { color:var(--ink-900); font-weight:600; }
+
+/* email field */
+.ob-field { display:flex; align-items:center; gap:11px; width:100%; padding:14px 18px; border-radius:var(--radius-lg,12px); background:var(--sand-50); border:1px solid var(--sand-300); transition:border-color .2s, box-shadow .2s; margin-bottom:8px; }
+.ob-field:focus-within { border-color:var(--royale-green); box-shadow:0 0 0 3px rgba(15,78,41,.1); }
+.ob-field.is-error { border-color:var(--amber,#B45309); }
+.ob-field svg { width:18px; height:18px; color:var(--sand-500); flex-shrink:0; }
+.ob-field input { flex:1; border:0; outline:0; background:transparent; font-family:inherit; font-size:15.5px; color:var(--ink-900); } .ob-field input::placeholder { color:var(--sand-400); }
+.ob-inline-err { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--amber,#B45309); margin:4px 0 14px; line-height:1.4; } .ob-inline-err svg { width:15px; height:15px; flex-shrink:0; }
+.ob-fineprint { font-size:11.5px; line-height:1.5; color:var(--sand-500); margin:16px 0 0; }
+.ob-field + .ob-cta, .ob-inline-err + .ob-cta { margin-top:14px; }
+
+/* OTP */
+.ob-otp { display:flex; gap:9px; width:100%; margin-bottom:8px; }
+.ob-otp-box { flex:1; min-width:0; aspect-ratio:1/1.18; text-align:center; font-family:var(--font-body); font-size:24px; font-weight:500; color:var(--ink-900); background:var(--sand-50); border:1px solid var(--sand-300); border-radius:var(--radius-lg,12px); outline:0; transition:border-color .2s, box-shadow .2s; }
+.ob-otp-box:focus { border-color:var(--royale-green); box-shadow:0 0 0 3px rgba(15,78,41,.1); }
+.ob-otp.is-error .ob-otp-box { border-color:var(--amber,#B45309); }
+.ob-otp + .ob-cta, .ob-inline-err + .ob-cta, .ob-waiting + .ob-cta { margin-top:18px; }
+.ob-waiting { display:flex; align-items:center; gap:9px; font-size:13px; color:var(--ink-700); margin:6px 0 8px; }
+.ob-waiting-dot { width:8px; height:8px; border-radius:50%; background:var(--green-400); /* ambient pulse removed — stillness */ }
+.ob-resend { margin-top:18px; }
+.ob-resend-btn { background:0; border:0; cursor:pointer; font-family:inherit; font-size:13.5px; font-weight:500; color:var(--royale-green); padding:0; } .ob-resend-btn:hover { text-decoration:underline; }
+.ob-resend-wait { font-size:13.5px; color:var(--sand-500); }
+
+/* returning */
+.ob-welcome-back-av { position:relative; width:84px; height:84px; margin-bottom:22px; }
+.ob-welcome-back-av img { width:100%; height:100%; border-radius:50%; object-fit:cover; border:2px solid var(--sand-200); }
+.ob-wb-tick { position:absolute; right:-2px; bottom:-2px; width:30px; height:30px; border-radius:50%; background:var(--royale-green); color:#fff; display:grid; place-items:center; border:3px solid var(--sand-100); } .ob-wb-tick svg { width:15px; height:15px; }
+
+/* arrival check-in — the immersive hero moment of onboarding */
+.ob-checkin-head { width:100%; }
+.ob-checkin-slot { width:100%; margin-top:6px; }
+/* the reused .checkin renders inside a today-host wrapper so today.css applies */
+.ob-checkin-slot.today-host { background:transparent; }
+.ob-checkin-slot .checkin { width:100%; background:rgba(253,252,250,.8); backdrop-filter:blur(8px); border:1px solid var(--sand-200); box-shadow:var(--shadow-card); }
+
+/* landing dissolve */
+.ob-land { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:radial-gradient(120% 70% at 50% 38%, var(--green-50), var(--sand-100) 72%); text-align:center; padding:40px; }
+.ob-land-mark { color:var(--royale-green); } .ob-land-mark svg { width:38px; height:38px; /* ambient pulse removed — stillness */ }
+.ob-land-line { font-family:var(--font-heart,Georgia,serif); font-style:italic; font-size:26px; color:var(--ink-900); margin:8px 0 0; }
+.ob-land-sub { font-size:14px; color:var(--ink-700); margin:0; }
+
+/* loading */
+.ob-loading { flex:1; display:grid; place-items:center; background:var(--sand-100); }
+.ob-load-mark { color:var(--sand-400); } .ob-load-mark svg { width:34px; height:34px; /* ambient pulse removed — stillness */ }
+
+@keyframes ob-breathe { 0%,100% { opacity:.45; transform:scale(.9); } 50% { opacity:1; transform:scale(1); } }
+
+/* ════ the immersive arrival — Heelar's clearing (the heart of onboarding) ════ */
+.ob-clearing { position:relative; flex:1; display:flex; flex-direction:column; overflow:hidden; }
+.ob-clearing.eve-dawn { background:linear-gradient(180deg, #f4d9b0 0%, #d8a774 26%, #6e6b58 56%, #133024 100%); }
+.ob-clearing.eve-deep { background:radial-gradient(120% 80% at 50% 30%, #103024, #060f0a 76%); }
+.ob-clearing-sky { position:absolute; inset:0; background:radial-gradient(120% 60% at 70% 8%, rgba(255,244,214,.5), transparent 60%); pointer-events:none; }
+.ob-clearing-top { position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between; padding:18px 22px 0; }
+.ob-cl-back { width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); color:#fff; cursor:pointer; backdrop-filter:blur(8px); } .ob-cl-back svg { width:18px; height:18px; }
+.ob-cl-skip { background:0; border:0; cursor:pointer; font-family:inherit; font-size:13px; font-weight:500; color:rgba(255,255,255,.78); } .ob-cl-skip:hover { color:#fff; }
+
+.ob-clearing-body { position:relative; z-index:2; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px 32px 56px; gap:0; }
+.ob-cl-eye { display:inline-flex; align-items:center; gap:9px; font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:rgba(255,255,255,.78); margin-bottom:18px; }
+.ob-cl-dot { width:7px; height:7px; border-radius:50%; background:#8fd3b3; box-shadow:0 0 10px #8fd3b3; /* ambient pulse removed — stillness */ }
+.ob-cl-prompt { font-family:var(--font-heart,Georgia,serif); font-weight:400; font-size:clamp(25px,5.6vw,32px); line-height:1.32; color:#fff; margin:0 0 38px; max-width:16ch; text-shadow:0 2px 30px rgba(0,0,0,.25); }
+.ob-cl-prompt em { font-style:italic; font-weight:500; }
+
+/* the breathing orb — Heelar the presence */
+.ob-orb { position:relative; width:104px; height:104px; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center; color:#fff;
+  background:radial-gradient(circle at 40% 34%, #fff 0%, #5fb49a 44%, #2f7d68 78%, #1f5446 100%);
+  box-shadow:0 0 60px -6px rgba(95,180,154,.6), inset -8px -10px 24px rgba(15,60,42,.5), inset 6px 6px 20px rgba(255,255,255,.4);
+  /* ambient pulse removed — stillness */ transition:transform .4s var(--ease,ease); }
+.ob-orb:hover { transform:scale(1.04); }
+.ob-orb::before, .ob-orb::after { content:''; position:absolute; inset:0; border-radius:50%; border:1.5px solid rgba(150,210,190,.5); animation:ob-ripple 3.4s var(--ease,ease-out) infinite; }
+.ob-orb::after { animation-delay:1.7s; }
+.ob-orb svg { width:30px; height:30px; position:relative; z-index:1; }
+@keyframes ob-orb-breathe { 0%,100% { transform:scale(.96); } 50% { transform:scale(1.05); } }
+@keyframes ob-ripple { 0% { transform:scale(1); opacity:.6; } 100% { transform:scale(2.1); opacity:0; } }
+.ob-cl-tap { margin-top:20px; font-size:13px; font-style:italic; color:rgba(255,255,255,.72); }
+.ob-cl-write { display:flex; align-items:center; gap:8px; width:min(330px,86%); margin-top:18px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.26); border-radius:100px; padding:6px 6px 6px 20px; backdrop-filter:blur(10px); }
+.ob-cl-write input { flex:1; background:0; border:0; outline:0; color:#fff; font-family:inherit; font-size:14.5px; } .ob-cl-write input::placeholder { color:rgba(255,255,255,.6); font-style:italic; }
+.ob-cl-write button { width:38px; height:38px; border-radius:50%; flex-shrink:0; background:#fff; color:var(--royale-green); border:0; cursor:pointer; display:grid; place-items:center; } .ob-cl-write button svg { width:16px; height:16px; }
+
+/* reflected — Heelar's one mirror, then the door to Today */
+.ob-clearing-body.reflected { gap:0; }
+.ob-cl-mark { color:#fff; margin-bottom:24px; } .ob-cl-mark svg { width:44px; height:44px; /* ambient pulse removed — stillness */ }
+.ob-cl-reflect { font-family:var(--font-heart,Georgia,serif); font-style:italic; font-weight:400; font-size:clamp(20px,4.6vw,25px); line-height:1.46; color:#fff; margin:0 0 36px; max-width:24ch; text-wrap:pretty; text-shadow:0 2px 30px rgba(0,0,0,.3); }
+.ob-clearing-body .ob-cta.light { width:auto; min-width:220px; }
+
+/* distress takeover on the deep ground */
+.ob-clearing-body.distress { align-items:flex-start; text-align:left; justify-content:center; }
+.ob-cl-care-h { font-family:var(--font-body); font-weight:200; font-size:24px; line-height:1.32; color:#fff; margin:0 0 12px; text-wrap:balance; }
+.ob-cl-care-sub { font-size:14.5px; line-height:1.6; color:rgba(244,239,230,.76); margin:0 0 24px; }
+.ob-cl-care-list { display:flex; flex-direction:column; gap:11px; width:100%; margin-bottom:22px; }
+.ob-cl-care-row { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; border-radius:16px; background:rgba(244,239,230,.1); border:1px solid rgba(244,239,230,.18); cursor:pointer; transition:background .2s; } .ob-cl-care-row:hover { background:rgba(244,239,230,.16); }
+.ob-cl-care-name { font-size:15px; font-weight:600; color:#fff; } .ob-cl-care-line { font-size:12.5px; color:rgba(244,239,230,.64); margin-top:2px; }
+.ob-cl-care-go { width:30px; height:30px; border-radius:50%; background:#5fb49a; color:#06120c; display:grid; place-items:center; flex-shrink:0; } .ob-cl-care-go svg { width:15px; height:15px; }
+.ob-cl-care-soft { background:0; border:0; cursor:pointer; font-family:inherit; font-size:13px; font-weight:500; color:rgba(244,239,230,.6); padding:6px 0; } .ob-cl-care-soft:hover { color:#fff; }
+
+.ob-cl-eye { white-space:nowrap; }
+
+/* desktop composition — generous, the orb the clear focal point */
+.ob-host:not(.is-mobile) .ob-clearing-body { padding:40px 32px 64px; }
+.ob-host:not(.is-mobile) .ob-cl-prompt { font-size:38px; max-width:18ch; margin-bottom:46px; }
+.ob-host:not(.is-mobile) .ob-orb { width:132px; height:132px; } .ob-host:not(.is-mobile) .ob-orb svg { width:36px; height:36px; }
+.ob-host:not(.is-mobile) .ob-cl-tap { margin-top:26px; font-size:14px; }
+.ob-host:not(.is-mobile) .ob-cl-write { width:380px; margin-top:22px; padding:8px 8px 8px 22px; }
+.ob-host:not(.is-mobile) .ob-cl-write input { font-size:15.5px; }
+.ob-host:not(.is-mobile) .ob-cl-write button { width:42px; height:42px; }
+.ob-host:not(.is-mobile) .ob-cl-reflect { font-size:27px; max-width:22ch; }
+.ob-host:not(.is-mobile) .ob-clearing-body.distress { align-items:center; text-align:center; max-width:460px; margin:0 auto; }
+.ob-host:not(.is-mobile) .ob-cl-care-list { max-width:420px; }
+
+@media (prefers-reduced-motion: reduce) { .ob-orb, .ob-orb::before, .ob-orb::after, .ob-cl-dot, .ob-cl-mark svg { animation:none; } }
+@media (prefers-reduced-motion: reduce) { .ob-waiting-dot, .ob-land-mark svg, .ob-load-mark svg { animation:none; } }

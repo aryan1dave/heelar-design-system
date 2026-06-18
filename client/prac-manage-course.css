@@ -1,0 +1,109 @@
+/* ════════════════════════════════════════════════════════════
+   HEELAR — manage a COURSE · Learners + lesson-progress (adds to .ma-*).
+   Course accent = purple; royale-green stays the anchor.
+   ════════════════════════════════════════════════════════════ */
+.cl-filter { display:inline-flex; gap:3px; padding:4px; border-radius:var(--radius-full); background:var(--bg-subtle); margin-bottom:16px; flex-wrap:wrap; }
+.cl-filter button { padding:8px 14px; border:0; background:0; border-radius:var(--radius-full); cursor:pointer; font-size:12.5px; font-weight:500; color:var(--fg-3); display:inline-flex; align-items:center; gap:7px; }
+.cl-filter button.on { background:var(--bg-surface); color:var(--accent-course); font-weight:600; box-shadow:var(--shadow-card); }
+.cl-filter .n { font-size:10.5px; min-width:17px; height:17px; padding:0 5px; border-radius:var(--radius-full); background:var(--fill-subtle); color:var(--fg-3); display:grid; place-items:center; font-weight:600; }
+.cl-filter button.on .n { background:var(--accent-course-soft); color:var(--accent-course); }
+
+/* cohort overview */
+.cl-cohort { background:var(--bg-surface); border-radius:var(--radius-3xl); box-shadow:var(--shadow-card); padding:18px; margin-bottom:16px; }
+.cl-cohort-top { display:flex; gap:22px; margin-bottom:18px; flex-wrap:wrap; }
+.cl-cohort-stat .v { font-size:24px; font-weight:600; color:var(--fg-1); letter-spacing:-.01em; } .cl-cohort-stat .l { font-size:11.5px; color:var(--fg-4); margin-top:3px; }
+.cl-cohort-stat .v.purple { color:var(--accent-course); }
+/* lesson-reach viz — "where learners are" */
+.cl-reach-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.cl-reach-t { font-size:12px; font-weight:600; color:var(--fg-2); }
+.cl-reach { display:flex; align-items:flex-end; gap:5px; height:78px; }
+.cl-reach-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end; cursor:default; }
+.cl-reach-bar { width:100%; max-width:30px; border-radius:5px 5px 2px 2px; background:var(--accent-course-soft); min-height:5px; position:relative; }
+.cl-reach-bar.dip { background:color-mix(in srgb, var(--amber) 32%, var(--bg-mute)); }
+.cl-reach-col.full .cl-reach-bar { background:var(--accent-course); }
+.cl-reach-n { font-size:9.5px; color:var(--fg-5); }
+.cl-reach-note { font-size:11.5px; color:var(--fg-4); margin-top:11px; display:flex; align-items:flex-start; gap:7px; line-height:1.5; } .cl-reach-note svg { width:13px; height:13px; color:var(--amber); flex:0 0 auto; margin-top:1px; }
+
+/* learner row */
+.cl-list { display:flex; flex-direction:column; gap:11px; }
+.cl-row { display:flex; gap:13px; align-items:center; padding:14px 16px; border-radius:var(--radius-xl); background:var(--bg-surface); box-shadow:var(--shadow-card);
+  cursor:pointer; border:0; width:100%; text-align:left; transition:transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease); }
+.cl-row:hover { transform:translateY(-2px); box-shadow:var(--shadow-hover); }
+.cl-av { width:46px; height:46px; border-radius:var(--radius-full); object-fit:cover; flex:0 0 auto; }
+.cl-mid { flex:1; min-width:0; }
+.cl-name { font-size:14.5px; font-weight:600; color:var(--fg-1); }
+.cl-prog-line { font-size:12px; color:var(--fg-4); margin-top:5px; display:flex; align-items:center; gap:9px; }
+.cl-bar { flex:1; max-width:160px; height:6px; border-radius:var(--radius-full); background:var(--bg-mute); overflow:hidden; }
+.cl-bar span { display:block; height:100%; border-radius:var(--radius-full); background:var(--accent-course); }
+.cl-r { display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex:0 0 auto; }
+.cl-pill { font-size:10.5px; font-weight:600; padding:3px 9px; border-radius:var(--radius-full); white-space:nowrap; }
+.cl-pill.active { background:var(--accent-course-soft); color:var(--accent-course); }
+.cl-pill.completed { background:var(--accent-session-soft); color:var(--royale-green); }
+.cl-pill.notstarted { background:var(--bg-mute); color:var(--fg-4); }
+.cl-pill.stalled { background:var(--error-soft); color:var(--amber); }
+.cl-last { font-size:11px; color:var(--fg-5); }
+.cl-cert { font-size:11px; display:inline-flex; align-items:center; gap:5px; color:var(--royale-green); } .cl-cert svg { width:12px; height:12px; }
+.cl-cert.eligible { color:var(--accent-course); }
+
+/* progress ring (mobile cards) */
+.cl-ring { width:44px; height:44px; flex:0 0 auto; position:relative; }
+.cl-ring svg { width:44px; height:44px; transform:rotate(-90deg); }
+.cl-ring .track { stroke:var(--bg-mute); } .cl-ring .fill { stroke:var(--accent-course); stroke-linecap:round; }
+.cl-ring-n { position:absolute; inset:0; display:grid; place-items:center; font-size:11px; font-weight:600; color:var(--fg-2); }
+
+/* learner sheet additions — certificate + enrollment */
+.cl-certbox { display:flex; align-items:center; gap:12px; padding:14px 15px; border-radius:var(--radius-lg); background:var(--accent-session-soft); margin-bottom:14px; }
+.cl-certbox.eligible { background:var(--accent-course-soft); }
+.cl-certbox svg { width:20px; height:20px; flex:0 0 auto; } .cl-certbox.issued svg { color:var(--royale-green); } .cl-certbox.eligible svg { color:var(--accent-course); }
+.cl-certbox-t { flex:1; font-size:13px; font-weight:600; color:var(--fg-1); } .cl-certbox-s { font-size:11.5px; color:var(--fg-4); font-weight:400; margin-top:1px; }
+.cl-certbox-btn { font-size:12px; font-weight:600; padding:8px 13px; border-radius:var(--radius-full); border:0; cursor:pointer; }
+.cl-certbox.eligible .cl-certbox-btn { background:var(--accent-course); color:#fff; } .cl-certbox.issued .cl-certbox-btn { background:var(--bg-surface); color:var(--fg-3); }
+
+/* ════ the cohort JOURNEY MAP — learners positioned along the curriculum ════ */
+.cj { background:var(--bg-surface); border-radius:var(--radius-3xl); box-shadow:var(--shadow-card); padding:20px 4px 18px; margin-bottom:16px; overflow:hidden; }
+.cj-head { display:flex; align-items:baseline; justify-content:space-between; padding:0 18px; margin-bottom:6px; }
+.cj-title { font-size:14px; font-weight:600; color:var(--fg-1); }
+.cj-sub { font-size:11.5px; color:var(--fg-4); }
+.cj-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; padding:34px 18px 8px; }
+.cj-scroll::-webkit-scrollbar { height:0; }
+.cj-track { position:relative; display:flex; min-width:640px; }
+.cj-rail { position:absolute; left:0; right:0; top:54px; height:3px; background:var(--bg-mute); border-radius:var(--radius-full); }
+.cj-rail-done { position:absolute; left:0; top:54px; height:3px; background:var(--accent-course); border-radius:var(--radius-full); }
+.cj-node { flex:1; min-width:78px; position:relative; display:flex; flex-direction:column; align-items:center; }
+.cj-node-dot { width:14px; height:14px; border-radius:var(--radius-full); background:var(--bg-mute); border:2px solid var(--bg-surface); box-shadow:0 0 0 2px var(--border-soft); margin-top:48px; position:relative; z-index:2; }
+.cj-node.reached .cj-node-dot { background:var(--accent-course); box-shadow:0 0 0 2px var(--accent-course); }
+.cj-node.dip .cj-node-dot { background:var(--amber); box-shadow:0 0 0 2px var(--amber); }
+.cj-node-n { font-size:10px; font-weight:600; color:var(--fg-5); margin-top:9px; }
+.cj-node-t { font-size:9.5px; color:var(--fg-5); margin-top:3px; text-align:center; max-width:74px; line-height:1.25; height:24px; overflow:hidden; }
+.cj-node.dip .cj-node-n { color:var(--amber); }
+/* learners stacked above their current node */
+.cj-avs { position:absolute; bottom:34px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column-reverse; align-items:center; gap:-6px; z-index:3; }
+.cj-av { width:30px; height:30px; border-radius:var(--radius-full); object-fit:cover; box-shadow:0 0 0 2px var(--bg-surface); margin-bottom:-7px; cursor:pointer; transition:transform var(--dur-fast) var(--ease); }
+.cj-av:hover { transform:scale(1.12); z-index:5; }
+.cj-av.stalled { box-shadow:0 0 0 2px var(--amber); }
+.cj-av.done { box-shadow:0 0 0 2px var(--royale-green); }
+.cj-av-more { width:30px; height:30px; border-radius:var(--radius-full); background:var(--bg-mute); color:var(--fg-3); display:grid; place-items:center; font-size:10px; font-weight:600; box-shadow:0 0 0 2px var(--bg-surface); margin-bottom:-7px; }
+/* finish flag at the end */
+.cj-finish { flex:0 0 auto; min-width:64px; display:flex; flex-direction:column; align-items:center; }
+.cj-finish-badge { width:34px; height:34px; border-radius:var(--radius-full); background:var(--accent-session-soft); color:var(--royale-green); display:grid; place-items:center; margin-top:38px; position:relative; z-index:2; } .cj-finish-badge svg { width:18px; height:18px; }
+.cj-finish-n { font-size:10px; font-weight:600; color:var(--royale-green); margin-top:9px; } .cj-finish-t { font-size:9.5px; color:var(--fg-5); margin-top:3px; }
+/* legend */
+.cj-legend { display:flex; gap:16px; padding:14px 18px 0; flex-wrap:wrap; }
+.cj-leg { display:inline-flex; align-items:center; gap:7px; font-size:11px; color:var(--fg-4); }
+.cj-leg .d { width:9px; height:9px; border-radius:var(--radius-full); } .cj-leg .d.active { background:var(--accent-course); } .cj-leg .d.stalled { background:var(--amber); } .cj-leg .d.done { background:var(--royale-green); }
+/* DENSITY bubbles (scale to any cohort) — replaces stacked avatars */
+.cj-avs2 { position:absolute; bottom:30px; left:50%; transform:translateX(-50%); z-index:3; }
+.cj-bubble { border-radius:var(--radius-full); background:var(--accent-course); color:#fff; display:grid; place-items:center; line-height:1;
+  font-size:12px; font-weight:600; box-shadow:0 2px 8px -2px color-mix(in srgb, var(--accent-course) 60%, transparent); cursor:pointer; transition:transform var(--dur-fast) var(--ease); }
+.cj-bubble:hover { transform:scale(1.08); }
+.cj-bubble.stalled { background:var(--amber); box-shadow:0 2px 8px -2px color-mix(in srgb, var(--amber) 60%, transparent); }
+.cj-pop { position:absolute; z-index:20; background:var(--bg-surface); border-radius:16px; box-shadow:var(--shadow-float); padding:12px 13px; min-width:206px; animation:ma-pop .18s var(--ease); left:50%; transform:translateX(-50%); bottom:72px; }
+.cj-pop-t { font-size:12px; font-weight:600; color:var(--fg-1); margin-bottom:9px; } .cj-pop-t em { font-style:normal; color:var(--fg-4); font-weight:400; }
+.cj-pop-row { display:flex; align-items:center; gap:9px; padding:6px 0; cursor:pointer; } .cj-pop-row:hover { opacity:.65; }
+.cj-pop-av { width:28px; height:28px; border-radius:var(--radius-full); object-fit:cover; flex:0 0 auto; } .cj-pop-name { font-size:12.5px; font-weight:500; color:var(--fg-1); }
+.cj-pop-more { font-size:11.5px; color:var(--accent-course); font-weight:600; padding-top:7px; cursor:pointer; }
+/* mobile: tighter track, scroll hint, popover kept on-screen */
+.ma.mobile .cj-track { min-width:520px; }
+.ma.mobile .cj-node { min-width:62px; }
+.ma.mobile .cj-pop { position:fixed; left:16px; right:16px; bottom:auto; top:auto; transform:none; min-width:0; }
+.ma.mobile .cj-head .cj-sub::after { content:' · swipe →'; color:var(--fg-5); }

@@ -1,0 +1,130 @@
+/* ════════════════════════════════════════════════════════════
+ HEELAR — Launch screen + App icon (app-only, the quiet entry).
+ The discipline: the launch is BORING ON PURPOSE (Apple HIG). Static
+ sand ground + the North Star mark, matching Today's first screen so
+ the handoff is seamless — no logo animation, no tagline, no loading
+ bar, no version text. The brand moment is the arrival star in the tab
+ bar, not the splash. ≤200ms fade launch → Today. Dark-mode variant
+ (no light flash). Icon = the North Star, calm + distinct, light/dark/
+ clear (iOS 26). Quick Actions: Arrive · A practice.
+ ════════════════════════════════════════════════════════════ */
+.lx { position:relative; width:100%; height:100%; overflow:hidden; font-family:var(--font-body,'Poppins',system-ui,sans-serif); }
+.lx *,.lx *::before,.lx *::after { box-sizing:border-box; margin:0; padding:0; }
+:where(.lx) button { font-family:inherit; cursor:pointer; color:inherit; background:none; border:none; }
+
+/* ── the static launch screen ── */
+.lx-launch { position:absolute; inset:0; z-index:2; display:grid; place-items:center;
+ background:var(--bg-subtle); transition:opacity var(--dur-base) linear; }   /* ≤200ms fade — HIG */
+.lx-launch .lx-status { position:absolute; top:0; left:0; right:0; }
+.lx-launch.dark { background:#171310; }
+.lx-launch-mark { width:88px; height:88px; color:var(--royale-green); --star-inner:var(--sand-100,#f9f7f4); }
+.lx-launch.dark .lx-launch-mark { color:#e9c87a; --star-inner:#171310; }   /* evening/plus gold on deep ground */
+.lx-launch-mark svg { width:100%; height:100%; display:block; }
+/* NOTHING ELSE lives here — no wordmark, no tagline, no spinner, no version. */
+
+/* status bar (matches Today; present on launch + first view so there's no jump) */
+.lx-status { position:relative; z-index:3; height:54px; display:flex; align-items:flex-end; justify-content:space-between; padding:0 22px 7px; color:var(--fg-1); }
+.lx-status.on-dark { color:#f3ece0; }
+.lx-status-time { font-size:14px; font-weight:600; }
+.lx-status-r { display:flex; align-items:center; gap:6px; }
+.lx-st-ico { height:11px; width:auto; }
+.lx-st-batt { width:23px; height:11px; border-radius:3px; border:1.2px solid currentColor; padding:1.4px; position:relative; opacity:.85; }
+.lx-st-batt::after { content:''; position:absolute; right:-2.6px; top:50%; transform:translateY(-50%); width:1.6px; height:4px; border-radius:0 1px 1px 0; background:currentColor; }
+.lx-st-batt-f { display:block; width:78%; height:100%; border-radius:1px; background:currentColor; }
+
+/* ── Today first-view stub — the launch hands off to THIS (matches exactly) ── */
+.lx-today { position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; background:var(--bg-subtle); }
+.lx-today.dark { background:#171310; }
+.lx-today-scroll { flex:1; min-height:0; overflow:hidden; padding:6px 22px 0; }
+.lx-today-eye { font-size:12px; font-weight:600; letter-spacing:.04em; color:var(--royale-green); margin-bottom:8px; }
+.lx-today.dark .lx-today-eye { color:#e9c87a; }
+.lx-today-h { font-weight:200; font-size:29px; line-height:1.12; letter-spacing:-.02em; color:var(--fg-1); text-wrap:balance; margin-bottom:5px; }
+.lx-today.dark .lx-today-h { color:#f3ece0; }
+.lx-today-sub { font-family:var(--font-heart); font-style:italic; font-size:15px; color:var(--fg-3); margin-bottom:22px; }
+.lx-today.dark .lx-today-sub { color:#c8bca8; }
+/* skeletons — perceived performance; launch never waits visibly, Today shows these */
+.lx-sk { border-radius:16px; background:linear-gradient(90deg, var(--sand-200,#f0ece5) 0%, var(--bg-ground) 50%, var(--sand-200,#f0ece5) 100%); background-size:200% 100%; animation:lx-shim 1.4s ease-in-out infinite; }
+.lx-today.dark .lx-sk { background:linear-gradient(90deg, #241e17 0%, #2c251c 50%, #241e17 100%); background-size:200% 100%; }
+.lx-sk.hero { height:150px; margin-bottom:14px; }
+.lx-sk.card { height:74px; margin-bottom:12px; border-radius:15px; }
+.lx-today.loaded .lx-sk { animation:none; }
+@keyframes lx-shim { 0%,100%{ background-position:200% 0; } 50%{ background-position:0 0; } }
+/* a real card revealed once 'loaded' */
+.lx-card { display:flex; align-items:center; gap:13px; padding:14px; border-radius:15px; background:var(--bg-page); border:1px solid var(--border-soft); margin-bottom:12px; opacity:0; transform:translateY(6px); transition:opacity .5s var(--ease,ease), transform .5s var(--ease,ease); }
+.lx-today.dark .lx-card { background:#1f1a14; border-color:#2c251c; }
+.lx-today.loaded .lx-card { opacity:1; transform:none; }
+.lx-card-th { width:48px; height:48px; border-radius:11px; flex-shrink:0; background:var(--green-50,#e8f7ee); color:var(--royale-green); display:grid; place-items:center; }
+.lx-today.dark .lx-card-th { background:#23311f; color:#9fd6ad; } .lx-card-th svg { width:22px; height:22px; }
+.lx-card-t { flex:1; min-width:0; } .lx-card-t .a { display:block; font-size:14px; font-weight:500; color:var(--fg-1); } .lx-today.dark .lx-card-t .a { color:#f3ece0; }
+.lx-card-t .b { display:block; font-size:12px; color:var(--fg-3); margin-top:2px; } .lx-today.dark .lx-card-t .b { color:#b3a791; }
+
+/* tab bar — the arrival star IS the brand moment (not the splash) */
+.lx-tabbar { flex-shrink:0; display:grid; grid-template-columns:repeat(5,1fr); align-items:end; padding:8px 8px 26px; background:var(--bg-page); border-top:1px solid var(--border-soft); }
+.lx-today.dark .lx-tabbar { background:#1c1711; border-top-color:#2c251c; }
+.lx-tab { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:10px; font-weight:500; color:var(--fg-4); }
+.lx-tab svg { width:22px; height:22px; }
+.lx-tab.arrive { color:var(--royale-green); }
+.lx-today.dark .lx-tab.arrive { color:#e9c87a; }
+.lx-tab.arrive .lx-tab-star { width:30px; height:30px; --star-inner:var(--sand-50,#fdfcfa); }
+.lx-today.dark .lx-tab.arrive .lx-tab-star { --star-inner:#1c1711; }
+.lx-tab.arrive .lx-tab-star svg { width:100%; height:100%; }
+.lx-tab.on { color:var(--fg-1); } .lx-today.dark .lx-tab.on { color:#f3ece0; }
+
+/* replay control (demo only — not part of the app) */
+.lx-replay { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); z-index:6; display:inline-flex; align-items:center; gap:7px;
+ padding:8px 15px; border-radius:100px; background:rgba(26,23,16,.82); color:#fff; font-size:11.5px; font-weight:500; backdrop-filter:blur(8px); }
+.lx-replay svg { width:13px; height:13px; }
+
+/* slow-network caption pill (demo annotation) */
+.lx-demo-note { position:absolute; left:0; right:0; bottom:14px; z-index:6; text-align:center; font-size:11px; color:var(--fg-4); }
+
+/* ════ APP ICON ════ */
+.lx-iconwrap { display:flex; flex-direction:column; align-items:center; gap:12px; }
+.lx-icon { position:relative; border-radius:22.5%; overflow:hidden; display:grid; place-items:center; }   /* iOS squircle ≈ 22.5% */
+.lx-icon-star { width:56%; height:56%; position:relative; z-index:2; }
+.lx-icon-star svg { width:100%; height:100%; display:block; }
+/* light (default) — warm sand ground, royale-green star, sand cutout */
+.lx-icon.light { background:linear-gradient(160deg, #fdfcfa 0%, #f4ede0 100%); }
+.lx-icon.light .lx-icon-star { color:var(--royale-green); --star-inner:#f8f2e6; }
+/* dark — deep ground, gold star (evening/plus) */
+.lx-icon.dark { background:linear-gradient(160deg, #1d1812 0%, #120f0b 100%); }
+.lx-icon.dark .lx-icon-star { color:#e9c87a; --star-inner:#161009; }
+/* clear / tinted (iOS 26 Liquid Glass) — translucent, monochrome star, glass sheen */
+.lx-icon.clear { background:linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.05)); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(8px); }
+.lx-icon.clear .lx-icon-star { color:#fff; --star-inner:transparent; }
+.lx-icon.clear::after { content:''; position:absolute; inset:0; z-index:3; pointer-events:none; background:linear-gradient(150deg, rgba(255,255,255,.4) 0%, transparent 38%); }
+/* tinted variant (system tint colourised) */
+.lx-icon.tint { background:linear-gradient(160deg, #2b6b46 0%, #0f4e29 100%); }
+.lx-icon.tint .lx-icon-star { color:#eaf6ee; --star-inner:var(--royale-green); }
+.lx-icon-cap { font-size:12px; color:var(--fg-4); font-weight:500; }
+.lx-icon-grid { display:grid; grid-template-columns:repeat(2,auto); gap:30px 34px; justify-content:center; }
+
+/* clear-mode behind a wallpaper so the glass reads */
+.lx-glass-stage { padding:30px; border-radius:26px; background-size:cover; background-position:center; display:grid; place-items:center; }
+
+/* home-screen legibility study */
+.lx-home { position:absolute; inset:0; background-size:cover; background-position:center; display:flex; flex-direction:column; }
+.lx-home-grid { flex:1; padding:64px 26px 0; display:grid; grid-template-columns:repeat(4,1fr); gap:24px 18px; align-content:start; }
+.lx-home-app { display:flex; flex-direction:column; align-items:center; gap:7px; }
+.lx-home-app .ic { width:100%; aspect-ratio:1; border-radius:24%; box-shadow:0 6px 16px -6px rgba(0,0,0,.4); }
+.lx-home-app .nm { font-size:10.5px; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.5); white-space:nowrap; }
+.lx-home-app.heelar .ic { background:linear-gradient(160deg, #fdfcfa 0%, #f4ede0 100%); display:grid; place-items:center; }
+.lx-home-app.heelar .ic .s { width:58%; height:58%; color:var(--royale-green); --star-inner:#f8f2e6; } .lx-home-app.heelar .ic .s svg { width:100%; height:100%; }
+.lx-home-dock { margin:0 14px; margin-bottom:30px; padding:14px; border-radius:30px; background:rgba(255,255,255,.18); backdrop-filter:blur(20px); display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.lx-home-dock .ic { width:100%; aspect-ratio:1; border-radius:24%; }
+
+/* ════ QUICK ACTIONS (long-press) ════ */
+.lx-qa-stage { position:absolute; inset:0; background-size:cover; background-position:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; }
+.lx-qa-scrim { position:absolute; inset:0; background:rgba(20,16,11,.5); backdrop-filter:blur(10px); z-index:1; }
+.lx-qa-icon { position:relative; z-index:2; width:74px; height:74px; border-radius:22.5%; background:linear-gradient(160deg, #fdfcfa 0%, #f4ede0 100%); display:grid; place-items:center; box-shadow:0 10px 30px -8px rgba(0,0,0,.5); }
+.lx-qa-icon .s { width:58%; height:58%; color:var(--royale-green); --star-inner:#f8f2e6; } .lx-qa-icon .s svg { width:100%; height:100%; }
+.lx-qa-menu { position:relative; z-index:2; width:248px; border-radius:16px; overflow:hidden; background:rgba(248,245,239,.96); backdrop-filter:blur(20px); box-shadow:0 20px 50px -12px rgba(0,0,0,.5); }
+.lx-qa-item { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:14px 16px; text-align:left; }
+.lx-qa-item:not(:last-child) { border-bottom:1px solid rgba(26,23,16,.1); }
+.lx-qa-item .t { font-size:15px; color:var(--fg-1); } .lx-qa-item .t b { font-weight:500; } .lx-qa-item .t span { display:block; font-size:11.5px; color:var(--fg-4); margin-top:1px; font-weight:400; }
+.lx-qa-item .ic { width:24px; height:24px; flex-shrink:0; color:var(--royale-green); } .lx-qa-item .ic svg { width:100%; height:100%; }
+.lx-qa-item.arrive .ic .s { --star-inner:rgba(248,245,239,1); }
+.lx-qa-share { opacity:.5; } .lx-qa-share .t b { font-weight:400; }
+.lx-qa-strike { position:absolute; z-index:3; left:14px; right:14px; top:50%; height:0; }
+
+@media (prefers-reduced-motion:reduce){ .lx *{ animation:none!important; transition:none!important; } }

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Live gathering · live</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/live-gathering.css" />
+<style>
+  html, body { margin:0; background:#16140f; font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .wrap{ min-height:100vh; display:flex; flex-direction:column; align-items:center; gap:14px; padding:20px 16px 60px; }
+  .picker{ display:flex; flex-wrap:wrap; gap:7px; justify-content:center; max-width:1080px; position:sticky; top:8px; z-index:120;
+    background:rgba(10,9,7,.8); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); padding:10px 12px; border-radius:16px; box-shadow:0 0 0 1px rgba(255,255,255,.06); }
+  .picker .lbl{ width:100%; text-align:center; font-size:11.5px; letter-spacing:.05em; color:#bdb5a8; font-weight:500; margin-bottom:1px; }
+  .picker .grp{ font-size:10px; color:#8d857a; align-self:center; margin-inline-start:4px; }
+  .picker button{ font-family:inherit; font-size:12px; font-weight:500; color:#d8d2c8; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
+    padding:6px 12px; border-radius:100px; cursor:pointer; transition:all .18s; }
+  .picker button:hover{ background:rgba(255,255,255,.14); }
+  .picker button.on{ background:#1FA363; border-color:#1FA363; color:#fff; }
+  .picker .sep{ width:1px; align-self:stretch; background:rgba(255,255,255,.14); margin:2px 4px; }
+  .stage{ width:100%; display:flex; justify-content:center; }
+  .frame{ border-radius:18px; overflow:hidden; position:relative; box-shadow:0 30px 80px -28px rgba(0,0,0,.8); border:1px solid rgba(255,255,255,.08); }
+  .frame.desk{ width:1240px; height:840px; }
+  .frame.phone{ width:390px; height:844px; border-radius:42px; }
+  .frame .scroll{ position:absolute; inset:0; overflow-y:auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="picker" id="picker"></div>
+  <div class="stage"><div class="frame desk" id="frame"><div class="scroll" id="mount"></div></div></div>
+</div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/live-gathering-data.jsx"></script>
+<script type="text/babel" src="../client/live-gathering.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { LiveThreshold, LiveReturn } = window;
+const root = ReactDOM.createRoot(document.getElementById('mount'));
+let viewport = 'desktop';
+let format = 'solo';
+let stage = 'arrival';
+
+function render(){
+  const frame = document.getElementById('frame');
+  frame.className = 'frame ' + (viewport==='mobile' ? 'phone' : 'desk');
+  root.render(stage==='return'
+    ? <LiveReturn key={format+'r'} format={format} />
+    : <LiveThreshold key={format+stage} stage={stage} format={format} />);
+  document.querySelectorAll('[data-vp]').forEach(b=>b.classList.toggle('on', b.dataset.vp===viewport));
+  document.querySelectorAll('[data-fm]').forEach(b=>b.classList.toggle('on', b.dataset.fm===format));
+  document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on', b.dataset.st===stage));
+}
+
+const picker = document.getElementById('picker');
+picker.innerHTML = '<span class="lbl">★ Build-once, format-aware — toggle solo (your 1:1 hour · never recorded) ↔ group (the circle gathers · arriving faces). The dark calm lobby holds the threshold + the return.</span>';
+[['desktop','Desktop'],['mobile','Mobile']].forEach(([v,l])=>{ const b=document.createElement('button'); b.textContent=l; b.dataset.vp=v; b.onclick=()=>{viewport=v;render();}; picker.appendChild(b); });
+let sep=document.createElement('span'); sep.className='sep'; picker.appendChild(sep);
+const g1=document.createElement('span'); g1.className='grp'; g1.textContent='format:'; picker.appendChild(g1);
+[['solo','Solo · 1:1'],['group','Group · circle']].forEach(([v,l])=>{ const b=document.createElement('button'); b.textContent=l; b.dataset.fm=v; b.onclick=()=>{format=v;render();}; picker.appendChild(b); });
+sep=document.createElement('span'); sep.className='sep'; picker.appendChild(sep);
+const g2=document.createElement('span'); g2.className='grp'; g2.textContent='stage:'; picker.appendChild(g2);
+[['arrival','Arrival'],['early','Early · countdown'],['device','Device check'],['devicefail','Device fail'],['permission','Permission'],['waiting','Waiting'],['handoff','Handoff'],['joinfailed','Join failed'],['loading','Loading'],['return','The return']].forEach(([v,l])=>{ const b=document.createElement('button'); b.textContent=l; b.dataset.st=v; b.onclick=()=>{stage=v;render();}; picker.appendChild(b); });
+render();
+</script>
+</body>
+</html>

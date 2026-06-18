@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heelar Control Centre</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="cc-components.css" />
+  <link rel="stylesheet" href="cc-prac.css" />
+  <link rel="stylesheet" href="cc-opsboard.css" />
+
+  <template id="__bundler_thumbnail">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100" height="100" fill="#14120C" />
+      <path d="M50 28c.4 4.3 3.7 7.6 8 8-4.3.4-7.6 3.7-8 8-.4-4.3-3.7-7.6-8-8 4.3-.4 7.6-3.7 8-8z" fill="#36B16C" transform="translate(0 -2)" />
+      <rect x="30" y="56" width="40" height="5" rx="2.5" fill="#36B16C" opacity="0.9" />
+      <rect x="30" y="66" width="28" height="4" rx="2" fill="#CDC6B5" opacity="0.5" />
+    </svg>
+  </template>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="icons.jsx"></script>
+  <script type="text/babel" src="cc-data.jsx"></script>
+  <script type="text/babel" src="cc-prac-data.jsx"></script>
+  <script type="text/babel" src="cc-prac-data2.jsx"></script>
+  <script type="text/babel" src="cc-prac-ui.jsx"></script>
+  <script type="text/babel" src="cc-prac-flows.jsx"></script>
+  <script type="text/babel" src="cc-prac-flows2.jsx"></script>
+  <script type="text/babel" src="cc-prac-ad2.jsx"></script>
+  <script type="text/babel" src="cc-prac-ad2-flows.jsx"></script>
+  <script type="text/babel" src="cc-shell.jsx"></script>
+  <script type="text/babel" src="cc-home.jsx"></script>
+  <script type="text/babel" src="cc-stubs.jsx"></script>
+  <script type="text/babel" src="cc-search.jsx"></script>
+  <script type="text/babel" src="cc-prac-screens.jsx"></script>
+  <script type="text/babel" src="cc-prac-detail.jsx"></script>
+  <script type="text/babel" src="cc-prac-profile.jsx"></script>
+  <script type="text/babel" src="cc-client-data.jsx"></script>
+  <script type="text/babel" src="cc-clients.jsx"></script>
+  <script type="text/babel" src="cc-waitlist-data.jsx"></script>
+  <script type="text/babel" src="cc-waitlist.jsx"></script>
+  <script type="text/babel" src="cc-engage-data.jsx"></script>
+  <script type="text/babel" src="cc-engage.jsx"></script>
+  <script type="text/babel" src="cc-subs-data.jsx"></script>
+  <script type="text/babel" src="cc-subs.jsx"></script>
+  <script type="text/babel" src="cc-client-detail-data.jsx"></script>
+  <script type="text/babel" src="cc-client-detail.jsx"></script>
+  <script type="text/babel" src="cc-sessions.jsx"></script>
+  <script type="text/babel" src="cc-incident.jsx"></script>
+  <script type="text/babel" src="cc-session-detail.jsx"></script>
+  <script type="text/babel" src="cc-health.jsx"></script>
+  <script type="text/babel" src="cc-content.jsx"></script>
+  <script type="text/babel" src="cc-offering2.jsx"></script>
+  <script type="text/babel" src="cc-offering.jsx"></script>
+  <script type="text/babel" src="cc-media-bodies.jsx"></script>
+  <script type="text/babel" src="cc-media.jsx"></script>
+  <script type="text/babel" src="cc-flags.jsx"></script>
+  <script type="text/babel" src="cc-cms.jsx"></script>
+  <script type="text/babel" src="cc-cms2.jsx"></script>
+  <script type="text/babel" src="cc-desk.jsx"></script>
+  <script type="text/babel" src="cc-cms3.jsx"></script>
+  <script type="text/babel" src="cc-perf.jsx"></script>
+  <script type="text/babel" src="cc-fin-data.jsx"></script>
+  <script type="text/babel" src="cc-fin1.jsx"></script>
+  <script type="text/babel" src="cc-fin2.jsx"></script>
+  <script type="text/babel" src="cc-fin3.jsx"></script>
+  <script type="text/babel" src="cc-fin4.jsx"></script>
+  <script type="text/babel" src="cc-reviews.jsx"></script>
+  <script type="text/babel" src="cc-quality-grid.jsx"></script>
+  <script type="text/babel" src="cc-comms-data.jsx"></script>
+  <script type="text/babel" src="cc-comms.jsx"></script>
+  <script type="text/babel" src="cc-notifs.jsx"></script>
+  <script type="text/babel" src="cc-ops.jsx"></script>
+  <script type="text/babel" src="cc-opsboard-data.jsx"></script>
+  <script type="text/babel" src="cc-opsboard-kit.jsx"></script>
+  <script type="text/babel" src="cc-opsboard.jsx"></script>
+  <script type="text/babel" src="cc-datarights.jsx"></script>
+  <script type="text/babel" src="cc-settings.jsx"></script>
+  <script type="text/babel" src="cc-settings2.jsx"></script>
+  <script type="text/babel" src="cc-app.jsx"></script>
+</body>
+</html>

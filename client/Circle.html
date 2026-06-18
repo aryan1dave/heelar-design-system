@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Circle detail page (client)</title>
+
+<link rel="stylesheet" href="heelar-tokens.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="circle.css">
+<link rel="stylesheet" href="offering-states.css">
+
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .ci-artboard { width: 100%; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="circle-data.jsx"></script>
+<script type="text/babel" src="circle-page-a.jsx"></script>
+<script type="text/babel" src="circle-page-b.jsx"></script>
+<script type="text/babel" src="offering-states.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, CirclePage } = window;
+function App() {
+  return (
+    <DesignCanvas
+      title="Circle · detail page"
+      subtitle={<>Recurring monthly men's circle. Theo Imoh, Lagos. Accent <span style={{color:'#0E7490'}}>Circle Teal</span>. The rhythm (past/next gatherings) + the roster (anonymized members) are the marquee moments.</>}
+      defaultZoom={0.50}
+    >
+      <DCSection
+        id="rest"
+        title="At rest — landing"
+        subtitle="Cold visitor lands. Hero shows next gathering, cadence, current members, monthly price."
+      >
+        <DCArtboard id="rest-desktop" label="Desktop · at rest" width={1280} height={10800}>
+          <div className="ci-artboard"><CirclePage state="rest" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="rest-mobile" label="Mobile · at rest" width={390} height={14400}>
+          <div className="ci-artboard"><CirclePage state="rest" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="scroll"
+        title="Past the hero — sticky CTA active"
+        subtitle="The sticky bottom CTA appears with next date, seats open, monthly price."
+      >
+        <DCArtboard id="scroll-desktop" label="Desktop · sticky CTA on" width={1280} height={10800}>
+          <div className="ci-artboard"><CirclePage state="scroll" viewport="desktop" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="applying"
+        title="Application modal — what brings you here"
+        subtitle="Five-question application. First question prefilled."
+      >
+        <DCArtboard id="apply-desktop" label="Desktop · application modal" width={1280} height={10800}>
+          <div className="ci-artboard"><CirclePage state="applying" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="apply-mobile" label="Mobile · application modal" width={390} height={14400}>
+          <div className="ci-artboard"><CirclePage state="applying" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="soldout" title="Full season — apply for next" subtitle="Theo keeps the circle small; every seat is taken this season. The hero, sticky, and commit CTAs become an 'apply for next season' path — never a dead 'Apply' that fails.">
+        <DCArtboard id="cisold-desktop" label="Desktop · full → apply next season" width={1280} height={10800}>
+          <div className="ci-artboard"><CirclePage state="rest" avail="soldout" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="cisold-mobile" label="Mobile · full → apply next season" width={390} height={14400}>
+          <div className="ci-artboard"><CirclePage state="rest" avail="soldout" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="paused" title="Practitioner paused — the shared pattern" subtitle="Theo has paused new bookings — the one cross-type pattern, in the circle page's teal language: a gentle reason + notify me / explore similar. Not bookable, never a dead end.">
+        <DCArtboard id="cipaused-desktop" label="Desktop · Theo paused" width={1280} height={10800}>
+          <div className="ci-artboard"><CirclePage state="rest" avail="paused" viewport="desktop" /></div>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

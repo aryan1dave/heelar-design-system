@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — the timezone clarity system</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/timezone-clarity-cd25.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; }
+  .phone { width:390px; height:844px; border-radius:44px; overflow:hidden;
+    background:var(--bg-ground); box-shadow:0 30px 80px -28px rgba(0,0,0,.6);
+    border:1px solid rgba(0,0,0,.3); }
+  .web { width:1180px; height:740px; border-radius:14px; overflow:hidden;
+    background:var(--bg-page); box-shadow:0 30px 80px -28px rgba(0,0,0,.6); }
+  .email { width:820px; height:760px; border-radius:14px; overflow:hidden;
+    box-shadow:0 30px 80px -28px rgba(0,0,0,.6); }
+  /* review affordance — discreet dark-mode toggle (canvas chrome, never inside a screen) */
+  #themeToggle { position:fixed; inset-block-start:16px; inset-inline-end:16px; z-index:9999;
+    display:inline-flex; align-items:center; gap:8px; padding-block:8px; padding-inline:14px;
+    border-radius:100px; border:1px solid rgba(255,255,255,.16); background:rgba(20,18,12,.66);
+    color:#f3efe7; font-family:'Poppins',sans-serif; font-size:12.5px; font-weight:500; cursor:pointer;
+    backdrop-filter:blur(10px); transition:background .2s; }
+  #themeToggle:hover { background:rgba(20,18,12,.85); }
+  #themeToggle .tt-dot { width:9px; height:9px; border-radius:50%; background:#e9e2d4; box-shadow:inset -2px -2px 0 #b9b0a0; }
+  body.dark-on #themeToggle .tt-dot { background:#2f9e6b; box-shadow:none; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<button id="themeToggle" aria-pressed="false"><span class="tt-dot"></span><span class="tt-label">Dark mode</span></button>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/tz-kit.jsx"></script>
+<script type="text/babel" src="../client/tz-screens.jsx"></script>
+<script type="text/babel" src="../client/tz-screens-b.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard,
+  SettingScreen, TravelToast, PractitionerTravel, BookingConfirm, RhythmScreen, EventCards,
+  DstReminder, DstPush, AvailabilityEditor, BookingsAfterTravel, ConfirmationEmail, CommsStack } = window;
+
+const Ph = ({ children }) => <div className="phone">{children}</div>;
+const Web = ({ children }) => <div className="web">{children}</div>;
+const Mail = ({ children }) => <div className="email">{children}</div>;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Heelar — the timezone clarity system"
+      subtitle={<>The backend laws already hold: UTC storage, wallClock derivation, recipient-local comms. This is the layer that gives <strong>people</strong> the clarity — two concepts (studio time · anchor rules per event kind) made felt across seven states of the client app and Creator Studio. A member always knows both truths; a practitioner only ever thinks in her own zone. Sentence case · amber never red · the zone tag appears only when ambiguity bites.</>}
+      defaultZoom={0.4}>
+
+      <DCSection id="setting" title="1 · The timezone setting" subtitle="Automatic follows the device; manual pins a zone. The traveling moment is one quiet toast, once — never silent, never nagging. The practitioner is asked a single question, because her availability anchors to a declared studio time, not the device.">
+        <DCArtboard id="set-client" label="Client · your times" width={390} height={844}><Ph><SettingScreen who="client" /></Ph></DCArtboard>
+        <DCArtboard id="travel-toast" label="The traveling moment (toast)" width={390} height={844}><Ph><TravelToast /></Ph></DCArtboard>
+        <DCArtboard id="prac-travel" label="Practitioner · keep studio time?" width={390} height={844}><Ph><PractitionerTravel /></Ph></DCArtboard>
+        <DCArtboard id="set-prac" label="Practitioner · studio timezone" width={390} height={844}><Ph><SettingScreen who="practitioner" /></Ph></DCArtboard>
+      </DCSection>
+
+      <DCSection id="booking" title="2 · Clarity at booking — the confirm card" subtitle="The anchor rule per event kind, made visible. Online & recurring events show your time as the hero (with the practitioner's clock as a quiet second line). In-person events show VENUE time as the hero — a Bali sound bath is 17:00 Bali time for everyone on earth — with '≈ your time' only when zones differ.">
+        <DCArtboard id="bk-local" label="Online · your time hero" width={390} height={844}><Ph><BookingConfirm kind="local" /></Ph></DCArtboard>
+        <DCArtboard id="bk-online" label="Online · + practitioner's clock" width={390} height={844}><Ph><BookingConfirm kind="online" /></Ph></DCArtboard>
+        <DCArtboard id="bk-inperson" label="In person · venue time hero" width={390} height={844}><Ph><BookingConfirm kind="inperson" /></Ph></DCArtboard>
+      </DCSection>
+
+      <DCSection id="rhythm" title="3 · The rhythm line, anchored" subtitle="Recurring rhythms anchor to studio time and convert for each member: the anchor stated, the conversion personal. 'First Sunday of the month · 10:00 London time · 18:00 for you' — a member always knows both truths.">
+        <DCArtboard id="rhythm-home" label="Circle home · the rhythm line" width={390} height={844}><Ph><RhythmScreen /></Ph></DCArtboard>
+      </DCSection>
+
+      <DCSection id="cards" title="4 · Event cards everywhere" subtitle="Find, feed, library — viewer-local times, with the zone chip appearing only when ambiguity bites: an in-person venue, recent travel, or a cross-DST week. Clarity without clutter.">
+        <DCArtboard id="ev-find" label="Find · cards with situational chips" width={390} height={844}><Ph><EventCards /></Ph></DCArtboard>
+      </DCSection>
+
+      <DCSection id="dst" title="5 · The DST week" subtitle="Bookings spanning a clock change render correctly by construction. The UX addition is one extra clause on the reminder — 'clocks changed this week — this time is correct for you' — the sentence that prevents the panicked email.">
+        <DCArtboard id="dst-reminder" label="Reminder · the extra clause" width={390} height={844}><Ph><DstReminder /></Ph></DCArtboard>
+        <DCArtboard id="dst-push" label="Lock screen · the morning of" width={390} height={844}><Ph><DstPush /></Ph></DCArtboard>
+      </DCSection>
+
+      <DCSection id="editor" title="6 · Studio availability editor" subtitle="The permanent label — 'Times in Asia/Makassar — your studio time · change' — plus the dual preview: each slot shows studio time large, with 'this is 14:00 for a London client' on hover/tap. The practitioner sees her reach without ever leaving her own zone.">
+        <DCArtboard id="av-editor" label="Creator Studio · the week" width={1180} height={740}><Web><AvailabilityEditor /></Web></DCArtboard>
+      </DCSection>
+
+      <DCSection id="afterTravel" title="7 · My bookings, after travel" subtitle="Past-booked sessions re-render in the current zone, with a one-time divider note — 'times shown in your current zone — GST'. History stays honest.">
+        <DCArtboard id="bk-travel" label="Your bookings · re-zoned" width={390} height={844}><Ph><BookingsAfterTravel /></Ph></DCArtboard>
+      </DCSection>
+
+      <DCSection id="law" title="8 · The extended law — every time names its zone" subtitle="Emails, pushes, and the .ics (TZID-correct by construction) all name the zone — 'Thursday 14:00 WITA', never a naked '14:00'. Recipient-local always: the AD2b law, extended from interviews to everything.">
+        <DCArtboard id="email" label="Confirmation email · zone-named" width={820} height={760}><Mail><ConfirmationEmail /></Mail></DCArtboard>
+        <DCArtboard id="comms" label="The .ics + push + email" width={390} height={844}><Ph><CommsStack /></Ph></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+<script>
+  // Dark-mode review toggle: flips .dark on every screen host. The email
+  // stays a light transactional artifact by design.
+  (function () {
+    var on = false;
+    var btn = document.getElementById('themeToggle');
+    function apply() {
+      document.querySelectorAll('.tz-screen, .tz-studio').forEach(function (h) { h.classList.toggle('dark', on); });
+    }
+    btn.addEventListener('click', function () {
+      on = !on;
+      document.body.classList.toggle('dark-on', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.querySelector('.tt-label').textContent = on ? 'Light mode' : 'Dark mode';
+      apply();
+    });
+    new MutationObserver(function () { if (on) apply(); }).observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
+</body>
+</html>

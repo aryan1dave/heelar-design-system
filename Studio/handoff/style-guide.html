@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Heelar Studio · Dashboard style guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="patterns.css" />
+<style>
+  html, body { margin: 0; background: var(--sand-100); font-family: var(--font-body); color: var(--ink-800); }
+  .sg { max-width: 1100px; margin: 0 auto; padding: 64px 32px 120px; }
+  .sg-cover { padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid var(--sand-200); }
+  .sg-eyebrow {
+    font-family: var(--font-system); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: lowercase; color: var(--royale-green);
+  }
+  .sg h1 {
+    font-family: var(--font-body); font-weight: 200; font-size: 48px;
+    line-height: 1.04; letter-spacing: -0.022em; color: var(--ink-900);
+    margin: 18px 0 22px;
+  }
+  .sg h1 em { font-family: var(--font-body); font-style: italic; color: var(--royale-green); font-weight: 200; }
+  .sg-lead {
+    font-size: 17px; line-height: 1.55; color: var(--ink-700);
+    max-width: 36em;
+  }
+  .sg-lead em { font-family: var(--font-body); font-style: italic; color: var(--royale-green); }
+
+  .sg-section { margin-top: 72px; }
+  .sg-section-num {
+    font-family: var(--font-body); font-style: italic; font-weight: 400;
+    font-size: 14px; color: var(--sand-500);
+  }
+  .sg h2 {
+    font-family: var(--font-body); font-weight: 300; font-size: 28px;
+    color: var(--ink-900); letter-spacing: -0.014em; margin: 6px 0 8px;
+  }
+  .sg h2 em { font-family: var(--font-body); font-style: italic; color: var(--royale-green); font-weight: 300; }
+  .sg-section-lead { font-size: 14.5px; color: var(--ink-700); line-height: 1.55; max-width: 52ch; margin-bottom: 28px; }
+
+  /* swatch grid */
+  .sg-palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 720px) { .sg-palette { grid-template-columns: repeat(2, 1fr); } }
+  .sg-sw { background: #fff; border: 1px solid var(--sand-200); border-radius: 10px; overflow: hidden; }
+  .sg-sw-chip { height: 56px; }
+  .sg-sw-meta { padding: 10px 12px; }
+  .sg-sw-name { font-family: var(--font-body); font-weight: 500; font-size: 12.5px; color: var(--ink-900); }
+  .sg-sw-hex {
+    font-family: var(--font-system); font-size: 10.5px; color: var(--sand-500);
+    margin-top: 2px; font-variant-numeric: tabular-nums; letter-spacing: 0.04em;
+  }
+
+  /* type specimens */
+  .sg-type { display: grid; grid-template-columns: 140px 1fr; gap: 24px; }
+  .sg-type + .sg-type { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--sand-200); }
+  .sg-type-label {
+    font-family: var(--font-system); font-size: 10.5px;
+    color: var(--sand-500); letter-spacing: 0.08em; text-transform: lowercase;
+  }
+  .sg-type-label b {
+    display: block; font-family: var(--font-system); font-weight: 500;
+    color: var(--ink-800); font-size: 11px; margin-bottom: 2px;
+  }
+  .sg-tw { background: #fff; border: 1px solid var(--sand-200); border-radius: 14px; padding: 24px 28px; }
+
+  /* mock area used to show patterns in context — fakes the cs-app frame */
+  .sg-mock {
+    background: var(--sand-50); border: 1px solid var(--sand-200);
+    border-radius: 16px; padding: 28px; margin-top: 12px;
+  }
+
+  /* tighter dash-crest margins for embedded preview */
+  .sg-mock .dash-crest { margin: -28px -28px 24px; padding: 28px; border-radius: 16px 16px 0 0; }
+
+  /* heatmap demo data */
+  .sg-hm-grid .dash-hm-cell:nth-child(7n+1) { background: rgba(15, 78, 41, 0.32); }
+  .sg-hm-grid .dash-hm-cell:nth-child(7n+3) { background: rgba(15, 78, 41, 0.55); }
+  .sg-hm-grid .dash-hm-cell:nth-child(7n+5) { background: rgba(15, 78, 41, 0.18); }
+
+  .sg-note {
+    font-family: var(--font-body); font-style: italic;
+    font-size: 13px; color: var(--sand-500);
+    line-height: 1.55; margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+<main class="sg">
+
+  <header class="sg-cover">
+    <div class="sg-eyebrow">heelar / studio · dashboard style guide</div>
+    <h1>Every pattern, <em>in one place</em>.</h1>
+    <p class="sg-lead">
+      A visual reference for engineering. The dashboard's IA stays as it is — this
+      guide shows the <em>visual register</em> to apply: type, color, the crest,
+      stats strip, today rows, alerts, activity, heatmap.
+    </p>
+  </header>
+
+  <!-- ─────── PALETTE ─────── -->
+  <section class="sg-section">
+    <div class="sg-section-num">i</div>
+    <h2>Palette</h2>
+    <p class="sg-section-lead">Service accents are chromatic and locked. Content accents are neutral-with-temperature. No red anywhere; warnings are amber.</p>
+
+    <div class="sg-eyebrow" style="margin-bottom:10px;">services · locked</div>
+    <div class="sg-palette">
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#0f4e29;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Session · royale green</div><div class="sg-sw-hex">#0f4e29</div></div></div>
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#462E8A;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Course · violet</div><div class="sg-sw-hex">#462E8A</div></div></div>
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#a96127;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Workshop · fired clay</div><div class="sg-sw-hex">#a96127</div></div></div>
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#0e7490;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Circle · still water</div><div class="sg-sw-hex">#0e7490</div></div></div>
+    </div>
+
+    <div class="sg-eyebrow" style="margin:24px 0 10px;">content · journey · plus</div>
+    <div class="sg-palette">
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#2a3a44;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Video · slate</div><div class="sg-sw-hex">#2a3a44</div></div></div>
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#7d6b8a;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Audio · dusk</div><div class="sg-sw-hex">#7d6b8a</div></div></div>
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#8b6940;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Blog · ochre</div><div class="sg-sw-hex">#8b6940</div></div></div>
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#b89058;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Heelar+ · gold leaf</div><div class="sg-sw-hex">#b89058</div></div></div>
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#2c3a5e;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Journey · night indigo</div><div class="sg-sw-hex">#2c3a5e</div></div></div>
+    </div>
+
+    <div class="sg-eyebrow" style="margin:24px 0 10px;">sand &amp; ink</div>
+    <div class="sg-palette">
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#fdfcfa; box-shadow: inset 0 0 0 1px var(--sand-200);"></div><div class="sg-sw-meta"><div class="sg-sw-name">Sand 50</div><div class="sg-sw-hex">#fdfcfa</div></div></div>
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#f9f7f4;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Sand 100</div><div class="sg-sw-hex">#f9f7f4</div></div></div>
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#f0ece5;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Sand 200</div><div class="sg-sw-hex">#f0ece5</div></div></div>
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#9c917e;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Sand 500</div><div class="sg-sw-hex">#9c917e</div></div></div>
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#3d3929;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Ink 700</div><div class="sg-sw-hex">#3d3929</div></div></div>
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#1a1710;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Ink 900</div><div class="sg-sw-hex">#1a1710</div></div></div>
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#F79009;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Warning · amber</div><div class="sg-sw-hex">#F79009</div></div></div>
+      <div class="sg-sw"><div class="sg-sw-chip" style="background:#12B76A;"></div><div class="sg-sw-meta"><div class="sg-sw-name">Success</div><div class="sg-sw-hex">#12B76A</div></div></div>
+    </div>
+  </section>
+
+  <!-- ─────── TYPE ─────── -->
+  <section class="sg-section">
+    <div class="sg-section-num">ii</div>
+    <h2>Type</h2>
+    <p class="sg-section-lead">Poppins for everything human. Inter for everything tabular. Italic only at intentional moments.</p>
+
+    <div class="sg-tw">
+      <div class="sg-type">
+        <div class="sg-type-label"><b>display</b>Poppins 200<br/>40 / 1.04 / -2.2%</div>
+        <div style="font-family:var(--font-body);font-weight:200;font-size:40px;line-height:1.04;letter-spacing:-0.022em;color:var(--ink-900);">The week, <em style="font-style:italic;color:var(--royale-green);">so far</em></div>
+      </div>
+      <div class="sg-type">
+        <div class="sg-type-label"><b>section title</b>Poppins 300<br/>22 / 1.18</div>
+        <div style="font-family:var(--font-body);font-weight:300;font-size:22px;color:var(--ink-900);letter-spacing:-0.012em;">Three sessions, <em style="font-style:italic;color:var(--royale-green);">one workshop</em></div>
+      </div>
+      <div class="sg-type">
+        <div class="sg-type-label"><b>card head</b>Poppins 500<br/>14 / -0.5%</div>
+        <div style="font-family:var(--font-body);font-weight:500;font-size:14px;color:var(--ink-900);letter-spacing:-0.005em;">Somatic settling with Maya R.</div>
+      </div>
+      <div class="sg-type">
+        <div class="sg-type-label"><b>body</b>Poppins 400<br/>13 / 1.5</div>
+        <div style="font-family:var(--font-body);font-size:13px;color:var(--ink-700);line-height:1.5;max-width:36em;">Maya wrote: she's been sleeping better but the chest tension is back. The intake form is unread since Saturday evening.</div>
+      </div>
+      <div class="sg-type">
+        <div class="sg-type-label"><b>eyebrow</b>Inter 500<br/>10.5 / 0.12em UC</div>
+        <div style="font-family:var(--font-system);font-weight:500;font-size:10.5px;color:var(--royale-green);letter-spacing:0.12em;text-transform:lowercase;">today · monday</div>
+      </div>
+      <div class="sg-type">
+        <div class="sg-type-label"><b>stat number</b>Inter 500<br/>22 / tabular</div>
+        <div style="font-family:var(--font-system);font-weight:500;font-size:22px;color:var(--ink-900);font-variant-numeric:tabular-nums;letter-spacing:-0.014em;">£4,260 <span style="font-weight:400;font-size:13px;color:var(--sand-500);">mtd</span></div>
+      </div>
+      <div class="sg-type">
+        <div class="sg-type-label"><b>italic moment</b>Poppins 300 italic<br/>17 / 1.4</div>
+        <div style="font-family:var(--font-body);font-style:italic;font-weight:300;font-size:17px;line-height:1.4;color:var(--royale-green);">Creating change within</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────── CREST ─────── -->
+  <section class="sg-section">
+    <div class="sg-section-num">iii</div>
+    <h2>Morning crest</h2>
+    <p class="sg-section-lead">Slim ornamental ribbon at the top of the content frame. ~80px tall. Composed every morning. No personalisation, no CTA, no animation past the breath dot.</p>
+
+    <div class="sg-mock">
+      <div class="dash-crest">
+        <span class="dash-crest-star">
+          <svg viewBox="0 0 1024 1024" fill="none" width="22" height="22"><path d="M512.544 0C512.544 0 526.976 123.282 577.803 235.746C601.374 287.9 663.51 359.07 701.284 393.96C803.783 488.634 1024 505.18 1024 505.18C1024 505.18 841.894 551.407 730.907 611.252C667.978 653.332 633.289 709.039 610.526 752.886C556.123 857.678 512.277 1024 512.277 1024C512.277 1024 496.665 860.718 425.828 751.767C392.382 700.327 352.853 644.903 298.785 611.809C167.551 531.482 0 504.95 0 504.95C0 504.95 200.95 488.691 297.598 415.867C360.722 368.302 387.94 344.925 427.103 275.683C480.425 181.409 512.544 0 512.544 0Z" fill="#BCE7CC"/></svg>
+        </span>
+        <span class="dash-crest-mark">heelar</span>
+        <span class="dash-crest-sep"></span>
+        <span class="dash-crest-tag">Creating change <em>within</em></span>
+        <span class="dash-crest-dot"></span>
+      </div>
+    </div>
+    <p class="sg-note">The dot pulses at one cycle per 10s. Reduced-motion users see a static dot.</p>
+  </section>
+
+  <!-- ─────── PAGE HEAD + STATS ─────── -->
+  <section class="sg-section">
+    <div class="sg-section-num">iv</div>
+    <h2>Page head + inline stats</h2>
+    <p class="sg-section-lead">Title + week range. Stats are a hairline-rule strip — not KPI cards. Deltas are italic, not chromatic chips.</p>
+
+    <div class="sg-mock">
+      <div class="dash-head">
+        <h1 class="dash-head-title">The week, <em>so far</em></h1>
+        <div class="dash-head-meta">22 may → 28 may · BST</div>
+      </div>
+      <div class="dash-stats">
+        <div class="dash-stat">
+          <div class="dash-stat-label">earnings · mtd</div>
+          <div class="dash-stat-value">£4,260</div>
+          <div class="dash-stat-delta">+18% on april</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-label">sessions held</div>
+          <div class="dash-stat-value">47</div>
+          <div class="dash-stat-delta">+6 on april</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-label">new clients</div>
+          <div class="dash-stat-value">11</div>
+          <div class="dash-stat-delta flat">steady</div>
+        </div>
+        <div class="dash-stat">
+          <div class="dash-stat-label">avg rating · 30d</div>
+          <div class="dash-stat-value">4.9<span> / 5</span></div>
+          <div class="dash-stat-delta flat">26 reviews</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────── TODAY + ALERTS + ACTIVITY ─────── -->
+  <section class="sg-section">
+    <div class="sg-section-num">v</div>
+    <h2>Today + tending to + recent activity</h2>
+    <p class="sg-section-lead">Two-column body. Schedule rows use type-colored dots. Alerts use amber. Activity rows use italic accents on key phrases.</p>
+
+    <div class="sg-mock">
+      <div class="dash-body">
+        <section>
+          <div class="dash-section-head">
+            <div>
+              <div class="dash-section-eyebrow">today · monday</div>
+              <div class="dash-section-title">Three sessions, <em>one workshop</em></div>
+            </div>
+            <a class="dash-section-link">view calendar →</a>
+          </div>
+          <div class="dash-today">
+            <div class="dash-event">
+              <div class="dash-event-time">09:30<span>60 min</span></div>
+              <div class="dash-event-body">
+                <div class="dash-event-title">Somatic settling with Maya R.</div>
+                <div class="dash-event-meta">
+                  <span class="dash-event-type session"><span class="dot"></span>1:1 session</span>
+                  <span class="dash-event-sep">·</span><span>online · zoom</span>
+                  <span class="dash-event-sep">·</span><span>returning · 4th</span>
+                </div>
+              </div>
+              <button class="dash-event-action">Open
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+            <div class="dash-event">
+              <div class="dash-event-time">11:00<span>75 min</span></div>
+              <div class="dash-event-body">
+                <div class="dash-event-title">Threshold breathwork — small group</div>
+                <div class="dash-event-meta">
+                  <span class="dash-event-type workshop"><span class="dot"></span>workshop</span>
+                  <span class="dash-event-sep">·</span><span>in person · studio south</span>
+                  <span class="dash-event-sep">·</span><span>6 of 8 spots</span>
+                </div>
+              </div>
+              <button class="dash-event-action">Open</button>
+            </div>
+            <div class="dash-event">
+              <div class="dash-event-time">18:00<span>90 min</span></div>
+              <div class="dash-event-body">
+                <div class="dash-event-title">The Stillness Circle · week 14</div>
+                <div class="dash-event-meta">
+                  <span class="dash-event-type circle"><span class="dot"></span>circle</span>
+                  <span class="dash-event-sep">·</span><span>online · zoom</span>
+                  <span class="dash-event-sep">·</span><span>9 members</span>
+                </div>
+              </div>
+              <button class="dash-event-action">Open</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="dash-right">
+          <div class="dash-card">
+            <div class="dash-section-eyebrow" style="margin-bottom:10px;">tending to</div>
+            <div class="dash-alert">
+              <span class="dash-alert-mark"></span>
+              <div class="dash-alert-body">
+                <div class="dash-alert-title">Maya's intake form is unread</div>
+                <div class="dash-alert-sub">Submitted Saturday evening. She mentioned the recurring tension you spoke about in March.</div>
+                <a class="dash-alert-cta">Open intake →</a>
+              </div>
+            </div>
+            <div class="dash-alert info">
+              <span class="dash-alert-mark"></span>
+              <div class="dash-alert-body">
+                <div class="dash-alert-title">One reschedule request</div>
+                <div class="dash-alert-sub">Aaron Q. asks to move Thursday 16:00 → Friday 10:00.</div>
+                <a class="dash-alert-cta">Decide →</a>
+              </div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-section-eyebrow" style="margin-bottom:10px;">recent activity</div>
+            <div class="dash-activity-row">
+              <div class="dash-activity-when">2h</div>
+              <div class="dash-activity-body"><strong>Aaron Q.</strong> left a 5-star review for last week's session.</div>
+            </div>
+            <div class="dash-activity-row">
+              <div class="dash-activity-when">yesterday</div>
+              <div class="dash-activity-body">You published <em>Threshold breathwork</em> — 3 spots already taken.</div>
+            </div>
+            <div class="dash-activity-row">
+              <div class="dash-activity-when">2 days</div>
+              <div class="dash-activity-body"><strong>Maya R.</strong> renewed her session package · 5 sessions.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────── HEATMAP ─────── -->
+  <section class="sg-section">
+    <div class="sg-section-num">vi</div>
+    <h2>Heatmap centerpiece</h2>
+    <p class="sg-section-lead">Full-width supporting view at the BOTTOM of the dashboard. Each cell is one hour; saturation = booking density. Three italic readings under the grid surface the patterns.</p>
+
+    <div class="sg-mock">
+      <section class="dash-hm-card">
+        <div class="dash-hm-head-row">
+          <div class="dash-hm-head-left">
+            <div class="dash-hm-eyebrow">where the time settles</div>
+            <h2 class="dash-hm-title">Your bookings shape — <em>32 of 98 hours</em>, 33% filled</h2>
+          </div>
+          <div class="dash-hm-toggle">
+            <button class="active">This week</button><button>30 days</button><button>Season</button>
+          </div>
+        </div>
+        <div class="dash-hm-grid sg-hm-grid">
+          <div></div>
+          <div class="dash-hm-day today">M</div><div class="dash-hm-day">T</div><div class="dash-hm-day">W</div><div class="dash-hm-day">T</div><div class="dash-hm-day">F</div><div class="dash-hm-day">S</div><div class="dash-hm-day">S</div>
+          <!-- generate 8 rows × 7 cells; demo-only fill via CSS nth-child above -->
+          <div class="dash-hm-hour">9a</div><div class="dash-hm-cell today"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div>
+          <div class="dash-hm-hour">10a</div><div class="dash-hm-cell today now"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div>
+          <div class="dash-hm-hour">11a</div><div class="dash-hm-cell today"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div>
+          <div class="dash-hm-hour">12p</div><div class="dash-hm-cell today"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div>
+          <div class="dash-hm-hour">2p</div><div class="dash-hm-cell today"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div>
+          <div class="dash-hm-hour">4p</div><div class="dash-hm-cell today"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div>
+          <div class="dash-hm-hour">6p</div><div class="dash-hm-cell today"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div>
+          <div class="dash-hm-hour">8p</div><div class="dash-hm-cell today"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div><div class="dash-hm-cell"></div>
+        </div>
+        <div class="dash-hm-readings">
+          <div class="dash-hm-reading"><span><em>Tuesday evening</em> is the heaviest seam — 7pm fills first.</span></div>
+          <div class="dash-hm-reading"><span><em>Saturday morning</em> carries weight; consider opening another slot.</span></div>
+          <div class="dash-hm-reading"><span><em>Friday early</em> stays open — could become protected time.</span></div>
+        </div>
+      </section>
+    </div>
+    <p class="sg-note">Cell fill in production: <code>background: rgba(15, 78, 41, X)</code> where X = 0.14 + (density/MAX) * 0.82. Empty cells stay <code>--sand-100</code>.</p>
+  </section>
+
+  <!-- ─────── SHELL: SIDEBAR ─────── -->
+  <section class="sg-section">
+    <div class="sg-section-num">vii</div>
+    <h2>Sidebar</h2>
+    <p class="sg-section-lead">280px floating card. Identity tile at top. Italic section dividers, never uppercase-tracked. Active state is a 3px green tick on the left — not a filled pill.</p>
+
+    <div class="sg-mock" style="padding:16px; max-width:320px;">
+      <nav class="cs-sidebar" style="height:auto;">
+        <div class="cs-sb-id">
+          <div class="cs-sb-id-av">LM</div>
+          <div class="cs-sb-id-body">
+            <div class="cs-sb-id-eyebrow">practising as</div>
+            <div class="cs-sb-id-name">Luna Morales</div>
+          </div>
+        </div>
+        <div class="cs-sb-nav">
+          <div class="cs-sb-section">manage</div>
+          <button class="cs-sb-item active"><span class="cs-sb-glyph"></span>Dashboard</button>
+          <button class="cs-sb-item"><span class="cs-sb-glyph"></span>Profile</button>
+          <button class="cs-sb-item"><span class="cs-sb-glyph"></span>Content<span class="cs-sb-count">28</span></button>
+          <button class="cs-sb-item"><span class="cs-sb-glyph"></span>Services<span class="cs-sb-count">12</span></button>
+          <button class="cs-sb-item"><span class="cs-sb-glyph"></span>Calendar</button>
+          <div class="cs-sb-section">business</div>
+          <button class="cs-sb-item"><span class="cs-sb-glyph"></span>Clients<span class="cs-sb-count">47</span></button>
+          <button class="cs-sb-item"><span class="cs-sb-glyph"></span>Messages<span class="cs-sb-count">3</span></button>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ─────── DON'TS ─────── -->
+  <section class="sg-section">
+    <div class="sg-section-num">viii</div>
+    <h2>Don'ts</h2>
+    <ul style="font-family:var(--font-body); font-size:14px; color:var(--ink-700); line-height:1.7; padding-left: 22px; max-width: 52em;">
+      <li>No hero block above the crest. The crest IS the welcome.</li>
+      <li>No KPI cards. The hairline stats strip is the form.</li>
+      <li>No heatmap above the fold. It earns the bottom.</li>
+      <li>No red. Warnings use amber (<code>--warning</code>), errors use dark amber (<code>--error</code>).</li>
+      <li>No gradients on cards. The crest is the only gradient surface.</li>
+      <li>No emoji. Anywhere.</li>
+      <li>No filled-pill nav active states. Use the green tick on the left.</li>
+      <li>No serif font. Italic uses Poppins italic, not Lora.</li>
+    </ul>
+  </section>
+
+  <footer style="margin-top:96px;padding-top:32px;border-top:1px solid var(--sand-200);font-family:var(--font-system);font-size:11px;color:var(--sand-500);letter-spacing:0.06em;">
+    heelar / studio · dashboard handoff · v01 · 2026
+  </footer>
+</main>
+</body>
+</html>

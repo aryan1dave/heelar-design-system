@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — You · Memberships</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/you-hub.css" />
+<link rel="stylesheet" href="../client/you-memberships.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; min-height:100vh; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .yh-artboard { width:100%; height:100%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/you-hub-data.jsx"></script>
+<script type="text/babel" src="../client/you-memberships-data.jsx"></script>
+<script type="text/babel" src="../client/you-memberships.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, YouMemberships } = window;
+function App() {
+  return (
+    <DesignCanvas
+      title="You · Memberships"
+      subtitle={<>The circles you belong to, and the door into each one's Circle home. About <strong>belonging</strong>, not metrics — each card surfaces the circle's pulse (next gathering, consistent with the Circle home), sorted soonest-first. Cards route into the Circle home; they don't rebuild it. Paused seats are dignified ("the seat is held"), pending applications are clear and uncharged, and empty feels like a beginning.</>}
+      defaultZoom={0.44}
+    >
+      <DCSection id="full" title="Multiple circles · belonging at a glance" subtitle="Sorted soonest-next-gathering: one meeting today (join path near), one this week, one joined-but-not-yet-met (first gathering), a dignified paused seat, and a pending application (not charged). Each surfaces its rhythm + a light sense of the room, routing into its Circle home.">
+        <DCArtboard id="mb-full" label="Desktop · multiple circles" width={1020} height={1280}><div className="yh-artboard"><YouMemberships viewport="desktop" mode="full" /></div></DCArtboard>
+        <DCArtboard id="mb-full-m" label="Mobile · multiple circles" width={390} height={2280}><div className="yh-artboard"><YouMemberships viewport="mobile" mode="full" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="one" title="One circle · calm, not lonely" subtitle="The common case for a while — a single membership reads settled and held, not empty.">
+        <DCArtboard id="mb-one" label="Desktop · one circle" width={1020} height={560}><div className="yh-artboard"><YouMemberships viewport="desktop" mode="one" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="v5" title="V5 · membership management (leaving is easy on purpose)" subtitle="The brand-critical cancel flow — plain confirmation, one optional note, NO retention ladder, no guilt gate. Pause defines itself (billing AND access pause; space read-only). Per-circle mute. The circle-closing notice with its 30-day readable grace, and the welcome-back on return. Desktop + mobile.">
+        <DCArtboard id="mb-manage" label="Manage · mute / pause / cancel" width={1020} height={620}><div className="yh-artboard"><YouMemberships viewport="desktop" mode="one" sheet="manage" /></div></DCArtboard>
+        <DCArtboard id="mb-cancel" label="Cancel — plain, one note, no ladder" width={1020} height={620}><div className="yh-artboard"><YouMemberships viewport="desktop" mode="one" sheet="cancel" /></div></DCArtboard>
+        <DCArtboard id="mb-pause" label="Pause — duration + allowance + read-only" width={1020} height={620}><div className="yh-artboard"><YouMemberships viewport="desktop" mode="one" sheet="pause" /></div></DCArtboard>
+        <DCArtboard id="mb-closing" label="Circle closes — 30-day readable grace" width={1020} height={760}><div className="yh-artboard"><YouMemberships viewport="desktop" mode="closing" /></div></DCArtboard>
+        <DCArtboard id="mb-closing-m" label="Mobile · circle closes" width={390} height={1100}><div className="yh-artboard"><YouMemberships viewport="mobile" mode="closing" /></div></DCArtboard>
+        <DCArtboard id="mb-returned" label="Welcome back from pause" width={1020} height={760}><div className="yh-artboard"><YouMemberships viewport="desktop" mode="returned" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="empty" title="Empty · the launch default" subtitle="Not in any circle yet. A warm pointer toward circles — a beginning, not an empty list. Most early users see this.">
+        <DCArtboard id="mb-empty" label="Desktop · empty" width={1020} height={620}><div className="yh-artboard"><YouMemberships viewport="desktop" mode="empty" /></div></DCArtboard>
+        <DCArtboard id="mb-empty-m" label="Mobile · empty" width={390} height={720}><div className="yh-artboard"><YouMemberships viewport="mobile" mode="empty" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="loading" title="Loading" subtitle="Skeleton consistent with the hub, 10s breathing shimmer.">
+        <DCArtboard id="mb-load" label="Desktop · loading" width={1020} height={620}><div className="yh-artboard"><YouMemberships viewport="desktop" mode="loading" /></div></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

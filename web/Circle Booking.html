@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Circle booking (Flow A · membership)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/booking.css" />
+<link rel="stylesheet" href="../client/booking-circle.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .bk-artboard { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/booking-data.jsx"></script>
+<script type="text/babel" src="../client/booking-circle.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, CircleBooking } = window;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Flow A · Circle membership"
+      subtitle={<>
+        A <strong>recurring membership</strong>, not a one-off — so the engine speaks in cadence and renewal, with cancel-anytime made plain.
+        Steps: <strong>about</strong> (weekly rhythm + members + what's included) → <strong>membership</strong> (recurring terms + cancel-anytime) →
+        <strong> payment</strong> (renews monthly) → <strong>welcome</strong> (you're in, your first sitting). Lands in your circle space.
+      </>}
+      defaultZoom={0.42}
+    >
+      <DCSection id="flow" title="The four steps · desktop">
+        <DCArtboard id="cc-overview" label="1 · About (rhythm + members + includes)" width={1180} height={860}><div className="bk-artboard"><CircleBooking viewport="desktop" step="overview" /></div></DCArtboard>
+        <DCArtboard id="cc-terms" label="2 · Membership terms + cancel-anytime" width={1180} height={860}><div className="bk-artboard"><CircleBooking viewport="desktop" step="terms" /></div></DCArtboard>
+        <DCArtboard id="cc-pay" label="3 · Payment (renews monthly)" width={1180} height={900}><div className="bk-artboard"><CircleBooking viewport="desktop" step="pay" /></div></DCArtboard>
+        <DCArtboard id="cc-done" label="4 · Welcome to the circle" width={1180} height={860}><div className="bk-artboard"><CircleBooking viewport="desktop" step="done" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mobile" title="Mobile · bottom sheet">
+        <DCArtboard id="cc-overview-m" label="Mobile · about" width={390} height={820}><div className="bk-artboard"><CircleBooking viewport="mobile" step="overview" /></div></DCArtboard>
+        <DCArtboard id="cc-pay-m" label="Mobile · payment" width={390} height={820}><div className="bk-artboard"><CircleBooking viewport="mobile" step="pay" /></div></DCArtboard>
+        <DCArtboard id="cc-done-m" label="Mobile · welcome" width={390} height={820}><div className="bk-artboard"><CircleBooking viewport="mobile" step="done" /></div></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

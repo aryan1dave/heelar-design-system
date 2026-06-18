@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Account & settings (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-session.css" />
+<link rel="stylesheet" href="../client/app-you.css" />
+<link rel="stylesheet" href="../client/app-you-account.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/you-hub-data.jsx"></script>
+<script type="text/babel" src="../client/you-account-data.jsx"></script>
+<script type="text/babel" src="../client/app-you.jsx"></script>
+<script type="text/babel" src="../client/app-you-account.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, DCPostIt, YouAccount } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Account & settings (native translation)"
+      subtitle={<>The deepest You-hub section — security, data control, billing, Heelar+ — kept as <strong>six calm, legible groups</strong>, NOT a dense settings wall. Each row opens a focused <strong>bottom sheet</strong>. <strong>Security stays user-driven</strong>: the app surfaces controls but never enters passwords, 2FA codes, or cards for you. <strong>Cancel Heelar+ is honest &amp; dignified</strong> — you keep everything through the paid period, no trap. <strong>Timezone is load-bearing</strong> (drives booking times). Completes the You hub.</>}
+      defaultZoom={0.5}>
+      <DCSection id="main" title="The six groups" subtitle="Profile · Notifications · Payment methods · Heelar+ · Login & security · Privacy & data · Region & preferences — calm, grouped, scannable. Heelar+ states: member (default), not-subscribed (a quiet invitation, never a nag), and cancelling (dignified — keeps access until the paid date).">
+        <DCArtboard id="ac-default" label="Default · member" width={404} height={858}><Phone><YouAccount mode="default" /></Phone></DCArtboard>
+        <DCArtboard id="ac-plus-none" label="Not subscribed · quiet invite" width={404} height={858}><Phone><YouAccount mode="plus-none" /></Phone></DCArtboard>
+        <DCArtboard id="ac-plus-cancelling" label="Heelar+ cancelling · keeps access" width={404} height={858}><Phone><YouAccount mode="plus-cancelling" /></Phone></DCArtboard>
+        <DCArtboard id="ac-loading" label="Loading · skeleton" width={404} height={858}><Phone><YouAccount mode="loading" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="security" title="Security & billing — user-driven" subtitle="The app surfaces the controls; the user always enters their own. Change email (current shown + new + verify), change password (strength + ‘Heelar never sees it in full’), two-step / 2FA (QR — you enter the code from your own app), active sessions (sign out others), add a card (you enter it — never auto-filled).">
+        <DCArtboard id="sh-email" label="Change email" width={404} height={858}><Phone><YouAccount sheet="email" /></Phone></DCArtboard>
+        <DCArtboard id="sh-password" label="Change password · you set your own" width={404} height={858}><Phone><YouAccount sheet="password" /></Phone></DCArtboard>
+        <DCArtboard id="sh-2fa" label="Two-step · QR, you enter the code" width={404} height={858}><Phone><YouAccount sheet="2fa" /></Phone></DCArtboard>
+        <DCArtboard id="sh-sessions" label="Active sessions · sign out others" width={404} height={858}><Phone><YouAccount sheet="sessions" /></Phone></DCArtboard>
+        <DCArtboard id="sh-card" label="Add a card · you enter it" width={404} height={858}><Phone><YouAccount sheet="card" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="data" title="Privacy, data & leaving — calm, dignified" subtitle="Privacy controls; download your data; delete account (clear consequences, type-to-confirm, dignified — never friction-as-deterrent); cancel Heelar+ (what you keep, until when, no shame); and the timezone picker (warns it drives booking times).">
+        <DCArtboard id="sh-privacy" label="Privacy controls" width={404} height={858}><Phone><YouAccount sheet="privacy" /></Phone></DCArtboard>
+        <DCArtboard id="sh-download" label="Download your data" width={404} height={858}><Phone><YouAccount sheet="download" /></Phone></DCArtboard>
+        <DCArtboard id="sh-delete" label="Delete account · clear consequences" width={404} height={858}><Phone><YouAccount sheet="delete" /></Phone></DCArtboard>
+        <DCArtboard id="sh-cancel" label="Cancel Heelar+ · honest, no trap" width={404} height={858}><Phone><YouAccount sheet="cancel" /></Phone></DCArtboard>
+        <DCArtboard id="sh-timezone" label="Timezone · load-bearing" width={404} height={858}><Phone><YouAccount sheet="timezone" /></Phone></DCArtboard>
+        <DCArtboard id="sh-reflections" label="What Heelar remembers · the mirror" width={404} height={858}><Phone><YouAccount sheet="reflections" /></Phone></DCArtboard>
+      </DCSection>
+      <DCSection id="lifecycle-v7" title="Lifecycle & exit · V7" subtitle={<>Leaving, made dignified. The <strong>deletion journey</strong>, step by step: what-this-means (every record\u2019s fate in human words — <em>your reviews stay but lose your name</em>; certificates\u2019 proofs void, so download first) → the <strong>obligations check</strong> (a session Thursday, an active circle — resolve inline, or they cancel with refunds per policy) → <strong>re-auth</strong> → the <strong>14-day cool-off</strong> (closed now, completes in 14 days, sign back in to change your mind) → a warm, final <strong>goodbye</strong>. Plus <strong>data export</strong> as a request moment with a persistent chip, and <strong>email change</strong> where both addresses must answer.</>}>
+        <DCArtboard id="del-0" label="Delete · 1 what this means (the deletion map + cert download)" width={404} height={858}><Phone><YouAccount sheet="delete" delStep={0} /></Phone></DCArtboard>
+        <DCArtboard id="del-1" label="Delete · 2 obligations gate (resolve inline)" width={404} height={858}><Phone><YouAccount sheet="delete" delStep={1} /></Phone></DCArtboard>
+        <DCArtboard id="del-2" label="Delete · 3 re-auth confirm" width={404} height={858}><Phone><YouAccount sheet="delete" delStep={2} /></Phone></DCArtboard>
+        <DCArtboard id="del-3" label="Delete · 4 the 14-day cool-off" width={404} height={858}><Phone><YouAccount sheet="delete" delStep={3} /></Phone></DCArtboard>
+        <DCArtboard id="del-4" label="Delete · 5 goodbye — warm and final" width={404} height={858}><Phone><YouAccount sheet="delete" delStep={4} /></Phone></DCArtboard>
+        <DCArtboard id="export-req" label="Download my data · requested (chip persists till the link lands)" width={404} height={858}><Phone><YouAccount mode="data-requested" sheet="download" /></Phone></DCArtboard>
+        <DCArtboard id="email-both" label="Change email · both addresses must answer" width={404} height={858}><Phone><YouAccount sheet="email" /></Phone></DCArtboard>
+        <DCArtboard id="export-chip" label="Settings · the persistent ‘requested’ chip in place" width={404} height={858}><Phone><YouAccount mode="data-requested" /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-64}>NAMED policies (not screens): death of an account holder → a support-handled close-with-care path (next-of-kin verified · commitments refunded · content unpublishes unless the estate arranges otherwise). Dormant accounts (2y+) → notice-then-anonymize, window = advisor’s call. The 14-day cool-off sits inside GDPR’s 30-day clock (counted from request).</DCPostIt>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

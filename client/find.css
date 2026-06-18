@@ -1,0 +1,542 @@
+/* ════════════════════════════════════════════════════════════
+ HEELAR — FIND
+ The paid-offerings catalogue. Airbnb/Spotify-grade browse,
+ tuned to Heelar's register: warm, editorial, calm.
+
+ Two states:
+ - DEFAULT → featured hero + curated shelves + the catalogue grid
+ - FILTERED → shelves collapse, a sorted result grid takes over
+
+ Card visuals come from offering-cards.css. This file is the
+ page chrome: header, filter bar, shelves/rails, grid, footer.
+ ════════════════════════════════════════════════════════════ */
+
+.find-host {
+ --font-body: 'Poppins', system-ui, sans-serif;
+ --font-heart: 'Poppins', system-ui, sans-serif;
+ --font-system: 'Inter', system-ui, sans-serif;
+
+ 
+
+ --accent-session: #0f4e29;
+ --accent-course: #462E8A;
+ --accent-workshop: #a96127;
+ --accent-circle: #0e7490;
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+ --ink-600: #5d5746;
+
+ --shadow-card: 0 1px 3px rgba(26,23,16,0.04), 0 4px 14px rgba(26,23,16,0.04);
+ --shadow-hover: 0 2px 6px rgba(26,23,16,0.06), 0 14px 38px rgba(26,23,16,0.10);
+ --shadow-float: 0 12px 48px rgba(26,23,16,0.16), 0 2px 8px rgba(26,23,16,0.06);
+
+ --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+ --breath: 10s;
+
+ --page-w: 1340px;
+ --gutter: 52px;
+
+ position: relative;
+ width: 100%;
+ min-height: 100%;
+ background: var(--sand-100);
+ color: var(--ink-700);
+ font-family: var(--font-body);
+ font-size: 14px;
+ line-height: 1.5;
+ -webkit-font-smoothing: antialiased;
+ -moz-osx-font-smoothing: grayscale;
+ overflow: hidden;
+}
+.find-host.is-mobile { --page-w: 100%; --gutter: 20px; font-size: 13.5px; }
+
+.find-host *, .find-host *::before, .find-host *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.find-host img { display: block; max-width: 100%; }
+.find-host button { font-family: inherit; cursor: pointer; color: inherit; background: none; border: none; }
+.find-host a { text-decoration: none; color: inherit; }
+.find-host em { font-style: italic; font-weight: 400; }
+
+/* ════════════════════════════════════════════
+ HEADER (desktop) — shared register with Today
+ ════════════════════════════════════════════ */
+.find-host .f-header {
+ display: flex; align-items: center; justify-content: space-between;
+ padding: 20px var(--gutter);
+ border-bottom: 1px solid rgba(15,78,41,0.06);
+ background: rgba(253,252,250,0.80);
+ backdrop-filter: blur(16px);
+ -webkit-backdrop-filter: blur(16px);
+ position: relative;
+ z-index: 20;
+}
+.find-host .f-logo {
+ display: inline-flex; align-items: center; gap: 11px;
+ font-weight: 500; font-size: 18px; color: var(--ink-900);
+ letter-spacing: -0.014em;
+}
+.find-host .f-logo .f-mark { width: 25px; height: 25px; color: var(--royale-green); }
+.find-host .f-logo .f-mark svg { width: 100%; height: 100%; }
+.find-host .f-nav { display: flex; gap: 34px; align-items: center; }
+.find-host .f-nav a {
+ font-size: 14px; font-weight: 500; color: var(--ink-700);
+ letter-spacing: -0.002em; position: relative; padding: 8px 0;
+ transition: color .2s var(--ease);
+}
+.find-host .f-nav a:hover { color: var(--ink-900); }
+.find-host .f-nav a.on { color: var(--ink-900); }
+.find-host .f-nav a.on::after {
+ content: ""; position: absolute; bottom: -21px; left: 0; right: 0;
+ height: 2px; background: var(--royale-green);
+}
+.find-host .f-tools { display: flex; gap: 6px; align-items: center; }
+.find-host .f-tool {
+ width: 40px; height: 40px; border-radius: 50%;
+ display: grid; place-items: center; color: var(--ink-700);
+ transition: all .2s var(--ease); position: relative;
+}
+.find-host .f-tool:hover { background: rgba(15,78,41,0.06); color: var(--ink-900); }
+.find-host .f-tool svg { width: 17px; height: 17px; }
+.find-host .f-tool .f-ping {
+ position: absolute; top: 9px; right: 9px; width: 8px; height: 8px;
+ border-radius: 50%; background: var(--royale-green); border: 2px solid rgba(253,252,250,0.95);
+}
+.find-host .f-avatar {
+ width: 38px; height: 38px; border-radius: 50%; overflow: hidden;
+ border: 1.5px solid rgba(15,78,41,0.10); margin-left: 8px; cursor: pointer;
+ transition: border-color .2s var(--ease), transform .2s var(--ease);
+}
+.find-host .f-avatar:hover { border-color: var(--royale-green); transform: scale(1.04); }
+.find-host .f-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* mobile head */
+.find-host .f-mobile-head {
+ display: flex; align-items: center; justify-content: space-between;
+ padding: 14px var(--gutter) 12px;
+ background: rgba(253,252,250,0.80); backdrop-filter: blur(16px);
+ position: relative; z-index: 20;
+}
+.find-host .f-mobile-head .f-logo { font-size: 16px; }
+.find-host .f-mobile-head .f-logo .f-mark { width: 21px; height: 21px; }
+.find-host .f-mobile-head .f-right { display: flex; gap: 2px; align-items: center; }
+.find-host .f-mobile-head .f-tool { width: 38px; height: 38px; }
+
+/* ════════════════════════════════════════════
+ PAGE TITLE BLOCK
+ ════════════════════════════════════════════ */
+.find-host .f-page { max-width: var(--page-w); margin: 0 auto; padding: 0 var(--gutter); }
+.find-host .f-titleblock {
+ padding: 40px 0 24px;
+ display: flex; align-items: flex-end; justify-content: space-between;
+ gap: 24px;
+}
+.find-host.is-mobile .f-titleblock { padding: 26px 0 18px; flex-direction: column; align-items: flex-start; gap: 12px; }
+.find-host .f-titleblock .f-eyebrow {
+ font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: none;
+ color: var(--royale-green); display: inline-flex; align-items: center; gap: 11px;
+ margin-bottom: 14px;
+}
+.find-host .f-titleblock .f-eyebrow .f-dot {
+ width: 7px; height: 7px; border-radius: 50%; background: currentColor;
+ /* ambient pulse removed — stillness */
+}
+.find-host .f-titleblock h1 {
+ font-family: var(--font-body); font-weight: 200;
+ font-size: clamp(34px, 4vw, 52px); line-height: 1.04;
+ letter-spacing: -0.022em; color: var(--ink-900); text-wrap: balance;
+}
+.find-host.is-mobile .f-titleblock h1 { font-size: 30px; }
+.find-host .f-titleblock h1 em {
+ font-family: var(--font-heart); font-style: italic; font-weight: 500; color: var(--royale-green);
+}
+.find-host .f-titleblock .f-count {
+ font-size: 13px; color: var(--ink-700); letter-spacing: -0.002em; white-space: nowrap;
+ padding-bottom: 6px;
+}
+.find-host .f-titleblock .f-count strong { color: var(--ink-900); font-weight: 500; }
+
+@keyframes f-breathe {
+ 0%, 100% { opacity: 0.5; transform: scale(0.85); }
+ 50% { opacity: 1; transform: scale(1.12); }
+}
+
+/* ════════════════════════════════════════════
+ FILTER BAR — sticky register, the Airbnb move
+ ════════════════════════════════════════════ */
+.find-host .f-filterbar {
+ position: sticky; top: 0; z-index: 15;
+ background: rgba(249,247,244,0.92);
+ backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+ border-bottom: 1px solid rgba(15,78,41,0.07);
+ margin-bottom: 8px;
+}
+.find-host .f-filterbar-inner {
+ max-width: var(--page-w); margin: 0 auto; padding: 14px var(--gutter);
+ display: flex; align-items: center; gap: 20px;
+}
+.find-host.is-mobile .f-filterbar-inner { padding: 12px var(--gutter); gap: 12px; }
+
+/* type chips */
+.find-host .f-types { display: flex; gap: 8px; align-items: center; flex: 1; min-width: 0; overflow-x: auto; }
+.find-host .f-types::-webkit-scrollbar { display: none; }
+.find-host .f-chip {
+ flex-shrink: 0;
+ font-size: 13px; font-weight: 500; letter-spacing: -0.002em;
+ padding: 9px 16px; border-radius: 100px;
+ color: var(--ink-700); border: 1px solid var(--sand-300);
+ background: transparent; transition: all .2s var(--ease);
+ white-space: nowrap;
+}
+.find-host .f-chip:hover { border-color: var(--sand-400); color: var(--ink-900); background: rgba(255,255,255,0.5); }
+.find-host .f-chip.on {
+ background: var(--royale-green); color: #fff; border-color: var(--royale-green);
+}
+.find-host .f-chip[data-type="course"].on { background: var(--accent-course); border-color: var(--accent-course); }
+.find-host .f-chip[data-type="workshop"].on { background: var(--accent-workshop); border-color: var(--accent-workshop); }
+.find-host .f-chip[data-type="circle"].on { background: var(--accent-circle); border-color: var(--accent-circle); }
+.find-host .f-chip[data-type="journey"].on { background: var(--accent-journey); border-color: var(--accent-journey); }
+
+/* right cluster — pillar + sort */
+.find-host .f-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.find-host .f-control {
+ display: inline-flex; align-items: center; gap: 8px;
+ font-size: 13px; font-weight: 500; color: var(--ink-800);
+ padding: 9px 14px; border-radius: 100px; border: 1px solid var(--sand-300);
+ background: rgba(255,255,255,0.6); transition: all .2s var(--ease); letter-spacing: -0.002em;
+}
+.find-host .f-control:hover { border-color: var(--sand-400); }
+.find-host .f-control svg { width: 13px; height: 13px; color: var(--ink-600); }
+.find-host .f-control .f-control-val { color: var(--ink-900); }
+
+/* pillar dots inline */
+.find-host .f-pillars { display: flex; align-items: center; gap: 4px; }
+.find-host .f-pillar {
+ display: inline-flex; align-items: center; gap: 7px;
+ font-size: 12.5px; font-weight: 500; letter-spacing: -0.002em;
+ padding: 8px 13px; border-radius: 100px; color: var(--ink-700);
+ border: 1px solid transparent; transition: all .2s var(--ease);
+}
+.find-host .f-pillar:hover { background: rgba(255,255,255,0.6); color: var(--ink-900); }
+.find-host .f-pillar .f-pillar-dot {
+ width: 8px; height: 8px; border-radius: 50%; background: var(--p-color, var(--sand-400));
+}
+.find-host .f-pillar.on { background: #fff; color: var(--ink-900); border-color: var(--sand-300); box-shadow: var(--shadow-card); }
+.find-host .f-pillar.on .f-pillar-dot { /* ambient pulse removed — stillness */ }
+
+/* ════════════════════════════════════════════
+ FEATURED HERO WRAP
+ ════════════════════════════════════════════ */
+.find-host .f-hero-wrap { max-width: var(--page-w); margin: 0 auto; padding: 16px var(--gutter) 8px; }
+
+/* ════════════════════════════════════════════
+ SHELVES (rails) — default view
+ ════════════════════════════════════════════ */
+.find-host .f-shelves { display: flex; flex-direction: column; gap: 48px; padding: 32px 0 56px; }
+.find-host.is-mobile .f-shelves { gap: 36px; padding: 24px 0 40px; }
+
+.find-host .f-shelf { max-width: var(--page-w); margin: 0 auto; padding: 0 var(--gutter); }
+.find-host .f-shelf-head {
+ display: flex; align-items: flex-end; justify-content: space-between;
+ gap: 20px; margin-bottom: 20px;
+}
+.find-host .f-shelf-head .f-shelf-eyebrow {
+ font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: none;
+ color: var(--royale-green); display: inline-flex; align-items: center; gap: 11px;
+ margin-bottom: 10px;
+}
+.find-host .f-shelf-head .f-shelf-eyebrow::before {
+ content: ""; width: 22px; height: 1px; background: currentColor; opacity: 0.5;
+}
+.find-host .f-shelf-head h2 {
+ font-family: var(--font-body); font-weight: 300; font-size: 26px;
+ letter-spacing: -0.016em; color: var(--ink-900); line-height: 1.1; text-wrap: balance;
+}
+.find-host.is-mobile .f-shelf-head h2 { font-size: 22px; }
+.find-host .f-shelf-head h2 em {
+ font-family: var(--font-heart); font-style: italic; font-weight: 500; color: var(--royale-green);
+}
+.find-host .f-shelf-head .f-shelf-note {
+ font-family: var(--font-heart); font-style: italic; font-size: 14px;
+ color: var(--ink-700); margin-top: 6px; letter-spacing: -0.002em;
+}
+.find-host .f-shelf-all {
+ font-size: 12.5px; font-weight: 500; color: var(--royale-green);
+ letter-spacing: -0.002em; display: inline-flex; align-items: center; gap: 7px;
+ transition: gap .2s var(--ease); white-space: nowrap; flex-shrink: 0; padding-bottom: 4px;
+}
+.find-host .f-shelf-all:hover { gap: 10px; }
+.find-host .f-shelf-all svg { width: 11px; height: 11px; }
+
+/* rail — horizontal scroll of discovery cards */
+.find-host .f-rail {
+ display: grid; grid-auto-flow: column; grid-auto-columns: 320px;
+ gap: 18px; overflow-x: auto; scroll-snap-type: x proximity;
+ padding: 4px 0 14px;
+ scrollbar-width: thin; scrollbar-color: var(--sand-300) transparent;
+}
+.find-host.is-mobile .f-rail { grid-auto-columns: 280px; gap: 14px; }
+.find-host .f-rail::-webkit-scrollbar { height: 6px; }
+.find-host .f-rail::-webkit-scrollbar-thumb { background: var(--sand-300); border-radius: 100px; }
+.find-host .f-rail::-webkit-scrollbar-track { background: transparent; }
+.find-host .f-rail > * { scroll-snap-align: start; }
+
+/* ════════════════════════════════════════════
+ CATALOGUE GRID — the all-offerings shelf + filtered results
+ ════════════════════════════════════════════ */
+.find-host .f-grid-section {
+ max-width: var(--page-w); margin: 0 auto; padding: 12px var(--gutter) 64px;
+}
+.find-host .f-grid-head {
+ display: flex; align-items: baseline; justify-content: space-between;
+ gap: 20px; margin-bottom: 22px;
+}
+.find-host .f-grid-head .f-grid-eyebrow {
+ font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: none;
+ color: var(--royale-green); display: inline-flex; align-items: center; gap: 11px;
+}
+.find-host .f-grid-head .f-grid-eyebrow::before {
+ content: ""; width: 22px; height: 1px; background: currentColor; opacity: 0.5;
+}
+.find-host .f-grid-head .f-grid-sort {
+ font-size: 12.5px; color: var(--ink-700); display: inline-flex; align-items: center; gap: 7px;
+}
+.find-host .f-grid-head .f-grid-sort strong { color: var(--ink-900); font-weight: 500; }
+
+.find-host .f-grid {
+ display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px 18px;
+}
+.find-host.is-mobile .f-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
+
+/* filtered-state heading */
+.find-host .f-results-head {
+ max-width: var(--page-w); margin: 0 auto; padding: 20px var(--gutter) 0;
+ display: flex; align-items: baseline; gap: 14px;
+}
+.find-host .f-results-head h2 {
+ font-family: var(--font-body); font-weight: 300; font-size: 24px;
+ letter-spacing: -0.014em; color: var(--ink-900);
+}
+.find-host .f-results-head h2 em {
+ font-family: var(--font-heart); font-style: italic; font-weight: 500; color: var(--royale-green);
+}
+.find-host .f-results-head .f-results-clear {
+ font-size: 12.5px; font-weight: 500; color: var(--royale-green);
+ letter-spacing: -0.002em; display: inline-flex; align-items: center; gap: 6px;
+}
+
+/* load-more (faux infinite) */
+.find-host .f-loadmore {
+ max-width: var(--page-w); margin: 0 auto; padding: 8px var(--gutter) 72px;
+ display: flex; justify-content: center;
+}
+.find-host .f-loadmore button {
+ font-size: 13px; font-weight: 500; color: var(--ink-800); letter-spacing: -0.002em;
+ padding: 13px 28px; border-radius: 100px; border: 1px solid var(--sand-300);
+ background: rgba(255,255,255,0.6); transition: all .2s var(--ease);
+ display: inline-flex; align-items: center; gap: 9px;
+}
+.find-host .f-loadmore button:hover { border-color: var(--royale-green); color: var(--royale-green); transform: translateY(-1px); }
+.find-host .f-loadmore button .f-loadmore-dot {
+ width: 6px; height: 6px; border-radius: 50%; background: var(--royale-green);
+ /* ambient pulse removed — stillness */
+}
+
+/* ════════════════════════════════════════════
+ MOBILE TABBAR
+ ════════════════════════════════════════════ */
+.find-host .f-tabbar {
+ position: absolute; left: 0; right: 0; bottom: 0;
+ display: grid; grid-template-columns: repeat(5, 1fr);
+ padding: 10px 8px 18px;
+ background: rgba(253,252,250,0.94); backdrop-filter: blur(20px);
+ border-top: 1px solid rgba(15,78,41,0.08); z-index: 25;
+}
+.find-host .f-tabbar a {
+ display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0;
+ font-size: 10.5px; font-weight: 500; color: var(--sand-500); letter-spacing: -0.002em;
+ transition: color .2s var(--ease);
+}
+.find-host .f-tabbar a svg { width: 20px; height: 20px; }
+.find-host .f-tabbar a.on { color: var(--royale-green); }
+.find-host .f-tabbar a:hover { color: var(--ink-800); }
+.find-host .f-tabbar a.on:hover { color: var(--royale-green); }
+
+/* ambient — subtle warm halo, no flat fill */
+.find-host .f-ambient {
+ position: absolute; inset: 0; pointer-events: none; z-index: 0;
+ background:
+ radial-gradient(ellipse 50% 36% at 96% 2%, rgba(255,232,190,0.40) 0%, transparent 60%),
+ linear-gradient(180deg, #fdfcfa 0%, #f7f3ec 100%);
+}
+.find-host > * { position: relative; z-index: 1; }
+.find-host > .f-ambient { z-index: 0; }
+
+/* ════════════════════════════════════════════
+ ZONE BANDS — barely-visible chapters
+ Break a long catalogue into a felt rhythm.
+ ════════════════════════════════════════════ */
+.find-host .f-zone { padding: 8px 0; }
+.find-host .f-zone-cool { background: rgba(14,116,144,0.022); }
+.find-host .f-zone-warm { background: rgba(169,97,39,0.020); }
+.find-host .f-zone .f-shelf { padding-top: 0; }
+
+/* interleaved feature hero — full-width, max page width */
+.find-host .f-feature { max-width: var(--page-w); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ════════════════════════════════════════════
+ MOBILE · feature heroes stack to one column
+ The hero variants are desktop split-grids; on a
+ phone they must collapse, not squish.
+ ════════════════════════════════════════════ */
+/* cinematic (top featured) */
+.find-host.is-mobile .oc-hv.is-cinematic { aspect-ratio: auto; min-height: 0; }
+.find-host.is-mobile .oc-hv.is-cinematic .ocv-cover { position: relative; aspect-ratio: 3/2; }
+.find-host.is-mobile .oc-hv.is-cinematic .ocv-cover img { position: absolute; inset: 0; }
+.find-host.is-mobile .oc-hv.is-cinematic::before {
+ background: linear-gradient(180deg, rgba(15,30,18,0.10) 0%, transparent 30%, transparent 45%, rgba(15,30,18,0.82) 100%);
+}
+.find-host.is-mobile .oc-hv.is-cinematic .ocv-corner { top: 16px; left: 16px; }
+.find-host.is-mobile .oc-hv.is-cinematic .ocv-content {
+ left: 18px; right: 18px; bottom: 18px;
+ flex-direction: column; align-items: flex-start; gap: 16px;
+}
+.find-host.is-mobile .oc-hv.is-cinematic .ocv-left { max-width: 100%; }
+.find-host.is-mobile .oc-hv.is-cinematic .oc-title { font-size: 30px; }
+.find-host.is-mobile .oc-hv.is-cinematic .ocv-right {
+ align-items: flex-start; flex-direction: row; align-items: center;
+ gap: 16px; width: 100%; justify-content: space-between;
+}
+
+/* quoted */
+.find-host.is-mobile .oc-hv.is-quoted .ocq-grid { grid-template-columns: 1fr; min-height: 0; }
+.find-host.is-mobile .oc-hv.is-quoted .ocq-quote { padding: 28px 24px 24px; gap: 16px; }
+.find-host.is-mobile .oc-hv.is-quoted .ocq-text { font-size: 21px; max-width: none; }
+.find-host.is-mobile .oc-hv.is-quoted .ocq-offering { border-left: none; border-top: 1px solid var(--sand-200); }
+.find-host.is-mobile .oc-hv.is-quoted .ocq-cover { aspect-ratio: 16/9; }
+
+/* cohort arc */
+.find-host.is-mobile .oc-hv.is-cohort { grid-template-columns: 1fr; }
+.find-host.is-mobile .oc-hv.is-cohort .oco-cover { min-height: 0; aspect-ratio: 16/10; }
+.find-host.is-mobile .oc-hv.is-cohort .oco-body { padding: 24px 22px 24px; gap: 14px; }
+.find-host.is-mobile .oc-hv.is-cohort .oco-body .oc-title { font-size: 26px; }
+
+/* dated (not in Find default, but safe) */
+.find-host.is-mobile .oc-hv.is-dated .ocd-grid { grid-template-columns: 1fr; }
+.find-host.is-mobile .oc-hv.is-dated .ocd-date { padding: 24px 22px; }
+.find-host.is-mobile .oc-hv.is-dated .ocd-date::after { display: none; }
+.find-host.is-mobile .oc-hv.is-dated .ocd-num { font-size: 64px; }
+.find-host.is-mobile .oc-hv.is-dated .ocd-cover { aspect-ratio: 16/9; }
+.find-host.is-mobile .oc-hv.is-dated .ocd-body { padding: 22px 22px 24px; }
+
+/* ════════════════════════════════════════════
+ PRACTITIONER SPOTLIGHT — portrait cards
+ Paid is trust-led: you commit to a person.
+ ════════════════════════════════════════════ */
+.find-host .f-prac-rail {
+ display: grid; grid-auto-flow: column; grid-auto-columns: 248px;
+ gap: 18px; overflow-x: auto; scroll-snap-type: x proximity;
+ padding: 4px 0 14px;
+ scrollbar-width: thin; scrollbar-color: var(--sand-300) transparent;
+}
+.find-host.is-mobile .f-prac-rail { grid-auto-columns: 210px; gap: 14px; }
+.find-host .f-prac-rail::-webkit-scrollbar { height: 6px; }
+.find-host .f-prac-rail::-webkit-scrollbar-thumb { background: var(--sand-300); border-radius: 100px; }
+.find-host .f-prac-rail > * { scroll-snap-align: start; }
+
+.find-host .f-prac {
+ position: relative; border-radius: 16px; overflow: hidden;
+ background: #fff; box-shadow: var(--shadow-card); cursor: pointer;
+ transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+ width: 100%; text-align: left; display: block;
+}
+.find-host .f-prac:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.find-host .f-prac-img { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--sand-200); }
+.find-host .f-prac-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.find-host .f-prac:hover .f-prac-img img { transform: scale(1.04); }
+.find-host .f-prac-img::after {
+ content: ""; position: absolute; inset: 0;
+ background: linear-gradient(to top, rgba(15,30,18,0.78) 0%, rgba(15,30,18,0.10) 42%, transparent 62%);
+}
+.find-host .f-prac-status {
+ position: absolute; top: 12px; left: 12px; z-index: 2;
+ display: inline-flex; align-items: center; gap: 7px;
+ padding: 5px 11px 5px 9px; border-radius: 100px;
+ background: rgba(253,250,242,0.92); backdrop-filter: blur(10px);
+ font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--royale-green);
+}
+.find-host .f-prac-status.is-waitlist { color: var(--accent-workshop); }
+.find-host .f-prac-status .f-prac-status-dot {
+ width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+ /* ambient pulse removed — stillness */
+}
+.find-host .f-prac-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px; z-index: 2; }
+.find-host .f-prac-name {
+ font-family: var(--font-body); font-weight: 500; font-size: 18px;
+ color: #fff; letter-spacing: -0.012em; line-height: 1.1; margin-bottom: 4px;
+}
+.find-host .f-prac-headline {
+ font-family: var(--font-heart); font-style: italic; font-weight: 500;
+ font-size: 13px; color: rgba(255,255,255,0.86); line-height: 1.35; margin-bottom: 10px;
+}
+.find-host .f-prac-mods { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.find-host .f-prac-mod {
+ font-size: 10px; font-weight: 500; letter-spacing: 0.02em;
+ padding: 3px 9px; border-radius: 100px;
+ background: rgba(255,255,255,0.18); color: #fff;
+ backdrop-filter: blur(4px);
+}
+.find-host .f-prac-foot {
+ display: flex; align-items: center; justify-content: space-between; gap: 10px;
+ padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.20);
+}
+.find-host .f-prac-rating {
+ display: inline-flex; align-items: center; gap: 5px;
+ font-size: 12px; font-weight: 500; color: #fff;
+}
+.find-host .f-prac-rating svg { width: 11px; height: 11px; }
+.find-host .f-prac-rating span { color: rgba(255,255,255,0.7); font-weight: 400; }
+.find-host .f-prac-from {
+ font-size: 12px; color: rgba(255,255,255,0.9); font-weight: 500; white-space: nowrap;
+}
+.find-host .f-prac-from em {
+ font-family: var(--font-body); font-style: normal;
+ color: rgba(255,255,255,0.6); font-weight: 400; font-size: 11px;
+}
+
+/* ════════════════════════════════════════════
+ GRID SUB-FILTER — modality chips inside the catalogue shelf
+ ════════════════════════════════════════════ */
+.find-host .f-subfilter {
+ display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+ margin-bottom: 22px;
+}
+.find-host.is-mobile .f-subfilter { flex-wrap: nowrap; overflow-x: auto; }
+.find-host.is-mobile .f-subfilter::-webkit-scrollbar { display: none; }
+.find-host .f-subchip {
+ flex-shrink: 0;
+ font-size: 12.5px; font-weight: 500; letter-spacing: -0.002em;
+ padding: 7px 14px; border-radius: 100px;
+ color: var(--ink-700); border: 1px solid var(--sand-300);
+ background: transparent; transition: all .2s var(--ease); white-space: nowrap;
+}
+.find-host .f-subchip:hover { border-color: var(--sand-400); color: var(--ink-900); background: rgba(255,255,255,0.5); }
+.find-host .f-subchip.on { background: var(--ink-900); color: #fff; border-color: var(--ink-900); }
+
+/* slightly tighter compact cards now they sit 5-across */
+.find-host .oc.is-compact .oc-title { font-size: 15px; }
+.find-host .oc.is-compact .oc-body { padding: 13px 13px; gap: 5px; }
+
+
+/* ── DARK · per-type accents flip to the DS dark variants (were pinned light, bypassing the global flip) ── */
+:root.dark .find-host, .dark .find-host {
+ --accent-session:#2f9e6b; --accent-course:#b89ad6; --accent-workshop:#e0a35f; --accent-circle:#3fc9e0;
+}
+:root.dark .find-host, .dark .find-host {
+  --accent-session:#2f9e6b; --accent-course:#b89ad6; --accent-workshop:#e0a35f; --accent-circle:#3fc9e0;
+ }

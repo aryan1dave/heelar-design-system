@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner Profile (the living grid)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-shell.css" />
+<link rel="stylesheet" href="../../client/prac-calendar.css" />
+<link rel="stylesheet" href="../../client/prac-manage-audio.css" />
+<link rel="stylesheet" href="../../client/prac-profile.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .phone-tall { width:390px; height:100%; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-tall .phone-screen { height:100%; } .phone-tall .pf.mobile { height:auto; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-profile-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-profile.jsx"></script>
+<script type="text/babel" src="../../client/prac-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracShell, PracShellWeb } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+function PhoneTall({ children }){ return <div className="phone-tall"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Profile · the living grid (Instagram-easy)"
+      subtitle={<>The final surface — the practitioner’s living showcase (§7). The grid <strong>is</strong> the person. <strong>Instagram-easy</strong>: tap <strong>+</strong> → pick (Share a photo/quote/thought · Feature your work) → it lands; drag to rearrange; tap a tile → quick-edit (cover/caption/size/theme). Layout styles (masonry/featured/carousel/hero), tile color themes for quotes, an editable heart-voice Story, and <strong>“Preview as clients see it”</strong> (the real client profile). Desktop = the full drag composer; mobile = the daily acts done effortlessly. Lora for the name. Both surfaces, all states, dark.</>}
+      defaultZoom={0.4}>
+
+      <DCSection id="web" title="Desktop · the composer" subtitle="Header (Lora name, pronouns, tagline, modalities) + heart-voice Story, the layout switcher + a friendly Add, and the bento grid — drag tiles to arrange, hover to edit. Mixed aspects make the editorial rhythm.">
+        <DCArtboard id="web-grid" label="The grid" width={1080} height={1180}><Desk><PracShellWeb tab="profile" /></Desk></DCArtboard>
+        <DCArtboard id="web-offerings" label="Offerings tab — start-here + curate / show-hide" width={1080} height={1000}><Desk><PracShellWeb tab="profile" calProps={{tab:'offerings'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-about" label="About tab — the Letter + lineage editor" width={1080} height={1100}><Desk><PracShellWeb tab="profile" calProps={{tab:'about'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-share" label="Share — copy link / QR / story / email" width={1080} height={700}><Desk><PracShellWeb tab="profile" calProps={{share:true}} /></Desk></DCArtboard>
+        <DCArtboard id="web-add" label="Add — the picker (Share / Feature)" width={1080} height={1180}><Desk><PracShellWeb tab="profile" calProps={{add:true}} /></Desk></DCArtboard>
+        <DCArtboard id="web-edit" label="Tile quick-edit — cover / caption / size" width={1080} height={1180}><Desk><PracShellWeb tab="profile" calProps={{edit:'t3'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-edit-quote" label="Quote tile — caption + color theme" width={1080} height={1180}><Desk><PracShellWeb tab="profile" calProps={{edit:'t2'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-compose" title="Desktop · the compose flows (every tile type)" subtitle="Tapping a type in Add opens its own composer — with a live preview that updates as you type/pick. Quotes & thoughts get the heart-voice text + theme; photos a drop + caption; featuring an offering shows a picker of your real work. Add-then-place, never a form wall.">
+        <DCArtboard id="web-c-quote" label="Compose · a quote (words + theme + live preview)" width={1080} height={900}><Desk><PracShellWeb tab="profile" calProps={{compose:'quote'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-c-thought" label="Compose · a thought" width={1080} height={900}><Desk><PracShellWeb tab="profile" calProps={{compose:'thought'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-c-photo" label="Compose · a photo (drop + caption)" width={1080} height={900}><Desk><PracShellWeb tab="profile" calProps={{compose:'photo'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-c-session" label="Feature · a session (pick from your work)" width={1080} height={900}><Desk><PracShellWeb tab="profile" calProps={{compose:'session'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-c-course" label="Feature · a course" width={1080} height={900}><Desk><PracShellWeb tab="profile" calProps={{compose:'course'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-c-product" label="Feature · from Bazaar" width={1080} height={900}><Desk><PracShellWeb tab="profile" calProps={{compose:'product'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web2" title="Desktop · preview, empty, dark" subtitle="Whole-profile preview = the real client Practitioner Profile (App/Desktop). Empty first-run is a warm invitation, never an intimidating CMS. Dark throughout.">
+        <DCArtboard id="web-preview" label="Preview as clients see it" width={1080} height={820}><Desk><PracShellWeb tab="profile" calProps={{preview:true}} /></Desk></DCArtboard>
+        <DCArtboard id="web-empty" label="Empty / first profile (inviting)" width={1080} height={700}><Desk><PracShellWeb tab="profile" calProps={{state:'empty'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-dark" label="The grid · dark" width={1080} height={1180}><Desk><PracShellWeb tab="profile" dark /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob" title="Mobile · Instagram-easy (the daily acts)" subtitle="The bento as a scrollable 2-col grid; a thumb-zone Add → bottom-sheet picker; long-press to grab + reorder; tap a tile → quick-edit sheet; Preview a clear button. Add / reorder / edit / post — effortless. Full precise resize stays desktop-primary (honest — a phone can't do fine grid-resize well).">
+        <DCArtboard id="mob-grid" label="The grid" width={390} height={844}><Phone><PracShell tab="profile" /></Phone></DCArtboard>
+        <DCArtboard id="mob-offerings" label="Offerings tab — curate" width={390} height={844}><Phone><PracShell tab="profile" calProps={{tab:'offerings'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-about" label="About — Letter editor" width={390} height={844}><Phone><PracShell tab="profile" calProps={{tab:'about'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-add" label="Add — bottom-sheet picker" width={390} height={844}><Phone><PracShell tab="profile" calProps={{add:true}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-c-quote" label="Compose · a quote" width={390} height={844}><Phone><PracShell tab="profile" calProps={{compose:'quote'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-c-photo" label="Compose · a photo" width={390} height={844}><Phone><PracShell tab="profile" calProps={{compose:'photo'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-c-workshop" label="Feature · a workshop" width={390} height={844}><Phone><PracShell tab="profile" calProps={{compose:'workshop'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-edit" label="Tile quick-edit sheet" width={390} height={844}><Phone><PracShell tab="profile" calProps={{edit:'t3'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-empty" label="Empty / first profile" width={390} height={844}><Phone><PracShell tab="profile" calProps={{state:'empty'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-dark" label="The grid · dark" width={390} height={844}><Phone><PracShell tab="profile" dark /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob-full" title="Mobile · full scrolled" subtitle="Header, Story, and the full grid end-to-end.">
+        <DCArtboard id="mob-full" label="Profile · full scroll" width={390} height={1500}><PhoneTall><PracShell tab="profile" /></PhoneTall></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

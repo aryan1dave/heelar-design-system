@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Today · lower-page exploration</title>
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/today2.css" />
+<link rel="stylesheet" href="../client/today2-gateways.css" />
+<link rel="stylesheet" href="../client/today2-explore.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .ex-frame { background:linear-gradient(180deg,#efe7da,#ebe2d2); padding:44px 0; border-radius:18px; }
+  .ex-frame .cd { container-type:inline-size; }
+  .ex-frame .tg { padding:0 48px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/today2-data.jsx"></script>
+<script type="text/babel" src="../client/today2-gateways.jsx"></script>
+<script type="text/babel" src="../client/today2-explore.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, TG_Discover, TG_Find, TG_Bazaar, XploreShelves, XploreEditorial } = window;
+function Frame({ children }){ return <div className="ex-frame"><div className="cd">{children}</div></div>; }
+function App(){
+  return (
+    <DesignCanvas
+      title="Today · tightening the explore gateways"
+      subtitle={<>Discover · Find · Bazaar feel too spacey as three tall full-width bands. Two denser directions: <strong>A · Shelves</strong> — each becomes a compact horizontal rail that rhymes with the Practice tiles (more to see, far less scroll). <strong>B · Editorial</strong> — keeps the feature-led feel but materially smaller, and pairs Find + Bazaar into one tight 2-up row. Compare against Current.</>}
+      defaultZoom={0.5}
+    >
+      <DCSection id="current" title="Current — three tall bands" subtitle="Each section is a 440–480px full-width band. Generous, but it makes the lower page very long and airy.">
+        <DCArtboard id="cur" label="Current · Discover + Find + Bazaar" width={1280} height={1640}>
+          <Frame><div className="tg"><TG_Discover /><TG_Find /><TG_Bazaar /></div></Frame>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="shelves" title="A · Shelves — dense horizontal rails" subtitle="Discover = a 3-up contact sheet (photo post · quote · read). Find = a 4-up practitioner rail (more people, less space). Bazaar = a 4-up object rail with the 'for your mind' lead highlighted. Rhymes with the Practice tiles; everything is glanceable.">
+        <DCArtboard id="shelf" label="Shelves · all three as rails" width={1280} height={1180}>
+          <Frame><XploreShelves /></Frame>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="editorial" title="B · Editorial — smaller & asymmetric" subtitle="Discover keeps a feature post but ~30% shorter, with quote + a slim read beside it. Find and Bazaar drop into one tight 2-up row of horizontal cards — feature-led warmth, a third of the height.">
+        <DCArtboard id="edit" label="Editorial · feature-led, compact" width={1280} height={1080}>
+          <Frame><XploreEditorial /></Frame>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

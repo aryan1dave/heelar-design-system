@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Today reimagined (two worlds)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/today2.css" />
+<link rel="stylesheet" href="../client/today2-gateways.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; min-height:100vh; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .t2-frame { width:100%; height:100%; border-radius:30px; overflow:hidden; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/today2-data.jsx"></script>
+<script type="text/babel" src="../client/today2.jsx"></script>
+<script type="text/babel" src="../client/today2-gateways.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, Almanac, Clearing, ClearingDesktop } = window;
+function Frame({ children }) { return <div className="t2-frame">{children}</div>; }
+function App() {
+  return (
+    <DesignCanvas
+      title="Today · two worlds, side by side"
+      subtitle={<>The same day — your hour with Luna, the check-in, a passage to keep — in two philosophies of calm. <strong>Almanac</strong>: calm through editorial restraint — a dated page Heelar writes you each morning, huge type, breathing room, one idea at a time. <strong>Clearing</strong>: calm through space &amp; depth — you don't open a page, you enter a place; distance is time, the world breathes, you settle before you look outward. Live them in morning &amp; evening, then we choose the world Heelar lives in.</>}
+      defaultZoom={0.62}
+    >
+      <DCSection id="almanac" title="D · The Almanac — calm through restraint" subtitle="A page you receive: dateline → a heart-voice opening that IS your orientation → the one thing set like a featured essay → the check-in as a margin question → a single passage to keep → a colophon. Editorial scale & rhythm do the work boxes usually do. One borrowed breath of the forest: the time-of-day luminous wash behind the dateline.">
+        <DCArtboard id="alm-morning" label="Almanac · morning" width={390} height={1500}><Frame><Almanac time="morning" /></Frame></DCArtboard>
+        <DCArtboard id="alm-evening" label="Almanac · evening" width={390} height={1500}><Frame><Almanac time="evening" /></Frame></DCArtboard>
+      </DCSection>
+
+      <DCSection id="clearing" title="A · The Clearing — calm through space & depth" subtitle="You enter a place keyed to your real time & pillar. Your day rises out of the depth — distance is time: 'now' is near & warm, 5pm is mid, tomorrow is a faint shape on the horizon. The check-in is a still pool you touch in the foreground (settle inward before looking outward); the whole world breathes on the 10s cycle; a path leads onward.">
+        <DCArtboard id="clr-morning" label="Clearing · morning" width={390} height={780}><Frame><Clearing time="morning" /></Frame></DCArtboard>
+        <DCArtboard id="clr-evening" label="Clearing · evening" width={390} height={780}><Frame><Clearing time="evening" /></Frame></DCArtboard>
+      </DCSection>
+
+      <DCSection id="clearing-desktop" title="A · The Clearing — DESKTOP (hero → grounded day)" subtitle="The Clearing becomes the hero you arrive into: a full-height time-keyed landscape, the greeting in the space, the horizon laid across the width (distance = time), and the still-pool check-in in the foreground. Then you scroll, cross the threshold, and the day GROUNDS onto warm sand — the one thing as a wide featured piece, where-you-are + reflect, and one passage to keep. Clearing arrival + Almanac-grade body.">
+        <DCArtboard id="cd-morning" label="Desktop · full-bleed hero · morning" width={1280} height={1560}><div style={{width:'100%',height:'100%'}}><ClearingDesktop time="morning" /></div></DCArtboard>
+        <DCArtboard id="cd-evening" label="Desktop · full-bleed hero · evening" width={1280} height={1560}><div style={{width:'100%',height:'100%'}}><ClearingDesktop time="evening" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="clearing-threshold" title="A · The Clearing — DESKTOP, THRESHOLD (the in-between)" subtitle="The middle path: the sky stays full-bleed — you're still standing IN the weather, no card frame — but a frosted-glass bar floats over it for orientation, and instead of a hard cut OR a bounded card edge, the sky DISSOLVES down into the sand over its lower third. You walk out of the weather into a clean, organized room. Immersion of the full-bleed + legible order of the card, joined by a seam-less melt.">
+        <DCArtboard id="cd-thr-morning" label="Desktop · threshold · morning" width={1280} height={1560}><div style={{width:'100%',height:'100%'}}><ClearingDesktop time="morning" variant="threshold" /></div></DCArtboard>
+        <DCArtboard id="cd-thr-evening" label="Desktop · threshold · evening" width={1280} height={1560}><div style={{width:'100%',height:'100%'}}><ClearingDesktop time="evening" variant="threshold" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="clearing-card" title="A · The Clearing — DESKTOP, contained hero (Bazaar-style)" subtitle="The same arc, but the hero is a rounded card on sand with the normal app header above it — consistent with Bazaar / Find / You. A 'window onto the clearing' rather than standing in it: more coherent with the app, a touch less transportive. Compare against the full-bleed above.">
+        <DCArtboard id="cd-card-morning" label="Desktop · contained hero · morning" width={1280} height={1500}><div style={{width:'100%',height:'100%'}}><ClearingDesktop time="morning" contained={true} /></div></DCArtboard>
+        <DCArtboard id="cd-card-evening" label="Desktop · contained hero · evening" width={1280} height={1500}><div style={{width:'100%',height:'100%'}}><ClearingDesktop time="evening" contained={true} /></div></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

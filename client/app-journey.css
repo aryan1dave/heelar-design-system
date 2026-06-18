@@ -1,0 +1,132 @@
+/* ════════════════════════════════════════════════════════════
+   Heelar — Journey detail + sheet · deltas over app-session.css.
+   (1) Terracotta accent remap for .jy (journey accent isn't in the base
+   token sheet — flagged for the design system; defined here like the
+   other accents). (2) Journey-only: subtitle, pull-quote, the cohort
+   card, THE ARC (chapters + week path + 1:1s), typical week, tenets, and
+   the two-mode sheet (cohort/arc, application, pending, accepted/plan,
+   not-accepted). Load AFTER app-session.css.
+   ════════════════════════════════════════════════════════════ */
+.sd.jy, .bs-overlay.jy {
+  --accent-journey: #A8553F; --accent-journey-soft: #f6ece8; --accent-journey-border: #d8b3a6;
+  --royale-green: #A8553F;
+  --green-50: #f6ece8;
+  --green-100: #efdcd3;
+  --green-200: #d8b3a6;
+  --green-800: #8a432d;
+}
+.sd.jy .sd-byline-rating svg, .sd.jy .sd-rx-stars svg { color:#F9A333 !important; }
+.jy-subtitle { font-family:var(--font-heart,Georgia,serif); font-style:italic; font-size:17px; color:var(--accent-journey,#A8553F); margin-top:6px; }
+
+/* pull-quote in the letter */
+.jy-pull { margin:22px 0 4px; padding:18px 0 18px 18px; border-left:2px solid var(--accent-journey-border,#d8b3a6); }
+.jy-pull-mark { display:block; width:22px; height:22px; margin-bottom:8px; color:var(--accent-journey,#A8553F); } .jy-pull-mark svg { width:22px; height:22px; }
+.jy-pull blockquote { margin:0; font-family:var(--font-heart,Georgia,serif); font-style:italic; font-size:19px; line-height:1.5; color:var(--ink-900); }
+
+/* the cohort card (detail) */
+.jy-cohort-card { display:flex; align-items:center; gap:14px; margin-top:20px; padding:15px 16px; border-radius:16px; background:var(--accent-journey-soft,#f6ece8); }
+.jy-cc-cal { flex-shrink:0; width:52px; height:56px; border-radius:12px; background:var(--sand-50); display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:var(--td-lift); }
+.jy-cc-m { font-size:10.5px; font-weight:600; letter-spacing:.04em; color:var(--accent-journey,#A8553F); }
+.jy-cc-d { font-size:22px; font-weight:600; line-height:1; color:var(--accent-journey,#A8553F); }
+.jy-cc-info { flex:1; min-width:0; } .jy-cc-when { font-size:14.5px; font-weight:600; color:var(--ink-900); } .jy-cc-meta { font-size:12px; color:var(--sand-500); margin-top:1px; }
+.jy-cc-places { flex-shrink:0; display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-700); } .jy-cc-places svg { width:15px; height:15px; color:var(--accent-journey,#A8553F); } .jy-cc-places strong { color:var(--accent-journey,#A8553F); font-weight:600; font-size:15px; }
+
+/* ════ THE ARC — chapters + week path + 1:1 markers ════ */
+.jy-arc { max-width:680px; margin:0 auto; padding:46px var(--sd-pad) 0; }
+.jy-chapters { margin-top:22px; display:flex; flex-direction:column; gap:10px; }
+.jy-chapter { border-radius:16px; background:var(--sand-50); box-shadow:var(--td-lift); overflow:hidden; }
+.jy-ch-head { display:flex; align-items:center; gap:13px; width:100%; padding:16px; background:0; border:0; cursor:pointer; text-align:left; font-family:inherit; }
+.jy-ch-span { flex-shrink:0; width:58px; height:50px; border-radius:13px; background:var(--accent-journey-soft,#f6ece8); color:var(--accent-journey,#A8553F); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; }
+.jy-span-wk { font-size:8.5px; font-weight:600; letter-spacing:.06em; opacity:.6; line-height:1.2; }
+.jy-span-n { font-size:15px; font-weight:600; line-height:1.1; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.jy-ch-info { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.jy-ch-label { font-size:11px; font-weight:600; letter-spacing:.03em; color:var(--accent-journey,#A8553F); }
+.jy-ch-title { font-size:15.5px; font-weight:600; color:var(--ink-900); }
+.jy-ch-1to1 { flex-shrink:0; width:26px; height:26px; border-radius:50%; background:var(--accent-journey-soft,#f6ece8); color:var(--accent-journey,#A8553F); display:grid; place-items:center; } .jy-ch-1to1 svg { width:14px; height:14px; }
+.jy-ch-chev { flex-shrink:0; font-size:20px; font-weight:300; line-height:1; color:var(--sand-400); transition:transform var(--dur-base) var(--ease,ease); }
+.jy-chapter.open .jy-ch-chev { transform:rotate(45deg); color:var(--accent-journey,#A8553F); }
+.jy-ch-wrap { display:grid; grid-template-rows:0fr; transition:grid-template-rows var(--dur-slow) var(--ease,ease); }
+.jy-chapter.open .jy-ch-wrap { grid-template-rows:1fr; }
+.jy-ch-inner { overflow:hidden; }
+.jy-ch-summary { font-size:13.5px; line-height:1.55; color:var(--ink-700); margin:0; padding:0 16px 4px 75px; text-wrap:pretty; }
+.jy-weeks { padding:8px 16px 18px 75px; display:flex; flex-direction:column; gap:2px; position:relative; }
+.jy-weeks::before { content:''; position:absolute; left:34px; top:14px; bottom:24px; width:1.5px; background:var(--sand-200); }
+.jy-week { display:flex; align-items:flex-start; gap:12px; padding:7px 0; position:relative; }
+.jy-week-n { flex-shrink:0; width:26px; height:26px; border-radius:50%; background:var(--sand-100); border:1.5px solid var(--sand-200); color:var(--ink-700); display:grid; place-items:center; font-size:12px; font-weight:600; z-index:1; }
+.jy-week.has-call .jy-week-n { background:var(--accent-journey,#A8553F); border-color:var(--accent-journey,#A8553F); color:#fff; }
+.jy-week-body { padding-top:3px; display:flex; flex-direction:column; gap:3px; }
+.jy-week-t { font-size:13.5px; color:var(--ink-900); line-height:1.3; }
+.jy-week-call { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; color:var(--accent-journey,#A8553F); } .jy-week-call svg { width:12px; height:12px; }
+
+/* a typical week */
+.jy-typical { margin-top:24px; padding:18px; border-radius:16px; background:var(--accent-journey-soft,#f6ece8); }
+.jy-typical-head { font-size:12px; font-weight:600; letter-spacing:.03em; color:var(--accent-journey,#A8553F); margin-bottom:14px; }
+.jy-typical-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+.jy-tw { display:flex; flex-direction:column; gap:5px; }
+.jy-tw-ic { width:34px; height:34px; border-radius:12px; background:var(--sand-50); color:var(--accent-journey,#A8553F); display:grid; place-items:center; box-shadow:var(--td-lift); } .jy-tw-ic svg { width:17px; height:17px; }
+.jy-tw-day { font-size:11px; font-weight:600; color:var(--accent-journey,#A8553F); margin-top:3px; }
+.jy-tw-t { font-size:12.5px; font-weight:600; color:var(--ink-900); line-height:1.25; }
+.jy-tw-x { font-size:11px; line-height:1.45; color:var(--ink-700); }
+
+/* tenets */
+.jy-tenets { margin-top:20px; display:flex; flex-direction:column; gap:12px; max-width:520px; margin-left:auto; margin-right:auto; }
+.jy-tenet { display:flex; gap:12px; align-items:flex-start; font-size:14px; line-height:1.5; color:var(--ink-700); text-align:left; text-wrap:pretty; }
+.jy-tenet-tick { flex-shrink:0; width:24px; height:24px; color:var(--accent-journey,#A8553F); margin-top:1px; } .jy-tenet-tick svg { width:24px; height:24px; }
+
+/* ════ sheet · two-mode ════ */
+.jy-cohort-sheet { display:flex; align-items:center; gap:13px; margin-top:16px; padding:14px; border-radius:16px; background:var(--accent-journey-soft,#f6ece8); }
+.jy-cs-cal { flex-shrink:0; width:50px; height:54px; border-radius:12px; background:var(--sand-50); display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:var(--td-lift); }
+.jy-cs-m { font-size:10.5px; font-weight:600; letter-spacing:.04em; color:var(--accent-journey,#A8553F); } .jy-cs-d { font-size:21px; font-weight:600; line-height:1; color:var(--accent-journey,#A8553F); }
+.jy-cs-when { font-size:14.5px; font-weight:600; color:var(--ink-900); } .jy-cs-meta { font-size:12px; color:var(--ink-700); margin-top:1px; }
+.jy-cs-places { display:flex; align-items:center; gap:6px; margin-top:6px; font-size:12px; color:var(--ink-700); } .jy-cs-places svg { width:14px; height:14px; color:var(--accent-journey,#A8553F); } .jy-cs-places strong { color:var(--accent-journey,#A8553F); font-weight:600; }
+.jy-sheet-head { font-size:12px; font-weight:600; letter-spacing:.03em; color:var(--sand-500); margin:22px 0 12px; }
+.jy-sheet-arc { display:flex; flex-direction:column; gap:0; }
+.jy-sa-phase { display:flex; gap:13px; position:relative; padding-bottom:16px; }
+.jy-sa-phase:not(:last-child)::before { content:''; position:absolute; left:6px; top:16px; bottom:0; width:1.5px; background:var(--accent-journey-border,#d8b3a6); opacity:.5; }
+.jy-sa-dot { flex-shrink:0; width:13px; height:13px; margin-top:3px; border-radius:50%; background:var(--sand-50); border:2px solid var(--accent-journey,#A8553F); display:grid; place-items:center; z-index:1; } .jy-sa-dot span { width:5px; height:5px; border-radius:50%; background:var(--accent-journey,#A8553F); }
+.jy-sa-when { font-size:11.5px; font-weight:600; color:var(--accent-journey,#A8553F); }
+.jy-sa-title { font-size:14.5px; font-weight:600; color:var(--ink-900); margin-top:1px; }
+.jy-sa-note { font-size:12.5px; line-height:1.5; color:var(--ink-700); margin-top:2px; text-wrap:pretty; }
+.jy-sheet-inc { display:flex; flex-direction:column; gap:11px; }
+.jy-inc { display:flex; gap:11px; font-size:13.5px; line-height:1.45; color:var(--ink-700); }
+.jy-inc-tick { width:22px; height:22px; flex-shrink:0; border-radius:50%; background:var(--accent-journey-soft,#f6ece8); color:var(--accent-journey,#A8553F); display:grid; place-items:center; } .jy-inc-tick svg { width:13px; height:13px; }
+
+/* sheet · application gate */
+.jy-gate-banner { display:inline-flex; align-items:center; gap:7px; margin-bottom:14px; padding:7px 13px; border-radius:100px; background:var(--accent-journey-soft,#f6ece8); font-size:11.5px; font-weight:600; color:var(--accent-journey,#A8553F); } .jy-gate-banner svg { width:14px; height:14px; }
+.jy-gate-note { display:flex; gap:10px; margin-top:14px; padding:13px 14px; border-radius:14px; background:var(--accent-journey-soft,#f6ece8); font-size:13px; line-height:1.5; color:var(--ink-700); } .jy-gate-note svg { width:17px; height:17px; color:var(--accent-journey,#A8553F); flex-shrink:0; }
+
+/* sheet · pending / not-accepted */
+.jy-pending { text-align:center; padding:8px 0; }
+.jy-pending-mark { width:58px; height:58px; margin:0 auto; border-radius:50%; background:var(--accent-journey-soft,#f6ece8); color:var(--accent-journey,#A8553F); display:grid; place-items:center; animation:bs-pop .5s cubic-bezier(.22,.61,.36,1); } .jy-pending-mark svg { width:25px; height:25px; }
+.jy-pending-mark.soft { background:var(--sand-100); color:var(--ink-700); }
+.jy-pending h3 { font-family:var(--font-body); font-weight:300; font-size:24px; letter-spacing:-.02em; color:var(--ink-900); margin:16px 0 0; } .jy-pending h3 em { font-family:var(--font-heart,Georgia,serif); font-style:italic; font-weight:500; }
+.jy-pending-sub { font-size:14px; line-height:1.6; color:var(--ink-700); margin:9px auto 0; max-width:38ch; text-wrap:pretty; }
+.jy-psteps { margin-top:24px; text-align:left; display:flex; flex-direction:column; gap:2px; }
+.jy-pstep { display:flex; align-items:center; gap:12px; padding:13px 16px; border-radius:14px; font-size:13.5px; color:var(--ink-700); }
+.jy-pstep.on { background:var(--accent-journey-soft,#f6ece8); color:var(--ink-900); }
+.jy-pstep-n { width:26px; height:26px; flex-shrink:0; border-radius:50%; background:var(--sand-200); color:var(--sand-500); display:grid; place-items:center; font-size:12px; font-weight:600; } .jy-pstep-n svg { width:14px; height:14px; }
+.jy-pstep.on .jy-pstep-n { background:var(--accent-journey,#A8553F); color:#fff; }
+.jy-pstep strong { color:var(--ink-900); font-weight:600; }
+.jy-na-letter { margin:16px auto 0; max-width:40ch; padding:18px; border-radius:16px; background:var(--sand-100); font-family:var(--font-heart,Georgia,serif); font-style:italic; font-size:14.5px; line-height:1.6; color:var(--ink-800); text-align:left; text-wrap:pretty; }
+.jy-na-sig { display:block; margin-top:10px; font-size:13px; color:var(--accent-journey,#A8553F); }
+.jy-na-actions { margin-top:20px; } .bs-btn.ghost { background:var(--sand-50); border:1.5px solid var(--sand-300); color:var(--ink-900); } .bs-btn.ghost:hover { background:var(--sand-100); }
+
+/* sheet · accepted + plans */
+.jy-accepted { display:flex; gap:13px; margin-top:8px; padding:15px; border-radius:16px; background:var(--accent-journey-soft,#f6ece8); }
+.jy-accepted img { width:46px; height:46px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+.jy-acc-title { font-size:14px; font-weight:600; color:var(--ink-900); }
+.jy-acc-text { font-family:var(--font-heart,Georgia,serif); font-style:italic; font-size:13.5px; line-height:1.5; color:var(--ink-700); margin-top:4px; }
+.jy-plans { display:flex; flex-direction:column; gap:10px; margin:18px 0; }
+.jy-plan { display:flex; align-items:center; gap:13px; width:100%; padding:15px; border-radius:14px; border:1px solid var(--sand-300); background:var(--sand-50); cursor:pointer; text-align:left; font-family:inherit; }
+.jy-plan.on { border-color:var(--accent-journey,#A8553F); background:var(--accent-journey-soft,#f6ece8); box-shadow:0 0 0 1px var(--accent-journey,#A8553F); }
+.jy-plan-radio { flex-shrink:0; width:20px; height:20px; border-radius:50%; border:1.5px solid var(--sand-300); position:relative; }
+.jy-plan.on .jy-plan-radio { border-color:var(--accent-journey,#A8553F); } .jy-plan.on .jy-plan-radio::after { content:''; position:absolute; inset:3px; border-radius:50%; background:var(--accent-journey,#A8553F); }
+.jy-plan-info { flex:1; min-width:0; }
+.jy-plan-t { display:flex; align-items:center; gap:8px; font-size:14.5px; font-weight:600; color:var(--ink-900); }
+.jy-plan-best { padding:2px 8px; border-radius:100px; background:var(--accent-journey,#A8553F); color:#fff; font-size:10px; font-weight:600; }
+.jy-plan-sub { font-size:12px; color:var(--sand-500); margin-top:2px; }
+.jy-plan-amt { flex-shrink:0; font-size:18px; font-weight:600; color:var(--ink-900); } .jy-plan-amt em { font-size:12px; color:var(--sand-500); font-weight:400; font-style:normal; }
+
+/* sheet · done */
+.jy-done-begins { display:flex; align-items:center; gap:13px; margin-top:22px; padding:14px 16px; border-radius:16px; background:var(--accent-journey-soft,#f6ece8); text-align:left; } .jy-done-begins svg { width:20px; height:20px; color:var(--accent-journey,#A8553F); flex-shrink:0; }
+.jy-db-k { font-size:11px; color:var(--accent-journey,#A8553F); font-weight:600; } .jy-db-v { font-size:14px; font-weight:600; color:var(--ink-900); margin-top:1px; }

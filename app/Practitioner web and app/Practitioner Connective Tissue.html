@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner connective tissue</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-connective.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); display:flex; flex-direction:column; }
+  .ct-darkwrap { background:var(--bg-ground); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-connective.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracBanner, PracBlockedPrompt, PracConsistency, PracNotifications, PracSearch } = window;
+
+// a faux studio content body behind a banner, so banners read in context
+function StudioDemo({ kind, dark }){
+  return (
+    <div className={"ct deskframe"+(dark?' dark':'')}>
+      <PracBanner kind={kind} dark={dark} />
+      <div style={{padding:'18px 22px',flex:1,background:'var(--bg-ground)'}}>
+        <div style={{height:18,width:'32%',borderRadius:999,background:'var(--bg-mute)',marginBottom:16}}></div>
+        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:14}}>
+          {[0,1,2].map(i=>(<div key={i} style={{height:120,borderRadius:16,background:'var(--bg-surface)',boxShadow:'var(--shadow-card)'}}></div>))}
+        </div>
+      </div>
+    </div>
+  );
+}
+function Phone({ children, dark }){ return <div className="phone"><div className="phone-screen" style={dark?{}:{}}>{children}</div></div>; }
+function PhoneBanner({ kind, dark }){
+  return (
+    <div className={"ct ct-phone-screen"+(dark?' dark':'')}>
+      <div style={{height:30}}></div>
+      <PracBanner kind={kind} dark={dark} />
+      <div style={{padding:'16px 16px',flex:1,overflowY:'auto'}}>
+        <div style={{height:16,width:'40%',borderRadius:999,background:'var(--bg-mute)',marginBottom:14}}></div>
+        {[0,1].map(i=>(<div key={i} style={{height:110,borderRadius:16,background:'var(--bg-surface)',boxShadow:'var(--shadow-card)',marginBottom:12}}></div>))}
+      </div>
+    </div>
+  );
+}
+// web overlay framing for notif/search popovers
+function WebPop({ children, dark, align='end' }){
+  return (
+    <div className={"ct deskframe"+(dark?' dark':'')}>
+      <div style={{height:54,flexShrink:0,borderBottom:'1px solid var(--border-soft)',display:'flex',alignItems:'center',justifyContent:'flex-end',gap:14,padding:'0 20px',background:'var(--bg-surface)'}}>
+        <span style={{fontSize:12.5,color:'var(--fg-4)',fontWeight:600,marginRight:'auto',paddingLeft:6}}>Practitioner studio</span>
+        <span style={{width:34,height:34,borderRadius:999,background:'var(--bg-subtle)',display:'grid',placeItems:'center',color:'var(--royale-green)'}}><svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></span>
+        <span style={{width:34,height:34,borderRadius:999,background:'var(--bg-subtle)',display:'grid',placeItems:'center',color:'var(--royale-green)',position:'relative'}}><svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg><span style={{position:'absolute',top:7,right:8,width:7,height:7,borderRadius:999,background:'var(--royale-green)'}}></span></span>
+      </div>
+      <div style={{flex:1,position:'relative',background:'var(--bg-ground)'}}>
+        <div className="ct-overlay" style={{justifyItems:align==='end'?'end':'center',paddingRight:align==='end'?20:0,paddingTop:14}}>{children}</div>
+      </div>
+    </div>
+  );
+}
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Practitioner connective tissue"
+      subtitle={<>The wiring that threads through every surface. <strong>(A)</strong> account/lifecycle banners — read-only, verification, payouts-pending — calm, <strong>amber not red</strong>, trust-first, dignified. <strong>(B)</strong> cross-surface consistency — one event, one source of truth, the same status everywhere. <strong>(C)</strong> the notification center (the bell feed, distinct from Settings prefs) — quiet read/unread, no anxiety red-count. <strong>(D)</strong> global studio search — the practitioner’s own offerings, content, clients. Royale-green + per-type accents, dark mode, stillness — no mint.</>}
+      defaultZoom={0.5}>
+
+      <DCSection id="a-web" title="A · Account & lifecycle states (desktop)" subtitle="Calm amber banners across the top of every Studio surface — honest about what’s limited, trust-first about why, never shaming. Read-only, verification-in-review, payouts-not-set-up-with-earnings, and the coherent brand-new welcome. Plus the dignified blocked-action prompt.">
+        <DCArtboard id="a-readonly" label="Suspended / read-only" width={1080} height={420}><StudioDemo kind="readonly" /></DCArtboard>
+        <DCArtboard id="a-verify" label="Identity verification in review" width={1080} height={420}><StudioDemo kind="verification" /></DCArtboard>
+        <DCArtboard id="a-payouts" label="Payouts not set up · earnings waiting" width={1080} height={420}><StudioDemo kind="payouts" /></DCArtboard>
+        <DCArtboard id="a-new" label="Brand-new studio · coherent welcome" width={1080} height={420}><StudioDemo kind="new" /></DCArtboard>
+        <DCArtboard id="a-blocked" label="Blocked-action prompt (calm, on attempting a paused action)" width={520} height={340}>
+          <div className="ct" style={{width:'100%',height:'100%',display:'grid',placeItems:'center',background:'var(--bg-ground)'}}><PracBlockedPrompt /></div>
+        </DCArtboard>
+        <DCArtboard id="a-payouts-d" label="Payouts · dark" width={1080} height={420}><StudioDemo kind="payouts" dark /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="a-mob" title="A · Account states (mobile)" subtitle="Banners adapt to the phone — calm, top of screen, content scrolls under.">
+        <DCArtboard id="a-m-readonly" label="Read-only" width={390} height={844}><Phone><PhoneBanner kind="readonly" /></Phone></DCArtboard>
+        <DCArtboard id="a-m-verify" label="Verification" width={390} height={844}><Phone><PhoneBanner kind="verification" /></Phone></DCArtboard>
+        <DCArtboard id="a-m-payouts" label="Payouts waiting" width={390} height={844}><Phone><PhoneBanner kind="payouts" /></Phone></DCArtboard>
+        <DCArtboard id="a-m-payouts-d" label="Payouts · dark" width={390} height={844}><Phone><PhoneBanner kind="payouts" dark /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="b" title="B · Cross-surface consistency" subtitle="The audit’s key risk: one event shown on many surfaces must agree. The design language: one canonical record, every surface reads the same status, an action anywhere reconciles everywhere.">
+        <DCArtboard id="b-map" label="One booking, the same everywhere — + refund / review / certificate" width={1080} height={680}>
+          <div className="ct" style={{width:'100%',height:'100%',overflowY:'auto',background:'var(--bg-ground)'}}><PracConsistency /></div>
+        </DCArtboard>
+        <DCArtboard id="b-map-d" label="Consistency map · dark" width={1080} height={680}>
+          <div className="ct dark" style={{width:'100%',height:'100%',overflowY:'auto',background:'var(--bg-ground)'}}><PracConsistency dark /></div>
+        </DCArtboard>
+        <DCArtboard id="b-mob" label="Consistency · mobile" width={390} height={844}>
+          <Phone><div className="ct ct-phone-screen" style={{overflowY:'auto'}}><PracConsistency /></div></Phone>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="c" title="C · Notification center (the bell feed)" subtitle="Distinct from Settings→Notifications (the prefs). The actual feed of what’s happened — booking, cancellation, payment, payout, review, message. Quiet read/unread (a soft dot, never an anxiety red-count). Mark-all-read, grouped Today / Earlier, taps through to the surface.">
+        <DCArtboard id="c-feed" label="Feed · unread (web dropdown from the bell)" width={1080} height={620}><WebPop><PracNotifications viewport="web" state="feed" /></WebPop></DCArtboard>
+        <DCArtboard id="c-allread" label="All read" width={1080} height={620}><WebPop><PracNotifications viewport="web" state="allread" /></WebPop></DCArtboard>
+        <DCArtboard id="c-empty" label="Empty · nothing new" width={1080} height={620}><WebPop><PracNotifications viewport="web" state="empty" /></WebPop></DCArtboard>
+        <DCArtboard id="c-feed-d" label="Feed · dark" width={1080} height={620}><WebPop dark><PracNotifications viewport="web" state="feed" dark /></WebPop></DCArtboard>
+        <DCArtboard id="c-m-feed" label="Feed · mobile (full screen)" width={390} height={844}><Phone><PracNotifications viewport="mobile" state="feed" /></Phone></DCArtboard>
+        <DCArtboard id="c-m-empty" label="Empty · mobile" width={390} height={844}><Phone><PracNotifications viewport="mobile" state="empty" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="d" title="D · Global studio search" subtitle="“Search Studio” — across the practitioner’s OWN things (offerings, content, clients), not the public catalog. A calm command-palette on desktop, a clear search on mobile. Grouped results, prompt/recent, no-results.">
+        <DCArtboard id="d-results" label="Results · grouped (web palette)" width={1080} height={620}><WebPop align="center"><PracSearch viewport="web" state="results" /></WebPop></DCArtboard>
+        <DCArtboard id="d-prompt" label="Prompt · recent + jump-to" width={1080} height={620}><WebPop align="center"><PracSearch viewport="web" state="prompt" /></WebPop></DCArtboard>
+        <DCArtboard id="d-noresults" label="No results (calm)" width={1080} height={620}><WebPop align="center"><PracSearch viewport="web" state="noresults" /></WebPop></DCArtboard>
+        <DCArtboard id="d-results-d" label="Results · dark" width={1080} height={620}><WebPop align="center" dark><PracSearch viewport="web" state="results" dark /></WebPop></DCArtboard>
+        <DCArtboard id="d-m-results" label="Results · mobile" width={390} height={844}><Phone><PracSearch viewport="mobile" state="results" /></Phone></DCArtboard>
+        <DCArtboard id="d-m-prompt" label="Prompt · mobile" width={390} height={844}><Phone><PracSearch viewport="mobile" state="prompt" /></Phone></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+/* ════════════════════════════════════════════════════════════
+   Heelar — Magic link & the auth states (CD-27).
+   The missing faces of the HMAC signer: email-first sign-in,
+   check-your-email, the link landing, expired/invalid/used,
+   the email templates, account-lock self-unlock, report-unauthorized,
+   and the practitioner password+2FA path with a magic-link secondary.
+   Layers on signin.css (.si-*) + onboarding.css (.ob-*). Sentence case,
+   amber-never-red, breathing rhythm. RTL-aware (logical properties).
+   ════════════════════════════════════════════════════════════ */
+
+/* ── masked-email pill: e•••@gmail.com ── */
+.ml-mask {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:7px 15px; margin:0 0 4px;
+  border-radius:var(--radius-full,100px);
+  background:var(--green-50); color:var(--royale-green);
+  font-size:14px; font-weight:600; letter-spacing:-.005em;
+}
+.ml-mask svg { width:15px; height:15px; }
+
+/* ── the 15-minute / cross-device truths, set quietly ── */
+.ml-truths { width:100%; margin:18px 0 4px; display:flex; flex-direction:column; gap:13px; }
+.ml-truth { display:flex; align-items:flex-start; gap:11px; font-size:13.5px; line-height:1.5; color:var(--ink-700); text-align:start; }
+.ml-truth svg { width:17px; height:17px; color:var(--royale-green); flex-shrink:0; margin-top:1px; }
+.ml-truth strong { color:var(--ink-900); font-weight:600; }
+
+/* ── resend with a visible cooldown ── */
+.ml-resend { display:flex; align-items:center; gap:7px; width:100%; margin-top:20px; font-size:13.5px; color:var(--ink-700); }
+.ml-resend-wait { display:inline-flex; align-items:center; gap:7px; color:var(--sand-500); font-weight:500; }
+.ml-resend-wait svg { width:14px; height:14px; }
+.ml-resend-wait .ml-count { font-variant-numeric:tabular-nums; color:var(--ink-700); }
+.ml-resend-btn { background:0; border:0; cursor:pointer; font-family:inherit; font-size:13.5px; font-weight:600; color:var(--royale-green); padding:0; } .ml-resend-btn:hover { text-decoration:underline; }
+.ml-wrongaddr { width:100%; margin-top:10px; }
+
+/* ── password-holder's quiet fallback (the door beneath the door) ── */
+.ml-pwfall { width:100%; margin-top:22px; padding-top:18px; border-top:1px solid var(--sand-200); text-align:center; }
+.ml-pwfall button { background:0; border:0; cursor:pointer; font-family:inherit; font-size:13px; font-weight:500; color:var(--ink-700); padding:0; } .ml-pwfall button:hover { color:var(--royale-green); text-decoration:underline; }
+
+/* ── the deep-link breadcrumb on the landing (where they were headed) ── */
+.ml-deeplink { display:inline-flex; align-items:center; gap:10px; margin-block-start:18px; padding-block:10px; padding-inline:12px 16px; border-radius:var(--radius-full,100px); background:var(--sand-50); border:1px solid var(--sand-200); }
+.ml-deeplink .ml-dl-thumb { width:30px; height:30px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+.ml-deeplink .ml-dl-txt { font-size:13px; color:var(--ink-700); } .ml-deeplink .ml-dl-txt strong { color:var(--ink-900); font-weight:600; }
+.ml-deeplink svg { width:15px; height:15px; color:var(--sand-500); }
+
+/* a slow, calm verifying sweep on the landing star (breathing, never a spinner) */
+.ml-verify svg { animation:ml-breathe 3.2s var(--ease-breath,ease-in-out) infinite; }
+@keyframes ml-breathe { 0%,100% { opacity:.55; transform:scale(.94); } 50% { opacity:1; transform:scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .ml-verify svg { animation:none; } }
+
+/* ── a reassurance hairline + calm green check (per project convention; no tinted disc) ── */
+.ml-reassure { display:flex; align-items:flex-start; gap:11px; width:100%; margin-top:18px; padding-top:18px; border-top:1px solid var(--sand-200); }
+.ml-reassure-check { width:20px; height:20px; flex-shrink:0; color:var(--royale-green); margin-top:1px; } .ml-reassure-check svg { width:100%; height:100%; }
+.ml-reassure-txt { font-size:13.5px; line-height:1.55; color:var(--ink-700); text-align:start; } .ml-reassure-txt strong { color:var(--ink-900); font-weight:600; }
+
+/* ── practitioner password path ── */
+.ml-pwfield { display:flex; align-items:center; gap:11px; width:100%; padding:14px 18px; border-radius:var(--radius-lg,12px); background:var(--sand-50); border:1px solid var(--sand-300); margin-top:10px; }
+.ml-pwfield:focus-within { border-color:var(--royale-green); box-shadow:0 0 0 3px rgba(15,78,41,.1); }
+.ml-pwfield svg { width:18px; height:18px; color:var(--sand-500); flex-shrink:0; }
+.ml-pwfield input { flex:1; border:0; outline:0; background:transparent; font-family:inherit; font-size:15.5px; letter-spacing:.18em; color:var(--ink-900); }
+.ml-pwfield .ml-eye { cursor:pointer; color:var(--sand-500); } .ml-pwfield .ml-eye:hover { color:var(--ink-700); }
+.ml-forgot { align-self:flex-end; margin-top:9px; background:0; border:0; cursor:pointer; font-family:inherit; font-size:12.5px; font-weight:500; color:var(--ink-700); padding:0; } .ml-forgot:hover { color:var(--royale-green); }
+.ml-2fa-note { display:inline-flex; align-items:center; gap:8px; margin-top:14px; font-size:12.5px; color:var(--sand-500); } .ml-2fa-note svg { width:14px; height:14px; color:var(--royale-green); }
+.ml-prac-tag { display:inline-flex; align-items:center; gap:7px; align-self:flex-start; padding:5px 12px; margin-bottom:18px; border-radius:var(--radius-full,100px); background:var(--purple-50,#efeaf7); color:var(--purple-700,#462E8A); font-size:11.5px; font-weight:600; letter-spacing:.03em; }
+.ml-prac-tag svg { width:13px; height:13px; }
+
+/* ════════════════════════════════════════════════════════════
+   THE EMAIL ITSELF — registry template, rendered in a calm client.
+   ════════════════════════════════════════════════════════════ */
+.ml-email-stage { width:100%; height:100%; background:var(--sand-200); display:flex; flex-direction:column; font-family:var(--font-body); color:var(--ink-900); overflow:hidden; }
+.ml-email-stage * { box-sizing:border-box; }
+
+/* a light email-client header (not the product — the inbox) */
+.ml-client-bar { display:flex; align-items:center; gap:14px; padding:16px 24px; background:var(--sand-50); border-bottom:1px solid var(--sand-300); flex-shrink:0; }
+.ml-client-avatar { width:42px; height:42px; border-radius:50%; flex-shrink:0; background:var(--royale-green); color:#fff; display:grid; place-items:center; } .ml-client-avatar svg { width:21px; height:21px; }
+.ml-client-meta { flex:1; min-width:0; }
+.ml-client-subject { font-size:15px; font-weight:600; color:var(--ink-900); }
+.ml-client-from { font-size:12.5px; color:var(--sand-500); margin-top:2px; }
+.ml-client-from strong { color:var(--ink-700); font-weight:500; }
+.ml-client-time { font-size:12px; color:var(--sand-500); flex-shrink:0; }
+.ml-client-locale { display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:var(--radius-full,100px); background:var(--sand-200); color:var(--ink-700); font-size:11px; font-weight:500; flex-shrink:0; white-space:nowrap; }
+
+.ml-email-scroll { flex:1; overflow-y:auto; padding:34px; display:flex; justify-content:center; }
+.ml-email { width:100%; max-width:560px; background:#fff; border-radius:var(--radius-xl,16px); box-shadow:var(--shadow-card); overflow:hidden; align-self:flex-start; }
+.ml-email-band { height:4px; background:var(--royale-green); }
+.ml-email-inner { padding:42px 46px 36px; text-align:center; }
+.ml-email-wm { display:inline-flex; align-items:center; gap:9px; font-size:17px; font-weight:600; letter-spacing:-.01em; color:var(--ink-900); margin-bottom:34px; }
+.ml-email-wm .ml-email-star { width:22px; height:22px; color:var(--royale-green); } .ml-email-wm .ml-email-star svg { width:100%; height:100%; }
+.ml-email-h { font-family:var(--font-body); font-weight:300; font-size:27px; line-height:1.2; letter-spacing:-.02em; color:var(--ink-900); margin:0 0 14px; text-wrap:balance; }
+.ml-email-lead { font-size:15px; line-height:1.6; color:var(--ink-700); margin:0 auto 30px; max-width:42ch; text-wrap:pretty; }
+.ml-email-btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:16px 44px; border-radius:var(--radius-full,100px); background:var(--royale-green); color:#fff; font-size:15px; font-weight:600; text-decoration:none; }
+.ml-email-btn svg { width:17px; height:17px; }
+.ml-email-expiry { display:inline-flex; align-items:center; gap:8px; margin:24px auto 0; font-size:13px; color:var(--sand-500); } .ml-email-expiry svg { width:15px; height:15px; }
+.ml-email-fallback { margin:26px auto 0; padding:14px 18px; border-radius:var(--radius-lg,12px); background:var(--sand-50); border:1px solid var(--sand-200); font-size:12px; line-height:1.55; color:var(--sand-500); max-width:44ch; }
+.ml-email-fallback .ml-link-raw { color:var(--royale-green); word-break:break-all; font-weight:500; }
+
+/* anti-phishing footer — the report_unauthorized seam */
+.ml-email-foot { border-top:1px solid var(--sand-200); padding:26px 46px 38px; text-align:center; }
+.ml-email-report { font-size:13.5px; line-height:1.6; color:var(--ink-700); margin:0 0 18px; text-wrap:pretty; }
+.ml-email-report strong { color:var(--ink-900); font-weight:600; }
+.ml-report-btn { display:inline-flex; align-items:center; gap:8px; padding:11px 22px; border-radius:var(--radius-full,100px); background:#fff; border:1px solid var(--sand-300); color:var(--amber); font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer; text-decoration:none; }
+.ml-report-btn:hover { border-color:var(--amber); background:color-mix(in oklab,var(--amber) 6%,#fff); } .ml-report-btn svg { width:15px; height:15px; }
+.ml-email-fine { font-size:11px; line-height:1.55; color:var(--sand-400); margin:24px auto 0; max-width:46ch; text-wrap:pretty; }
+.ml-email-fine a { color:var(--sand-500); }
+
+/* RTL: flip the directional landing arrow + back chevrons via logical mirroring */
+[dir="rtl"] .ml-deeplink svg, [dir="rtl"] .si-card .ob-cta svg { transform:scaleX(-1); }
+
+/* ════════════════════════════════════════════════════════════
+   REVIEW AFFORDANCE — the discreet "Sample" pill (bottom-left,
+   logical inset-inline-start). The only review chrome allowed
+   inside a screen; never reads as product UI.
+   ════════════════════════════════════════════════════════════ */
+.si-host, .ml-email-stage { position:relative; }
+.ml-sample {
+  position:absolute; inset-block-end:14px; inset-inline-start:14px; z-index:40;
+  display:inline-flex; align-items:center; gap:6px;
+  padding-block:4px; padding-inline:10px 11px;
+  border-radius:var(--radius-full,100px);
+  background:color-mix(in oklab, var(--sand-500) 14%, transparent);
+  color:var(--ink-700); font-family:var(--font-body); font-size:10.5px; font-weight:600;
+  letter-spacing:.02em; pointer-events:none; backdrop-filter:blur(4px);
+}
+.ml-sample-dot { width:6px; height:6px; flex-shrink:0; color:var(--royale-green); } .ml-sample-dot svg { width:100%; height:100%; display:block; }
+
+/* ════════════════════════════════════════════════════════════
+   DARK MODE — the DS .dark block remaps green/amber/borders/
+   shadows; these add the sand + ink scales our surfaces ride on,
+   so the app screens go truly dark (the email stays a light
+   transactional artifact, as real inboxes force it).
+   ════════════════════════════════════════════════════════════ */
+.si-host.dark {
+  --sand-50:#232017;   /* lifted surface — cards, inputs, social buttons */
+  --sand-100:#1c1a14;  /* the host ground */
+  --sand-150:#262218;
+  --sand-200:#2b2820;  /* hairline dividers */
+  --sand-300:#38332a;  /* input borders */
+  --sand-400:#4a4537;
+  --sand-500:#a59c89;  /* muted text */
+  --ink-900:#f3efe7; --ink-800:#e7e1d5; --ink-700:#c4bcab;
+}

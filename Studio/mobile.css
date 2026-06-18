@@ -1,0 +1,448 @@
+/* ═══════════════════════════════════════════════════════════
+   HEELAR STUDIO — MOBILE RESPONSIVE
+   Loaded last so its rules win the cascade for the same
+   specificity. Breakpoints:
+     1100px — already in studio.css for cr-split etc.
+     1024px — sidebar becomes off-canvas drawer
+       960px — dashboard collapses to single column
+       760px — topbar tightens, creator topbar wraps
+       640px — micro tweaks (kbd, sidebar count chips, etc.)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── HAMBURGER BUTTON (hidden on desktop, shown on tablet+phone) ─── */
+.cs-topbar-menu {
+  display: none;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--ink-800);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.cs-topbar-menu:hover { background: var(--sand-100); }
+.cs-topbar-menu svg { width: 20px; height: 20px; }
+
+/* Search icon button (mobile-only — replaces full search bar) */
+.cs-topbar-search-mobile { display: none; }
+
+/* Sidebar close button (only shown inside drawer) */
+.cs-sb-close {
+  display: none;
+  position: absolute;
+  top: 18px; right: 18px;
+  width: 32px; height: 32px;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--sand-500);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.cs-sb-close:hover { background: var(--sand-100); color: var(--ink-900); }
+.cs-sb-close svg { width: 16px; height: 16px; }
+
+/* Drawer backdrop */
+.cs-sidebar-backdrop { display: none; }
+
+/* ═══════════════════════════════════════════════════════════
+   1024px — sidebar becomes an off-canvas drawer
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .cs-topbar-menu { display: inline-flex; }
+
+  .cs-sidebar-wrap {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 300px;
+    max-width: 86vw;
+    padding: 12px 12px 12px 12px;
+    background: var(--sand-100);
+    z-index: 60;
+    transform: translateX(-105%);
+    transition: transform 0.3s var(--ease-default);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0);
+  }
+  .cs-sidebar-wrap.open {
+    transform: translateX(0);
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.12);
+  }
+
+  .cs-sidebar {
+    height: 100%;
+    overflow-y: auto;
+  }
+
+  .cs-sb-id {
+    position: relative;
+    padding-right: 48px;
+  }
+  .cs-sb-close { display: flex; }
+
+  /* Backdrop */
+  .cs-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 20, 20, 0.42);
+    backdrop-filter: blur(2px);
+    z-index: 55;
+    animation: cs-backdrop-in 0.25s var(--ease-default);
+  }
+  @keyframes cs-backdrop-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* Main content takes the full width */
+  .cs-content { width: 100%; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   960px — dashboard collapses
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 960px) {
+  .dash-body {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  /* Make sure the topbar context isn't too long */
+  .cs-topbar-context {
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   760px — topbar tightens, creator chrome adapts
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 760px) {
+  /* Topbar: hide full search bar, show search icon button instead */
+  .cs-topbar { padding: 0 14px; gap: 8px; }
+  .cs-topbar-center { display: none; }
+  .cs-topbar-search-mobile { display: inline-flex; }
+  .cs-topbar-divider { display: none; }
+  .cs-topbar-context {
+    font-size: 13px;
+    max-width: 180px;
+  }
+  .cs-topbar-left { gap: 10px; }
+  .cs-topbar-logo span { display: none; } /* keep just the heelar star */
+  .cs-topbar-right { gap: 2px; }
+  .cs-topbar-create { padding: 0 12px; }
+  .cs-topbar-create-label { display: none; }
+  .cs-topbar-create { width: 34px; padding: 0; }
+
+  /* Creator topbar: stack into two rows */
+  .cr-topbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px 16px;
+    gap: 10px;
+    row-gap: 8px;
+  }
+  .cr-topbar-left { gap: 10px; min-width: 0; flex: 1 1 auto; }
+  .cr-topbar-right {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+    border-top: 1px solid var(--sand-200);
+    padding-top: 10px;
+  }
+  .cr-save { font-size: 11px; }
+  .cr-save-when { display: none; }
+  .cr-readiness-pct { font-size: 11px; }
+  .cr-action.ghost { display: none; } /* drop the Preview button on mobile */
+  .cr-action.primary { font-size: 12px; padding: 0 14px; }
+
+  /* Creator content padding */
+  .cr-split { gap: 32px !important; }
+
+  /* Phase rail: tighter spacing, smaller labels */
+  .cr-rail {
+    padding-bottom: 4px;
+    margin-bottom: 24px;
+  }
+  .cr-rail-step {
+    padding: 10px 12px;
+    min-width: max-content;
+  }
+  .cr-rail-label { font-size: 12px; }
+  .cr-rail-num { font-size: 10px; }
+  .cr-rail-tick { width: 14px; }
+
+  /* Phase intro: smaller headline */
+  .cr-phase-intro-question {
+    font-size: 26px !important;
+    line-height: 1.2 !important;
+  }
+  .cr-phase-intro-lede {
+    font-size: 14px !important;
+  }
+
+  /* Page padding — give content room */
+  .cs-content-inner,
+  .cs-page {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Phase nav buttons: stack */
+  .cr-phase-nav {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cr-phase-nav-btn { width: 100%; justify-content: center; }
+
+  /* Dashboard hero/grid tweaks */
+  .dash-hm-grid {
+    grid-template-columns: 38px repeat(7, 1fr);
+    gap: 2px;
+  }
+
+  /* Type-selection modal already collapses at 720px; tighten its padding */
+  .ts-modal { padding: 22px 18px 18px !important; }
+
+  /* Journey arc strip: smaller dots + week labels */
+  .jr-arc-strip {
+    padding: 18px 16px 14px;
+    margin-bottom: 22px;
+  }
+  .jr-arc-week-label { font-size: 8px; }
+  .jr-arc-phase-label { font-size: 9.5px; }
+
+  /* Journey week card: tighter padding */
+  .jr-week { padding: 20px 18px 18px; }
+  .jr-week-head {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .jr-week-actions { display: none; } /* drawer-add / dup buttons hidden */
+  .jr-week-focused-pill { right: 14px; padding: 3px 10px; font-size: 9.5px; }
+  .jr-week-intent { font-size: 18px !important; }
+
+  /* Journey element rows: tighter */
+  .jr-element {
+    grid-template-columns: 4px 24px 1fr auto 18px 18px;
+    gap: 8px;
+    padding: 9px 12px 9px 10px;
+  }
+  .jr-element-title { font-size: 13px; }
+  .jr-element-meta { font-size: 10.5px; }
+  .jr-element-meta .source { display: none; }
+
+  /* Workshop agenda rows */
+  .wk-agenda-row {
+    grid-template-columns: 60px 1fr 70px 22px;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .wk-agenda-time-clock { font-size: 13px; }
+  .wk-agenda-time-rel { font-size: 10px; }
+
+  /* Audio chapter rows */
+  .aud-chapter-row {
+    grid-template-columns: 22px 56px 1fr 22px;
+    gap: 8px;
+    padding: 9px 12px;
+  }
+
+  /* Audio waveform: smaller play button */
+  .aud-player-waverow {
+    grid-template-columns: 38px 1fr;
+    gap: 12px;
+  }
+  .aud-player-play { width: 38px; height: 38px; }
+  .aud-player-play svg { width: 15px; height: 15px; }
+  .aud-player-wave-wrap { height: 48px; }
+
+  /* Video preview play button */
+  .vid-preview-play { width: 52px; height: 52px; }
+  .vid-preview-play svg { width: 22px; height: 22px; }
+
+  /* Video thumbs: 2-column always */
+  .vid-thumbs { grid-template-columns: repeat(2, 1fr); }
+
+  /* Bell stepper rows in audio: stack config below toggle on small screens */
+  .aud-bell-config {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+  }
+
+  /* Blog template cards: switch to single column at 760 already */
+  .blog-templates { grid-template-columns: 1fr; }
+  .blog-canvas-inner { padding: 36px 22px 56px; }
+  .blog-canvas-title { font-size: 30px; }
+  .blog-tmpl-broadside .blog-canvas-title { font-size: 44px; }
+
+  /* Circle chat preview: tighter padding */
+  .cir-chat-head { padding: 12px 14px; gap: 12px; }
+  .cir-chat-body { padding: 14px; gap: 12px; }
+  .cir-chat-msg { padding: 10px 12px; }
+
+  /* Course shape / lesson grids */
+  .crc-module-head {
+    grid-template-columns: 18px 18px 1fr auto;
+    gap: 8px;
+  }
+  .crc-lesson {
+    grid-template-columns: 14px 28px 1fr auto;
+    gap: 8px;
+  }
+
+  /* Right rail (cr-right): when shown, becomes full-width below content */
+  .cr-right {
+    margin-top: 8px;
+  }
+  .cr-rpanel { padding: 22px 20px; }
+
+  /* Money input: shrink */
+  .cr-money-input { font-size: 28px; }
+  .cr-money-symbol { font-size: 22px; }
+
+  /* Sentence rows: wrap nicely */
+  .cr-sentence {
+    flex-wrap: wrap;
+    line-height: 2;
+    gap: 6px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   640px — micro tweaks for the smallest phones
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .cs-topbar { height: 52px; padding: 0 12px; }
+  .cs-topbar-context { display: none; }
+  .cs-topbar-msg { display: none; } /* drop messages icon to save space */
+
+  /* Page content padding inside cs-content-inner gets narrower */
+  .cs-content { padding: 14px 14px 24px !important; }
+
+  /* Sidebar count chips smaller */
+  .cs-sb-count { font-size: 10px; }
+
+  /* Creator topbar: hide saved indicator entirely under 640 */
+  .cr-save { display: none; }
+  .cr-readiness { gap: 6px; }
+  .cr-readiness-track { width: 60px; }
+
+  /* Doc title smaller */
+  .cr-doc-title { font-size: 14px !important; }
+  .cr-doc-type { font-size: 10.5px !important; }
+
+  /* Dashboard: heatmap cell labels truncate */
+  .dash-hm-day { font-size: 9.5px; }
+
+  /* Phase intro padding */
+  .cr-phase-intro {
+    padding: 28px 0 24px !important;
+  }
+
+  /* Type modal */
+  .ts-modal {
+    padding: 18px 14px 14px !important;
+    border-radius: 16px !important;
+  }
+  .ts-card {
+    grid-template-columns: 38px 1fr;
+    gap: 12px;
+    padding: 14px 14px;
+  }
+
+  /* Course/lesson tighter still */
+  .crc-lesson-title { font-size: 13.5px; }
+
+  /* Blog write-bar: stack */
+  .blog-write-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .blog-write-bar-r { justify-content: space-between; }
+
+  /* Cover preview / dropzone full width */
+  .blog-cover-empty,
+  .blog-cover-preview { max-width: 100%; }
+
+  /* Audio cover empty: maintain ratio but smaller */
+  .aud-cover-empty,
+  .aud-cover-preview { width: 100% !important; max-width: 280px; }
+
+  /* Forms readability: ensure inputs are full width */
+  .cr-input-title { font-size: 22px; }
+  .cr-input-sub { font-size: 15px; }
+
+  /* Body padding for content */
+  .cs-page {
+    padding: 14px 0 !important;
+  }
+
+  /* Stepper compact */
+  .cr-stepper { max-width: 100% !important; }
+
+  /* Days of week pickers (circle, etc.) wrap nicely */
+  .cr-days {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cr-day {
+    width: 36px !important;
+    height: 36px !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   480px — phone portrait, the smallest we target
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .cs-topbar-logo { padding: 0; }
+  .cs-topbar-create { width: 34px; }
+  .cs-topbar-avatar { width: 30px; height: 30px; }
+
+  /* All buttons in a row a bit smaller */
+  .cs-topbar-btn { width: 32px; height: 32px; }
+
+  /* Hide some elements that aren't critical */
+  .vid-file-card-meta .dot:nth-of-type(n+3) { display: none; }
+  .vid-file-card-meta span:nth-of-type(n+4) { display: none; }
+  .aud-file-card-meta em { display: none; }
+
+  /* Phase nav: smaller text */
+  .cr-phase-nav-btn { font-size: 12px; padding: 10px 14px; }
+
+  /* Bell stepper buttons stack instead of side-by-side */
+  .aud-bell-config-select { min-width: 0; flex: 1 1 100%; }
+
+  /* Money: stack currency + amount */
+  .cr-money {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Workshop agenda — only show clock time, not relative */
+  .wk-agenda-time-rel { display: none; }
+  .wk-agenda-row {
+    grid-template-columns: 50px 1fr 64px 22px;
+    gap: 8px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PRINT — print-friendly fallback (just in case)
+   ═══════════════════════════════════════════════════════════ */
+@media print {
+  .cs-topbar, .cs-sidebar-wrap, .cs-sidebar-backdrop,
+  .cr-rail, .cr-phase-nav, .cr-right { display: none !important; }
+  .cs-app-body, .cs-content { display: block !important; }
+}

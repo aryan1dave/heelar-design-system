@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Heelar Creator — Mid-fi wireframes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Lora:ital,wght@0,400;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="wireframe.css" />
+<link rel="stylesheet" href="session-editorial.css" />
+<link rel="stylesheet" href="ops-editorial.css" />
+<style>
+  html, body { height: 100%; margin: 0; background: #f0eee9; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="atoms.jsx"></script>
+<script type="text/babel" src="heelar-cover.jsx"></script>
+<script type="text/babel" src="editorial-shared.jsx"></script>
+<script type="text/babel" src="screens-typepicker.jsx"></script>
+<script type="text/babel" src="screens-typepicker-v2.jsx"></script>
+<script type="text/babel" src="screens-session.jsx"></script>
+<script type="text/babel" src="screens-session-v2.jsx"></script>
+<script type="text/babel" src="screens-course-v2.jsx"></script>
+<script type="text/babel" src="screens-workshop-v2.jsx"></script>
+<script type="text/babel" src="screens-circle-v2.jsx"></script>
+<script type="text/babel" src="screens-media-v2.jsx"></script>
+<script type="text/babel" src="screens-article-v2.jsx"></script>
+<script type="text/babel" src="screens-course.jsx"></script>
+<script type="text/babel" src="screens-workshop-circle.jsx"></script>
+<script type="text/babel" src="screens-media-blog.jsx"></script>
+<script type="text/babel" src="screens-curriculum.jsx"></script>
+<script type="text/babel" src="screens-client-twin.jsx"></script>
+<script type="text/babel" src="screens-circle-twin.jsx"></script>
+<script type="text/babel" src="screens-session-twin.jsx"></script>
+<script type="text/babel" src="screens-session-twin-1.jsx"></script>
+<script type="text/babel" src="screens-session-twin-2.jsx"></script>
+<script type="text/babel" src="screens-session-twin-3.jsx"></script>
+<script type="text/babel" src="screens-workshop-twin.jsx"></script>
+<script type="text/babel" src="screens-workshop-twin-1.jsx"></script>
+<script type="text/babel" src="screens-workshop-twin-2.jsx"></script>
+<script type="text/babel" src="screens-workshop-twin-3.jsx"></script>
+<script type="text/babel" src="screens-listing-cards.jsx"></script>
+<script type="text/babel" src="screens-listing-cards-v2.jsx"></script>
+<script type="text/babel" src="screens-shared.jsx"></script>
+<script type="text/babel" src="screens-ops-edit.jsx"></script>
+<script type="text/babel" src="screens-ops-money.jsx"></script>
+<script type="text/babel" src="screens-ops-structure.jsx"></script>
+<script type="text/babel" src="screens-ops-states.jsx"></script>
+
+<script type="text/babel">
+const { TypePicker_Goal, TypePicker_InlineMenu, TypePicker_Wizard } = window.TypePickers;
+const { TypePicker_StateOfTheArt } = window.TypePickerV2;
+const { Session_1_Intent, Session_2_Core, Session_3_Structure, Session_4_Schedule, Session_5_Logistics, Session_6_Pricing, Session_7_Polish, Session_8_Review } = window.SessionScreens;
+const { E1_Intent, E2_Description, E3_Shape, E4_Availability, E5_Logistics, E6_Exchange, E7_Polish: E7_Care, E8_Review } = window.SessionEditorial;
+const { Course_E1, Course_E2, Course_E3, Course_E4, Course_E5, Course_E6, Course_E7, Course_E8 } = window.CourseEditorial;
+const { WS_E1, WS_E2, WS_E3, WS_E4, WS_E5, WS_E6, WS_E7, WS_E8 } = window.WorkshopEditorial;
+const { CR_E1, CR_E2, CR_E3, CR_E4, CR_E5, CR_E6, CR_E7 } = window.CircleEditorial;
+const { Media_E1, Media_E2, Media_E3, Media_E4, Media_E5, Media_E6 } = window.MediaEditorial;
+const { A_E1, A_E2, A_E3, A_E4, A_E5 } = window.ArticleEditorial;
+const { Course_1_Intent, Course_2_Core, Course_3_Structure, Course_4_Schedule, Course_5_Logistics, Course_6_Pricing, Course_7_Polish, Course_8_Review } = window.CourseScreens;
+const { W1, W2, W3, W4, W5, W6, W7, W8 } = window.WorkshopScreens;
+const { C1, C2, C3, C4, C5, C6, C7 } = window.CircleScreens;
+const { VA1, VA2, VA3, VA4, VA5, VA6 } = window.MediaScreens;
+const { B1, B2, B3, B4, B5 } = window.BlogScreens;
+const { DraftsDrawer, AutosaveStates, AIAssist, LivePreview } = window.SharedScreens;
+const { EditExisting, UnpublishConfirm, DeleteConfirm, Reschedule, CancelWorkshop } = window.OpsEdit;
+const { StripeConnect, PricingAdvanced, RefundPolicy } = window.OpsMoney;
+const { RecurringSeries, CapacityWaitlist, CoHost, PostPublish, FirstRunPicker } = window.OpsStructure;
+const { ValidationErrors, AutosaveConflict, MobileCreator } = window.OpsStates;
+const { CS1_Tree, CS2_LessonStudio, CS3_BulkUpload } = window.CurriculumScreens;
+const { CT1_CourseDetail, CT2_CourseRoom, CT3_LessonPlayer } = window.ClientTwinScreens;
+const { CC1_MemberHome, CC2_RitualThread, CC3_LiveCircle } = window.CircleTwinScreens;
+const { ST1_Confirmed } = window.SessionTwin1;
+const { ST2_Room } = window.SessionTwin2;
+const { ST3_Recap } = window.SessionTwin3;
+const { WT1_Lobby } = window.WorkshopTwin1;
+const { WT2_Live } = window.WorkshopTwin2;
+const { WT3_Replay } = window.WorkshopTwin3;
+const { SessionCard, CourseCard, WorkshopCard, CircleCard, CardBoard, PreviewRailDemo } = window.ListingCards;
+const { FeedGrid, DensityCompare } = window.ListingCardsV2;
+
+// Each artboard is sized for an editor screen. Standard width 1280, height 800.
+const W = 1280, H = 800;
+
+const Frame = ({ children }) => (
+  <div data-screen-label={arguments && arguments[0] && arguments[0].label} style={{ width: W, height: H, overflow: "hidden", background: "var(--sand-50)", display: "flex", flexDirection: "column" }}>
+    {children}
+  </div>
+);
+
+// Wrap to give every artboard the right scrolling container — the editor is
+// designed to fit but slight overflow on long forms is normal.
+const F = ({ children, label }) => (
+  <div data-screen-label={label} style={{ width: W, height: H, overflow: "hidden", background: "var(--sand-50)", display:"flex", flexDirection:"column" }}>{children}</div>
+);
+
+const App = () => (
+  <DesignCanvas>
+    <DCSection id="entry" title="0 · Entry — type picker"
+      subtitle="The moment a creator opens 'New offering'. D is the state-of-the-art Heelar version — a full-canvas ceremonial picker. A/B/C are kept for reference.">
+      <DCArtboard id="entry-sota" label="D · What are you holding today?" width={W} height={H}><F label="00 Type · State of the art"><TypePicker_StateOfTheArt /></F></DCArtboard>
+      <DCArtboard id="goal"   label="A · Goal-grouped modal" width={W} height={H}><F label="01 Type · Goal-grouped"><TypePicker_Goal /></F></DCArtboard>
+      <DCArtboard id="inline" label="B · Inline +New menu"   width={W} height={H}><F label="02 Type · Inline menu"><TypePicker_InlineMenu /></F></DCArtboard>
+      <DCArtboard id="wizard" label="C · Help-me-choose wizard" width={W} height={H}><F label="03 Type · Wizard"><TypePicker_Wizard /></F></DCArtboard>
+    </DCSection>
+
+    <DCPostIt top={-30} left={W + 80} rotate={3} width={220}>
+      Every editor uses the same 8-phase rail. Type-specific sections sit
+      inside that shared chrome. Read each row left → right.
+    </DCPostIt>
+
+    <DCSection id="session" title="1 · Healing Session — 8 phases (editorial v2)"
+      subtitle="1:1 / small-group bookings, in the published Heelar voice. Generous editorial column, Lora italic for emotional moments, royale-green accent, pill buttons. The phone sits inline as a quiet companion, not a chrome rail.">
+      <DCArtboard id="e1" label="01 · Intent"            width={W} height={H}><F label="11a Session v2 · Intent"><E1_Intent /></F></DCArtboard>
+      <DCArtboard id="e2" label="02 · Description"       width={W} height={H}><F label="11b Session v2 · Description"><E2_Description /></F></DCArtboard>
+      <DCArtboard id="e3" label="03 · Shape"             width={W} height={H}><F label="11c Session v2 · Shape"><E3_Shape /></F></DCArtboard>
+      <DCArtboard id="e4" label="04 · Availability"      width={W} height={H}><F label="11d Session v2 · Availability"><E4_Availability /></F></DCArtboard>
+      <DCArtboard id="e5" label="05 · Logistics"         width={W} height={H}><F label="11e Session v2 · Logistics"><E5_Logistics /></F></DCArtboard>
+      <DCArtboard id="e6" label="06 · Exchange"          width={W} height={H}><F label="11f Session v2 · Exchange"><E6_Exchange /></F></DCArtboard>
+      <DCArtboard id="e7" label="07 · Care touches"      width={W} height={H}><F label="11g Session v2 · Care"><E7_Care /></F></DCArtboard>
+      <DCArtboard id="e8" label="08 · Review & publish"  width={W} height={H}><F label="11h Session v2 · Review"><E8_Review /></F></DCArtboard>
+    </DCSection>
+
+    <DCSection id="course" title="2 · Course — 8 phases (editorial v2)"
+      subtitle="Building a course as a body of work. Purple accent · same Heelar voice as Session v2 · drip, community, certificate, welcome cadence.">
+      <DCArtboard id="c1" label="01 · Intent"            width={W} height={H}><F label="12 Course · Intent"><Course_E1 /></F></DCArtboard>
+      <DCArtboard id="c2" label="02 · Description"       width={W} height={H}><F label="13 Course · Description"><Course_E2 /></F></DCArtboard>
+      <DCArtboard id="c3" label="03 · Curriculum"        width={W} height={H}><F label="14 Course · Curriculum"><Course_E3 /></F></DCArtboard>
+      <DCArtboard id="c4" label="04 · Drip & schedule"   width={W} height={H}><F label="15 Course · Drip"><Course_E4 /></F></DCArtboard>
+      <DCArtboard id="c5" label="05 · Community"         width={W} height={H}><F label="16 Course · Community"><Course_E5 /></F></DCArtboard>
+      <DCArtboard id="c6" label="06 · Pricing"           width={W} height={H}><F label="17 Course · Pricing"><Course_E6 /></F></DCArtboard>
+      <DCArtboard id="c7" label="07 · Welcome cadence"   width={W} height={H}><F label="18 Course · Welcome"><Course_E7 /></F></DCArtboard>
+      <DCArtboard id="c8" label="08 · Review & publish"  width={W} height={H}><F label="19 Course · Review"><Course_E8 /></F></DCArtboard>
+    </DCSection>
+
+    <DCPostIt top={-30} left={W + 80} rotate={2} width={250}>
+      Course step 3 (Curriculum) opens into a deeper authoring layer →
+      a lesson-level Studio + bulk import. The most editorial loop in the product.
+    </DCPostIt>
+
+    <DCSection id="curriculum" title="2b · Course — Curriculum studio"
+      subtitle="Drilling into Course step 3. Where modules become real lessons. The authoring loop most courses live or die in: file → process → title → publish.">
+      <DCArtboard id="cs1" label="01 · Curriculum tree"   width={W} height={H}><F label="19a Curriculum · Tree"><CS1_Tree /></F></DCArtboard>
+      <DCArtboard id="cs2" label="02 · Lesson Studio"     width={W} height={H}><F label="19b Curriculum · Lesson Studio"><CS2_LessonStudio /></F></DCArtboard>
+      <DCArtboard id="cs3" label="03 · Bulk import"       width={W} height={H}><F label="19c Curriculum · Bulk import"><CS3_BulkUpload /></F></DCArtboard>
+    </DCSection>
+
+    <DCPostIt top={-30} left={W + 80} rotate={-2} width={260}>
+      Every authoring decision is for a student. These three artboards
+      are the consumer-facing twin of everything you've made — published view,
+      enrolled course room, the actual lesson player. Read alongside the editor flows.
+    </DCPostIt>
+
+    <DCSection id="client-twin" title="2c · What students see — published twin"
+      subtitle="The output of the Course flow. Pre-enrollment marketing page, post-enrollment course room with progress and unlocks, and the lesson player itself. Lifted from the live Heelar voice — sand surfaces, royale-green/purple-900, Lora italic accents.">
+      <DCArtboard id="ct1" label="01 · Course detail (pre-enroll)" width={W} height={H}><F label="19d Twin · Course detail"><CT1_CourseDetail /></F></DCArtboard>
+      <DCArtboard id="ct2" label="02 · Course room (enrolled)"    width={W} height={H}><F label="19e Twin · Course room"><CT2_CourseRoom /></F></DCArtboard>
+      <DCArtboard id="ct3" label="03 · Lesson player"              width={W} height={H}><F label="19f Twin · Lesson player"><CT3_LessonPlayer /></F></DCArtboard>
+    </DCSection>
+
+    <DCSection id="workshop" title="3 · Workshop — 8 phases (editorial v2)"
+      subtitle="One workshop, one date, a small group. Orange accent · arc of the day · capacity, refund window, pre & post emails.">
+      <DCArtboard id="w1" label="01 · Intent"             width={W} height={H}><F label="20 Workshop · Intent"><WS_E1 /></F></DCArtboard>
+      <DCArtboard id="w2" label="02 · Description"        width={W} height={H}><F label="21 Workshop · Description"><WS_E2 /></F></DCArtboard>
+      <DCArtboard id="w3" label="03 · When"               width={W} height={H}><F label="22 Workshop · When"><WS_E3 /></F></DCArtboard>
+      <DCArtboard id="w4" label="04 · Capacity"           width={W} height={H}><F label="23 Workshop · Capacity"><WS_E4 /></F></DCArtboard>
+      <DCArtboard id="w5" label="05 · What you'll need"   width={W} height={H}><F label="24 Workshop · Needs"><WS_E5 /></F></DCArtboard>
+      <DCArtboard id="w6" label="06 · Pricing"            width={W} height={H}><F label="25 Workshop · Pricing"><WS_E6 /></F></DCArtboard>
+      <DCArtboard id="w7" label="07 · Pre & post"         width={W} height={H}><F label="26 Workshop · Pre & post"><WS_E7 /></F></DCArtboard>
+      <DCArtboard id="w8" label="08 · Review & publish"   width={W} height={H}><F label="27 Workshop · Review"><WS_E8 /></F></DCArtboard>
+    </DCSection>
+
+    <DCSection id="circle" title="4 · Circle — 7 phases (editorial v2)"
+      subtitle="Tending a circle as an ongoing held space. Teal accent · live + between-gathering rhythm · application threshold · seasonal markers.">
+      <DCArtboard id="ci1" label="01 · Intent"             width={W} height={H}><F label="28 Circle · Intent"><CR_E1 /></F></DCArtboard>
+      <DCArtboard id="ci2" label="02 · Description"        width={W} height={H}><F label="29 Circle · Description"><CR_E2 /></F></DCArtboard>
+      <DCArtboard id="ci3" label="03 · Rhythm"             width={W} height={H}><F label="30 Circle · Rhythm"><CR_E3 /></F></DCArtboard>
+      <DCArtboard id="ci4" label="04 · Membership"         width={W} height={H}><F label="31 Circle · Membership"><CR_E4 /></F></DCArtboard>
+      <DCArtboard id="ci5" label="05 · Rituals"            width={W} height={H}><F label="32 Circle · Rituals"><CR_E5 /></F></DCArtboard>
+      <DCArtboard id="ci6" label="06 · Pricing"            width={W} height={H}><F label="33 Circle · Pricing"><CR_E6 /></F></DCArtboard>
+      <DCArtboard id="ci7" label="07 · Review & open"      width={W} height={H}><F label="34 Circle · Review"><CR_E7 /></F></DCArtboard>
+    </DCSection>
+
+    <DCPostIt top={-30} left={W + 80} rotate={-2} width={260}>
+      Where Circles actually live. Members spend 99% of their time here,
+      not on the marketing page. The post-join experience is the product —
+      and what creators are really shaping when they author the editor flow.
+    </DCPostIt>
+
+    <DCSection id="circle-twin" title="4b · Circle — what members see"
+      subtitle="Three faces of life inside The Stillness Circle. The gathering space (member home), a single ritual page (where conversation lives), and the live circle call itself. Teal accent throughout — the room voice.">
+      <DCArtboard id="cc1" label="01 · Member home"         width={W} height={H}><F label="34a Circle twin · Member home"><CC1_MemberHome /></F></DCArtboard>
+      <DCArtboard id="cc2" label="02 · Ritual thread"       width={W} height={H}><F label="34b Circle twin · Ritual thread"><CC2_RitualThread /></F></DCArtboard>
+      <DCArtboard id="cc3" label="03 · Live circle call"    width={W} height={H}><F label="34c Circle twin · Live call"><CC3_LiveCircle /></F></DCArtboard>
+    </DCSection>
+
+    <DCPostIt top={-30} left={W + 80} rotate={2} width={290}>
+      Every Session flow ends in a real moment between two people.
+      These three artboards close the loop on the Session editor —
+      the booking confirmation, the live room itself, and the recap
+      Maya sends after. Read this whole block as one continuous breath.
+    </DCPostIt>
+
+    <DCSection id="session-twin" title="1b · Session — what the client lives"
+      subtitle="The output of the Session editor. The post-checkout confirmation page (calm, calendar-attached), the 1:1 room itself (no Zoom-loud chrome), and the recap Maya sends — written like a letter, not a dashboard. Honey-olive accent throughout.">
+      <DCArtboard id="st1" label="01 · Confirmed"         width={W} height={H}><F label="34f Session twin · Confirmed"><ST1_Confirmed /></F></DCArtboard>
+      <DCArtboard id="st2" label="02 · Session room"      width={W} height={H}><F label="34g Session twin · Room"><ST2_Room /></F></DCArtboard>
+      <DCArtboard id="st3" label="03 · Recap"             width={W} height={H}><F label="34h Session twin · Recap"><ST3_Recap /></F></DCArtboard>
+    </DCSection>
+
+    <DCPostIt top={-30} left={W + 80} rotate={-2} width={290}>
+      The Workshop's three live moments — before, during, after.
+      Lobby holds attendees softly until doors open. The live room
+      keeps Zoom-loud chrome out of a healing space. Replay reads
+      like an editorial wrap, not a YouTube page.
+    </DCPostIt>
+
+    <DCSection id="workshop-twin" title="3b · Workshop — what attendees live"
+      subtitle="The output of the Workshop editor. The lobby (countdown + who's here + what to bring), the live workshop itself (attendee POV with prompt band and soft chat), and the replay (chaptered, with practices to carry). Orange accent throughout.">
+      <DCArtboard id="wt1" label="01 · Lobby"              width={W} height={H}><F label="34i Workshop twin · Lobby"><WT1_Lobby /></F></DCArtboard>
+      <DCArtboard id="wt2" label="02 · Live workshop"      width={W} height={H}><F label="34j Workshop twin · Live"><WT2_Live /></F></DCArtboard>
+      <DCArtboard id="wt3" label="03 · Replay"             width={W} height={H}><F label="34k Workshop twin · Replay"><WT3_Replay /></F></DCArtboard>
+    </DCSection>
+
+    <DCPostIt top={-30} left={W + 80} rotate={3} width={260}>
+      A new card system replaces the chunky shop cards in the For You feed.
+      Each card leads with what matters most for that type — practitioner,
+      journey, date, room. Same rhythm; different soul. Lives as the
+      ambient preview in every editor's right rail.
+    </DCPostIt>
+
+    {/* 4c · v1 listing cards retired — superseded by 4d. */}
+    {false && <DCSection id="cards" title="4c · Listing cards — the system"
+      subtitle="A redesigned card vocabulary for the discovery feeds. Replaces the existing content_cards (sessionCard / courseCard / workshopCard / circleCard) with editorial cards that lead with the soul of each type, not a generic image-then-title-then-price pattern. The fourth card here is the new Circle card — paired alongside its siblings so the system reads as one.">
+      <DCArtboard id="cards-board" label="01 · The four cards"   width={W} height={H}><F label="34d Cards · System"><CardBoard /></F></DCArtboard>
+      <DCArtboard id="preview-rail" label="02 · As editor preview" width={W} height={H}><F label="34e Cards · Preview rail"><PreviewRailDemo /></F></DCArtboard>
+    </DCSection>}
+
+    <DCPostIt top={-30} left={W + 80} rotate={-3} width={290}>
+      v1 worked as a hero, but at scale it's too busy. Airbnb-discipline pass:
+      one image, one title, one fact, one price. Type marker stays — it's the soul.
+      Three densities so the feed can breathe and a few moments can sing.
+    </DCPostIt>
+
+    <DCSection id="cards-v2" title="4d · Listing cards v2 — at scale"
+      subtitle="v2 cuts the chrome. Compact card is the feed default; Discovery for featured rows; Hero for the editorial moment. The feed-grid artboard shows what 12 listings actually look like — calm, scannable, distinctly Heelar.">
+      <DCArtboard id="cards-density" label="01 · Three densities" width={W} height={H}><F label="34f Cards v2 · Density"><DensityCompare /></F></DCArtboard>
+      <DCArtboard id="cards-feed"    label="02 · For You feed (12 cards)" width={W} height={H}><F label="34g Cards v2 · Feed at scale"><FeedGrid /></F></DCArtboard>
+    </DCSection>
+
+    <DCSection id="video" title="5 · Video — 6 phases (editorial v2)"
+      subtitle="Publishing a teaching. Green accent · upload → trim & chapter → release. Co-pilot transcribes & suggests chapters from silence.">
+      <DCArtboard id="v1" label="01 · The piece"      width={W} height={H}><F label="35 Video · Piece"><Media_E1 mediaType="video" /></F></DCArtboard>
+      <DCArtboard id="v2" label="02 · Description"    width={W} height={H}><F label="36 Video · Description"><Media_E2 mediaType="video" /></F></DCArtboard>
+      <DCArtboard id="v3" label="03 · Trim & chapters" width={W} height={H}><F label="37 Video · Trim"><Media_E3 mediaType="video" /></F></DCArtboard>
+      <DCArtboard id="v4" label="04 · Release"        width={W} height={H}><F label="38 Video · Release"><Media_E4 mediaType="video" /></F></DCArtboard>
+      <DCArtboard id="v5" label="05 · Pricing"        width={W} height={H}><F label="39 Video · Pricing"><Media_E5 mediaType="video" /></F></DCArtboard>
+      <DCArtboard id="v6" label="06 · Review"         width={W} height={H}><F label="40 Video · Review"><Media_E6 mediaType="video" /></F></DCArtboard>
+    </DCSection>
+
+    <DCSection id="audio" title="6 · Audio — 6 phases (editorial v2)"
+      subtitle="Same shape, audio-tuned. Purple accent · square artwork · readable transcript option · meditation/sleep flavour throughout.">
+      <DCArtboard id="a1" label="01 · The piece"      width={W} height={H}><F label="41 Audio · Piece"><Media_E1 mediaType="audio" /></F></DCArtboard>
+      <DCArtboard id="a2" label="02 · Description"    width={W} height={H}><F label="42 Audio · Description"><Media_E2 mediaType="audio" /></F></DCArtboard>
+      <DCArtboard id="a3" label="03 · Trim & chapters" width={W} height={H}><F label="43 Audio · Trim"><Media_E3 mediaType="audio" /></F></DCArtboard>
+      <DCArtboard id="a4" label="04 · Release"        width={W} height={H}><F label="44 Audio · Release"><Media_E4 mediaType="audio" /></F></DCArtboard>
+      <DCArtboard id="a5" label="05 · Pricing"        width={W} height={H}><F label="45 Audio · Pricing"><Media_E5 mediaType="audio" /></F></DCArtboard>
+      <DCArtboard id="a6" label="06 · Review"         width={W} height={H}><F label="46 Audio · Review"><Media_E6 mediaType="audio" /></F></DCArtboard>
+    </DCSection>
+
+    <DCSection id="blog" title="7 · Article — 5 phases (editorial v2)"
+      subtitle="Long-form writing. Orange-500 accent · Notion-style writing surface · pull-quote on the listing card · scheduled-Sunday default.">
+      <DCArtboard id="b1" label="01 · Subject"        width={W} height={H}><F label="47 Article · Subject"><A_E1 /></F></DCArtboard>
+      <DCArtboard id="b2" label="02 · Write"          width={W} height={H}><F label="48 Article · Write"><A_E2 /></F></DCArtboard>
+      <DCArtboard id="b3" label="03 · Cover & meta"   width={W} height={H}><F label="49 Article · Cover"><A_E3 /></F></DCArtboard>
+      <DCArtboard id="b4" label="04 · Release"        width={W} height={H}><F label="50 Article · Release"><A_E4 /></F></DCArtboard>
+      <DCArtboard id="b5" label="05 · Review & send"  width={W} height={H}><F label="51 Article · Review"><A_E5 /></F></DCArtboard>
+    </DCSection>
+
+    <DCSection id="shared" title="8 · Shared chrome — across every type"
+      subtitle="Drafts drawer · autosave states · AI co-pilot panel · live preview overlay. Each lives across all 7 creator flows.">
+      <DCArtboard id="sh1" label="01 · Drafts drawer"      width={W} height={H}><F label="52 Shared · Drafts"><DraftsDrawer /></F></DCArtboard>
+      <DCArtboard id="sh2" label="02 · Autosave states"    width={W} height={H}><F label="53 Shared · Autosave"><AutosaveStates /></F></DCArtboard>
+      <DCArtboard id="sh3" label="03 · Heelar Co-pilot"    width={W} height={H}><F label="54 Shared · AI"><AIAssist /></F></DCArtboard>
+      <DCArtboard id="sh4" label="04 · Live preview"       width={W} height={H}><F label="55 Shared · Preview"><LivePreview /></F></DCArtboard>
+    </DCSection>
+
+    <DCPostIt top={-40} left={W + 60} rotate={-2} width={240}>
+      Open phase 8 (Review) of any type to see how the publish hero
+      changes color to match the type accent — small system rhythm.
+    </DCPostIt>
+
+    <DCPostIt top={-30} left={W + 80} rotate={3} width={290}>
+      The other half of "creating a session": what happens AFTER publish.
+      Editing live offerings, money infrastructure, recurring &
+      multi-host structures, and the system states (errors, conflicts,
+      mobile, first-run) that make the editor feel real, not demo-ware.
+    </DCPostIt>
+
+    <DCSection id="ops-edit" title="9 · Editing a live offering"
+      subtitle="When the editor is opened on something already published or already booked. Same editorial chrome, but with awareness of the people who've already said yes. Soft warnings, not red walls.">
+      <DCArtboard id="op-edit"        label="01 · Edit existing (published)"     width={W} height={H}><F label="60 Ops · Edit existing"><EditExisting /></F></DCArtboard>
+      <DCArtboard id="op-unpublish"   label="02 · Unpublish · soft confirm"      width={W} height={H}><F label="61 Ops · Unpublish"><UnpublishConfirm /></F></DCArtboard>
+      <DCArtboard id="op-delete"      label="03 · Delete · final confirm"        width={W} height={H}><F label="62 Ops · Delete"><DeleteConfirm /></F></DCArtboard>
+      <DCArtboard id="op-reschedule"  label="04 · Reschedule a booked session"   width={W} height={H}><F label="63 Ops · Reschedule"><Reschedule /></F></DCArtboard>
+      <DCArtboard id="op-cancel-ws"   label="05 · Cancel workshop · refund room" width={W} height={H}><F label="64 Ops · Cancel workshop"><CancelWorkshop /></F></DCArtboard>
+    </DCSection>
+
+    <DCSection id="ops-money" title="10 · Money — full payout, pricing, refunds"
+      subtitle="Stripe Connect setup before first paid offering. Pricing depth (codes, tiers, bundles, currency) sitting one layer below the calm phase 6 surface. Refund policy as a real authoring screen, not a single line.">
+      <DCArtboard id="op-stripe"      label="01 · Stripe Connect · first time"   width={W} height={H}><F label="65 Ops · Stripe Connect"><StripeConnect /></F></DCArtboard>
+      <DCArtboard id="op-pricing-adv" label="02 · Advanced pricing"               width={W} height={H}><F label="66 Ops · Pricing advanced"><PricingAdvanced /></F></DCArtboard>
+      <DCArtboard id="op-refund"      label="03 · Refund policy editor"           width={W} height={H}><F label="67 Ops · Refund policy"><RefundPolicy /></F></DCArtboard>
+    </DCSection>
+
+    <DCSection id="ops-structure" title="11 · Recurring · waitlist · co-host · post-publish"
+      subtitle="The structures the editor implies but never shows in the linear flow. Recurrence, capacity overflow, multi-practitioner, and the moment-of-celebration when something is finally live.">
+      <DCArtboard id="op-recurring"   label="01 · Recurring series"               width={W} height={H}><F label="68 Ops · Recurring"><RecurringSeries /></F></DCArtboard>
+      <DCArtboard id="op-waitlist"    label="02 · Capacity & waitlist"            width={W} height={H}><F label="69 Ops · Waitlist"><CapacityWaitlist /></F></DCArtboard>
+      <DCArtboard id="op-cohost"      label="03 · Co-host / multi-practitioner"   width={W} height={H}><F label="70 Ops · Co-host"><CoHost /></F></DCArtboard>
+      <DCArtboard id="op-postpublish" label="04 · Post-publish · share moment"    width={W} height={H}><F label="71 Ops · Post publish"><PostPublish /></F></DCArtboard>
+      <DCArtboard id="op-firstrun"    label="05 · First-run · empty state"        width={W} height={H}><F label="72 Ops · First run"><FirstRunPicker /></F></DCArtboard>
+    </DCSection>
+
+    <DCSection id="ops-states" title="12 · System states — validation, conflict, mobile"
+      subtitle="The unglamorous but essential moments: a date that didn't validate, two tabs racing each other, and an editor that fits in a hand.">
+      <DCArtboard id="op-validation"  label="01 · Validation & errors"            width={W} height={H}><F label="73 Ops · Validation"><ValidationErrors /></F></DCArtboard>
+      <DCArtboard id="op-conflict"    label="02 · Autosave conflict"              width={W} height={H}><F label="74 Ops · Conflict"><AutosaveConflict /></F></DCArtboard>
+      <DCArtboard id="op-mobile"      label="03 · Mobile creator"                 width={W} height={H} style={{padding: 0}}><F label="75 Ops · Mobile"><MobileCreator /></F></DCArtboard>
+    </DCSection>
+  </DesignCanvas>
+);
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practice (the free media library)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/practice.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .pr-artboard { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/practice-data.jsx"></script>
+<script type="text/babel" src="../client/practice-page.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracticePage } = window;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Practice · the free media library"
+      subtitle={<>
+        The library you <strong>consume</strong> — guided practices, audio, video, course lessons. The signature idea: you enter by
+        <strong> felt state</strong> ("what do you need right now?") and by <strong>time</strong> ("I have 15 min"), not by genre.
+        Browse / Your Library modes, a Continue rail, free vs <strong>Heelar+</strong>, and a <strong>breathing player</strong> that opens to a
+        full-screen ambient now-playing. The state chips, time chips, and mode toggle are all live.
+      </>}
+      defaultZoom={0.4}
+    >
+
+      {/* ─── 1 · BROWSE ─── */}
+      <DCSection
+        id="browse"
+        title="Browse · enter by feeling + time, not genre"
+        subtitle="Opens on 'What do you need right now?' — six felt states (wind down, ground, move energy, find focus, sit with it, sleep). Pick one and the shelves re-weight. 'I have ___ minutes' budgets by time. Then a calm featured hero, a Continue rail, and editorial shelves. Pick a state or a time chip in the preview — it filters live."
+      >
+        <DCArtboard id="pr-browse" label="Desktop · browse (state chooser + hero + shelves)" width={1440} height={2600}>
+          <div className="pr-artboard"><PracticePage viewport="desktop" mode="browse" player="mini" /></div>
+        </DCArtboard>
+        <DCArtboard id="pr-browse-mobile" label="Mobile · browse" width={390} height={2680}>
+          <div className="pr-artboard"><PracticePage viewport="mobile" mode="browse" player="mini" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 2 · LIBRARY ─── */}
+      <DCSection
+        id="library"
+        title="Your Library · pinned, saved, in-progress"
+        subtitle="The other mode of the same tab. Pinned playlists + auto-collections (Liked, Downloaded) up top, then everything saved or in-progress as a grid or list. The Spotify Home/Library split, in Heelar's register."
+      >
+        <DCArtboard id="pr-library-grid" label="Desktop · library · grid view" width={1440} height={1480}>
+          <div className="pr-artboard"><PracticePage viewport="desktop" mode="library" player="mini" /></div>
+        </DCArtboard>
+        <DCArtboard id="pr-library-list" label="Desktop · library · list view" width={1440} height={1280}>
+          <div className="pr-artboard"><PracticePage viewport="desktop" mode="library" player="mini" libraryList={true} /></div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 3 · THE BREATHING PLAYER ─── */}
+      <DCSection
+        id="player"
+        title="The breathing player · ambient, not a scrubber wall"
+        subtitle="A sticky mini-player (orb pulses at the 10s breath cycle) that expands to a full-screen now-playing — the cover becomes a breathing orb with concentric rings and a 'breathe with the light' cue. Calm motion, on-brand, the opposite of a busy streaming UI."
+      >
+        <DCArtboard id="pr-fullplayer" label="Full-screen · breathing now-playing" width={420} height={860}>
+          <div className="pr-artboard"><PracticePage viewport="mobile" mode="browse" player="full" /></div>
+        </DCArtboard>
+        <DCArtboard id="pr-mini-desktop" label="Desktop · sticky mini-player (bottom)" width={1440} height={900}>
+          <div className="pr-artboard"><PracticePage viewport="desktop" mode="browse" player="mini" /></div>
+        </DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

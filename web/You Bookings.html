@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — You · Bookings</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/you-hub.css" />
+<link rel="stylesheet" href="../client/you-bookings.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .yh-artboard { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/you-hub-data.jsx"></script>
+<script type="text/babel" src="../client/you-bookings-data.jsx"></script>
+<script type="text/babel" src="../client/you-bookings.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, YouBookings } = window;
+function App() {
+  return (
+    <DesignCanvas
+      title="You · Bookings"
+      subtitle={<>Where every booking flow lands. A record of <strong>commitments to attend</strong> — sessions (1:1) + workshops (group) — not transactions. Upcoming leads (with the join path appearing only when it's time); Past is quieter, with a reflection hook back to Journal. Timezone-clear throughout (your time + the practitioner's local). All states: empty, join-soon/live, pending, waitlist, missed, reschedule, cancel.</>}
+      defaultZoom={0.4}
+    >
+      <DCSection id="upcoming" title="Upcoming · the priority" subtitle="Soonest first, grouped by day. Mixed sessions + workshops read clearly as different things. Luna's session is live now (Join pulses); Marcus's is soon (join opens 10 min before); a workshop is confirmed, one is application-pending (not charged), one is waitlisted. Every time shows the user's tz + the practitioner's local time.">
+        <DCArtboard id="bk-up" label="Desktop · Upcoming" width={1060} height={1120}><div className="yh-artboard"><YouBookings viewport="desktop" tab="upcoming" /></div></DCArtboard>
+        <DCArtboard id="bk-up-m" label="Mobile · Upcoming" width={390} height={1560}><div className="yh-artboard"><YouBookings viewport="mobile" tab="upcoming" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="menu" title="The ⋯ menu · per-booking actions" subtitle="From any booking, the overflow menu opens View details · Message the practitioner · Reschedule · Cancel — the explicit actions, never automatic. Adapts per status (pending → 'Withdraw application'; waitlist → 'Leave waitlist').">
+        <DCArtboard id="bk-menu" label="Desktop · action menu open" width={1060} height={1120}><div className="yh-artboard"><YouBookings viewport="desktop" tab="upcoming" openMenuId="u3" /></div></DCArtboard>
+        <DCArtboard id="bk-menu-m" label="Mobile · action menu open" width={390} height={1560}><div className="yh-artboard"><YouBookings viewport="mobile" tab="upcoming" openMenuId="u3" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="past" title="Past · quieter, reachable" subtitle="A history to look back on. A just-finished session links to a morning-after reflection (back to Journal); attended ones offer 'book again'; a missed one is marked gently, never shaming.">
+        <DCArtboard id="bk-past" label="Desktop · Past" width={1060} height={680}><div className="yh-artboard"><YouBookings viewport="desktop" tab="past" /></div></DCArtboard>
+        <DCArtboard id="bk-past-m" label="Mobile · Past" width={390} height={760}><div className="yh-artboard"><YouBookings viewport="mobile" tab="past" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="empty" title="Empty · the launch default" subtitle="Nothing booked yet. A warm pointer toward finding a practitioner — a beginning, not an empty list.">
+        <DCArtboard id="bk-empty" label="Desktop · empty" width={1060} height={620}><div className="yh-artboard"><YouBookings viewport="desktop" empty /></div></DCArtboard>
+        <DCArtboard id="bk-empty-m" label="Mobile · empty" width={390} height={720}><div className="yh-artboard"><YouBookings viewport="mobile" empty /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="prac-cancelled" title="Practitioner cancels on you · grace + money-honesty" subtitle="A booking the practitioner had to cancel — the client just finds out, warmly. Not a cold 'cancelled' stamp: an apologetic note in their voice, a full refund stated plainly (amount, method, when), and a rebook path (same practitioner, or alternatives) so it's never a dead end. Sits at the top of Upcoming under 'Needs your eye', out of the normal flow.">
+        <DCArtboard id="bk-praccancel" label="Desktop · practitioner cancelled" width={1060} height={1240}><div className="yh-artboard"><YouBookings viewport="desktop" tab="upcoming" cancelled /></div></DCArtboard>
+        <DCArtboard id="bk-praccancel-m" label="Mobile · practitioner cancelled" width={390} height={1680}><div className="yh-artboard"><YouBookings viewport="mobile" tab="upcoming" cancelled /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="reschedule" title="Reschedule · explicit, policy-honouring" subtitle="From a booking's menu. New times in the user's tz + the practitioner's local, with the offering's policy stated. Inside 24h it becomes a request to the practitioner, not an automatic move. Plus the confirmed state.">
+        <DCArtboard id="bk-resched" label="Desktop · reschedule" width={1060} height={900}><div className="yh-artboard"><YouBookings viewport="desktop" tab="upcoming" sheet="reschedule" /></div></DCArtboard>
+        <DCArtboard id="bk-resched-late" label="Desktop · reschedule (within 24h)" width={1060} height={900}><div className="yh-artboard"><YouBookings viewport="desktop" tab="upcoming" sheet="reschedule" sheetVariant="late" /></div></DCArtboard>
+        <DCArtboard id="bk-resched-done" label="Desktop · reschedule confirmed" width={1060} height={760}><div className="yh-artboard"><YouBookings viewport="desktop" tab="upcoming" sheet="reschedule" sheetVariant="done" /></div></DCArtboard>
+        <DCArtboard id="bk-resched-m" label="Mobile · reschedule" width={390} height={860}><div className="yh-artboard"><YouBookings viewport="mobile" tab="upcoming" sheet="reschedule" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="cancel" title="Cancel · explicit, with refund expectation" subtitle="A confirmation step, never one tap. More than 24h ahead: full refund. Within 24h: non-refundable, with reschedule offered as the gentler path. Plus the cancelled state. Amber, never red.">
+        <DCArtboard id="bk-cancel" label="Desktop · cancel (refundable)" width={1060} height={900}><div className="yh-artboard"><YouBookings viewport="desktop" tab="upcoming" sheet="cancel" /></div></DCArtboard>
+        <DCArtboard id="bk-cancel-late" label="Desktop · cancel (non-refundable)" width={1060} height={900}><div className="yh-artboard"><YouBookings viewport="desktop" tab="upcoming" sheet="cancel" sheetVariant="late" /></div></DCArtboard>
+        <DCArtboard id="bk-cancel-done" label="Desktop · cancelled" width={1060} height={760}><div className="yh-artboard"><YouBookings viewport="desktop" tab="upcoming" sheet="cancel" sheetVariant="done" /></div></DCArtboard>
+        <DCArtboard id="bk-cancel-m" label="Mobile · cancel" width={390} height={860}><div className="yh-artboard"><YouBookings viewport="mobile" tab="upcoming" sheet="cancel" /></div></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

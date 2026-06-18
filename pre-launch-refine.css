@@ -1,0 +1,307 @@
+/* ════════════════════════════════════════════════════════════════════
+   Heelar — Pre-launch REFINEMENTS
+   Loaded after pre-launch.css. Holds the elevation pass: real-app
+   embeds, motion polish, light/dark rhythm. Kept separate so the
+   original page stays legible and these changes stay reversible.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── About · real app screens embedded ──────────────────────────────
+   The four phone frames now hold screen-only builds of the production
+   app (embed/*.html), scaled to fill. Match the device aspect exactly
+   so nothing is clipped; the frames are visual-only (no scroll-jack). */
+.about-phone { height: auto; }
+.about-phone-screen { height: auto; aspect-ratio: 390 / 844; }
+
+.about-embed {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #14130e;
+}
+.about-embed-skel {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  background: #14130e;
+}
+.about-embed-skel .about-embed-star {
+  width: 36px; height: 36px;
+  color: var(--green-300);
+  opacity: 0.42;
+  animation: breath 10s var(--ease-breath, ease-in-out) infinite;
+}
+.about-embed-skel .about-embed-star svg { width: 100%; height: 100%; display: block; }
+.about-embed-frame {
+  position: absolute; top: 0; left: 0;
+  width: 390px; height: 844px;
+  border: 0;
+  transform-origin: top left;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease, ease);
+}
+.about-embed-frame[src] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .about-embed-skel .about-embed-star { animation: none; }
+  .about-embed-frame { transition: none; }
+}
+
+/* ── Founding cohort · the real, filmed roster ──────────────────────
+   Full-bleed editorial portrait cards on a horizontal rail. Name +
+   modality sit over a protection gradient (the canonical Heelar
+   practitioner card); a glass play button marks the interview. */
+.cohort-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: clamp(18px, 2.2vw, 30px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding: 16px 2px 30px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-padding-left: 2px;
+}
+.cohort-grid::-webkit-scrollbar { display: none; }
+
+.cohort-card {
+  position: relative;
+  flex: 0 0 clamp(248px, 27vw, 286px);
+  max-width: none;
+  aspect-ratio: 3 / 4;
+  scroll-snap-align: start;
+  border: 0;
+  padding: 0;
+  border-radius: var(--radius-3xl);
+  overflow: hidden;
+  cursor: pointer;
+  background: linear-gradient(155deg, var(--green-700), var(--green-900));
+  box-shadow: var(--shadow-card);
+  transition: transform 0.5s var(--ease, ease), box-shadow 0.5s var(--ease, ease);
+}
+.cohort-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+
+.cohort-card image-slot,
+.cohort-card image-slot img,
+.cohort-card > img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 0.7s var(--ease, ease);
+}
+.cohort-card:hover image-slot img,
+.cohort-card:hover > img { transform: scale(1.05); }
+
+.cohort-scrim {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 26, 16, 0.34) 0%, transparent 26%, transparent 46%, rgba(8, 24, 15, 0.62) 78%, rgba(8, 22, 14, 0.86) 100%);
+}
+.cohort-badge {
+  position: absolute; top: 15px; left: 15px; z-index: 4;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--radius-full);
+  background: rgba(253, 250, 242, 0.16);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  font-family: var(--font-body);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+  color: #fff;
+}
+.cohort-badge::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green-300); box-shadow: 0 0 8px var(--green-300);
+}
+.cohort-play {
+  position: absolute; left: 50%; top: 44%; z-index: 4;
+  transform: translate(-50%, -50%);
+  width: 62px; height: 62px;
+  display: grid; place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: rgba(253, 250, 242, 0.16);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.45s var(--ease, ease), background 0.45s var(--ease, ease), color 0.45s var(--ease, ease);
+}
+.cohort-play svg { width: 19px; height: 19px; fill: currentColor; margin-left: 3px; }
+.cohort-card:hover .cohort-play {
+  transform: translate(-50%, -50%) scale(1.12);
+  background: var(--white); color: var(--royale-green);
+}
+
+.cohort-overlay {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 22px;
+  text-align: left;
+}
+.cohort-name {
+  font-family: var(--font-body); font-weight: 500;
+  font-size: 22px; line-height: 1.12; letter-spacing: -0.022em;
+  color: #fff; margin: 0;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.4);
+}
+.cohort-mod {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 13.5px; color: rgba(255, 255, 255, 0.82);
+  margin: 5px 0 0;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+}
+.cohort-card .cohort-watch {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 15px; padding: 14px 0 0;
+  border: 0; border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0;
+  background: none; box-shadow: none;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 500; letter-spacing: 0.005em;
+  color: #fff;
+  transition: gap 0.4s var(--ease, ease);
+}
+.cohort-card .cohort-watch svg { display: inline-block; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; margin: 0 0 0 auto; transition: transform 0.4s var(--ease, ease); }
+.cohort-card .cohort-watch:hover { background: none; color: #fff; border-color: rgba(255, 255, 255, 0.24); transform: none; }
+.cohort-card:hover .cohort-watch svg { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) {
+  .cohort-card:hover { transform: none; }
+  .cohort-card:hover .cohort-play { transform: translate(-50%, -50%); }
+  .cohort-card:hover image-slot img { transform: none; }
+  .cohort-card:hover .cohort-watch svg { transform: none; }
+}
+
+/* ── Profiles · the real web profile, framed ────────────────────────
+   The bulky hand-built bento is replaced by the actual Heelar web
+   profile inside browser chrome — the product proving the point. */
+.profile-lede {
+  font-family: var(--font-body); font-weight: 300;
+  font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6;
+  color: var(--fg-2);
+  max-width: 56ch; margin: 18px auto 0;
+  text-align: center; text-wrap: pretty;
+}
+.profile-browser {
+  max-width: 1080px;
+  margin: clamp(40px, 5vw, 64px) auto 0;
+  border-radius: var(--radius-2xl);
+  background: var(--white);
+  border: 1px solid var(--sand-200);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+}
+.profile-browser-bar {
+  display: flex; align-items: center; gap: 14px;
+  height: 46px; padding: 0 16px;
+  background: var(--sand-100);
+  border-bottom: 1px solid var(--sand-200);
+}
+.pbb-dots { display: inline-flex; gap: 7px; flex-shrink: 0; }
+.pbb-dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--sand-300); }
+.pbb-url {
+  flex: 1 1 auto; min-width: 0;
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 0 auto; padding: 8px 18px; max-width: 460px;
+  border-radius: var(--radius-full);
+  background: var(--white); border: 1px solid var(--sand-200);
+  font-family: var(--font-body); font-size: 12.5px; color: var(--fg-3);
+  justify-content: center;
+}
+.pbb-url svg { color: var(--green-600); flex-shrink: 0; }
+.pbb-spacer { flex-shrink: 0; width: 46px; }
+.profile-browser-view {
+  position: relative;
+  aspect-ratio: 1180 / 820;
+  overflow: hidden;
+  background: var(--bg-ground, #faf7f1);
+}
+.profile-browser-view .about-embed,
+.profile-browser-view .about-embed-skel { background: var(--bg-ground, #faf7f1); }
+.profile-browser-view .about-embed-star { color: var(--green-600); opacity: 0.28; }
+@media (max-width: 700px) {
+  .profile-browser { border-radius: var(--radius-lg); }
+  .profile-browser-bar { height: 40px; }
+  .pbb-url { font-size: 11px; max-width: 240px; }
+}
+
+/* ── Continuity · the three breaths, retuned ────────────────────────
+   The Silence interludes were flat empty sand (their forest photo
+   layer was hidden at opacity:0). Retuned into deliberate movements:
+
+     light editorial → DARK commitment → light people → DARK practice
+     → light close
+
+   Silence 1 is a dark forest breath that opens the dark "For
+   practitioners" movement; Silences 2 & 3 are light dawn breaths that
+   lift out of the dark sections into the light Cohort / Mission. Each
+   shows its forest photograph when the slot is filled, and falls back
+   to a tasteful gradient when empty. */
+
+/* Breath 1 — dark forest. The bold cut after the light editorial run. */
+.silence.tone-1 {
+  background:
+    radial-gradient(ellipse at 50% 26%, rgba(54, 175, 116, 0.16) 0%, transparent 60%),
+    linear-gradient(168deg, var(--green-900) 0%, #061d0f 100%);
+}
+.silence.tone-1 .silence-photo { opacity: 0.42; }
+.silence.tone-1 .silence-photo::after {
+  background: linear-gradient(180deg, rgba(6, 26, 15, 0.58) 0%, rgba(5, 20, 12, 0.84) 100%);
+}
+.silence.tone-1 .silence-line { color: var(--sand-50); }
+.silence.tone-1 .silence-line em { color: var(--green-200); }
+
+/* Breaths 2 & 3 — light dawn. Faint forest behind, dark text. The lift
+   back into light. */
+.silence.tone-2 .silence-photo,
+.silence.tone-3 .silence-photo { opacity: 0.16; }
+.silence.tone-2 .silence-photo::after,
+.silence.tone-3 .silence-photo::after {
+  background: linear-gradient(180deg, rgba(247, 244, 237, 0.7) 0%, rgba(247, 244, 237, 0.82) 100%);
+}
+
+/* ── About · slightly lift the immersive backdrop ───────────────────
+   green-900 (#0a2614) read as too heavy; nudge toward royale-green so
+   the app screens still glow against it without the section feeling
+   like a black hole. */
+.about {
+  background: #0c3119 !important;
+}
+
+/* ── Flagship motion · word-by-word headline reveal ─────────────────
+   Every recurring section title (.h-section) rolls up word by word
+   from its own baseline with a blur-clear, staggered ~60ms. Calm,
+   no bounce, house easing — the editorial signature of the page.
+   JS (in Pre-launch.html) splits the words, strips the block-level
+   .scene-up from these headings, and toggles .is-words on scroll. */
+.wreveal { }
+.wreveal .wr {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.02em 0.06em;
+  margin: -0.02em -0.06em;
+}
+.wreveal .wr-i {
+  display: inline-block;
+  transform: translateY(112%);
+  opacity: 0;
+  filter: blur(6px);
+  transition:
+    transform 0.92s var(--ease, cubic-bezier(0.22, 0.61, 0.36, 1)),
+    opacity 0.92s var(--ease, cubic-bezier(0.22, 0.61, 0.36, 1)),
+    filter 0.92s var(--ease, cubic-bezier(0.22, 0.61, 0.36, 1));
+  transition-delay: calc(var(--wi, 0) * 0.058s);
+  will-change: transform, opacity, filter;
+}
+.wreveal.is-words .wr-i {
+  transform: translateY(0);
+  opacity: 1;
+  filter: blur(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wreveal .wr-i { transform: none; opacity: 1; filter: none; transition: none; }
+  .wreveal .wr { overflow: visible; }
+}

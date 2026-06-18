@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Today</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════════════════
+   HEELAR — TODAY (composite)
+   A's mantel form · B's italic session line · C's "Luna has
+   the room" status copy. One viewport, never scrolls by default.
+   Bookings + Journal + Inbox + Cadence-with-Luna all live as
+   sheets over the page, not separate pages.
+   ════════════════════════════════════════════════════════════ */
+:root {
+  --font-body: 'Poppins', system-ui, sans-serif;
+  --font-heart: 'Lora', Georgia, serif;
+  --font-system: 'Inter', system-ui, sans-serif;
+
+  --royale-green: #0f4e29;
+  --green-900: #003a1c;
+  --green-200: #b8e2c7;
+  --green-100: #cfeadc;
+  --green-50: #e8f7ee;
+
+  --sand-50: #fdfcfa;
+  --sand-100: #f9f7f4;
+  --sand-150: #f4f0e9;
+  --sand-200: #f0ece5;
+  --sand-300: #e0d9ce;
+  --sand-400: #c4baa8;
+  --sand-500: #9c917e;
+  --sand-700: #6b5f48;
+  --cream: #f5ede0;
+  --umber: #6b4f2b;
+
+  --ink-900: #003318;
+  --ink-800: #00401e;
+  --ink-700: #4a5d4f;
+  --ink-600: #6b7a6f;
+
+  --paper: #f3efe5;
+  --paper-line: #d8d3c6;
+
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --ease-spring: cubic-bezier(.34,1.34,.64,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--paper);
+  color: var(--ink-900);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "kern", "liga";
+}
+a, button { font-family: inherit; cursor: pointer; color: inherit; text-decoration: none; background: none; border: none; padding: 0; }
+img { display: block; max-width: 100%; }
+em { font-family: var(--font-body); font-style: italic; font-weight: 500; }
+.heart, em.heart, .heart em { font-family: var(--font-heart); font-style: italic; font-weight: 400; }
+
+/* ─── ambient warmth ─── */
+.bg {
+  position: fixed; inset: 0; z-index: -2;
+  background:
+    radial-gradient(ellipse 70% 50% at 75% 12%, rgba(255,240,210,0.45) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 70% at 20% 80%, rgba(232,247,238,0.30) 0%, transparent 55%),
+    linear-gradient(180deg, #f5efde 0%, #efe9d8 100%);
+}
+.grain {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.06; mix-blend-mode: multiply;
+}
+
+/* ════════════════════════════════════════════
+   PERSISTENT CHROME
+   ════════════════════════════════════════════ */
+.chrome {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 26px 40px;
+}
+.chrome .left {
+  display: flex; align-items: center; gap: 16px;
+}
+.star {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: rgba(253,252,250,0.78);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(15,78,41,0.08);
+  display: grid; place-items: center;
+  cursor: pointer;
+  transition: all .3s var(--ease-spring);
+  box-shadow: 0 1px 2px rgba(26,23,16,0.04), 0 8px 24px -8px rgba(26,23,16,0.10);
+  flex-shrink: 0;
+}
+.star:hover { transform: scale(1.04); }
+.star svg { width: 22px; height: 22px; color: var(--royale-green); transition: transform .4s var(--ease-spring); }
+.star:hover svg { transform: rotate(20deg); }
+
+.date-stamp {
+  display: flex; flex-direction: column; gap: 1px;
+  line-height: 1.2;
+}
+.date-stamp .d {
+  font-family: var(--font-body); font-size: 13px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--ink-700);
+}
+.date-stamp .g {
+  font-family: var(--font-body); font-style: italic;
+  font-weight: 500;
+  font-size: 13px; color: var(--royale-green);
+  letter-spacing: -0.004em;
+}
+
+.surfaces {
+  display: flex; gap: 28px; align-items: center;
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+}
+.surfaces a {
+  font-family: var(--font-body); font-size: 13.5px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--ink-700);
+  position: relative;
+  padding: 8px 2px;
+  transition: color .2s var(--ease);
+}
+.surfaces a:hover { color: var(--ink-900); }
+.surfaces a.on { color: var(--ink-900); }
+.surfaces a.on::after {
+  content: ""; position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 1px; background: var(--royale-green);
+}
+
+.tools { display: flex; gap: 8px; align-items: center; }
+.tool {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(253,252,250,0.7);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(15,78,41,0.06);
+  display: grid; place-items: center;
+  cursor: pointer;
+  color: var(--ink-700);
+  transition: all .2s var(--ease);
+  position: relative;
+}
+.tool:hover { transform: scale(1.05); color: var(--ink-900); }
+.tool svg { width: 16px; height: 16px; }
+.tool .ping {
+  position: absolute; top: 9px; right: 9px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--royale-green);
+  border: 2px solid rgba(253,252,250,0.95);
+}
+
+/* ════════════════════════════════════════════
+   THE MANTEL
+   One viewport, never scrolls.
+   ════════════════════════════════════════════ */
+.mantel {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-rows: 100px 1fr auto;
+  padding: 0 80px;
+}
+.mantel .top { /* leave room for chrome */ }
+
+.composition {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.85fr) minmax(0, 1.15fr);
+  gap: 72px;
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 20px 0;
+}
+
+/* — left: Luna's portrait — */
+.portrait-wrap {
+  position: relative;
+  aspect-ratio: 4/5;
+  max-height: min(72vh, 640px);
+  margin-left: auto;
+  width: 100%;
+  max-width: 460px;
+}
+.portrait-wrap .frame {
+  position: absolute; inset: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 2px 4px rgba(26,23,16,0.06),
+    0 30px 80px -20px rgba(107,79,43,0.40);
+}
+.portrait-wrap .frame img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.portrait-wrap .frame::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(15,30,18,0.30) 100%);
+}
+/* the practitioner-name plate that sits over the bottom of the portrait */
+.portrait-wrap .plate {
+  position: absolute;
+  left: 18px; right: 18px; bottom: 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px;
+  background: rgba(253,250,242,0.82);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+.portrait-wrap .plate .who {
+  display: flex; flex-direction: column; gap: 2px;
+}
+.portrait-wrap .plate .who .n {
+  font-family: var(--font-body); font-weight: 500;
+  font-size: 14px; color: var(--ink-900);
+  letter-spacing: -0.004em;
+}
+.portrait-wrap .plate .who .where {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 12.5px; color: var(--ink-700);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.portrait-wrap .plate .who .where .dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--royale-green);
+  animation: lunaBreath 3.2s ease-in-out infinite;
+}
+@keyframes lunaBreath {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+.portrait-wrap .plate .open-profile {
+  font-family: var(--font-body); font-size: 11.5px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--royale-green);
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: gap .2s var(--ease);
+}
+.portrait-wrap .plate .open-profile:hover { gap: 9px; }
+.portrait-wrap .plate .open-profile svg { width: 10px; height: 10px; }
+
+/* corner caption — Luna's local time */
+.portrait-wrap .caption {
+  position: absolute;
+  top: 18px; left: 18px;
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 12px;
+  color: rgba(255,255,255,0.92);
+  padding: 6px 12px;
+  background: rgba(15,30,18,0.30);
+  backdrop-filter: blur(8px);
+  border-radius: 100px;
+  display: inline-flex; align-items: center; gap: 8px;
+  letter-spacing: 0.01em;
+}
+.portrait-wrap .caption .d { width: 4px; height: 4px; border-radius: 50%; background: #fff; opacity: 0.7; }
+
+/* — right: the core — */
+.core {
+  display: flex; flex-direction: column;
+  max-width: 560px;
+}
+.core .when {
+  font-family: var(--font-body); font-size: 12.5px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--royale-green);
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 22px;
+}
+.core .when::before {
+  content: ""; width: 26px; height: 1px;
+  background: currentColor; opacity: 0.6;
+}
+.core .when .pulse {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--royale-green); position: relative;
+}
+.core .when .pulse::after {
+  content: ""; position: absolute; inset: -3px;
+  border-radius: 50%;
+  border: 1px solid var(--royale-green);
+  animation: pulseRing 2.4s ease-out infinite;
+}
+@keyframes pulseRing {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.session-title {
+  font-family: var(--font-body); font-weight: 200;
+  font-size: clamp(40px, 4.6vw, 64px);
+  line-height: 0.98;
+  letter-spacing: -0.030em;
+  color: var(--ink-900);
+  text-wrap: balance;
+  margin-bottom: 22px;
+  max-width: 14ch;
+}
+.session-title em {
+  font-weight: 400;
+  font-family: var(--font-heart);
+  color: var(--royale-green);
+  font-style: italic;
+}
+
+.status-line {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 19px; line-height: 1.5;
+  color: var(--ink-800);
+  margin-bottom: 28px;
+  max-width: 36ch;
+  text-wrap: pretty;
+  letter-spacing: -0.006em;
+}
+.status-line em.green { color: var(--royale-green); }
+
+.meta-row {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 10px 14px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(15,78,41,0.10);
+  border-bottom: 1px solid rgba(15,78,41,0.10);
+  margin-bottom: 24px;
+}
+.meta-row .av {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(15,78,41,0.15);
+}
+.meta-row .av img { width: 100%; height: 100%; object-fit: cover; }
+.meta-row .name {
+  font-family: var(--font-body); font-weight: 500;
+  font-size: 13.5px;
+  color: var(--ink-900);
+}
+.meta-row .softdot {
+  width: 3px; height: 3px; border-radius: 50%;
+  background: var(--sand-500);
+}
+.meta-row .bit {
+  font-family: var(--font-body); font-size: 13px;
+  color: var(--ink-700);
+  font-weight: 500;
+}
+.meta-row .nth {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 13px; color: var(--royale-green);
+}
+.meta-row .cadence {
+  margin-left: auto;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-body); font-size: 12.5px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--royale-green);
+  padding: 9px 16px;
+  border: 1px solid rgba(15,78,41,0.18);
+  border-radius: 100px;
+  transition: all .2s var(--ease);
+}
+.meta-row .cadence:hover {
+  background: var(--royale-green); color: #fff;
+  border-color: var(--royale-green);
+}
+.meta-row .cadence svg { width: 10px; height: 10px; }
+
+.actions {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13.5px; font-weight: 500;
+  padding: 14px 22px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all .25s var(--ease);
+  font-family: var(--font-body);
+}
+.btn-solid { background: var(--ink-900); color: #fff; }
+.btn-solid:hover { transform: translateY(-1px); background: var(--royale-green); }
+.btn-solid .arr { transition: transform .2s var(--ease); }
+.btn-solid:hover .arr { transform: translateX(3px); }
+.btn-ghost { color: var(--ink-700); border: 1px solid rgba(15,78,41,0.18); }
+.btn-ghost:hover { color: var(--ink-900); border-color: var(--ink-900); }
+
+.prep-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 14px;
+  color: var(--ink-700);
+  margin-top: 4px;
+}
+.prep-link .ico {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(15,78,41,0.18);
+  display: grid; place-items: center;
+  color: var(--royale-green);
+}
+.prep-link .ico svg { width: 10px; height: 10px; }
+.prep-link em { color: var(--royale-green); }
+.prep-link button {
+  text-decoration: underline; text-decoration-color: rgba(15,78,41,0.3);
+  text-underline-offset: 3px;
+  color: var(--royale-green);
+  font-family: inherit; font-style: inherit;
+}
+
+/* — four-pillar compass —
+   Sits next to the date. Lit point = the pillar Sarah's been quietest on.
+   Hovers a small explainer. */
+.compass {
+  position: relative;
+  width: 26px; height: 26px;
+  margin-left: 8px;
+  cursor: default;
+}
+.compass .c-ring {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(15,78,41,0.20);
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(8px);
+}
+.compass .c-pt {
+  position: absolute;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: rgba(15,78,41,0.32);
+  transition: all .3s var(--ease-spring);
+}
+.compass .c-pt.body   { top: 1px;    left: 50%; transform: translateX(-50%); }
+.compass .c-pt.heart  { right: 1px;  top: 50%;  transform: translateY(-50%); }
+.compass .c-pt.mind   { bottom: 1px; left: 50%; transform: translateX(-50%); }
+.compass .c-pt.spirit { left: 1px;   top: 50%;  transform: translateY(-50%); }
+.compass[data-lit="body"]   .c-pt.body,
+.compass[data-lit="heart"]  .c-pt.heart,
+.compass[data-lit="mind"]   .c-pt.mind,
+.compass[data-lit="spirit"] .c-pt.spirit {
+  background: var(--royale-green);
+  width: 6px; height: 6px;
+  box-shadow: 0 0 10px rgba(15,78,41,0.45);
+  animation: compassBreath 4s ease-in-out infinite;
+}
+.compass[data-lit="body"]   .c-pt.body   { top: -1px; }
+.compass[data-lit="heart"]  .c-pt.heart  { right: -1px; }
+.compass[data-lit="mind"]   .c-pt.mind   { bottom: -1px; }
+.compass[data-lit="spirit"] .c-pt.spirit { left: -1px; }
+@keyframes compassBreath {
+  0%, 100% { opacity: 0.7; }
+  50%      { opacity: 1; }
+}
+.compass .c-tip {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  min-width: 220px;
+  padding: 14px 16px;
+  background: rgba(253,250,242,0.96);
+  border: 1px solid rgba(15,78,41,0.08);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px -12px rgba(26,23,16,0.18);
+  display: flex; flex-direction: column; gap: 4px;
+  opacity: 0; pointer-events: none;
+  transform: translateY(-6px);
+  transition: all .25s var(--ease);
+  z-index: 60;
+}
+.compass:hover .c-tip {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.compass .c-tip-eye {
+  font-family: var(--font-body); font-size: 11px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--sand-500);
+  margin-bottom: 4px;
+}
+.compass .c-tip-line {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 13px; color: var(--ink-700);
+  letter-spacing: -0.004em;
+}
+.compass .c-tip-line em {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  color: var(--ink-900); margin-right: 4px;
+}
+.compass .c-tip-line.lit { color: var(--ink-900); }
+.compass .c-tip-line.lit em { color: var(--royale-green); }
+
+/* carry-word ribbon — a returning rider from the Forest Walk */
+.carry-ribbon {
+  display: none;
+  align-items: center; gap: 10px;
+  margin-bottom: 18px;
+  padding: 8px 14px 8px 12px;
+  background: rgba(15,78,41,0.07);
+  border: 1px solid rgba(15,78,41,0.15);
+  border-radius: 100px;
+  align-self: flex-start;
+  animation: ribbonIn 1.2s var(--ease-breath);
+}
+.carry-ribbon.on { display: inline-flex; }
+@keyframes ribbonIn {
+  0% { opacity: 0; transform: translateY(-4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.carry-ribbon .lbl {
+  font-family: var(--font-body); font-size: 11.5px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--royale-green);
+}
+.carry-ribbon .word {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 15px;
+  color: var(--ink-900);
+  letter-spacing: -0.006em;
+}
+.carry-ribbon .dismiss {
+  margin-left: 4px;
+  color: var(--ink-700);
+  font-size: 14px;
+  width: 18px; height: 18px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  transition: background .15s var(--ease);
+}
+.carry-ribbon .dismiss:hover { background: rgba(15,78,41,0.10); }
+
+ */
+.forest-door {
+  display: inline-flex; align-items: center; gap: 14px;
+  margin-top: 18px;
+  padding: 12px 16px 12px 14px;
+  background: linear-gradient(95deg, rgba(15,78,41,0.06) 0%, rgba(15,78,41,0.02) 100%);
+  border: 1px solid rgba(15,78,41,0.14);
+  border-radius: 100px;
+  align-self: flex-start;
+  cursor: pointer;
+  transition: all .25s var(--ease);
+  max-width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.forest-door::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(95deg, transparent 0%, rgba(184,226,199,0.15) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity .35s var(--ease);
+}
+.forest-door:hover {
+  border-color: rgba(15,78,41,0.30);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -10px rgba(15,78,41,0.20);
+}
+.forest-door:hover::before { opacity: 1; }
+.forest-door .trees {
+  display: block; width: 48px; height: 20px;
+  color: var(--royale-green);
+  opacity: 0.55;
+  flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+.forest-door .trees svg { width: 100%; height: 100%; }
+.forest-door:hover .trees { opacity: 0.85; }
+.forest-door .forest-text {
+  display: flex; flex-direction: column; gap: 1px;
+  position: relative; z-index: 1;
+  line-height: 1.3;
+}
+.forest-door .l-1 {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 13.5px;
+  color: var(--ink-900);
+  letter-spacing: -0.004em;
+}
+.forest-door .l-2 {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 13px;
+  color: var(--ink-700);
+}
+.forest-door .l-2 em { color: var(--royale-green); }
+.forest-door .forest-arr {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--royale-green);
+  display: grid; place-items: center;
+  color: #fff;
+  flex-shrink: 0;
+  margin-left: 4px;
+  position: relative; z-index: 1;
+  transition: transform .2s var(--ease);
+}
+.forest-door .forest-arr svg { width: 11px; height: 11px; }
+.forest-door:hover .forest-arr { transform: translateX(2px); }
+
+/* pillar pips on the forest door — the four it crosses */
+.forest-door .forest-pillars {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 0 4px;
+  position: relative; z-index: 1;
+}
+.forest-door .fp {
+  font-family: var(--font-body); font-size: 11px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--royale-green);
+  opacity: 0.45;
+  padding: 3px 6px;
+  border-radius: 100px;
+  background: rgba(15,78,41,0.06);
+}
+.forest-door .fp.lit {
+  opacity: 1;
+  background: rgba(15,78,41,0.15);
+}
+@media (max-width: 1180px) {
+  .forest-door .forest-pillars { display: none; }
+}
+
+/* ─── foot row ─── */
+.foot {
+  padding: 20px 0 28px;
+  border-top: 1px solid rgba(15,78,41,0.10);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+  width: 100%;
+}
+.offered-chip {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 9px 14px 9px 9px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.5);
+  border: 1px solid rgba(15,78,41,0.10);
+  transition: all .25s var(--ease);
+  cursor: pointer;
+  max-width: 100%;
+}
+.offered-chip:hover {
+  background: rgba(255,255,255,0.75);
+  transform: translateY(-1px);
+}
+.offered-chip .marc-av {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  overflow: hidden; flex-shrink: 0;
+  border: 1px solid rgba(15,78,41,0.15);
+}
+.offered-chip .marc-av img { width: 100%; height: 100%; object-fit: cover; }
+.offered-chip .play-ico {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--royale-green);
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+.offered-chip .play-ico svg { width: 7px; height: 7px; fill: #fff; }
+.offered-chip .text {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 13.5px;
+  color: var(--ink-800);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.offered-chip .text strong {
+  font-family: var(--font-body); font-style: normal; font-weight: 500;
+  color: var(--ink-900);
+}
+.offered-chip .text em { color: var(--royale-green); }
+.offered-chip .dur {
+  font-family: var(--font-body); font-size: 12px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--ink-700);
+  padding-left: 10px;
+  border-left: 1px solid rgba(15,78,41,0.15);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.doorways {
+  display: flex; gap: 22px;
+  align-items: center;
+}
+.doorways .door {
+  display: inline-flex; align-items: baseline; gap: 8px;
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 13px; color: var(--ink-700);
+  transition: color .2s var(--ease);
+  padding: 6px 2px;
+}
+.doorways .door:hover { color: var(--ink-900); }
+.doorways .door .num {
+  font-family: var(--font-body); font-size: 11.5px; font-weight: 500;
+  letter-spacing: -0.002em; color: var(--sand-500);
+}
+
+/* ════════════════════════════════════════════
+   BELOW — Today's snapshot
+   A single editorial spread that previews each
+   destination room of Heelar: Discover, your
+   Practice, the Bazaar, and Bookings.
+   No background change. Same paper, same voice.
+   ════════════════════════════════════════════ */
+.snapshot-intro {
+  position: relative;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 64px 80px 28px;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 56px;
+  align-items: end;
+}
+.snapshot-intro .kicker {
+  font-family: var(--font-body);
+  font-size: 11.5px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--royale-green);
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-bottom: 14px;
+}
+.snapshot-intro .kicker::before {
+  content: ""; width: 28px; height: 1px;
+  background: currentColor; opacity: 0.6;
+}
+.snapshot-intro h2 {
+  font-family: var(--font-body); font-weight: 300;
+  font-size: clamp(32px, 3.8vw, 46px);
+  line-height: 1.04; letter-spacing: -0.024em;
+  color: var(--ink-900); text-wrap: balance;
+  max-width: 18ch;
+}
+.snapshot-intro h2 em {
+  font-family: var(--font-heart); font-style: italic;
+  color: var(--royale-green); font-weight: 400;
+}
+.snapshot-intro .lede {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 16.5px; line-height: 1.55;
+  color: var(--ink-700);
+  max-width: 46ch;
+  text-wrap: pretty; letter-spacing: -0.006em;
+}
+
+.snap {
+  position: relative;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 52px 80px 56px;
+  border-top: 1px solid rgba(15,78,41,0.10);
+}
+.snap-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: end;
+  margin-bottom: 36px;
+}
+.snap-head .left { display: flex; flex-direction: column; gap: 10px; }
+.snap-head .kicker {
+  font-family: var(--font-body);
+  font-size: 11.5px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--royale-green);
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.snap-head .kicker::before {
+  content: ""; width: 28px; height: 1px;
+  background: currentColor; opacity: 0.6;
+}
+.snap-head h3 {
+  font-family: var(--font-body); font-weight: 300;
+  font-size: clamp(26px, 2.8vw, 34px);
+  line-height: 1.08; letter-spacing: -0.020em;
+  color: var(--ink-900); text-wrap: balance;
+  max-width: 22ch;
+}
+.snap-head h3 em {
+  font-family: var(--font-heart); font-style: italic;
+  color: var(--royale-green); font-weight: 400;
+}
+.snap-head .all {
+  font-family: var(--font-body); font-weight: 500;
+  font-size: 13px; color: var(--royale-green);
+  letter-spacing: -0.004em;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid rgba(15,78,41,0.18);
+  border-radius: 100px;
+  transition: all .2s var(--ease);
+  white-space: nowrap;
+}
+.snap-head .all:hover {
+  background: var(--royale-green); color: #fff;
+  border-color: var(--royale-green);
+  transform: translateY(-1px);
+}
+.snap-head .all svg { width: 12px; height: 12px; }
+
+/* ─── Discover spread ─── */
+.discover-spread {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.discover-spread .feature-img {
+  position: relative;
+  aspect-ratio: 5/4;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(26,23,16,0.06),
+              0 30px 70px -28px rgba(26,23,16,0.32);
+}
+.discover-spread .feature-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.6s var(--ease);
+}
+.discover-spread .feature-img:hover img { transform: scale(1.03); }
+.discover-spread .feature-img .stamp {
+  position: absolute; top: 18px; left: 18px;
+  padding: 7px 12px;
+  background: rgba(253,250,242,0.92);
+  backdrop-filter: blur(10px);
+  border-radius: 100px;
+  font-family: var(--font-body); font-size: 11px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--royale-green);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.discover-spread .feature-img .stamp::before {
+  content: ""; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--royale-green);
+}
+.discover-spread .feature-text { display: flex; flex-direction: column; }
+.discover-spread .feature-text .form-tag {
+  font-family: var(--font-body); font-size: 11.5px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--royale-green);
+  margin-bottom: 14px;
+}
+.discover-spread .feature-text h4 {
+  font-family: var(--font-body); font-weight: 200;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.04; letter-spacing: -0.024em;
+  color: var(--ink-900);
+  text-wrap: balance; max-width: 18ch;
+  margin-bottom: 16px;
+}
+.discover-spread .feature-text h4 em {
+  font-family: var(--font-heart); font-style: italic;
+  color: var(--royale-green); font-weight: 400;
+}
+.discover-spread .feature-text .standfirst {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 16px; line-height: 1.55;
+  color: var(--ink-700);
+  max-width: 36ch; text-wrap: pretty;
+  letter-spacing: -0.006em;
+  margin-bottom: 22px;
+}
+.discover-spread .feature-text .byline {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-body); font-size: 13px;
+  color: var(--ink-700);
+  padding-bottom: 22px; margin-bottom: 22px;
+  border-bottom: 1px solid rgba(15,78,41,0.10);
+}
+.discover-spread .feature-text .byline .av {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(15,78,41,0.15);
+}
+.discover-spread .feature-text .byline .av img { width: 100%; height: 100%; object-fit: cover; }
+.discover-spread .feature-text .byline strong { color: var(--ink-900); font-weight: 500; }
+.discover-spread .feature-text .read {
+  font-family: var(--font-body); font-size: 13px; font-weight: 500;
+  color: var(--royale-green);
+  display: inline-flex; align-items: center; gap: 8px;
+  align-self: flex-start;
+  transition: gap .2s var(--ease);
+}
+.discover-spread .feature-text .read:hover { gap: 11px; }
+.discover-spread .feature-text .read svg { width: 11px; height: 11px; }
+
+.discover-aside {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding-top: 28px;
+  border-top: 1px dashed rgba(15,78,41,0.18);
+}
+.aside-card {
+  display: flex; gap: 14px; align-items: center;
+  padding: 14px;
+  background: rgba(255,255,255,0.5);
+  border: 1px solid rgba(15,78,41,0.08);
+  border-radius: 12px;
+  transition: all .2s var(--ease);
+}
+.aside-card:hover {
+  background: rgba(255,255,255,0.78);
+  transform: translateY(-1px);
+}
+.aside-card .img {
+  width: 60px; height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.aside-card .img img { width: 100%; height: 100%; object-fit: cover; }
+.aside-card .body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.aside-card .form-tag {
+  font-family: var(--font-body); font-size: 10.5px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--royale-green);
+}
+.aside-card .ttl {
+  font-family: var(--font-body); font-size: 14px; font-weight: 500;
+  color: var(--ink-900);
+  letter-spacing: -0.008em; line-height: 1.3;
+  text-wrap: balance;
+}
+.aside-card .sub {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 12.5px;
+  color: var(--ink-700);
+  letter-spacing: -0.004em;
+}
+
+/* ─── pillar grid (Practice) ─── */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.pillar-card {
+  position: relative;
+  padding: 24px 22px 20px;
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(15,78,41,0.10);
+  border-radius: 14px;
+  display: flex; flex-direction: column; gap: 14px;
+  min-height: 220px;
+  transition: all .25s var(--ease);
+}
+.pillar-card:hover { transform: translateY(-2px); background: rgba(255,255,255,0.78); }
+.pillar-card.lit {
+  background: rgba(15,78,41,0.06);
+  border-color: rgba(15,78,41,0.22);
+}
+.pillar-card.lit:hover { background: rgba(15,78,41,0.10); }
+.pillar-card .p-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 8px; padding-bottom: 12px;
+  border-bottom: 1px solid rgba(15,78,41,0.10);
+}
+.pillar-card .p-name {
+  font-family: var(--font-body); font-size: 17px; font-weight: 500;
+  color: var(--ink-900); letter-spacing: -0.012em;
+}
+.pillar-card .p-tag {
+  font-family: var(--font-body); font-size: 11.5px; font-weight: 500;
+  font-style: italic; color: var(--ink-700);
+  letter-spacing: -0.004em;
+}
+.pillar-card.lit .p-tag { color: var(--royale-green); }
+.pillar-card .p-note {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 13.5px; line-height: 1.55;
+  color: var(--ink-700); flex: 1;
+  text-wrap: pretty; letter-spacing: -0.004em;
+}
+.pillar-card.lit .p-note { color: var(--ink-800); }
+.pillar-card .p-note em {
+  font-family: var(--font-heart); font-style: italic;
+  color: var(--royale-green); font-weight: 400;
+}
+.pillar-card .p-foot { padding-top: 12px; border-top: 1px solid rgba(15,78,41,0.08); }
+.pillar-card .p-foot a {
+  font-family: var(--font-body); font-size: 12px; font-weight: 500;
+  color: var(--royale-green);
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: gap .2s var(--ease);
+}
+.pillar-card .p-foot a:hover { gap: 10px; }
+.pillar-card .p-foot a svg { width: 10px; height: 10px; }
+
+/* ─── paused threads ─── */
+.threads-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px dashed rgba(15,78,41,0.18);
+}
+.thread-card {
+  display: flex; gap: 14px; align-items: center;
+  padding: 14px;
+  background: rgba(255,255,255,0.5);
+  border: 1px solid rgba(15,78,41,0.10);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all .25s var(--ease);
+  text-align: left;
+}
+.thread-card:hover {
+  background: rgba(255,255,255,0.8);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -16px rgba(26,23,16,0.18);
+}
+.thread-card .t-img {
+  width: 64px; height: 64px;
+  border-radius: 8px; overflow: hidden;
+  flex-shrink: 0; position: relative;
+}
+.thread-card .t-img img { width: 100%; height: 100%; object-fit: cover; }
+.thread-card .t-img::after {
+  content: ""; position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px; background: rgba(0,0,0,0.20);
+}
+.thread-card .t-img .prog {
+  position: absolute; left: 0; bottom: 0;
+  height: 3px; background: #fff;
+  mix-blend-mode: difference; z-index: 1;
+}
+.thread-card .t-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.thread-card .t-tag {
+  font-family: var(--font-body); font-size: 10.5px; font-weight: 500;
+  color: var(--royale-green); letter-spacing: -0.002em;
+}
+.thread-card .t-title {
+  font-family: var(--font-body); font-size: 14px; font-weight: 500;
+  color: var(--ink-900); letter-spacing: -0.008em;
+  line-height: 1.32; text-wrap: balance;
+}
+.thread-card .t-sub {
+  font-family: var(--font-body); font-size: 12px; font-style: italic;
+  font-weight: 500; color: var(--ink-700);
+  margin-top: 2px; letter-spacing: -0.004em;
+}
+.paused-eye {
+  font-family: var(--font-body); font-size: 12px; font-weight: 500;
+  font-style: italic;
+  color: var(--ink-700);
+  margin-top: 24px;
+  display: inline-flex; align-items: center; gap: 10px;
+  letter-spacing: -0.004em;
+}
+.paused-eye::before {
+  content: ""; width: 22px; height: 1px;
+  background: rgba(15,78,41,0.25);
+}
+
+/* ─── Bazaar offerings ─── */
+.bazaar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.offer-card {
+  display: flex; flex-direction: column;
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(15,78,41,0.10);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all .25s var(--ease);
+}
+.offer-card:hover {
+  background: rgba(255,255,255,0.8);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -18px rgba(26,23,16,0.22);
+}
+.offer-card .o-img {
+  aspect-ratio: 16/10;
+  position: relative;
+  overflow: hidden;
+}
+.offer-card .o-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.4s var(--ease);
+}
+.offer-card:hover .o-img img { transform: scale(1.04); }
+.offer-card .o-img .kind {
+  position: absolute; top: 12px; left: 12px;
+  padding: 6px 11px;
+  background: rgba(253,250,242,0.92);
+  backdrop-filter: blur(10px);
+  border-radius: 100px;
+  font-family: var(--font-body); font-size: 10.5px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--royale-green);
+}
+.offer-card .o-body {
+  padding: 18px 18px 18px;
+  display: flex; flex-direction: column; gap: 10px;
+  flex: 1;
+}
+.offer-card .o-title {
+  font-family: var(--font-body); font-weight: 300;
+  font-size: 20px; line-height: 1.18;
+  letter-spacing: -0.014em;
+  color: var(--ink-900);
+  text-wrap: balance;
+}
+.offer-card .o-title em {
+  font-family: var(--font-heart); font-style: italic;
+  color: var(--royale-green); font-weight: 400;
+}
+.offer-card .o-by {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-body); font-size: 12.5px;
+  color: var(--ink-700);
+}
+.offer-card .o-by .av {
+  width: 22px; height: 22px;
+  border-radius: 50%; overflow: hidden;
+  border: 1px solid rgba(15,78,41,0.15);
+}
+.offer-card .o-by .av img { width: 100%; height: 100%; object-fit: cover; }
+.offer-card .o-by strong { color: var(--ink-900); font-weight: 500; }
+.offer-card .o-meta {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 12.5px; color: var(--ink-700);
+  margin-top: auto; padding-top: 12px;
+  border-top: 1px solid rgba(15,78,41,0.08);
+  letter-spacing: -0.004em;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px;
+}
+.offer-card .o-meta .price {
+  font-style: normal;
+  color: var(--ink-900); font-weight: 500;
+  font-size: 13px;
+}
+
+/* ─── Bookings peek ─── */
+.bookings-peek {
+  display: flex; flex-direction: column;
+  background: rgba(255,255,255,0.45);
+  border: 1px solid rgba(15,78,41,0.10);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.bp-row {
+  display: grid;
+  grid-template-columns: 80px 1fr auto auto;
+  gap: 18px;
+  align-items: center;
+  padding: 16px 22px;
+  border-bottom: 1px solid rgba(15,78,41,0.08);
+  cursor: pointer;
+  transition: background .15s var(--ease);
+}
+.bp-row:last-child { border-bottom: none; }
+.bp-row:hover { background: rgba(232,247,238,0.4); }
+.bp-row.next { background: rgba(232,247,238,0.5); }
+.bp-row .when-col { display: flex; flex-direction: column; }
+.bp-row .when-col .d {
+  font-family: var(--font-body); font-size: 17px; font-weight: 500;
+  color: var(--ink-900); line-height: 1; letter-spacing: -0.010em;
+}
+.bp-row .when-col .m {
+  font-family: var(--font-body); font-size: 11.5px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--ink-700); margin-top: 4px;
+}
+.bp-row .det .title {
+  font-family: var(--font-body); font-size: 14.5px; font-weight: 500;
+  color: var(--ink-900); letter-spacing: -0.008em;
+  margin-bottom: 2px;
+}
+.bp-row .det .title em {
+  font-family: var(--font-heart); font-style: italic;
+  color: var(--royale-green); font-weight: 400;
+}
+.bp-row .det .sub {
+  font-family: var(--font-body); font-size: 12.5px; font-style: italic;
+  font-weight: 500; color: var(--ink-700);
+  letter-spacing: -0.004em;
+}
+.bp-row .time-col {
+  font-family: var(--font-body); font-size: 12.5px; font-weight: 500;
+  color: var(--ink-700); letter-spacing: -0.002em;
+  text-align: right;
+}
+.bp-row .badge {
+  font-family: var(--font-body); font-size: 11px; font-weight: 500;
+  letter-spacing: -0.002em;
+  padding: 4px 9px;
+  border-radius: 100px;
+  color: var(--royale-green);
+  background: rgba(15,78,41,0.10);
+}
+
+/* ─── soft footer ─── */
+.softfoot {
+  background: rgba(15,30,18,0.04);
+  border-top: 1px solid rgba(15,78,41,0.10);
+  padding: 56px 80px 32px;
+  margin-top: 24px;
+}
+.softfoot-inner {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 48px; align-items: end;
+}
+.softfoot .mark { display: flex; flex-direction: column; gap: 8px; }
+.softfoot .mark .name {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 22px; color: var(--ink-900);
+  letter-spacing: -0.012em;
+}
+.softfoot .mark .sub {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 14px; color: var(--ink-700);
+  letter-spacing: -0.004em;
+}
+.softfoot .mark .sub em {
+  font-family: var(--font-heart); font-style: italic;
+  color: var(--royale-green); font-weight: 400;
+}
+.softfoot .links { display: flex; gap: 28px; flex-wrap: wrap; }
+.softfoot .links a {
+  font-family: var(--font-body); font-size: 13.5px; font-weight: 400;
+  color: var(--ink-700); transition: color .2s var(--ease);
+}
+.softfoot .links a:hover { color: var(--ink-900); }
+.softfoot .colophon {
+  max-width: 1320px; margin: 32px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(15,78,41,0.10);
+  display: flex; justify-content: space-between; gap: 24px;
+  font-family: var(--font-body);
+  font-size: 12px; font-weight: 400;
+  color: var(--ink-700); letter-spacing: -0.002em;
+}
+.softfoot .colophon em {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  color: var(--ink-800);
+}
+
+@media (max-width: 1100px) {
+  .snapshot-intro { grid-template-columns: 1fr; gap: 18px; padding: 48px 32px 24px; }
+  .snap { padding: 44px 32px 48px; }
+  .discover-spread { grid-template-columns: 1fr; gap: 28px; }
+  .pillar-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .threads-grid { grid-template-columns: 1fr; gap: 14px; }
+  .bazaar-grid { grid-template-columns: 1fr; gap: 16px; }
+  .discover-aside { grid-template-columns: 1fr; }
+  .bp-row { grid-template-columns: 60px 1fr auto; }
+  .bp-row .time-col { display: none; }
+}
+@media (max-width: 720px) {
+  .snapshot-intro { padding: 36px 20px 18px; }
+  .snap { padding: 36px 20px 40px; }
+  .snap-head { grid-template-columns: 1fr; gap: 16px; }
+  .pillar-grid { grid-template-columns: 1fr; }
+  .softfoot { padding: 36px 20px 24px; margin-top: 0; }
+  .softfoot-inner { grid-template-columns: 1fr; gap: 20px; }
+  .softfoot .colophon { flex-direction: column; gap: 6px; }
+}
+
+/* ════════════════════════════════════════════
+   STAR MENU
+   ════════════════════════════════════════════ */
+.menu {
+  position: fixed; top: 86px; left: 32px;
+  z-index: 60;
+  width: 290px;
+  background: rgba(253,252,250,0.96);
+  backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(15,78,41,0.08);
+  border-radius: 18px;
+  padding: 18px 12px 12px;
+  box-shadow: 0 1px 2px rgba(26,23,16,0.04), 0 24px 60px -12px rgba(26,23,16,0.20);
+  opacity: 0; transform: translateY(-8px) scale(0.97); pointer-events: none;
+  transition: all .25s var(--ease-spring);
+  transform-origin: top left;
+}
+.menu.on { opacity: 1; transform: none; pointer-events: auto; }
+.menu-greet {
+  padding: 4px 12px 12px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--sand-200);
+}
+.menu-greet .label {
+  font-family: var(--font-body); font-size: 11.5px; font-weight: 500;
+  letter-spacing: -0.002em; color: var(--sand-500);
+}
+.menu-greet .name {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 17px; color: var(--ink-900); margin-top: 1px;
+}
+.menu-sec {
+  font-family: var(--font-body); font-size: 11.5px; font-weight: 500;
+  letter-spacing: -0.002em; color: var(--sand-500);
+  padding: 10px 12px 4px;
+}
+.menu-item {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--ink-900);
+  text-align: left;
+  transition: background .15s var(--ease);
+}
+.menu-item:hover { background: var(--sand-200); }
+.menu-item.on { color: var(--royale-green); font-weight: 500; }
+.menu-item .ico {
+  width: 16px; height: 16px;
+  color: var(--ink-700);
+  flex-shrink: 0;
+}
+.menu-item.on .ico { color: var(--royale-green); }
+.menu-item .badge {
+  margin-left: auto;
+  font-family: var(--font-body); font-size: 10px;
+  color: var(--sand-500);
+}
+
+/* ════════════════════════════════════════════
+   SHEETS (cadence · bookings · journal · inbox)
+   ════════════════════════════════════════════ */
+.scrim {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(20,30,22,0.42);
+  backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .35s var(--ease);
+}
+.scrim.on { opacity: 1; pointer-events: auto; }
+
+.sheet {
+  position: fixed; z-index: 95;
+  background: rgba(253,250,242,0.98);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(15,78,41,0.08);
+  box-shadow: 0 2px 6px rgba(26,23,16,0.06), 0 40px 100px -20px rgba(26,23,16,0.35);
+  transition: transform .45s var(--ease-spring), opacity .3s var(--ease);
+}
+.sheet.right {
+  top: 24px; bottom: 24px; right: 24px;
+  width: min(520px, calc(100% - 48px));
+  border-radius: 22px;
+  transform: translateX(calc(100% + 48px));
+  opacity: 0;
+}
+.sheet.right.on { transform: translateX(0); opacity: 1; }
+.sheet-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 26px 28px 18px;
+  border-bottom: 1px solid var(--sand-200);
+}
+.sheet-head .t {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 19px;
+  color: var(--ink-900);
+  letter-spacing: -0.012em;
+}
+.sheet-head .t em { color: var(--royale-green); }
+.sheet-head .sub {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 12.5px;
+  color: var(--ink-700);
+  margin-top: 2px;
+}
+.sheet-close {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--ink-700);
+  transition: all .2s var(--ease);
+}
+.sheet-close:hover { background: var(--sand-200); }
+.sheet-close svg { width: 14px; height: 14px; }
+.sheet-body {
+  padding: 12px 8px 18px;
+  overflow-y: auto;
+  height: calc(100% - 90px);
+}
+
+/* — cadence list — */
+.cadence-banner {
+  margin: 8px 20px 16px;
+  padding: 16px 18px;
+  background: var(--green-50);
+  border: 1px solid rgba(15,78,41,0.12);
+  border-radius: 14px;
+  display: flex; gap: 14px; align-items: center;
+}
+.cadence-banner .av {
+  width: 44px; height: 44px; border-radius: 50%;
+  overflow: hidden; flex-shrink: 0;
+  border: 1px solid rgba(15,78,41,0.15);
+}
+.cadence-banner .av img { width: 100%; height: 100%; object-fit: cover; }
+.cadence-banner .text {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 14px; color: var(--ink-700);
+  line-height: 1.5;
+}
+.cadence-banner .text strong {
+  font-family: var(--font-body); font-style: normal; font-weight: 500;
+  color: var(--ink-900);
+}
+.cadence-banner .text em { color: var(--royale-green); }
+
+.cad-row {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--sand-200);
+  cursor: pointer;
+  transition: background .15s var(--ease);
+}
+.cad-row:hover { background: rgba(232,247,238,0.4); }
+.cad-row.next { background: rgba(232,247,238,0.5); }
+.cad-row .when-col {
+  display: flex; flex-direction: column;
+}
+.cad-row .when-col .d {
+  font-family: var(--font-body); font-weight: 500;
+  font-size: 18px; color: var(--ink-900); line-height: 1;
+}
+.cad-row .when-col .m {
+  font-family: var(--font-body); font-size: 12px; font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--sand-500); margin-top: 4px;
+}
+.cad-row .when-col .t {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 13px; color: var(--royale-green); margin-top: 4px;
+}
+.cad-row .det .title {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 14.5px; color: var(--ink-900);
+  letter-spacing: -0.006em;
+  text-wrap: balance; margin-bottom: 3px;
+}
+.cad-row .det .title em { color: var(--royale-green); font-family: var(--font-body); font-style: italic; font-weight: 500; }
+.cad-row .det .sub {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 13px; color: var(--ink-700);
+}
+.cad-row .det .sub .dot {
+  display: inline-block; width: 3px; height: 3px; border-radius: 50%;
+  background: var(--sand-400); margin: 0 6px; vertical-align: middle;
+}
+.cad-row .right-col {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+}
+.cad-row .right-col .nth {
+  font-family: var(--font-body); font-size: 11.5px; font-weight: 500;
+  letter-spacing: 0.2em; color: var(--sand-500);
+}
+.cad-row .right-col .badge {
+  font-family: var(--font-body); font-size: 11px; font-weight: 500;
+  letter-spacing: -0.002em;
+  padding: 4px 9px;
+  border-radius: 100px;
+}
+.cad-row .right-col .badge.next { color: var(--royale-green); background: rgba(15,78,41,0.10); }
+.cad-row .right-col .badge.past { color: var(--ink-700); background: var(--sand-200); }
+.cad-row .right-col .badge.pencil { color: var(--umber); background: rgba(107,79,43,0.10); }
+
+.cad-actions {
+  padding: 16px 20px 8px;
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.cad-actions .tiny {
+  font-family: var(--font-body); font-size: 12.5px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--ink-700);
+  padding: 8px 12px;
+  border: 1px solid rgba(15,78,41,0.15);
+  border-radius: 100px;
+  transition: all .2s var(--ease);
+}
+.cad-actions .tiny:hover { color: var(--ink-900); border-color: var(--ink-900); }
+.cad-actions .tiny.msg { color: var(--royale-green); border-color: rgba(15,78,41,0.25); }
+
+/* — journal drawer — */
+.j-write {
+  margin: 12px 20px 16px;
+}
+.j-prompt {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 15px; color: var(--ink-700);
+  margin-bottom: 12px;
+}
+.j-prompt em { color: var(--royale-green); }
+.j-textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: 16px 18px;
+  background: var(--sand-50);
+  border: 1px solid var(--sand-200);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: var(--ink-900);
+  line-height: 1.65;
+  resize: vertical;
+  transition: all .2s var(--ease);
+}
+.j-textarea:focus { border-color: var(--royale-green); background: #fff; }
+.j-textarea::placeholder {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  color: var(--sand-500);
+}
+.j-foot {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 14px; gap: 14px;
+}
+.share-toggle {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 12.5px;
+  color: var(--ink-700);
+  cursor: pointer;
+}
+.share-toggle .switch {
+  position: relative;
+  width: 34px; height: 20px;
+  background: var(--sand-300);
+  border-radius: 100px;
+  transition: background .2s var(--ease);
+  flex-shrink: 0;
+}
+.share-toggle .switch::after {
+  content: ""; position: absolute;
+  top: 2px; left: 2px;
+  width: 16px; height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform .25s var(--ease-spring);
+}
+.share-toggle.on .switch { background: var(--royale-green); }
+.share-toggle.on .switch::after { transform: translateX(14px); }
+.share-toggle .av-tiny {
+  width: 20px; height: 20px; border-radius: 50%;
+  overflow: hidden; border: 1px solid var(--sand-200);
+}
+.share-toggle .av-tiny img { width: 100%; height: 100%; object-fit: cover; }
+.share-toggle .lbl em {
+  font-style: italic; color: var(--ink-900);
+  font-family: var(--font-heart);
+}
+.j-save {
+  padding: 11px 22px;
+  background: var(--royale-green);
+  color: #fff;
+  border-radius: 100px;
+  font-size: 13px; font-weight: 500;
+  transition: all .2s var(--ease);
+}
+.j-save:hover { background: var(--green-900); transform: translateY(-1px); }
+
+.j-past-head {
+  font-family: var(--font-body); font-size: 11.5px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--sand-500);
+  padding: 18px 20px 8px;
+  border-top: 1px solid var(--sand-200);
+  margin-top: 8px;
+}
+.j-entry {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--sand-200);
+}
+.j-entry .e-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 6px;
+}
+.j-entry .e-date {
+  font-family: var(--font-body); font-size: 12px; font-weight: 500;
+  letter-spacing: -0.002em;
+  color: var(--ink-700);
+}
+.j-entry .e-share {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 11.5px;
+  color: var(--royale-green);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.j-entry .e-share .av-tiny {
+  width: 16px; height: 16px; border-radius: 50%;
+  overflow: hidden; border: 1px solid rgba(15,78,41,0.15);
+}
+.j-entry .e-share .av-tiny img { width: 100%; height: 100%; object-fit: cover; }
+.j-entry .e-share.private { color: var(--ink-600); }
+.j-entry .e-share.private svg { width: 11px; height: 11px; }
+.j-entry .e-body {
+  font-family: var(--font-body); font-style: italic; font-weight: 400;
+  font-size: 14.5px; line-height: 1.6;
+  color: var(--ink-800);
+  text-wrap: pretty;
+}
+
+/* — toast — */
+.toast {
+  position: fixed; bottom: 32px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 200;
+  background: var(--ink-900);
+  color: #fff;
+  padding: 13px 22px;
+  border-radius: 100px;
+  font-size: 13.5px;
+  display: inline-flex; align-items: center; gap: 10px;
+  box-shadow: 0 20px 60px -12px rgba(0,0,0,0.4);
+  opacity: 0; pointer-events: none;
+  transition: all .35s var(--ease-spring);
+}
+.toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast em { color: var(--green-100); font-family: var(--font-body); font-style: italic; font-weight: 500; }
+.toast svg { width: 13px; height: 13px; color: var(--green-200); }
+
+/* ════════════════════════════════════════════
+   Responsive — mobile
+   ════════════════════════════════════════════ */
+@media (max-width: 880px) {
+  html, body { overflow-y: auto; height: auto; }
+  .chrome {
+    padding: 18px 18px;
+  }
+  .surfaces { display: none; }
+  .date-stamp .g { display: none; }
+  .mantel {
+    padding: 88px 20px 20px;
+    height: auto;
+    min-height: 100vh;
+    grid-template-rows: auto 1fr auto;
+  }
+  .composition {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 0;
+  }
+  .portrait-wrap {
+    max-width: 100%;
+    margin: 0 auto;
+    aspect-ratio: 4/4.4;
+    max-height: 50vh;
+  }
+  .session-title { font-size: 36px; }
+  .status-line { font-size: 16px; margin-bottom: 22px; }
+  .meta-row { gap: 8px; }
+  .meta-row .cadence { margin-left: 0; margin-top: 6px; }
+  .foot {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px 0 14px;
+  }
+  .doorways {
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 14px;
+    border-top: 1px solid rgba(15,78,41,0.08);
+  }
+  .offered-chip {
+    width: 100%;
+  }
+  .sheet.right {
+    top: auto; bottom: 0; right: 0; left: 0;
+    width: 100%;
+    max-height: 88vh;
+    border-radius: 22px 22px 0 0;
+    transform: translateY(100%);
+  }
+  .sheet.right.on { transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="grain"></div>
+
+<!-- ─── persistent chrome ─── -->
+<header class="chrome">
+  <div class="left">
+    <button class="star" id="starBtn" aria-label="Menu">
+      <svg viewBox="140 5 16 16" aria-hidden="true">
+        <path fill="currentColor" d="M147.747 5C147.747 5 147.966 6.81797 148.734 8.47641C149.09 9.24549 150.029 10.295 150.6 10.8095C152.15 12.2056 155.478 12.4496 155.478 12.4496C155.478 12.4496 152.726 13.1313 151.048 14.0138C150.097 14.6343 149.573 15.4558 149.228 16.1024C148.406 17.6477 147.743 20.1003 147.743 20.1003C147.743 20.1003 147.507 17.6925 146.437 16.0859C145.931 15.3273 145.334 14.51 144.516 14.022C142.533 12.8375 140 12.4462 140 12.4462C140 12.4462 143.037 12.2065 144.498 11.1325C145.453 10.4311 145.864 10.0864 146.456 9.06534C147.262 7.67514 147.747 5 147.747 5Z"/>
+      </svg>
+    </button>
+    <div class="date-stamp">
+      <span class="d">Tuesday, 12 May</span>
+      <span class="g">good morning, Sarah</span>
+    </div>
+
+    <!-- four-pillar compass — what Sarah's practice has touched this week.
+         The lit point is the pillar she's done least; the rest are faint. -->
+    <div class="compass" id="compass" data-lit="heart">
+      <span class="c-ring"></span>
+      <span class="c-pt body"></span>
+      <span class="c-pt heart"></span>
+      <span class="c-pt mind"></span>
+      <span class="c-pt spirit"></span>
+      <span class="c-tip">
+        <span class="c-tip-eye">This week</span>
+        <span class="c-tip-line"><em>Body</em> &mdash; well-tended</span>
+        <span class="c-tip-line"><em>Breath</em> &mdash; daily</span>
+        <span class="c-tip-line"><em>Mind</em> &mdash; one long sit</span>
+        <span class="c-tip-line lit"><em>Heart</em> &mdash; quiet, lately</span>
+      </span>
+    </div>
+  </div>
+
+  <nav class="surfaces">
+    <a href="#" class="on">Today</a>
+    <a href="#">Discover</a>
+    <a href="#">My Practice</a>
+    <a href="#">Bazaar</a>
+  </nav>
+
+  <div class="tools">
+    <button class="tool" aria-label="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </button>
+    <button class="tool" id="journalBtn" aria-label="Journal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    </button>
+    <button class="tool" id="inboxBtn" aria-label="Inbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+      <span class="ping"></span>
+    </button>
+  </div>
+</header>
+
+<!-- ─── star menu ─── -->
+<nav class="menu" id="menu">
+  <div class="menu-greet">
+    <div class="label">Your practice</div>
+    <div class="name">Sarah Mitchell</div>
+  </div>
+  <div class="menu-sec">Surfaces</div>
+  <button class="menu-item on">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+    Today
+  </button>
+  <button class="menu-item">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    Discover
+  </button>
+  <button class="menu-item">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M14 14h7v7h-7z"/><path d="M3 14h7v7H3z"/></svg>
+    My Practice
+  </button>
+  <button class="menu-item">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    Bazaar
+  </button>
+  <div class="menu-sec">Yours</div>
+  <button class="menu-item" id="bookingsBtn">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+    Bookings
+    <span class="badge">6</span>
+  </button>
+  <button class="menu-item" id="journalBtn2">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    Journal
+  </button>
+  <button class="menu-item">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    Settings
+  </button>
+</nav>
+
+<!-- ═════════════ THE MANTEL ═════════════ -->
+<main class="mantel">
+  <div class="top"></div>
+
+  <div class="composition">
+    <div class="portrait-wrap">
+      <button class="frame" aria-label="Luna's profile">
+        <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=900&q=80" alt="Luna Morales" />
+      </button>
+      <div class="caption">
+        <span class="d"></span>5:30 AM in Brooklyn
+      </div>
+      <button class="plate" aria-label="Open Luna's profile">
+        <div class="who">
+          <span class="n">Luna Morales</span>
+          <span class="where"><span class="dot"></span>preparing the room</span>
+        </div>
+        <span class="open-profile">
+          Profile
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </button>
+    </div>
+
+    <div class="core">
+      <!-- carry-word ribbon, populated on return from Forest Walk -->
+      <div class="carry-ribbon" id="carryRibbon">
+        <span class="lbl">Carrying</span>
+        <span class="word" id="carryWord"></span>
+        <button class="dismiss" id="carryDismiss" aria-label="Set down">×</button>
+      </div>
+      <div class="when">
+        <span class="pulse"></span>
+        Your next — tomorrow, 10:30 your time
+      </div>
+      <h1 class="session-title">Crystal bowl sound bath, <em>for the body's evening.</em></h1>
+      <p class="status-line">Luna has the room. <em class="green">You have the day in between.</em></p>
+
+      <div class="meta-row">
+        <span class="av"><img src="https://i.pravatar.cc/56?img=25" alt="Luna" /></span>
+        <span class="name">with Luna Morales</span>
+        <span class="softdot"></span>
+        <span class="bit">60 min</span>
+        <span class="softdot"></span>
+        <span class="bit">1:1 video</span>
+        <span class="softdot"></span>
+        <span class="nth">your third together</span>
+        <button class="cadence" id="cadenceBtn">
+          Cadence
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-solid">
+          Open the room — tomorrow 10:30
+          <svg class="arr" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <button class="btn btn-ghost">Reschedule</button>
+      </div>
+
+      <div class="prep-link">
+        <span class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </span>
+        <span>A note from Luna for tomorrow — <button>read her prep →</button></span>
+      </div>
+
+      <a class="forest-door" href="Forest Walk.html" aria-label="Step into Marcus's forest walk">
+        <span class="trees" aria-hidden="true">
+          <svg viewBox="0 0 80 32" preserveAspectRatio="none">
+            <path d="M0 32 L8 14 L12 22 L18 8 L24 22 L30 4 L38 22 L44 16 L52 22 L58 10 L66 22 L72 18 L80 32 Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="forest-text">
+          <span class="l-1">A few minutes in the forest</span>
+          <span class="l-2"><em>— for the heart, this morning.</em></span>
+        </span>
+        <span class="forest-pillars" aria-hidden="true">
+          <span class="fp">Body</span>
+          <span class="fp lit">Heart</span>
+          <span class="fp">Mind</span>
+          <span class="fp">Spirit</span>
+        </span>
+        <span class="forest-arr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <button class="offered-chip" id="offeredBtn">
+      <span class="marc-av"><img src="https://i.pravatar.cc/52?img=12" alt="Marcus" /></span>
+      <span class="play-ico">
+        <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+      </span>
+      <span class="text">
+        <strong>Marcus</strong> posted a 2-minute landing — <em>for mornings when the day starts before you do</em>
+      </span>
+      <span class="dur">2:34</span>
+    </button>
+
+    <nav class="doorways">
+      <a href="#" class="door"><span class="num">01</span>Discover</a>
+      <a href="#" class="door"><span class="num">02</span>My Practice</a>
+      <a href="#" class="door"><span class="num">03</span>Bazaar</a>
+    </nav>
+  </div>
+</main>
+
+<!-- ═════════════ TODAY'S SNAPSHOT ═════════════ -->
+
+<section class="snapshot-intro">
+  <div>
+    <div class="kicker">Today's snapshot</div>
+    <h2>A single page from <em>each room of Heelar.</em></h2>
+  </div>
+  <p class="lede">Below: one piece from Discover, a small map of your practice this week, three offerings from the Bazaar, and the next sessions on your calendar. Each section opens its surface.</p>
+</section>
+
+<!-- ─── From Discover, today ─── -->
+<section class="snap">
+  <div class="snap-head">
+    <div class="left">
+      <div class="kicker">From Discover, today</div>
+      <h3>One read, <em>worth your morning.</em></h3>
+    </div>
+    <a href="#" class="all">
+      All of Discover
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="discover-spread">
+    <a href="#" class="feature-img">
+      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&q=80" alt="" />
+      <span class="stamp">Featured · 8 min</span>
+    </a>
+    <div class="feature-text">
+      <div class="form-tag">Long-form essay</div>
+      <h4>On softness, <em>when softness is hard.</em></h4>
+      <p class="standfirst">The body has known about the things you're only just admitting. Aria writes about somatic listening, the trick of meeting yourself where you actually are, and why holding still is the harder work.</p>
+      <div class="byline">
+        <span class="av"><img src="https://i.pravatar.cc/64?img=38" alt="Aria" /></span>
+        <span>by <strong>Aria Thompson</strong> &middot; published this morning</span>
+      </div>
+      <a href="#" class="read">
+        Read the essay
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="discover-aside">
+    <a href="#" class="aside-card">
+      <span class="img"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=200&q=80" alt="" /></span>
+      <span class="body">
+        <span class="form-tag">New practitioner</span>
+        <span class="ttl">Idris Park, slow somatics</span>
+        <span class="sub">working with grief and the body's memory</span>
+      </span>
+    </a>
+    <a href="#" class="aside-card">
+      <span class="img"><img src="https://images.unsplash.com/photo-1428908728789-d2de25dbd4e2?w=200&q=80" alt="" /></span>
+      <span class="body">
+        <span class="form-tag">Audio &mdash; 12 min</span>
+        <span class="ttl">A walk by the water, for Wednesdays</span>
+        <span class="sub">Marcus &middot; posted yesterday</span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- ─── Your practice, this week ─── -->
+<section class="snap">
+  <div class="snap-head">
+    <div class="left">
+      <div class="kicker">Your practice, this week</div>
+      <h3>Where you've been <em>resting and reaching.</em></h3>
+    </div>
+    <a href="#" class="all">
+      Open My Practice
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="pillar-grid">
+    <article class="pillar-card">
+      <div class="p-head">
+        <span class="p-name">Body</span>
+        <span class="p-tag">well-tended</span>
+      </div>
+      <p class="p-note">Two somatic sits with Aria. And the long walk you took on Thursday &mdash; the body remembers.</p>
+      <div class="p-foot">
+        <a href="#">
+          Open the body practice
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="pillar-card">
+      <div class="p-head">
+        <span class="p-name">Breath</span>
+        <span class="p-tag">daily</span>
+      </div>
+      <p class="p-note">The pacer ran three times this week &mdash; Monday, Wednesday, Friday morning. A small and reliable thing.</p>
+      <div class="p-foot">
+        <a href="Forest Walk.html">
+          Walk the forest
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="pillar-card lit">
+      <div class="p-head">
+        <span class="p-name">Heart</span>
+        <span class="p-tag">quiet, lately</span>
+      </div>
+      <p class="p-note">Nothing this week. The forest walk this morning is offered <em>for the heart, specifically.</em></p>
+      <div class="p-foot">
+        <a href="Forest Walk.html">
+          Walk it now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="pillar-card">
+      <div class="p-head">
+        <span class="p-name">Mind</span>
+        <span class="p-tag">one long sit</span>
+      </div>
+      <p class="p-note">Forty-eight minutes with Luna's breath-and-threshold practice on Saturday. Long enough to mean something.</p>
+      <div class="p-foot">
+        <a href="#">
+          Read your notes
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <div class="paused-eye"><em>Three threads you paused</em> &mdash; nothing here is asking anything of you.</div>
+
+  <div class="threads-grid">
+    <button class="thread-card">
+      <div class="t-img">
+        <img src="https://images.unsplash.com/photo-1492551557933-34265f7af79e?w=240&q=80" alt="" />
+        <span class="prog" style="width:62%"></span>
+      </div>
+      <div class="t-text">
+        <span class="t-tag">Audio &mdash; Marcus</span>
+        <span class="t-title">Five minutes for the elevator</span>
+        <span class="t-sub">Paused two days ago &middot; 1 min 42 left</span>
+      </div>
+    </button>
+
+    <button class="thread-card">
+      <div class="t-img">
+        <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=240&q=80" alt="" />
+        <span class="prog" style="width:33%"></span>
+      </div>
+      <div class="t-text">
+        <span class="t-tag">Course &mdash; Aria</span>
+        <span class="t-title">Somatic listening, lesson three</span>
+        <span class="t-sub">Eighteen minutes left &middot; eight lessons in all</span>
+      </div>
+    </button>
+
+    <button class="thread-card">
+      <div class="t-img">
+        <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=240&q=80" alt="" />
+        <span class="prog" style="width:25%"></span>
+      </div>
+      <div class="t-text">
+        <span class="t-tag">Programme &mdash; Luna</span>
+        <span class="t-title">Six weeks with the body</span>
+        <span class="t-sub">Week two of six &middot; next session on books</span>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- ─── From the Bazaar, this week ─── -->
+<section class="snap">
+  <div class="snap-head">
+    <div class="left">
+      <div class="kicker">From the Bazaar, this week</div>
+      <h3>Three openings, <em>if any of them are yours.</em></h3>
+    </div>
+    <a href="#" class="all">
+      All offerings
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="bazaar-grid">
+    <article class="offer-card">
+      <div class="o-img">
+        <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=900&q=80" alt="" />
+        <span class="kind">Workshop &middot; live, online</span>
+      </div>
+      <div class="o-body">
+        <h5 class="o-title">A morning with the breath, <em>and what comes after.</em></h5>
+        <div class="o-by">
+          <span class="av"><img src="https://i.pravatar.cc/40?img=12" alt="Marcus" /></span>
+          <span>with <strong>Marcus Reeve</strong></span>
+        </div>
+        <div class="o-meta">
+          <span>Sat 17 May &middot; 90 min &middot; 14 places</span>
+          <span class="price">£32</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="offer-card">
+      <div class="o-img">
+        <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=900&q=80" alt="" />
+        <span class="kind">Six-week course</span>
+      </div>
+      <div class="o-body">
+        <h5 class="o-title">The body in late spring, <em>a slow listening.</em></h5>
+        <div class="o-by">
+          <span class="av"><img src="https://i.pravatar.cc/40?img=38" alt="Aria" /></span>
+          <span>with <strong>Aria Thompson</strong></span>
+        </div>
+        <div class="o-meta">
+          <span>Starts 19 May &middot; weekly &middot; 8 lessons</span>
+          <span class="price">£180</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="offer-card">
+      <div class="o-img">
+        <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=900&q=80" alt="" />
+        <span class="kind">Programme &middot; 8 weeks</span>
+      </div>
+      <div class="o-body">
+        <h5 class="o-title">Sound &amp; threshold, <em>an unhurried practice.</em></h5>
+        <div class="o-by">
+          <span class="av"><img src="https://i.pravatar.cc/40?img=25" alt="Luna" /></span>
+          <span>with <strong>Luna Morales</strong></span>
+        </div>
+        <div class="o-meta">
+          <span>Cohort opens 1 June &middot; 12 places</span>
+          <span class="price">£420</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ─── Bookings on the calendar ─── -->
+<section class="snap">
+  <div class="snap-head">
+    <div class="left">
+      <div class="kicker">On your calendar</div>
+      <h3>The next three, <em>at a glance.</em></h3>
+    </div>
+    <a href="#" class="all" id="bookingsPeekAll">
+      All bookings
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="bookings-peek">
+    <div class="bp-row next">
+      <div class="when-col">
+        <span class="d">13 May</span>
+        <span class="m">Wednesday</span>
+      </div>
+      <div class="det">
+        <div class="title">Luna Morales &mdash; <em>crystal bowl sound bath</em></div>
+        <div class="sub">1:1 video &middot; your third together &middot; prep note from Luna</div>
+      </div>
+      <div class="time-col">10:30 &mdash; 11:30</div>
+      <span class="badge">Next</span>
+    </div>
+
+    <div class="bp-row">
+      <div class="when-col">
+        <span class="d">15 May</span>
+        <span class="m">Friday</span>
+      </div>
+      <div class="det">
+        <div class="title">Marcus Reeve &mdash; <em>morning breathwork circle</em></div>
+        <div class="sub">group of eight &middot; drop-in</div>
+      </div>
+      <div class="time-col">7:00 &mdash; 7:30</div>
+      <span></span>
+    </div>
+
+    <div class="bp-row">
+      <div class="when-col">
+        <span class="d">20 May</span>
+        <span class="m">Wednesday</span>
+      </div>
+      <div class="det">
+        <div class="title">Aria Thompson &mdash; <em>somatic listening</em></div>
+        <div class="sub">1:1 video &middot; fortnightly</div>
+      </div>
+      <div class="time-col">9:00 &mdash; 10:00</div>
+      <span></span>
+    </div>
+  </div>
+</section>
+
+<footer class="softfoot">
+  <div class="softfoot-inner">
+    <div class="mark">
+      <span class="name">Heelar</span>
+      <span class="sub"><em>for what's quiet in you.</em></span>
+    </div>
+    <nav class="links">
+      <a href="#">About</a>
+      <a href="#">Help</a>
+      <a href="#">Practitioners</a>
+      <a href="#">Privacy</a>
+      <a href="#">Settings</a>
+    </nav>
+  </div>
+  <div class="colophon">
+    <span>&copy; Heelar Studio, 2026 &mdash; <em>a quiet place to do the work.</em></span>
+    <span>Made with care in London &amp; Brooklyn</span>
+  </div>
+</footer>
+
+<!-- ═════════════ SCRIM + SHEETS ═════════════ -->
+<div class="scrim" id="scrim"></div>
+
+<!-- Cadence sheet -->
+<aside class="sheet right" id="cadenceSheet" aria-hidden="true">
+  <div class="sheet-head">
+    <div>
+      <div class="t">Cadence <em>with Luna</em></div>
+      <div class="sub">six sessions on the books · fortnightly</div>
+    </div>
+    <button class="sheet-close" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body">
+    <div class="cadence-banner">
+      <span class="av"><img src="https://i.pravatar.cc/88?img=25" alt="Luna" /></span>
+      <span class="text"><strong>Luna in Brooklyn</strong> — <em>five hours behind you</em>. She holds Tuesday and Friday mornings, your time.</span>
+    </div>
+
+    <div class="cad-row next">
+      <div class="when-col">
+        <span class="d">13 May</span>
+        <span class="m">Wed</span>
+        <span class="t">10:30 — 11:30</span>
+      </div>
+      <div class="det">
+        <div class="title">Crystal bowl sound bath, <em>for the body's evening.</em></div>
+        <div class="sub">60 min<span class="dot"></span>1:1 video<span class="dot"></span>prep note from Luna</div>
+      </div>
+      <div class="right-col">
+        <span class="nth">3rd</span>
+        <span class="badge next">Next</span>
+      </div>
+    </div>
+
+    <div class="cad-row">
+      <div class="when-col">
+        <span class="d">27 May</span>
+        <span class="m">Wed</span>
+        <span class="t">10:30 — 11:30</span>
+      </div>
+      <div class="det">
+        <div class="title">Breath &amp; threshold, <em>a quiet sit.</em></div>
+        <div class="sub">60 min<span class="dot"></span>1:1 video</div>
+      </div>
+      <div class="right-col">
+        <span class="nth">4th</span>
+      </div>
+    </div>
+
+    <div class="cad-row">
+      <div class="when-col">
+        <span class="d">10 Jun</span>
+        <span class="m">Wed</span>
+        <span class="t">10:30 — 11:30</span>
+      </div>
+      <div class="det">
+        <div class="title">Crystal bowl sound bath, <em>continued.</em></div>
+        <div class="sub">60 min<span class="dot"></span>1:1 video</div>
+      </div>
+      <div class="right-col">
+        <span class="nth">5th</span>
+      </div>
+    </div>
+
+    <div class="cad-row">
+      <div class="when-col">
+        <span class="d">24 Jun</span>
+        <span class="m">Wed</span>
+        <span class="t">10:30 — 11:30</span>
+      </div>
+      <div class="det">
+        <div class="title">Open practice, <em>shape to be set.</em></div>
+        <div class="sub">60 min<span class="dot"></span>1:1 video</div>
+      </div>
+      <div class="right-col">
+        <span class="nth">6th</span>
+        <span class="badge pencil">Pencilled</span>
+      </div>
+    </div>
+
+    <div class="cad-row">
+      <div class="when-col">
+        <span class="d">26 Apr</span>
+        <span class="m">Sun</span>
+        <span class="t">10:30 — 11:30</span>
+      </div>
+      <div class="det">
+        <div class="title">Voice &amp; root, <em>finding the lower notes.</em></div>
+        <div class="sub">60 min<span class="dot"></span>1:1 video<span class="dot"></span>recap shared</div>
+      </div>
+      <div class="right-col">
+        <span class="nth">2nd</span>
+        <span class="badge past">Past</span>
+      </div>
+    </div>
+
+    <div class="cad-row">
+      <div class="when-col">
+        <span class="d">12 Apr</span>
+        <span class="m">Sun</span>
+        <span class="t">10:30 — 11:30</span>
+      </div>
+      <div class="det">
+        <div class="title">First meeting, <em>an introduction.</em></div>
+        <div class="sub">60 min<span class="dot"></span>1:1 video<span class="dot"></span>your first</div>
+      </div>
+      <div class="right-col">
+        <span class="nth">1st</span>
+        <span class="badge past">Past</span>
+      </div>
+    </div>
+
+    <div class="cad-actions">
+      <button class="tiny msg">Message Luna</button>
+      <button class="tiny">Book another</button>
+      <button class="tiny">Reschedule a session</button>
+    </div>
+  </div>
+</aside>
+
+<!-- Journal sheet -->
+<aside class="sheet right" id="journalSheet" aria-hidden="true">
+  <div class="sheet-head">
+    <div>
+      <div class="t">Journal <em>— for Tuesday</em></div>
+      <div class="sub">private by default · share with Luna if you'd like</div>
+    </div>
+    <button class="sheet-close" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body">
+    <div class="j-write">
+      <div class="j-prompt">How is your morning landing? — <em>a sentence is enough</em>.</div>
+      <textarea class="j-textarea" placeholder="The day starts before I do. Coffee is helping."></textarea>
+      <div class="j-foot">
+        <button class="share-toggle" id="shareToggle">
+          <span class="switch"></span>
+          <span class="av-tiny"><img src="https://i.pravatar.cc/40?img=25" alt="Luna" /></span>
+          <span class="lbl">Share with <em>Luna</em></span>
+        </button>
+        <button class="j-save" id="jSave">Save</button>
+      </div>
+    </div>
+
+    <div class="j-past-head">Earlier this week</div>
+
+    <article class="j-entry">
+      <div class="e-head">
+        <span class="e-date">Mon · 11 May</span>
+        <span class="e-share private">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Private
+        </span>
+      </div>
+      <p class="e-body">Slept badly. The shoulder is back. <em>Want to ask Luna about it without making it the whole session.</em></p>
+    </article>
+
+    <article class="j-entry">
+      <div class="e-head">
+        <span class="e-date">Sun · 10 May</span>
+        <span class="e-share">
+          <span class="av-tiny"><img src="https://i.pravatar.cc/40?img=25" alt="Luna" /></span>
+          Shared with Luna
+        </span>
+      </div>
+      <p class="e-body">The breath thing she gave me at the end of last session — <em>I've actually been doing it</em>. Twice. Once at the kitchen window.</p>
+    </article>
+
+    <article class="j-entry">
+      <div class="e-head">
+        <span class="e-date">Fri · 8 May</span>
+        <span class="e-share private">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Private
+        </span>
+      </div>
+      <p class="e-body">Marcus's two-minute thing in the elevator. <em>Felt slightly foolish; also good.</em></p>
+    </article>
+  </div>
+</aside>
+
+<!-- Inbox sheet -->
+<aside class="sheet right" id="inboxSheet" aria-hidden="true">
+  <div class="sheet-head">
+    <div>
+      <div class="t">Inbox</div>
+      <div class="sub">messages with your practitioners · async, no read-receipts</div>
+    </div>
+    <button class="sheet-close" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body">
+    <article class="j-entry" style="display:flex; gap:14px; align-items:flex-start;">
+      <span class="av-tiny" style="width:36px; height:36px; border-radius:50%; overflow:hidden; border:1px solid rgba(15,78,41,0.15); flex-shrink:0;"><img src="https://i.pravatar.cc/64?img=25" alt="Luna" style="width:100%; height:100%; object-fit:cover;" /></span>
+      <div style="flex:1;">
+        <div class="e-head" style="margin-bottom:4px;">
+          <span style="font-family:var(--font-body); font-weight:500; font-size:14px; color:var(--ink-900);">Luna Morales</span>
+          <span class="e-date">8h ago</span>
+        </div>
+        <p class="e-body">A prep note for tomorrow — <em>bring a blanket and somewhere you won't be interrupted. The room takes about twenty minutes to settle.</em></p>
+      </div>
+    </article>
+    <article class="j-entry" style="display:flex; gap:14px; align-items:flex-start;">
+      <span class="av-tiny" style="width:36px; height:36px; border-radius:50%; overflow:hidden; border:1px solid rgba(15,78,41,0.15); flex-shrink:0;"><img src="https://i.pravatar.cc/64?img=12" alt="Marcus" style="width:100%; height:100%; object-fit:cover;" /></span>
+      <div style="flex:1;">
+        <div class="e-head" style="margin-bottom:4px;">
+          <span style="font-family:var(--font-body); font-weight:500; font-size:14px; color:var(--ink-900);">Marcus Reeve</span>
+          <span class="e-date">Mon</span>
+        </div>
+        <p class="e-body">Posted something for tomorrow morning. <em>Optional. Two minutes.</em></p>
+      </div>
+    </article>
+    <article class="j-entry" style="display:flex; gap:14px; align-items:flex-start;">
+      <span class="av-tiny" style="width:36px; height:36px; border-radius:50%; overflow:hidden; border:1px solid rgba(15,78,41,0.15); flex-shrink:0;"><img src="https://i.pravatar.cc/64?img=38" alt="Aria" style="width:100%; height:100%; object-fit:cover;" /></span>
+      <div style="flex:1;">
+        <div class="e-head" style="margin-bottom:4px;">
+          <span style="font-family:var(--font-body); font-weight:500; font-size:14px; color:var(--ink-900);">Aria Thompson</span>
+          <span class="e-date">Sat</span>
+        </div>
+        <p class="e-body"><em>How did the hand-on-chest practice land?</em> No need to write back &mdash; I'll see you in a fortnight.</p>
+      </div>
+    </article>
+  </div>
+</aside>
+
+<!-- Bookings sheet (all practitioners) -->
+<aside class="sheet right" id="bookingsSheet" aria-hidden="true">
+  <div class="sheet-head">
+    <div>
+      <div class="t">Bookings</div>
+      <div class="sub">across all your practitioners · six on the books</div>
+    </div>
+    <button class="sheet-close" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body">
+    <div class="cad-row next">
+      <div class="when-col">
+        <span class="d">13 May</span>
+        <span class="m">Wed</span>
+        <span class="t">10:30 — 11:30</span>
+      </div>
+      <div class="det">
+        <div class="title">Luna Morales — <em>crystal bowl sound bath</em></div>
+        <div class="sub">1:1 video<span class="dot"></span>your third together</div>
+      </div>
+      <div class="right-col"><span class="badge next">Next</span></div>
+    </div>
+    <div class="cad-row">
+      <div class="when-col">
+        <span class="d">15 May</span>
+        <span class="m">Fri</span>
+        <span class="t">7:00 — 7:30</span>
+      </div>
+      <div class="det">
+        <div class="title">Marcus Reeve — <em>morning breathwork circle</em></div>
+        <div class="sub">group of 8<span class="dot"></span>video</div>
+      </div>
+      <div class="right-col"><span class="nth">drop-in</span></div>
+    </div>
+    <div class="cad-row">
+      <div class="when-col">
+        <span class="d">20 May</span>
+        <span class="m">Wed</span>
+        <span class="t">9:00 — 10:00</span>
+      </div>
+      <div class="det">
+        <div class="title">Aria Thompson — <em>somatic listening</em></div>
+        <div class="sub">1:1 video<span class="dot"></span>fortnightly</div>
+      </div>
+      <div class="right-col"><span class="nth">4th</span></div>
+    </div>
+    <div class="cad-row">
+      <div class="when-col">
+        <span class="d">27 May</span>
+        <span class="m">Wed</span>
+        <span class="t">10:30 — 11:30</span>
+      </div>
+      <div class="det">
+        <div class="title">Luna Morales — <em>breath &amp; threshold</em></div>
+        <div class="sub">1:1 video</div>
+      </div>
+      <div class="right-col"><span class="nth">4th</span></div>
+    </div>
+    <div class="cad-row">
+      <div class="when-col">
+        <span class="d">3 Jun</span>
+        <span class="m">Wed</span>
+        <span class="t">9:00 — 10:00</span>
+      </div>
+      <div class="det">
+        <div class="title">Aria Thompson — <em>somatic listening</em></div>
+        <div class="sub">1:1 video</div>
+      </div>
+      <div class="right-col"><span class="nth">5th</span></div>
+    </div>
+    <div class="cad-row">
+      <div class="when-col">
+        <span class="d">10 Jun</span>
+        <span class="m">Wed</span>
+        <span class="t">10:30 — 11:30</span>
+      </div>
+      <div class="det">
+        <div class="title">Luna Morales — <em>continued</em></div>
+        <div class="sub">1:1 video</div>
+      </div>
+      <div class="right-col"><span class="nth">5th</span></div>
+    </div>
+
+    <div class="cad-actions">
+      <button class="tiny">Add to calendar (.ics)</button>
+      <button class="tiny">Find a new practitioner</button>
+    </div>
+  </div>
+</aside>
+
+<!-- toast -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span>Saved — <em>your Tuesday is in the journal</em></span>
+</div>
+
+<script>
+(function() {
+  const starBtn = document.getElementById('starBtn');
+  const menu = document.getElementById('menu');
+  const scrim = document.getElementById('scrim');
+  const cadenceBtn = document.getElementById('cadenceBtn');
+  const cadenceSheet = document.getElementById('cadenceSheet');
+  const journalBtn = document.getElementById('journalBtn');
+  const journalBtn2 = document.getElementById('journalBtn2');
+  const journalSheet = document.getElementById('journalSheet');
+  const inboxBtn = document.getElementById('inboxBtn');
+  const inboxSheet = document.getElementById('inboxSheet');
+  const bookingsBtn = document.getElementById('bookingsBtn');
+  const bookingsSheet = document.getElementById('bookingsSheet');
+  const shareToggle = document.getElementById('shareToggle');
+  const jSave = document.getElementById('jSave');
+  const toast = document.getElementById('toast');
+
+  function closeAll() {
+    document.querySelectorAll('.sheet.on').forEach(s => s.classList.remove('on'));
+    scrim.classList.remove('on');
+    menu.classList.remove('on');
+  }
+  function openSheet(s) {
+    closeAll();
+    s.classList.add('on');
+    scrim.classList.add('on');
+  }
+
+  starBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    menu.classList.toggle('on');
+  });
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target) && e.target !== starBtn) menu.classList.remove('on');
+  });
+
+  cadenceBtn.addEventListener('click', () => openSheet(cadenceSheet));
+  journalBtn.addEventListener('click', () => openSheet(journalSheet));
+  journalBtn2.addEventListener('click', () => openSheet(journalSheet));
+  inboxBtn.addEventListener('click', () => openSheet(inboxSheet));
+  bookingsBtn.addEventListener('click', () => openSheet(bookingsSheet));
+  const bpAll = document.getElementById('bookingsPeekAll');
+  if (bpAll) bpAll.addEventListener('click', (e) => { e.preventDefault(); openSheet(bookingsSheet); });
+
+  scrim.addEventListener('click', closeAll);
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeAll));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAll();
+  });
+
+  shareToggle.addEventListener('click', () => shareToggle.classList.toggle('on'));
+
+  jSave.addEventListener('click', () => {
+    closeAll();
+    toast.classList.add('on');
+    setTimeout(() => toast.classList.remove('on'), 2200);
+  });
+
+  // — carry-word pickup from Forest Walk —
+  try {
+    const w = sessionStorage.getItem('heelar:carry-word');
+    if (w) {
+      const ribbon = document.getElementById('carryRibbon');
+      const wordEl = document.getElementById('carryWord');
+      const dismiss = document.getElementById('carryDismiss');
+      wordEl.textContent = w;
+      ribbon.classList.add('on');
+      dismiss.addEventListener('click', () => {
+        ribbon.classList.remove('on');
+        sessionStorage.removeItem('heelar:carry-word');
+      });
+    }
+  } catch (e) {}
+
+  // doorways → surface switch (no-op except visual)
+  document.querySelectorAll('.doorways .door, .surfaces a').forEach(a => {
+    a.addEventListener('click', (e) => e.preventDefault());
+  });
+})();
+</script>
+</body>
+</html>

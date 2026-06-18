@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Journey map (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/journey-map.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-100); }
+  .phone-screen .jm-host { position:absolute; inset:0; overflow-y:auto; }
+  .phone-screen .jm-host::-webkit-scrollbar { display:none; } .phone-screen .jm-host { scrollbar-width:none; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/journey-map-data.jsx"></script>
+<script type="text/babel" src="../client/journey-map.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, JourneyMap } = window;
+function Phone({ children, scroll }){
+  const ref = React.useRef(null);
+  React.useEffect(()=>{
+    if(!scroll||!ref.current) return;
+    const host = ref.current.querySelector('.jm-host');
+    const el = host && host.querySelector(scroll);
+    if(host && el){ const t=setTimeout(()=>{ host.scrollTop = el.offsetTop - 14; }, 450); return ()=>clearTimeout(t); }
+  });
+  return <div className="phone"><div className="phone-screen" ref={ref}>{children}</div></div>;
+}
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Journey map (native translation)"
+      subtitle={<>The third and last “inside the offering” consumption home — the richest (journey = terracotta). A <strong>time-paced, held progress map</strong>: the arc (a multi-week, multi-chapter spine) showing where you are along a guided path — done / current / ahead. Unlike a course (self-paced library), a journey is <strong>paced and held</strong> — the practitioner guides the cohort through time; caught-up or behind is held <strong>gently, no shame, no streak pressure</strong>. The navigation/progress spine — it <strong>points into the lesson player, never rebuilds it</strong>. Faithful translation of client/journey-map.jsx in phone conventions.</>}
+      defaultZoom={0.5}>
+      <DCSection id="paced" title="Time-paced · the arc & this week" subtitle="Mid-journey the arc is the spine (chapters across the 12 weeks, your current position marked), this week is the focus folio (its mixed elements — a letter, a practice, a reflection), the past/future weeks are revisitable or arriving, and the continue CTA sits in the thumb zone. Just-enrolled is calm anticipation — the arc ahead, nothing due yet.">
+        <DCArtboard id="jm-mid" label="Mid-journey (default)" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="mid" /></Phone></DCArtboard>
+        <DCArtboard id="jm-enrolled" label="Just enrolled · before it begins" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="enrolled" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="held" title="Held · caught-up & behind (gently, no shame)" subtitle="The held quality is the point. Caught-up reads ‘you’re with the cohort’ — restful, no pressure to rush ahead. Behind is gently held — ‘revisit anytime’, a clear catch-up path, never punitive, never a streak. This is what separates a journey from a self-paced course.">
+        <DCArtboard id="jm-caughtup" label="Caught up · with the cohort" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="caughtup" /></Phone></DCArtboard>
+        <DCArtboard id="jm-behind" label="Behind · held, no shame" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="behind" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="elements" title="Element types · 1:1 · live · complete" subtitle="The path holds mixed element types, legible at a glance. A 1:1 element reads as personal & scheduled (book your hour with the practitioner); a live cohort gathering is time-based (ties to the live-gathering threshold); completion is quiet — the path walked, the credential surfaced, no confetti-pressure.">
+        <DCArtboard id="jm-onetoone" label="A 1:1 element · personal, scheduled" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="oneToOne" /></Phone></DCArtboard>
+        <DCArtboard id="jm-live" label="A live cohort gathering · time-based" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="live" /></Phone></DCArtboard>
+        <DCArtboard id="jm-complete" label="Complete · quiet, credential surfaced" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="complete" /></Phone></DCArtboard>
+        <DCArtboard id="jm-loading" label="Loading · skeleton (arc + current)" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="loading" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="addedge" title="Added edge states (net-new · creator-grounded)" subtitle="Beyond the web source, mapped to what a practitioner can build. In-week progress (a week is a folio of mixed elements — done / next, ‘your pace’, nothing due); the 1:1 element’s lifecycle (booked → reschedule, or gently missed → rebook); a solo/1:1-shaped journey (no cohort language — held at your own pace); a practitioner-paused cohort (a held shift from Mara’s side); and a just-arrived week (the Sunday letter dropping). Flagged for the creator/ops side.">
+        <DCArtboard id="je-progress" label="In-week progress · done / next" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="mid" /></Phone></DCArtboard>
+        <DCArtboard id="je-arrived" label="A week just arrived · fresh" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="arrived" /></Phone></DCArtboard>
+        <DCArtboard id="je-1to1-booked" label="1:1 booked · scheduled, reschedule" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="oneToOneBooked" /></Phone></DCArtboard>
+        <DCArtboard id="je-1to1-missed" label="1:1 missed · gentle rebook" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="oneToOneMissed" /></Phone></DCArtboard>
+        <DCArtboard id="je-solo" label="Solo / 1:1 journey · own pace" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="caughtup" shape="solo" /></Phone></DCArtboard>
+        <DCArtboard id="je-paused" label="Practitioner paused the cohort" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="paused" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="v4arc" title="V4 · the held checkpoint &amp; the closing (woven into the arc)" subtitle="The checkpoint hold is the client mirror of the admin's held-checkpoint aging — submitted → Mara is reading → past 3 days, the honest 'we've nudged her, your place holds'. The closing names the final movement, then closed states the materials-remain promise where it matters.">
+        <DCArtboard id="je-held" label="1 · Checkpoint submitted · Mara is reading" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="held" /></Phone></DCArtboard>
+        <DCArtboard id="je-held-late" label="1 · Held >3 days · nudged, place holds" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="heldLate" /></Phone></DCArtboard>
+        <DCArtboard id="je-closing" label="6 · Closing week · the last gathering" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="closing" /></Phone></DCArtboard>
+        <DCArtboard id="je-closed" label="6 · Closed · everything remains yours" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="closed" /></Phone></DCArtboard>
+        <DCArtboard id="je-reflected" label="7 · Reflection received · Mara replied" width={404} height={858}><Phone><JourneyMap viewport="mobile" mode="reflected" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="bysection" title="Mid-journey · section by section" subtitle="The whole map laid out screen by screen as you scroll it — the legible arc (chapters across weeks, current marked), this week’s focus folio, the past/future weeks list (revisitable / arriving), the private thread with the practitioner (the held, 1:1 quality), and the horizon (the arc’s end + credential). Element tap = handoff into the player.">
+        <DCArtboard id="sc-arc" label="1 · The arc (chapters × weeks)" width={404} height={858}><Phone scroll=".jm-arc"><JourneyMap viewport="mobile" mode="mid" /></Phone></DCArtboard>
+        <DCArtboard id="sc-now" label="2 · This week · the focus folio" width={404} height={858}><Phone scroll=".jm-now"><JourneyMap viewport="mobile" mode="mid" /></Phone></DCArtboard>
+        <DCArtboard id="sc-weeks" label="3 · Past & future weeks" width={404} height={858}><Phone scroll=".jm-wklist"><JourneyMap viewport="mobile" mode="mid" /></Phone></DCArtboard>
+        <DCArtboard id="sc-thread" label="4 · The private thread (held)" width={404} height={858}><Phone scroll=".jm-thread"><JourneyMap viewport="mobile" mode="mid" /></Phone></DCArtboard>
+        <DCArtboard id="sc-horizon" label="5 · The horizon + credential" width={404} height={858}><Phone scroll=".jm-horizon"><JourneyMap viewport="mobile" mode="mid" /></Phone></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

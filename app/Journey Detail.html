@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Journey detail + apply/book (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-session.css" />
+<link rel="stylesheet" href="../client/app-journey.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/app-report.jsx"></script>
+<script type="text/babel" src="../client/app-session.jsx"></script>
+<script type="text/babel" src="../client/app-journey.jsx"></script>
+<script type="text/babel" src="../client/app-journey-book.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, JourneyDetail } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Journey detail + apply/book (native translation)"
+      subtitle={<>The richest of the five flows, translated to phone ergonomics on the proven session pattern. A journey is a <strong>12-week cohort, application-gated, with a payment plan</strong> — and uniquely the flow <strong>spans two sessions across the practitioner’s review</strong>. The marquee is <strong>the arc</strong> (4 chapters × 12 weeks, three private 1:1s). Join is a bottom sheet with a <strong>mode-differing step bar</strong>: apply (the arc → apply → sent) before acceptance; payment → enrolled after. <strong>No charge until Mara accepts.</strong> Accent = journey terracotta. <em>First board is live — tap “Apply to join.”</em></>}
+      defaultZoom={0.5}>
+      <DCSection id="detail" title="The detail surface" subtitle="Full-bleed hero, a cohort card (start date + ‘3 of 8 left’), the Letter (Mara’s voice + the ‘body doesn’t reorganize in a weekend’ pull-quote), THE ARC (chapters → week path → the three 1:1s + a typical week), the tenets, reactions, and the frame (the private thread). A strip notes ‘no charge to apply.’ Between-cohorts & paused covered.">
+        <DCArtboard id="jy-live" label="Detail · live (tap to apply)" width={404} height={858}><Phone><JourneyDetail avail="open" /></Phone></DCArtboard>
+        <DCArtboard id="jy-soldout" label="Between cohorts → next list" width={404} height={858}><Phone><JourneyDetail avail="soldout" /></Phone></DCArtboard>
+        <DCArtboard id="jy-paused" label="Practitioner paused" width={404} height={858}><Phone><JourneyDetail avail="paused" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="scrolled" title="The detail, section by section" subtitle="Every screen as scrolled — the cohort card, the Letter, THE ARC (chapters expand to the week path with 1:1 markers + a typical week), the tenets, and the frame.">
+        <DCArtboard id="jy-title" label="Title · cohort · facts" width={404} height={858}><Phone><JourneyDetail avail="open" initScroll=".sd-head" /></Phone></DCArtboard>
+        <DCArtboard id="jy-letter" label="The Letter + pull-quote" width={404} height={858}><Phone><JourneyDetail avail="open" initScroll=".sd-letter" /></Phone></DCArtboard>
+        <DCArtboard id="jy-arc" label="The arc — chapters & weeks" width={404} height={858}><Phone><JourneyDetail avail="open" initScroll=".jy-arc" /></Phone></DCArtboard>
+        <DCArtboard id="jy-frame" label="The frame (the thread)" width={404} height={858}><Phone><JourneyDetail avail="open" initScroll=".sd-rx" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mode1" title="Mode 1 — apply (before acceptance)" subtitle="The pre-acceptance flow: the arc/overview (cohort + the 12-week path + what you receive) → application (‘a few words for Mara’, NO charge) → request sent / pending (she reviews, replies in ~2 days, no payment yet). The step bar reads The arc → Apply → Sent.">
+        <DCArtboard id="m1-overview" label="1 · The arc (overview)" width={404} height={858}><Phone><JourneyDetail avail="open" booking="overview" /></Phone></DCArtboard>
+        <DCArtboard id="m1-apply" label="2 · Application (no charge)" width={404} height={858}><Phone><JourneyDetail avail="open" booking="apply" /></Phone></DCArtboard>
+        <DCArtboard id="m1-sent" label="3 · Request sent → pending" width={404} height={858}><Phone><JourneyDetail avail="open" booking="sent" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mode2" title="Mode 2 — accepted (after the wait)" subtitle="The user returns once Mara accepts. ‘You’re in’ → choose a plan (pay in full £480, or 3× £170/mo) → pay → place held, landing in the journey map. The step bar now reads Payment → Enrolled.">
+        <DCArtboard id="m2-pay" label="1 · Accepted → choose plan & pay" width={404} height={858}><Phone><JourneyDetail avail="open" booking="pay" /></Phone></DCArtboard>
+        <DCArtboard id="m2-done" label="2 · Place held → journey map" width={404} height={858}><Phone><JourneyDetail avail="open" booking="done" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="states" title="Edge states" subtitle="A dignified not-accepted note (no charge, Mara suggests alternatives), between-cohorts, the processing beat, card declined (place still held), returning saved card, soft auth before pay, offline, and the loading skeleton.">
+        <DCArtboard id="s-notaccepted" label="Not accepted · dignified" width={404} height={858}><Phone><JourneyDetail avail="open" booking="notaccepted" /></Phone></DCArtboard>
+        <DCArtboard id="s-soldout" label="Between cohorts (sheet)" width={404} height={858}><Phone><JourneyDetail avail="open" booking="soldout" /></Phone></DCArtboard>
+        <DCArtboard id="s-processing" label="Processing beat" width={404} height={858}><Phone><JourneyDetail avail="open" booking="processing" /></Phone></DCArtboard>
+        <DCArtboard id="s-declined" label="Card declined · place held" width={404} height={858}><Phone><JourneyDetail avail="open" booking="declined" /></Phone></DCArtboard>
+        <DCArtboard id="s-saved" label="Returning · saved card" width={404} height={858}><Phone><JourneyDetail avail="open" booking="saved" /></Phone></DCArtboard>
+        <DCArtboard id="s-auth" label="Soft auth before pay" width={404} height={858}><Phone><JourneyDetail avail="open" booking="auth" /></Phone></DCArtboard>
+        <DCArtboard id="s-offline" label="Offline · place safe" width={404} height={858}><Phone><JourneyDetail avail="open" booking="offline" /></Phone></DCArtboard>
+        <DCArtboard id="s-loading" label="Loading · skeleton" width={404} height={858}><Phone><JourneyDetail avail="loading" /></Phone></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

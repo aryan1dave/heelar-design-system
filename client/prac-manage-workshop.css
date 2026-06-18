@@ -1,0 +1,108 @@
+/* ════════════════════════════════════════════════════════════
+   HEELAR — manage a WORKSHOP · the dated-event roster (adds to .ma-*).
+   Workshop accent = orange; the DATE is the anchor.
+   ════════════════════════════════════════════════════════════ */
+.wk-orange { color:var(--accent-workshop); }
+/* the event header — the anchor of the whole view */
+.wk-event { background:var(--bg-surface); border-radius:var(--radius-3xl); box-shadow:var(--shadow-card); padding:20px; margin-bottom:16px; position:relative; overflow:hidden; }
+.wk-event-top { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:16px; }
+.wk-event-when { display:flex; gap:14px; align-items:center; }
+.wk-date-chip { width:58px; flex:0 0 auto; text-align:center; border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-card); }
+.wk-date-chip .m { background:var(--accent-workshop); color:#fff; font-size:11px; font-weight:600; letter-spacing:.04em; padding:4px 0; }
+.wk-date-chip .d { background:var(--bg-surface); color:var(--fg-1); font-size:24px; font-weight:600; padding:6px 0; line-height:1; }
+.wk-event-day { font-size:17px; font-weight:600; color:var(--fg-1); }
+.wk-event-time { font-size:13px; color:var(--fg-3); margin-top:3px; display:flex; align-items:center; gap:7px; } .wk-event-time svg { width:13px; height:13px; }
+.wk-event-loc { font-size:12.5px; color:var(--fg-4); margin-top:5px; display:flex; align-items:center; gap:6px; } .wk-event-loc svg { width:12px; height:12px; }
+.wk-until { flex:0 0 auto; font-size:11.5px; font-weight:600; color:var(--accent-workshop); background:var(--accent-workshop-soft); padding:6px 12px; border-radius:var(--radius-full); white-space:nowrap; }
+.wk-until.live { background:var(--royale-green); color:var(--fg-on-green); }
+/* capacity bar */
+.wk-cap { margin-bottom:16px; }
+.wk-cap-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.wk-cap-n { font-size:14px; font-weight:600; color:var(--fg-1); } .wk-cap-n em { font-style:normal; color:var(--fg-4); font-weight:400; }
+.wk-cap-wait { font-size:12px; color:var(--accent-workshop); font-weight:600; }
+.wk-cap-bar { height:10px; border-radius:var(--radius-full); background:var(--bg-mute); overflow:hidden; display:flex; }
+.wk-cap-fill { height:100%; background:var(--accent-workshop); border-radius:var(--radius-full); }
+.wk-cap-bar.full .wk-cap-fill { background:var(--royale-green); }
+/* event actions */
+.wk-event-actions { display:flex; gap:9px; flex-wrap:wrap; }
+.wk-ebtn { flex:1; min-width:130px; padding:12px 14px; border:0; border-radius:var(--radius-full); cursor:pointer; font-size:13px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:transform var(--dur-press) var(--ease); }
+.wk-ebtn:active { transform:scale(.97); } .wk-ebtn svg { width:15px; height:15px; }
+.wk-ebtn.join { background:var(--royale-green); color:var(--fg-on-green); }
+.wk-ebtn.primary { background:var(--accent-workshop); color:#fff; }
+.wk-ebtn.ghost { background:var(--bg-subtle); color:var(--fg-2); }
+/* filter chips */
+.wk-filter { display:inline-flex; gap:3px; padding:4px; border-radius:var(--radius-full); background:var(--bg-subtle); margin-bottom:16px; flex-wrap:wrap; }
+.wk-filter button { padding:8px 14px; border:0; background:0; border-radius:var(--radius-full); cursor:pointer; font-size:12.5px; font-weight:500; color:var(--fg-3); display:inline-flex; align-items:center; gap:7px; }
+.wk-filter button.on { background:var(--bg-surface); color:var(--accent-workshop); font-weight:600; box-shadow:var(--shadow-card); }
+.wk-filter .n { font-size:10.5px; min-width:17px; height:17px; padding:0 5px; border-radius:var(--radius-full); background:var(--fill-subtle); color:var(--fg-3); display:grid; place-items:center; font-weight:600; }
+.wk-filter button.on .n { background:var(--accent-workshop-soft); color:var(--accent-workshop); }
+/* attendee row */
+.wk-list { display:flex; flex-direction:column; gap:11px; }
+.wk-row { display:flex; gap:13px; align-items:center; padding:13px 16px; border-radius:var(--radius-xl); background:var(--bg-surface); box-shadow:var(--shadow-card);
+  cursor:pointer; border:0; width:100%; text-align:left; transition:transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease); }
+.wk-row:hover { transform:translateY(-2px); box-shadow:var(--shadow-hover); }
+.wk-av { width:44px; height:44px; border-radius:var(--radius-full); object-fit:cover; flex:0 0 auto; }
+.wk-mid { flex:1; min-width:0; }
+.wk-name { font-size:14.5px; font-weight:600; color:var(--fg-1); display:flex; align-items:center; gap:8px; }
+.wk-returning { font-size:10px; font-weight:600; color:var(--accent-workshop); background:var(--accent-workshop-soft); padding:2px 7px; border-radius:var(--radius-full); }
+.wk-sub { font-size:12px; color:var(--fg-4); margin-top:3px; display:flex; align-items:center; gap:7px; } .wk-sub svg { width:12px; height:12px; }
+.wk-r { display:flex; flex-direction:column; align-items:flex-end; gap:5px; flex:0 0 auto; }
+.wk-amt { font-size:13.5px; font-weight:600; color:var(--fg-1); }
+.wk-wpos { font-size:11px; font-weight:600; color:var(--accent-workshop); background:var(--accent-workshop-soft); padding:3px 9px; border-radius:var(--radius-full); }
+.wk-pill { font-size:10.5px; font-weight:600; padding:3px 9px; border-radius:var(--radius-full); white-space:nowrap; }
+.wk-pill.attended { background:var(--accent-session-soft); color:var(--royale-green); }
+.wk-pill.noshow { background:var(--bg-mute); color:var(--fg-4); }
+.wk-intake { font-size:11px; display:inline-flex; align-items:center; gap:5px; } .wk-intake svg { width:12px; height:12px; }
+.wk-intake.ok { color:var(--royale-green); } .wk-intake.await { color:var(--amber); }
+.wk-invite { font-size:11.5px; font-weight:600; padding:6px 12px; border-radius:var(--radius-full); border:0; background:var(--accent-workshop); color:#fff; cursor:pointer; }
+/* fill-note (the class lives in course css which isn't loaded here) */
+.cl-reach-note { display:flex; align-items:flex-start; gap:7px; font-size:11.5px; color:var(--fg-4); margin-top:11px; line-height:1.5; }
+.cl-reach-note svg { width:13px; height:13px; color:var(--amber); flex:0 0 auto; margin-top:1px; }
+/* iframe preview — the real client screens, isolated from page globals */
+.wk-pframe { width:100%; height:100%; border:0; display:block; background:var(--sand-150); }
+.ma-webframe .wk-pframe { border-radius:14px; }
+/* mobile event header — stack so nothing squeezes or overlaps */
+.ma.mobile .wk-event { overflow:hidden; }
+.ma.mobile .wk-event-top { flex-direction:column; gap:12px; }
+.ma.mobile .wk-until { align-self:flex-start; }
+.ma.mobile .wk-event-when { width:100%; }
+.ma.mobile .wk-cap-head { flex-wrap:wrap; gap:4px 10px; }
+.ma.mobile .wk-event-loc { flex-wrap:wrap; }
+.ma.mobile .wk-cap { width:100%; }
+.wk-cap-n, .wk-cap-wait { white-space:nowrap; }
+
+/* ════ the LIVE ROOM + ROLL CALL (day-of) ════ */
+.wk-live { background:linear-gradient(160deg, #15140f, #1d2a20); border-radius:var(--radius-3xl); padding:20px; margin-bottom:16px; color:#f3efe7; box-shadow:var(--shadow-card); }
+.wk-live-top { display:flex; align-items:center; gap:11px; margin-bottom:16px; }
+.wk-live-dot { width:9px; height:9px; border-radius:var(--radius-full); background:#7BE3A8; flex:0 0 auto; box-shadow:0 0 0 4px rgba(123,227,168,.18); }
+.wk-live-eye { font-size:11px; letter-spacing:.06em; color:rgba(243,239,231,.6); font-weight:600; }
+.wk-live-t { font-size:18px; font-weight:600; color:#fff; margin-top:1px; }
+.wk-live-join { margin-left:auto; flex:0 0 auto; padding:11px 18px; border:0; border-radius:var(--radius-full); background:#7BE3A8; color:#0c2218; font-size:13.5px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:8px; } .wk-live-join svg { width:16px; height:16px; }
+/* the here-count meter */
+.wk-rollmeter { display:flex; align-items:baseline; gap:9px; margin-bottom:8px; }
+.wk-rollmeter .n { font-size:30px; font-weight:600; color:#fff; letter-spacing:-.01em; } .wk-rollmeter .n em { font-style:normal; font-size:16px; color:rgba(243,239,231,.55); font-weight:400; }
+.wk-rollmeter .l { font-size:13px; color:rgba(243,239,231,.7); }
+.wk-rollbar { height:8px; border-radius:var(--radius-full); background:rgba(243,239,231,.12); overflow:hidden; margin-bottom:4px; }
+.wk-rollbar span { display:block; height:100%; background:#7BE3A8; border-radius:var(--radius-full); transition:width var(--dur-base) var(--ease); }
+
+/* roll-call list */
+.wk-rollhead { display:flex; align-items:center; justify-content:space-between; margin:18px 0 11px; }
+.wk-rollhead-t { font-size:13px; font-weight:600; color:var(--fg-1); }
+.wk-rollhead-all { font-size:12px; font-weight:600; color:var(--royale-green); cursor:pointer; background:0; border:0; }
+.wk-roll-list { display:flex; flex-direction:column; gap:8px; }
+.wk-roll-row { display:flex; gap:12px; align-items:center; padding:11px 14px; border-radius:var(--radius-xl); background:var(--bg-surface); box-shadow:var(--shadow-card); transition:background var(--dur-fast) var(--ease); }
+.wk-roll-row.here { background:var(--accent-session-soft); box-shadow:none; }
+.wk-roll-av { width:42px; height:42px; border-radius:var(--radius-full); object-fit:cover; flex:0 0 auto; transition:filter var(--dur-fast) var(--ease); }
+.wk-roll-row:not(.here) .wk-roll-av { filter:grayscale(.35) opacity(.85); }
+.wk-roll-mid { flex:1; min-width:0; }
+.wk-roll-name { font-size:14.5px; font-weight:600; color:var(--fg-1); }
+.wk-roll-sub { font-size:11.5px; color:var(--fg-4); margin-top:2px; display:flex; align-items:center; gap:6px; } .wk-roll-sub svg { width:11px; height:11px; }
+.wk-roll-sub.here-tag { color:var(--royale-green); font-weight:600; }
+/* the check-in toggle */
+.wk-check { flex:0 0 auto; width:34px; height:34px; border-radius:var(--radius-full); border:2px solid var(--border-medium); background:var(--bg-surface); cursor:pointer; display:grid; place-items:center; color:transparent; transition:all var(--dur-fast) var(--ease); }
+.wk-check:hover { border-color:var(--royale-green); }
+.wk-check.on { background:var(--royale-green); border-color:var(--royale-green); color:#fff; }
+.wk-check svg { width:18px; height:18px; }
+.wk-roll-foot { margin-top:16px; display:flex; gap:10px; }
+.wk-roll-foot .ma-btn { flex:1; }
+.wk-end-note { font-size:11.5px; color:var(--fg-4); text-align:center; margin-top:12px; font-style:italic; font-family:var(--font-heart); }

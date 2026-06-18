@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Video surface (client)</title>
+
+<link rel="stylesheet" href="heelar-tokens.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="audio.css">
+<link rel="stylesheet" href="video.css">
+
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .v-artboard { width: 100%; }
+
+  /* feeds artboards — render cards in a grid */
+  .vc-feed-grid {
+    padding: 32px 28px;
+    background: #f9f7f4;
+    min-height: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .vc-feed-grid.mobile { grid-template-columns: 1fr; padding: 20px 18px; gap: 16px; }
+  .vc-states-grid {
+    padding: 32px 28px;
+    background: #f9f7f4;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .vc-state-cell { display: flex; flex-direction: column; gap: 10px; }
+  .vc-state-cell .vc-state-label {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 10.5px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #6b5f48;
+  }
+  .vc-state-cell .vc-state-label em {
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-style: italic; font-weight: 400;
+    text-transform: none; letter-spacing: -0.002em;
+    color: #9c917e;
+    margin-left: 8px;
+    font-size: 11.5px;
+  }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="video-card.jsx"></script>
+<script type="text/babel" src="video-page.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, VideoCard, VideoPage } = window;
+
+const MARCUS_AV = "https://i.pravatar.cc/440?img=68";
+const LUNA_AV = "https://i.pravatar.cc/440?img=47";
+
+function CardStates() {
+  return (
+    <div className="vc-states-grid">
+      <div className="vc-state-cell">
+        <div className="vc-state-label">At rest <em>cursor away</em></div>
+        <VideoCard
+          thumb="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900"
+          title="On why your shoulders <em>won't drop</em>"
+          pillar="Body" durationSec={14*60+7} playsCount={3120}
+          by={{ name: "Marcus Adeyemi", where: "Cape Town", avatar: MARCUS_AV }}
+        />
+      </div>
+
+      <div className="vc-state-cell">
+        <div className="vc-state-label">Teasing <em>in viewport, muted</em></div>
+        <VideoCard forceTeasing
+          thumb="https://images.unsplash.com/photo-1483794344563-d27a8d18014e?w=900"
+          title="<em>Letting the jaw</em> go slack"
+          pillar="Body" durationSec={9*60+20} playsCount={1820}
+          by={{ name: "Marcus Adeyemi", where: "Cape Town", avatar: MARCUS_AV }}
+        />
+      </div>
+
+      <div className="vc-state-cell">
+        <div className="vc-state-label">Content note <em>creator-marked</em></div>
+        <VideoCard
+          thumb="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900"
+          title="What grief does to the <em>breath, mechanically</em>"
+          pillar="Body" durationSec={18*60+45} playsCount={980}
+          contentWarning
+          by={{ name: "Marcus Adeyemi", where: "Cape Town", avatar: MARCUS_AV }}
+        />
+      </div>
+
+      <div className="vc-state-cell">
+        <div className="vc-state-label">Saved <em>in library</em></div>
+        <VideoCard savedDefault
+          thumb="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=900"
+          title="A <em>sleepless-night</em> sequence"
+          pillar="Body" durationSec={22*60+10} playsCount={4200}
+          by={{ name: "Marcus Adeyemi", where: "Cape Town", avatar: MARCUS_AV }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function CardsFeed({ mobile = false }) {
+  const items = [
+    { thumb: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900", title: "On why your shoulders <em>won't drop</em>", pillar: "Body", durationSec: 14*60+7, playsCount: 3120, by: { name: "Marcus Adeyemi", where: "Cape Town", avatar: MARCUS_AV } },
+    { thumb: "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=900", title: "A <em>sleepless-night</em> sequence", pillar: "Body", durationSec: 22*60+10, playsCount: 4200, by: { name: "Marcus Adeyemi", where: "Cape Town", avatar: MARCUS_AV } },
+    { thumb: "https://images.unsplash.com/photo-1601925240970-98447ad9bf6e?w=900", title: "Bowls, mechanically — <em>why they work on the body</em>", pillar: "Mind", durationSec: 12*60+30, playsCount: 612, by: { name: "Luna Morales", where: "Bali", avatar: LUNA_AV } },
+    { thumb: "https://images.unsplash.com/photo-1483794344563-d27a8d18014e?w=900", title: "<em>Letting the jaw</em> go slack", pillar: "Body", durationSec: 9*60+20, playsCount: 1820, by: { name: "Marcus Adeyemi", where: "Cape Town", avatar: MARCUS_AV } },
+    { thumb: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900", title: "What grief does to the <em>breath, mechanically</em>", pillar: "Body", durationSec: 18*60+45, playsCount: 980, contentWarning: true, by: { name: "Marcus Adeyemi", where: "Cape Town", avatar: MARCUS_AV } },
+    { thumb: "https://images.unsplash.com/photo-1517824806704-9040b037703b?w=900", title: "On <em>boundaries</em> as a body practice", pillar: "Heart", durationSec: 16*60+10, playsCount: 2150, by: { name: "Luna Morales", where: "Bali", avatar: LUNA_AV } },
+  ];
+  return (
+    <div className={"vc-feed-grid" + (mobile ? " mobile" : "")}>
+      {items.map((it, i) => <VideoCard key={i} size="feed" {...it} />)}
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Video · consumption surface"
+      subtitle={<>Card for feeds + detail page · accent <span style={{ color:"#2a3a44" }}>ink-slate</span> · content-warning pre-roll, read-along & read-instead modes, captions, chapters</>}
+      defaultZoom={0.55}
+    >
+      <DCSection
+        id="cards"
+        title="Video card · the unit that lives in feeds and rails"
+        subtitle="Muted teaser autoplays in viewport (after a 600ms settle) or on hover. Stops gracefully when reduced-motion is set."
+      >
+        <DCArtboard id="card-states" label="Card states" width={1400} height={420}>
+          <CardStates />
+        </DCArtboard>
+        <DCArtboard id="cards-feed-desktop" label="Cards in a content feed · desktop" width={1280} height={1280}>
+          <CardsFeed />
+        </DCArtboard>
+        <DCArtboard id="cards-feed-mobile" label="Cards in a content feed · mobile" width={390} height={2400}>
+          <CardsFeed mobile />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="detail-rest"
+        title="At rest — Marcus's fourteen-minute talk on shoulders & breath"
+        subtitle="The video poster is the hero. Press play to begin. Modes: Watch · Watch & read along · Read instead."
+      >
+        <DCArtboard id="rest-desktop" label="Desktop · at rest" width={1280} height={2400}>
+          <div className="v-artboard"><VideoPage state="free-rest" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="rest-mobile" label="Mobile · at rest" width={390} height={2900}>
+          <div className="v-artboard"><VideoPage state="free-rest" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="detail-warn"
+        title="Content warning — pre-roll, in Marcus's voice"
+        subtitle="If the creator set a content note, it gates first play. Calm, factual, no alarm colours — a quiet check, not a wall."
+      >
+        <DCArtboard id="warn-desktop" label="Desktop · content note showing" width={1280} height={2400}>
+          <div className="v-artboard"><VideoPage state="warn" viewport="desktop" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="detail-playing"
+        title="Playing — read-along mode active"
+        subtitle="The transcript scrolls in sync with the talk. Click any line to jump there. Same content, an accessibility lift and a quieter way in."
+      >
+        <DCArtboard id="play-desktop" label="Desktop · playing, read-along" width={1280} height={2500}>
+          <div className="v-artboard"><VideoPage state="free-playing" viewport="desktop" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="detail-plus"
+        title="Heelar+ — same surface, soft invitation"
+        subtitle="No lock icon. The play button stays primary, with a gold accent and the trial copy."
+      >
+        <DCArtboard id="plus-desktop" label="Desktop · Heelar+ invitation" width={1280} height={2400}>
+          <div className="v-artboard"><VideoPage state="plus" viewport="desktop" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="fail" title="Media won’t load — calm, recoverable" subtitle="Network or source error. Only the player area shows the problem; the chrome, channel, and keep-going stay. Human copy + a retry, never a raw error or a blank player.">
+        <DCArtboard id="fail-desktop" label="Desktop · media failed" width={1280} height={1500}>
+          <div className="v-artboard"><VideoPage state="fail" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="fail-mobile" label="Mobile · media failed" width={390} height={1700}>
+          <div className="v-artboard"><VideoPage state="fail" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

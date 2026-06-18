@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner Earnings (web + mobile)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-shell.css" />
+<link rel="stylesheet" href="../../client/prac-calendar.css" />
+<link rel="stylesheet" href="../../client/prac-earnings.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .phone-tall { width:390px; height:100%; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-tall .phone-screen { height:100%; } .phone-tall .pe.mobile { height:auto; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-calendar-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-calendar.jsx"></script>
+<script type="text/babel" src="../../client/prac-earnings-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-earnings.jsx"></script>
+<script type="text/babel" src="../../client/prac-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracShell, PracShellWeb, PracEarnings } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+function PhoneTall({ children }){ return <div className="phone-tall"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Practitioner Earnings (web + mobile, full fidelity)"
+      subtitle={<>Their livelihood, shown with <strong>money-clarity</strong>: transparent, honest, calm — never celebratory. The wired earnings re-presented native — balance glance, the existing <strong>85/15</strong> breakdown elevated (the 85% you keep, made visible), revenue over time + by type, and <strong>Overview / Transactions / Payouts</strong> (ledger, payout history, request, Stripe Connect status). Plus receipts + an annual statement export. GBP, weekly Friday payouts. Royale-green + per-type accents, no mint.</>}
+      defaultZoom={0.4}>
+
+      <DCSection id="web-ov" title="Desktop · Overview (Studio frame)" subtitle="Available + pending balance as the calm primary, next payout clear, then the transparent 85/15 'how earnings work' (a trust moment, not fine print), earned-over-time + where-it-came-from, and a downloadable earnings statement.">
+        <DCArtboard id="web-overview" label="Overview — balances · 85/15 · charts · statement" width={1280} height={1180}><Desk><PracShellWeb tab="earnings" /></Desk></DCArtboard>
+        <DCArtboard id="web-overview-dark" label="Overview · dark" width={1280} height={1180}><Desk><PracShellWeb tab="earnings" dark /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-tabs" title="Desktop · Transactions + Payouts" subtitle="A clean ledger (revenue / refund / payout, +/−, per-row receipts, filterable) and payout history (Friday cadence, paid / in-transit / scheduled) with the Stripe Connect status banner and request-payout.">
+        <DCArtboard id="web-tx" label="Transactions — ledger + receipts" width={1280} height={900}><Desk><PracShellWeb tab="earnings" calProps={{tab:'transactions'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-payouts" label="Payouts — history · Connect active · request" width={1280} height={900}><Desk><PracShellWeb tab="earnings" calProps={{tab:'payouts'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-connect" label="Connect incomplete — calm setup prompt" width={1280} height={900}><Desk><PracShellWeb tab="earnings" calProps={{tab:'payouts', connect:'incomplete'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-money" title="Desktop · money edge-states (the admin flows, mirrored)" subtitle="Failed payout → fix → 48h protection · bank-change cooling with 'wasn't you?' · the early-payout request on the payout banner · the reversal challenge inline on the ledger · cadence + the £25 roll-forward. Each pairs one-to-one with a Money-command exception group.">
+        <DCArtboard id="web-failed" label="Payout failed — money-is-safe fix loop" width={1280} height={900}><Desk><PracShellWeb tab="earnings" calProps={{tab:'payouts', money:'failed'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-cooling" label="Bank changed — 48h protection hold" width={1280} height={900}><Desk><PracShellWeb tab="earnings" calProps={{tab:'payouts', money:'cooling'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-challenge" label="Transactions — reversal challenge inline ('this doesn't look right?')" width={1280} height={900}><Desk><PracShellWeb tab="earnings" calProps={{tab:'transactions'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-states" title="Desktop · states" subtitle="Zero earnings (calm, encouraging — never pushy), loading skeletons (no pulsing), error (amber, reassuring — your balance is safe).">
+        <DCArtboard id="web-zero" label="No earnings yet" width={1280} height={620}><Desk><PracShellWeb tab="earnings" calProps={{mode:'zero'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-loading" label="Loading · skeletons" width={1280} height={620}><Desk><PracShellWeb tab="earnings" calProps={{mode:'loading'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-error" label="Error · calm amber" width={1280} height={620}><Desk><PracShellWeb tab="earnings" calProps={{mode:'error'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-cd29" title="Desktop · refund math, seasoning & method-change (folded in)" subtitle={<>The CD-29 money faces, woven into the live earnings room in its own vocabulary. The <strong>pro-rated course refund</strong> sits in the ledger and opens to show its arithmetic — the same figures the client sees, the 85/15 applied to the refund (both shares shrink together). The <strong>first-payout seasoning</strong> banner rides the Overview while the account is new (calm, never amber — the word "hold" never appears). The <strong>method-change</strong> walks 2FA → confirm-with-consequences → the 7-day notice, with the conditional 48h hold chip on the next run.</>}>
+        <DCArtboard id="web-season" label="Overview · first-payout seasoning (new account)" width={1280} height={1180}><Desk><PracShellWeb tab="earnings" calProps={{season:'awaiting'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-promath" label="Transactions · pro-rated course refund (tap the Ellie Hart row)" width={1280} height={900}><Desk><PracShellWeb tab="earnings" calProps={{tab:'transactions'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-method" label="Payouts · change method (tap Change → 2FA → confirm)" width={1280} height={1020}><Desk><PracShellWeb tab="earnings" calProps={{tab:'payouts'}} /></Desk></DCArtboard>
+        <DCArtboard id="mob-cd29" label="Mobile · seasoning on Overview" width={404} height={980}><PhoneTall><PracShell tab="earnings" calProps={{season:'awaiting'}} /></PhoneTall></DCArtboard>
+      </DCSection>
+
+
+      <DCSection id="mob" title="Mobile · the money glance" subtitle="What a practitioner checks on the go: available + pending balance, next payout, the 85/15 breakdown, charts simplified — segmented Overview / Transactions / Payouts. Transactions are a list, not a table.">
+        <DCArtboard id="mob-overview" label="Overview (top of scroll)" width={404} height={844}><Phone><PracShell tab="earnings" /></Phone></DCArtboard>
+        <DCArtboard id="mob-tx" label="Transactions · list" width={404} height={844}><Phone><PracShell tab="earnings" calProps={{tab:'transactions'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-payouts" label="Payouts · history + Connect" width={404} height={844}><Phone><PracShell tab="earnings" calProps={{tab:'payouts'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-failed" label="Payout failed · mobile" width={404} height={844}><Phone><PracShell tab="earnings" calProps={{tab:'payouts', money:'failed'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-dark" label="Overview · dark" width={404} height={844}><Phone><PracShell tab="earnings" dark /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob-full" title="Mobile · full scrolled views (unrolled)" subtitle="The complete mobile earnings surfaces end-to-end — overview (balances → 85/15 → charts → statement), transactions, payouts — exactly as they scroll.">
+        <DCArtboard id="mob-full-ov" label="Overview · full scroll" width={404} height={1640}><PhoneTall><PracShell tab="earnings" /></PhoneTall></DCArtboard>
+        <DCArtboard id="mob-full-ov-dark" label="Overview · full scroll · dark" width={404} height={1640}><PhoneTall><PracShell tab="earnings" dark /></PhoneTall></DCArtboard>
+        <DCArtboard id="mob-full-payouts" label="Payouts · full scroll" width={404} height={1180}><PhoneTall><PracShell tab="earnings" calProps={{tab:'payouts'}} /></PhoneTall></DCArtboard>
+        <DCArtboard id="mob-zero" label="No earnings yet" width={404} height={844}><Phone><PracShell tab="earnings" calProps={{mode:'zero'}} /></Phone></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

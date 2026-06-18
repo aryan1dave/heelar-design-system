@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner Messages (web + mobile)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/app-messages.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-shell.css" />
+<link rel="stylesheet" href="../../client/prac-calendar.css" />
+<link rel="stylesheet" href="../../client/prac-messages.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-calendar-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-calendar.jsx"></script>
+<script type="text/babel" src="../../client/former-member.jsx"></script>
+<script type="text/babel" src="../../client/prac-messages-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-messages.jsx"></script>
+<script type="text/babel" src="../../client/prac-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracShellWeb, PracMessagesApp } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Practitioner Messages (web + mobile, full fidelity)"
+      subtitle={<>The <strong>same conversations</strong> as the client app, from the practitioner's seat — mirroring the client Messages exactly (list → thread, the same bubbles, composer, voice, unread, the <strong>mgn-</strong> message system reused). Role-appropriate only: threads are with <strong>clients</strong>, with <strong>booking context</strong> on the thread, and <strong>Heelar Support</strong> kept separate. Desktop = two-pane in the Studio frame; mobile = list → full-screen thread. All states; dark; royale-green only, no mint.</>}
+      defaultZoom={0.4}>
+
+      <DCSection id="web" title="Desktop · two-pane (Studio frame)" subtitle="Conversation list (Heelar Support pinned, then Clients) → chat panel with the same bubbles + composer. A booking-context bar sits atop a client thread so you have context before you reply. Support is a distinct pinned conversation, never mixed into client threads.">
+        <DCArtboard id="web-client" label="Client thread · booking context + intake-in" width={1280} height={820}><Desk><PracShellWeb tab="messages" /></Desk></DCArtboard>
+        <DCArtboard id="web-support" label="Heelar Support · separate context" width={1280} height={820}><Desk><PracShellWeb tab="messages" calProps={{view:'support'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-recording" label="Voice note · recording" width={1280} height={820}><Desk><PracShellWeb tab="messages" calProps={{recording:true}} /></Desk></DCArtboard>
+        <DCArtboard id="web-attach" label="Attach · photo / document / voice note" width={1280} height={820}><Desk><PracShellWeb tab="messages" calProps={{attach:true}} /></Desk></DCArtboard>
+        <DCArtboard id="web-dark" label="Two-pane · dark" width={1280} height={820}><Desk><PracShellWeb tab="messages" dark /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob" title="Mobile · list → full-screen thread (faithful to the client app)" subtitle="The established phone pattern: a conversation list (Heelar pinned + Clients) → tap → full-screen thread with the booking bar, bubbles, voice, and composer; back returns to the list. Practitioner tab bar on the list, hidden in the thread for full attention.">
+        <DCArtboard id="mob-list" label="Conversation list" width={404} height={844}><Phone><PracMessagesApp start="list" /></Phone></DCArtboard>
+        <DCArtboard id="mob-thread" label="Client thread · booking bar + voice" width={404} height={844}><Phone><PracMessagesApp start="thread" view="client" /></Phone></DCArtboard>
+        <DCArtboard id="mob-support" label="Heelar Support thread" width={404} height={844}><Phone><PracMessagesApp start="thread" view="support" /></Phone></DCArtboard>
+        <DCArtboard id="mob-recording" label="Voice note · recording" width={404} height={844}><Phone><PracMessagesApp start="thread" view="client" recording={true} /></Phone></DCArtboard>
+        <DCArtboard id="mob-attach" label="Attach menu · photo / document / voice" width={404} height={844}><Phone><PracMessagesApp start="thread" view="client" attach={true} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="states" title="States — both surfaces" subtitle="Empty (calm, never pushy), loading skeletons (no pulsing), sending / failed-to-send (retry), and dark. New messages arrive calmly — no pulse.">
+        <DCArtboard id="mob-empty" label="Empty · no messages yet" width={404} height={844}><Phone><PracMessagesApp start="list" state="empty" /></Phone></DCArtboard>
+        <DCArtboard id="mob-loading" label="Loading · skeletons" width={404} height={844}><Phone><PracMessagesApp start="list" state="loading" /></Phone></DCArtboard>
+        <DCArtboard id="mob-dark" label="List · dark" width={404} height={844}><Phone><PracMessagesApp start="list" dark /></Phone></DCArtboard>
+        <DCArtboard id="mob-thread-dark" label="Thread · dark" width={404} height={844}><Phone><PracMessagesApp start="thread" view="client" dark /></Phone></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

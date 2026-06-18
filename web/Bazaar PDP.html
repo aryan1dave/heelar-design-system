@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Bazaar PDP (product detail)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/bazaar.css" />
+<link rel="stylesheet" href="../client/pdp.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .bz-artboard { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/bazaar-data.jsx"></script>
+<script type="text/babel" src="../client/pdp-data.jsx"></script>
+<script type="text/babel" src="../client/pdp-page.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PdpPage } = window;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Bazaar · product detail"
+      subtitle={<>
+        The PDP, Moonrise's hierarchy in our elevated style: gallery + buy box (rating · price/per stone · delivery ETA · size · qty · accordions) →
+        <strong> Inspired Connection</strong> + <strong>Metaphysical Details</strong> (gem-icon rows for chakras · element · zodiac · numerology, drawn from the admin attribute model) →
+        a member quote → ethical sourcing (stats + supply chain) → a learn article → reviews → similar gems.
+      </>}
+      defaultZoom={0.36}
+    >
+      <DCSection
+        id="pdp"
+        title="Product detail — Amethyst"
+        subtitle="Every attribute maps to the admin's real product model: chakra, element, zodiac, healing tags, origin, cleansing. Gem icons use the jewel chakra colours."
+      >
+        <DCArtboard id="pdp-desktop" label="Desktop · PDP" width={1280} height={4400}>
+          <div className="bz-artboard"><PdpPage viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="pdp-mobile" label="Mobile · PDP" width={390} height={5200}>
+          <div className="bz-artboard"><PdpPage viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Content detail · free audio + video (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-session.css" />
+<link rel="stylesheet" href="../client/app-content-detail.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150,#f4f0e9); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/app-report.jsx"></script>
+<script type="text/babel" src="../client/app-content-audio.jsx"></script>
+<script type="text/babel" src="../client/app-content-video.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, AudioDetail, VideoDetail } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Content detail · free audio + video (native translation)"
+      subtitle={<>The web content-detail surfaces (<strong>audio-page.jsx</strong> + <strong>video-page.jsx</strong>), translated faithfully to phone ergonomics — same content, same fields, same humane touches; only the container changes. These are the pages <em>about</em> a free practice — reached from Practice, Today, Discover, or a practitioner's grid. They <strong>summarise and launch</strong> the immersive player; they never rebuild it. Native scroll, full-bleed hero (audio: cover + waveform · video: the player IS the hero), a Play CTA in the thumb zone, chapters that launch the player at a point, and — for video — the watch / read-along / read-instead modes that survive translation. <em>Tip: scroll any phone; tap a chapter or Press play to see the handoff to the player.</em></>}
+      defaultZoom={0.5}>
+
+      <DCSection id="audio" title="Audio detail — the cover, the waveform, the practitioner" subtitle="A faithful native of audio-page.jsx. Full-bleed cover hero with the ‘recorded in Ubud’ caption; the title, tagline and ritual facts; the player strip (waveform with bell markers — opening bowl, every five minutes, closing fade — and chapter ticks); the chapter TOC; the ambient note; the practitioner channel + bridge; and a thumb-zone Press play. The first board is LIVE — open the chapters, tap Press play.">
+        <DCArtboard id="au-rest" label="Audio · landing (live — tap play)" width={404} height={858}><Phone><AudioDetail state="rest" /></Phone></DCArtboard>
+        <DCArtboard id="au-chapters" label="Chapters open — tap a chapter to launch at point" width={404} height={858}><Phone><AudioDetail state="chapters" /></Phone></DCArtboard>
+        <DCArtboard id="au-launch" label="Press play → handoff to the immersive player" width={404} height={858}><Phone><AudioDetail state="launch" /></Phone></DCArtboard>
+        <DCArtboard id="au-playing" label="Returned · launched, plays in the docked mini-player" width={404} height={858}><Phone><AudioDetail state="playing" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="audio-scroll" title="Audio · the page, section by section" subtitle="The rest of the audio detail as you scroll it — every screen of the surface, so you can check the rhythm and that each block aligns. A collapsing mini-header appears once you're past the hero.">
+        <DCArtboard id="au-s-head" label="Title · byline · ritual facts" width={404} height={858}><Phone><AudioDetail state="rest" initScroll=".sd-head" /></Phone></DCArtboard>
+        <DCArtboard id="au-s-strip" label="The player strip — waveform + bells" width={404} height={858}><Phone><AudioDetail state="rest" initScroll=".cd-strip" /></Phone></DCArtboard>
+        <DCArtboard id="au-s-toc" label="Chapters TOC (open)" width={404} height={858}><Phone><AudioDetail state="chapters" initScroll=".cd-toc" /></Phone></DCArtboard>
+        <DCArtboard id="au-s-react" label="Reactions · plays" width={404} height={858}><Phone><AudioDetail state="rest" initScroll=".cd-react" /></Phone></DCArtboard>
+        <DCArtboard id="au-s-channel" label="The practitioner channel" width={404} height={858}><Phone><AudioDetail state="rest" initScroll=".cd-channel" /></Phone></DCArtboard>
+        <DCArtboard id="au-s-bridge" label="The bridge — free → paid, in Luna's voice" width={404} height={858}><Phone><AudioDetail state="rest" initScroll=".cd-bridge" /></Phone></DCArtboard>
+        <DCArtboard id="au-s-keep" label="Keep going — Luna suggests next" width={404} height={858}><Phone><AudioDetail state="rest" initScroll=".cd-keep" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="video" title="Video detail — the player IS the hero" subtitle="A faithful native of video-page.jsx, accent ink-slate. The 16:9 player is the hero; press play and it pops into the fullscreen immersive surface (the app falls away). The content note is a gentle centred modal, in Marcus's voice, before play. Captions toggle + live cue; the watch / watch-&-read-along / read-instead modes — the humane dual transcript — survive translation; chapters launch the player at a point. The first board is LIVE — press play to meet the content note, then continue into the player.">
+        <DCArtboard id="vd-rest" label="Video · landing (live — press play)" width={404} height={858}><Phone><VideoDetail state="rest" /></Phone></DCArtboard>
+        <DCArtboard id="vd-warn" label="Content note · a centred modal, before play" width={404} height={858}><Phone><VideoDetail state="warn" /></Phone></DCArtboard>
+        <DCArtboard id="vd-full" label="Press play → the fullscreen player (app falls away)" width={404} height={858}><Phone><VideoDetail state="fullscreen" /></Phone></DCArtboard>
+        <DCArtboard id="vd-captions" label="Fullscreen · captions on (live cue)" width={404} height={858}><Phone><VideoDetail state="captions" /></Phone></DCArtboard>
+        <DCArtboard id="vd-min" label="Minimised · plays in the docked bar" width={404} height={858}><Phone><VideoDetail state="playing" /></Phone></DCArtboard>
+        <DCArtboard id="vd-along" label="Watch & read along — transcript follows playback" width={404} height={858}><Phone><VideoDetail state="along" /></Phone></DCArtboard>
+        <DCArtboard id="vd-read" label="Read instead — a calm reading mode, no playback" width={404} height={858}><Phone><VideoDetail state="read" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="video-scroll" title="Video · the page, section by section" subtitle="The rest of the video detail as you scroll beneath the player — title, the viewer modes, the transcript, chapters, the practitioner, and what's next. Check that each block aligns down the column.">
+        <DCArtboard id="vd-s-info" label="Title · byline" width={404} height={858}><Phone><VideoDetail state="rest" initScroll=".sd-head" /></Phone></DCArtboard>
+        <DCArtboard id="vd-s-mode" label="Viewer modes + captions" width={404} height={858}><Phone><VideoDetail state="rest" initScroll=".cd-mode" /></Phone></DCArtboard>
+        <DCArtboard id="vd-s-trans" label="Transcript · read along" width={404} height={858}><Phone><VideoDetail state="along" initScroll=".cd-trans" /></Phone></DCArtboard>
+        <DCArtboard id="vd-s-read" label="Transcript · read instead" width={404} height={858}><Phone><VideoDetail state="read" initScroll=".cd-trans" /></Phone></DCArtboard>
+        <DCArtboard id="vd-s-toc" label="Chapters (open)" width={404} height={858}><Phone><VideoDetail state="chapters" initScroll=".cd-toc" /></Phone></DCArtboard>
+        <DCArtboard id="vd-s-channel" label="The practitioner channel + bridge" width={404} height={858}><Phone><VideoDetail state="rest" initScroll=".cd-channel" /></Phone></DCArtboard>
+        <DCArtboard id="vd-s-keep" label="Keep going — Marcus suggests next" width={404} height={858}><Phone><VideoDetail state="rest" initScroll=".cd-keep" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="tiers" title="Free vs Heelar+ — soft, invitational, never a hard lock" subtitle="The tier is marked gently. A free practice plays with no account and offers a download; a Heelar+ practice opens the same way — press play, your first 7 days are free — framed as an invitation, never a wall. Offline shows downloaded content plays anyway.">
+        <DCArtboard id="t-au-plus" label="Audio · Heelar+ (soft taste + invitation)" width={404} height={858}><Phone><AudioDetail state="plus" /></Phone></DCArtboard>
+        <DCArtboard id="t-au-offline" label="Audio · offline — downloaded, plays anyway" width={404} height={858}><Phone><AudioDetail state="offline" /></Phone></DCArtboard>
+        <DCArtboard id="t-vd-plus" label="Video · Heelar+ (soft taste + invitation)" width={404} height={858}><Phone><VideoDetail state="plus" /></Phone></DCArtboard>
+        <DCArtboard id="t-vd-chapters" label="Video · chapters open" width={404} height={858}><Phone><VideoDetail state="chapters" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="states" title="The unhappy paths — warm, never a black screen" subtitle="Media that won't load gets a warm retry inside the player area while the page around it stays; loading shows a skeleton in the page's own shape. Reduced-motion and safe areas are honoured throughout.">
+        <DCArtboard id="s-au-fail" label="Audio · media failed (warm retry)" width={404} height={858}><Phone><AudioDetail state="fail" /></Phone></DCArtboard>
+        <DCArtboard id="s-au-loading" label="Audio · loading (skeleton in shape)" width={404} height={858}><Phone><AudioDetail state="loading" /></Phone></DCArtboard>
+        <DCArtboard id="s-vd-fail" label="Video · media failed (warm retry)" width={404} height={858}><Phone><VideoDetail state="fail" /></Phone></DCArtboard>
+        <DCArtboard id="s-vd-loading" label="Video · loading (skeleton in shape)" width={404} height={858}><Phone><VideoDetail state="loading" /></Phone></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

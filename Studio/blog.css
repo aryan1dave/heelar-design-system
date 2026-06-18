@@ -1,0 +1,656 @@
+/* ═══════════════════════════════════════════════════════════
+   HEELAR STUDIO — BLOG EDITOR
+   Ochre accent. The marquee surface is Phase 2 (5 template
+   live-previews) and Phase 3 (the writing canvas styled by
+   the chosen template).
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── COLOR OVERRIDE (mirrors .cr-purple / .cr-orange / .cr-teal pattern) ─── */
+.cr-ochre {
+  --royale-green:   #a96127;
+  --green-50:       #fdf4ea;
+  --green-100:      #f7e1c8;
+  --green-200:      #efc594;
+  --green-300:      #e0a35f;
+  --green-400:      #c8843a;
+  --green-500:      #a96127;
+  --green-mist:     #faead4;
+  --green-900:      #5e3613;
+  --accent-green:   #a96127;
+  --tea-green:      #efc594;
+  --input-border-focus: #a96127;
+  --input-ring:     rgba(169, 97, 39, 0.12);
+}
+.cr-ochre .cr-doc-type {
+  color: var(--ink-ochre);
+  background: var(--gold-leaf-soft);
+}
+.cr-ochre .cr-doc-type .dot { background: var(--ink-ochre); }
+
+/* For Phase 3, drop the right rail — writing wants the room */
+.cr-ochre .cr-split.full {
+  grid-template-columns: 1fr;
+}
+
+/* ─── PHASE 1 — COVER IMAGE ─── */
+.blog-cover-empty,
+.blog-cover-preview {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 3 / 2;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  background: var(--sand-50);
+  border: 1.5px dashed var(--sand-300);
+  padding: 0;
+  transition: all 0.15s;
+}
+.blog-cover-empty:hover {
+  border-color: var(--royale-green);
+  background: var(--green-50);
+}
+.blog-cover-preview {
+  border-style: solid;
+  border-color: var(--sand-200);
+}
+.blog-cover-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PHASE 2 — TEMPLATE PICKER
+   Each card is a live miniature of the published page.
+   ═══════════════════════════════════════════════════════════ */
+
+.blog-templates {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+@media (max-width: 920px) { .blog-templates { grid-template-columns: 1fr; } }
+
+.blog-tmpl-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1.5px solid var(--sand-200);
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-default);
+  padding: 0;
+}
+.blog-tmpl-card:hover {
+  border-color: var(--sand-400);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+.blog-tmpl-card.active {
+  border-color: var(--royale-green);
+  box-shadow: 0 0 0 3px var(--input-ring), 0 8px 24px rgba(169, 97, 39, 0.12);
+}
+
+.blog-tmpl-card-preview-wrap {
+  background: linear-gradient(180deg, var(--sand-50) 0%, #fff 100%);
+  padding: 22px 22px 0;
+  border-bottom: 1px solid var(--sand-200);
+  height: 260px;
+  overflow: hidden;
+  position: relative;
+}
+.blog-tmpl-card-preview-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60px;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.95) 100%);
+  pointer-events: none;
+}
+.blog-tmpl-card-preview {
+  transform: scale(0.42);
+  transform-origin: top left;
+  width: 238%; /* 100/0.42 */
+  pointer-events: none;
+}
+
+.blog-tmpl-card-body {
+  padding: 18px 22px 22px;
+}
+.blog-tmpl-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.blog-tmpl-card-name {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink-900);
+  letter-spacing: -0.005em;
+}
+.blog-tmpl-card-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-system);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-ochre);
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  padding: 3px 9px;
+  background: var(--gold-leaf-soft);
+  border-radius: 100px;
+}
+.blog-tmpl-card-check svg { width: 11px; height: 11px; stroke-width: 2.5; }
+.blog-tmpl-card-feels {
+  font-family: var(--font-system);
+  font-size: 10.5px;
+  color: var(--royale-green);
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.blog-tmpl-card-tagline {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--sand-500);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   THE WRITING CANVAS (shared between previews & Phase 3)
+   `.blog-canvas` is the container. `.blog-tmpl-*` modifiers
+   give each template its visual personality.
+   ═══════════════════════════════════════════════════════════ */
+
+.blog-canvas {
+  background: #fff;
+  width: 100%;
+}
+.blog-canvas-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 48px 72px;
+}
+
+.blog-canvas-title {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.15;
+  letter-spacing: -0.016em;
+  color: var(--ink-900);
+  margin: 0 0 16px;
+  text-wrap: balance;
+}
+.blog-canvas-subtitle {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--sand-500);
+  letter-spacing: -0.005em;
+  margin: 0 0 32px;
+  max-width: 36ch;
+  text-wrap: pretty;
+}
+.blog-canvas-cover {
+  margin: 0 0 36px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.blog-canvas-cover img {
+  width: 100%;
+  display: block;
+}
+.blog-canvas-body p {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-800);
+  letter-spacing: -0.003em;
+  margin: 0 0 20px;
+  text-wrap: pretty;
+}
+.blog-canvas-body p:last-child { margin-bottom: 0; }
+
+/* ─── EDIT MODE: writing textarea takes the body styling ─── */
+.blog-canvas-edit {
+  border: 1px solid var(--sand-200);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+  min-height: 600px;
+  margin-bottom: 16px;
+}
+.blog-write-area {
+  width: 100%;
+  min-height: 320px;
+  border: none;
+  background: transparent;
+  outline: none;
+  resize: vertical;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ink-800);
+  letter-spacing: -0.003em;
+  padding: 0;
+  margin: 0;
+}
+.blog-write-area::placeholder {
+  color: var(--sand-400);
+  font-style: italic;
+}
+
+.blog-canvas-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.blog-write-seed {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-ochre);
+  cursor: pointer;
+  padding: 6px 0;
+  transition: gap 0.2s;
+}
+.blog-write-seed:hover { text-decoration: underline; }
+
+/* ═══════════════════════════════════════════════════════════
+   TEMPLATE PERSONALITIES — each is a distinct visual system.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── ESSAY: serif body, drop cap, breathable, default heelar tone ─── */
+.blog-tmpl-essay .blog-canvas-inner {
+  max-width: 680px;
+}
+.blog-tmpl-essay .blog-canvas-title {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 44px;
+  letter-spacing: -0.022em;
+}
+.blog-tmpl-essay .blog-canvas-body p:first-of-type::first-letter {
+  font-family: var(--font-body);
+  font-size: 5.4em;
+  line-height: 0.84;
+  float: left;
+  margin: 0.08em 0.08em 0 -0.05em;
+  font-weight: 400;
+  color: var(--ink-ochre);
+  font-style: italic;
+}
+.blog-tmpl-essay .blog-canvas-body p {
+  font-size: 18px;
+  line-height: 1.78;
+}
+
+/* ─── LETTER: warmer paper background, italic dateline + signature ─── */
+.blog-tmpl-letter {
+  background: #fdfaf5;
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(184, 144, 88, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 90%, rgba(184, 144, 88, 0.03) 0%, transparent 50%);
+}
+.blog-tmpl-letter .blog-canvas-inner {
+  max-width: 600px;
+  padding: 64px 56px 72px;
+}
+.blog-tmpl-letter .blog-canvas-dateline {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--sand-500);
+  margin-bottom: 28px;
+  letter-spacing: 0;
+  outline: none;
+}
+.blog-tmpl-letter .blog-canvas-title {
+  font-family: var(--font-body);
+  font-size: 32px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.014em;
+  color: var(--ink-900);
+  margin-bottom: 14px;
+}
+.blog-tmpl-letter .blog-canvas-subtitle {
+  margin-bottom: 28px;
+}
+.blog-tmpl-letter .blog-canvas-body p {
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+.blog-tmpl-letter .blog-canvas-signature {
+  margin-top: 40px;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.blog-tmpl-letter .blog-canvas-sig-line {
+  width: 80px;
+  height: 1px;
+  background: var(--sand-400);
+}
+.blog-tmpl-letter .blog-canvas-signature span:last-child {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink-800);
+  outline: none;
+}
+
+/* ─── ANNOTATED: two-column, marginalia, scholarly ─── */
+.blog-tmpl-annotated .blog-canvas-inner {
+  max-width: 1000px;
+  padding: 56px 48px 72px;
+}
+.blog-tmpl-annotated .blog-canvas-tag {
+  display: inline-block;
+  font-family: var(--font-system);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-ochre);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  padding: 4px 11px;
+  border: 1px solid var(--ink-ochre);
+  border-radius: 100px;
+}
+.blog-tmpl-annotated .blog-canvas-title {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 36px;
+  letter-spacing: -0.018em;
+  color: var(--ink-900);
+  border-bottom: 1px solid var(--sand-200);
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+}
+.blog-tmpl-annotated .blog-canvas-subtitle {
+  font-style: normal;
+  font-size: 16px;
+  color: var(--ink-700);
+  font-weight: 400;
+}
+.blog-tmpl-annotated .blog-canvas-body {
+  position: relative;
+}
+.blog-tmpl-annotated .blog-canvas-body p {
+  font-size: 16px;
+  line-height: 1.78;
+  max-width: 56ch;
+  position: relative;
+}
+/* Faux marginalia — pull notes from the [1], [2] cite markers in the body */
+.blog-tmpl-annotated .blog-canvas-body p::after {
+  content: '';
+  position: absolute;
+  right: -180px;
+  top: 0;
+  bottom: 0;
+  width: 140px;
+}
+.blog-tmpl-annotated .blog-canvas-body p:nth-of-type(1)::before,
+.blog-tmpl-annotated .blog-canvas-body p:nth-of-type(3)::before {
+  content: 'A note in the margin — for the curious reader who wants the longer answer.';
+  position: absolute;
+  right: -180px;
+  top: 4px;
+  width: 150px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--sand-500);
+  padding-left: 12px;
+  border-left: 2px solid var(--gold-leaf);
+}
+
+/* ─── BROADSIDE: massive type, single statement, loud ─── */
+.blog-tmpl-broadside {
+  background: #1a1815;
+  color: #fdfaf5;
+}
+.blog-tmpl-broadside .blog-canvas-inner {
+  max-width: 920px;
+  padding: 80px 56px 96px;
+}
+.blog-tmpl-broadside .blog-canvas-title {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 72px;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #fdfaf5;
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+.blog-tmpl-broadside .blog-canvas-subtitle {
+  font-style: normal;
+  font-size: 18px;
+  color: var(--sand-400);
+}
+.blog-tmpl-broadside .blog-canvas-cover {
+  border-radius: 0;
+  margin-bottom: 48px;
+}
+.blog-tmpl-broadside .blog-canvas-body p {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 1.4;
+  letter-spacing: -0.008em;
+  color: #fdfaf5;
+  margin-bottom: 28px;
+}
+.blog-tmpl-broadside .blog-canvas-body p:last-of-type {
+  font-style: italic;
+  color: var(--gold-leaf);
+  font-size: 24px;
+}
+.blog-tmpl-broadside .blog-write-area {
+  font-size: 26px;
+  line-height: 1.4;
+  font-weight: 300;
+  color: #fdfaf5;
+}
+.blog-tmpl-broadside .blog-write-area::placeholder { color: rgba(253, 250, 245, 0.35); }
+
+/* ─── QUIET: spare, centred, narrow column ─── */
+.blog-tmpl-quiet {
+  background: #fdfdfb;
+}
+.blog-tmpl-quiet .blog-canvas-inner {
+  max-width: 420px;
+  padding: 100px 32px 120px;
+  text-align: center;
+}
+.blog-tmpl-quiet .blog-canvas-title {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 26px;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+.blog-tmpl-quiet .blog-canvas-subtitle {
+  text-align: center;
+  margin: 0 auto 48px;
+  font-size: 14px;
+  max-width: 32ch;
+}
+.blog-tmpl-quiet .blog-canvas-cover { display: none; }
+.blog-tmpl-quiet .blog-canvas-body p {
+  font-size: 17px;
+  line-height: 1.85;
+  margin-bottom: 28px;
+  text-wrap: pretty;
+}
+.blog-tmpl-quiet .blog-write-area {
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PHASE 3 — WRITING BAR (sticky-ish header above canvas)
+   ═══════════════════════════════════════════════════════════ */
+
+.blog-write-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  background: #fff;
+  border: 1px solid var(--sand-200);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.blog-write-bar-l {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.blog-write-bar-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-system);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-ochre);
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+}
+.blog-write-bar-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--ink-ochre);
+  animation: hs-breathe-soft 2.4s ease-in-out infinite;
+}
+.blog-write-bar-tmpl {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink-900);
+  letter-spacing: -0.003em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.blog-write-bar-tmpl em {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--sand-500);
+  letter-spacing: 0;
+}
+
+.blog-write-bar-r {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.blog-write-meter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: var(--font-system);
+  color: var(--ink-900);
+}
+.blog-write-meter strong {
+  font-family: var(--font-system);
+  font-weight: 600;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em;
+}
+.blog-write-meter em {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--sand-500);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PHASE 4 — TAGS
+   ═══════════════════════════════════════════════════════════ */
+
+.blog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.blog-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px 5px 12px;
+  background: var(--gold-leaf-soft);
+  color: var(--ink-ochre);
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.003em;
+}
+.blog-tag button {
+  width: 18px; height: 18px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(169, 97, 39, 0.12);
+  border: none;
+  border-radius: 50%;
+  color: var(--ink-ochre);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.blog-tag button:hover { background: rgba(169, 97, 39, 0.25); }
+.blog-tag button svg { width: 9px; height: 9px; stroke-width: 2; }
+.blog-tag-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: transparent;
+  color: var(--sand-500);
+  border: 1px dashed var(--sand-300);
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.blog-tag-add:hover {
+  color: var(--ink-ochre);
+  border-color: var(--ink-ochre);
+  border-style: solid;
+  background: var(--gold-leaf-soft);
+}
+.blog-tag-add svg { width: 11px; height: 11px; stroke-width: 1.8; }

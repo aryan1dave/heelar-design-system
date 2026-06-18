@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Today · Wireframes</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Lora:ital,wght@0,400;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-body: 'Poppins', system-ui, sans-serif;
+  --font-heart: 'Lora', Georgia, serif;
+  --font-system: 'Inter', system-ui, sans-serif;
+
+  --royale-green: #0f4e29;
+  --green-900: #003a1c;
+  --green-50: #e8f7ee;
+  --sand-50: #fdfcfa;
+  --sand-100: #f9f7f4;
+  --sand-150: #f4f0e9;
+  --sand-200: #f0ece5;
+  --sand-300: #e0d9ce;
+  --sand-400: #c4baa8;
+  --sand-500: #9c917e;
+  --sand-600: #837962;
+  --cream: #f5ede0;
+  --umber: #6b4f2b;
+  --ink-900: #003318;
+  --ink-700: #4a5d4f;
+  --paper: #f0eee9;
+  --paper-line: #d8d3c6;
+
+  --wire-bg: #fafaf6;
+  --wire-line: #cfc9bb;
+  --wire-fill: #ebe6d8;
+  --wire-fill-2: #e1dccb;
+  --wire-ink: #5e5a4e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); color: var(--ink-900); }
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+em { font-family: var(--font-heart); font-style: italic; font-weight: 400; }
+
+/* ─── page ─── */
+.page {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 72px 56px 160px;
+}
+
+/* ─── masthead ─── */
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  padding-bottom: 24px;
+  margin-bottom: 56px;
+  border-bottom: 1px solid var(--paper-line);
+}
+.masthead .left h1 {
+  font-family: var(--font-body); font-weight: 200;
+  font-size: 56px; line-height: 1.02; letter-spacing: -0.028em;
+  color: var(--ink-900);
+  max-width: 16ch;
+  text-wrap: balance;
+}
+.masthead .left h1 em { color: var(--royale-green); font-weight: 300; }
+.masthead .left .kicker {
+  font-family: var(--font-system); font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--royale-green);
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-bottom: 22px;
+}
+.masthead .left .kicker::before {
+  content: ""; width: 28px; height: 1px; background: currentColor; opacity: 0.6;
+}
+.masthead .right {
+  font-family: var(--font-system); font-size: 10.5px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-700);
+  text-align: right;
+  line-height: 1.7;
+}
+.masthead .right strong { font-weight: 600; color: var(--ink-900); }
+
+/* ─── intro stand ─── */
+.stand {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 64px;
+  padding-bottom: 48px;
+  margin-bottom: 88px;
+  border-bottom: 1px solid var(--paper-line);
+}
+.stand .label {
+  font-family: var(--font-system); font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--sand-600);
+}
+.stand p {
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 21px; line-height: 1.55; letter-spacing: -0.005em;
+  color: var(--ink-700);
+  max-width: 56ch;
+  margin-bottom: 18px;
+  text-wrap: pretty;
+}
+.stand p strong {
+  font-family: var(--font-body); font-style: normal; font-weight: 500;
+  color: var(--ink-900);
+}
+.stand p em { color: var(--royale-green); }
+
+/* ─── pushback section ─── */
+.section-eye {
+  font-family: var(--font-system); font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--royale-green);
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-bottom: 22px;
+}
+.section-eye::before {
+  content: ""; width: 28px; height: 1px; background: currentColor; opacity: 0.6;
+}
+.section-eye .num {
+  font-family: var(--font-heart); font-style: italic;
+  text-transform: none; letter-spacing: 0;
+  color: var(--ink-700);
+  font-size: 14px;
+  font-weight: 400;
+}
+.section-h {
+  font-family: var(--font-body); font-weight: 200;
+  font-size: 38px; line-height: 1.06; letter-spacing: -0.022em;
+  color: var(--ink-900);
+  max-width: 22ch;
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+.section-h em { color: var(--royale-green); font-weight: 300; }
+.section-lede {
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 17px; line-height: 1.55;
+  color: var(--ink-700);
+  max-width: 60ch;
+  margin-bottom: 56px;
+}
+
+.pushback {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--paper-line);
+  border-top: 1px solid var(--paper-line);
+  border-bottom: 1px solid var(--paper-line);
+  margin-bottom: 120px;
+}
+.pushback .item {
+  background: var(--paper);
+  padding: 32px 32px 36px;
+}
+.pushback .ord {
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 13px;
+  color: var(--royale-green);
+  margin-bottom: 12px;
+}
+.pushback h3 {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 19px; line-height: 1.25; letter-spacing: -0.012em;
+  color: var(--ink-900);
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+.pushback h3 em { color: var(--royale-green); font-weight: 400; }
+.pushback p {
+  font-size: 14px; line-height: 1.6;
+  color: var(--ink-700);
+  margin-bottom: 12px;
+}
+.pushback p em { color: var(--royale-green); }
+.pushback .verdict {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--font-system); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-900);
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--paper-line);
+  width: 100%;
+}
+.pushback .verdict .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--royale-green);
+}
+
+/* ─── approach panel ─── */
+.approach {
+  margin-bottom: 140px;
+}
+.approach-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: end;
+  padding-bottom: 32px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid var(--paper-line);
+}
+.approach-head .num {
+  font-family: var(--font-system); font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--sand-600);
+}
+.approach-head h2 {
+  font-family: var(--font-body); font-weight: 200;
+  font-size: 48px; line-height: 1.02; letter-spacing: -0.026em;
+  color: var(--ink-900);
+  margin-top: 14px;
+  text-wrap: balance;
+}
+.approach-head h2 em { color: var(--royale-green); font-weight: 300; }
+.approach-head .right .premise {
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 18px; line-height: 1.55;
+  color: var(--ink-700);
+  max-width: 44ch;
+  margin-bottom: 14px;
+}
+.approach-head .right .gain-loss {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--paper-line);
+  font-size: 13px;
+  color: var(--ink-700);
+  line-height: 1.5;
+}
+.approach-head .right .gain-loss .col .l {
+  font-family: var(--font-system); font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--royale-green);
+  margin-bottom: 6px;
+}
+.approach-head .right .gain-loss .col.b .l { color: var(--umber); }
+
+/* wireframe stage */
+.stage {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 48px;
+  align-items: start;
+}
+.stage .desktop, .stage .mobile {
+  position: relative;
+}
+.stage .frame-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--font-system); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--sand-600);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed var(--paper-line);
+}
+.stage .frame-label em {
+  font-family: var(--font-heart); font-style: italic;
+  text-transform: none; letter-spacing: 0;
+  color: var(--ink-700);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* the wireframe canvas — desktop */
+.wire {
+  background: var(--wire-bg);
+  border: 1px solid var(--wire-line);
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-body);
+  color: var(--ink-900);
+}
+.wire.desktop-canvas {
+  aspect-ratio: 16/10;
+  border-radius: 4px;
+}
+.wire.mobile-canvas {
+  aspect-ratio: 9/19;
+  border-radius: 22px;
+}
+
+/* wireframe atoms */
+.w-star { width: 22px; height: 22px; border-radius: 50%; background: var(--wire-fill); border: 1px solid var(--wire-line); position: relative; }
+.w-star::after {
+  content: "✦"; position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-size: 12px; color: var(--royale-green);
+}
+.w-box {
+  background: var(--wire-fill);
+  border: 1px solid var(--wire-line);
+}
+.w-box-img {
+  background: linear-gradient(135deg, #c9c2ad 0%, #b5ad97 50%, #a8a087 100%);
+  border: 1px solid var(--wire-line);
+  position: relative;
+  overflow: hidden;
+}
+.w-box-img::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 30% 30%, rgba(255,255,255,0.25), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 70% 80%, rgba(0,0,0,0.12), transparent 70%);
+}
+.w-box-img.warm {
+  background: linear-gradient(135deg, #d8c8aa 0%, #c4b08a 50%, #a98e63 100%);
+}
+.w-box-img.cool {
+  background: linear-gradient(135deg, #aeb8a6 0%, #8a9685 50%, #6a7568 100%);
+}
+.w-rule {
+  height: 1px;
+  background: var(--wire-line);
+  width: 100%;
+}
+.w-rule.dashed { background: none; border-top: 1px dashed var(--wire-line); height: 0; }
+.w-rule.green { background: var(--royale-green); opacity: 0.35; }
+
+.w-label {
+  font-family: var(--font-system);
+  font-size: 8px; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--wire-ink);
+}
+.w-label.green { color: var(--royale-green); }
+.w-text-l {
+  font-family: var(--font-body); font-weight: 300;
+  letter-spacing: -0.016em;
+  color: var(--ink-900);
+  line-height: 1.08;
+}
+.w-text-l em { color: var(--royale-green); font-weight: 400; }
+.w-text-italic {
+  font-family: var(--font-heart); font-style: italic;
+  color: var(--ink-700);
+  line-height: 1.45;
+}
+.w-text-italic.green { color: var(--royale-green); }
+.w-body {
+  font-family: var(--font-body); font-weight: 400;
+  color: var(--ink-700);
+  line-height: 1.5;
+}
+.w-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--wire-line);
+  border-radius: 100px;
+  font-family: var(--font-system); font-size: 8px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--wire-ink);
+  background: var(--wire-bg);
+}
+.w-pill.solid { background: var(--ink-900); color: #fff; border-color: var(--ink-900); }
+.w-pill.green { background: var(--royale-green); color: #fff; border-color: var(--royale-green); }
+.w-pill.ghost { background: transparent; }
+.w-avatar {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: linear-gradient(135deg, #b8a989, #8e7a52);
+  border: 1px solid var(--wire-line);
+}
+.w-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--royale-green);
+  display: inline-block;
+}
+.w-dot.faint { background: var(--sand-400); }
+
+/* the soft annotation lines — green dashed connector */
+.anno-line {
+  position: absolute;
+  border-top: 1px dashed var(--royale-green);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.anno-tag {
+  position: absolute;
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 11.5px;
+  color: var(--royale-green);
+  background: var(--paper);
+  padding: 3px 8px;
+  border: 1px solid rgba(15,78,41,0.2);
+  border-radius: 3px;
+  white-space: nowrap;
+  z-index: 5;
+}
+.anno-tag::before {
+  content: ""; position: absolute;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--royale-green);
+}
+
+/* annotations list */
+.annotations {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--paper-line);
+}
+.annotations .ann {
+  font-size: 14px;
+  color: var(--ink-700);
+  line-height: 1.6;
+}
+.annotations .ann .key {
+  font-family: var(--font-system); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--royale-green);
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.annotations .ann .key::before {
+  content: ""; display: inline-block;
+  width: 18px; height: 1px; background: currentColor; opacity: 0.6;
+}
+.annotations .ann h4 {
+  font-family: var(--font-body); font-weight: 500;
+  font-size: 15px; color: var(--ink-900);
+  margin-bottom: 6px;
+}
+.annotations .ann em { color: var(--royale-green); }
+.annotations .ann strong { color: var(--ink-900); font-weight: 500; }
+
+/* linking-to-site sub-section */
+.linking {
+  margin-top: 56px;
+  background: var(--sand-100);
+  border: 1px solid var(--paper-line);
+  border-radius: 4px;
+  padding: 36px 40px;
+}
+.linking .head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--paper-line);
+}
+.linking .head .t {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 18px;
+  color: var(--ink-900);
+}
+.linking .head .t em { color: var(--royale-green); }
+.linking .head .sub {
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 13px;
+  color: var(--ink-700);
+}
+.linking .grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 36px;
+}
+.linking .item .from {
+  font-family: var(--font-system); font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--royale-green);
+  margin-bottom: 6px;
+}
+.linking .item .to {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 14.5px; line-height: 1.4;
+  color: var(--ink-900);
+  margin-bottom: 4px;
+}
+.linking .item .why {
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 13px; line-height: 1.5;
+  color: var(--ink-700);
+}
+
+/* closing panel */
+.closing {
+  border-top: 1px solid var(--paper-line);
+  padding-top: 56px;
+  margin-top: 80px;
+}
+.closing h2 {
+  font-family: var(--font-body); font-weight: 200;
+  font-size: 44px; line-height: 1.04; letter-spacing: -0.026em;
+  color: var(--ink-900);
+  max-width: 22ch;
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+.closing h2 em { color: var(--royale-green); font-weight: 300; }
+.closing p {
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 17px; line-height: 1.6;
+  color: var(--ink-700);
+  max-width: 60ch;
+  margin-bottom: 14px;
+}
+.closing .options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--paper-line);
+}
+.closing .option {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.closing .option .name {
+  font-family: var(--font-body); font-weight: 500;
+  font-size: 15px;
+  color: var(--ink-900);
+}
+.closing .option .desc {
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 13.5px; line-height: 1.5;
+  color: var(--ink-700);
+}
+
+/* ─────────────────────────────────────────────
+   Approach A — THE MANTEL
+   ───────────────────────────────────────────── */
+.mantel-desktop {
+  padding: 28px 40px 28px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0;
+}
+.mantel-desktop .chrome {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 0;
+}
+.mantel-desktop .chrome .right {
+  display: flex; align-items: center; gap: 10px;
+}
+.mantel-desktop .composition {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 48px;
+  align-items: center;
+  padding: 24px 16px;
+}
+.mantel-desktop .luna-portrait {
+  aspect-ratio: 4/5;
+  border-radius: 6px;
+}
+.mantel-desktop .core {
+  display: flex; flex-direction: column; gap: 14px;
+}
+.mantel-desktop .core .date-line {
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.mantel-desktop .core .session-h {
+  font-size: 34px;
+}
+.mantel-desktop .core .status-line {
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 14px;
+  color: var(--royale-green);
+  display: inline-flex; align-items: center; gap: 9px;
+}
+.mantel-desktop .core .meta-row {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 4px;
+}
+.mantel-desktop .core .actions {
+  display: flex; align-items: center; gap: 8px; margin-top: 12px;
+}
+.mantel-desktop .foot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  padding-top: 14px;
+  border-top: 1px solid var(--wire-line);
+}
+.mantel-desktop .foot .doorways {
+  display: flex; gap: 22px;
+}
+.mantel-desktop .foot .doorway {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.mantel-desktop .foot .doorway .num {
+  font-family: var(--font-system); font-size: 8px; font-weight: 600;
+  letter-spacing: 0.18em; color: var(--sand-600);
+}
+.mantel-desktop .foot .doorway .lbl {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 13px;
+  color: var(--ink-900);
+}
+.mantel-desktop .foot .chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--wire-line);
+  border-radius: 100px;
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 11px; color: var(--ink-700);
+  background: var(--wire-bg);
+}
+.mantel-desktop .foot .chip .dot { background: var(--royale-green); }
+
+/* mantel mobile */
+.mantel-mobile {
+  padding: 20px 20px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.mantel-mobile .chrome {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.mantel-mobile .body {
+  display: flex; flex-direction: column; gap: 14px;
+  align-items: flex-start;
+  padding-top: 32px;
+}
+.mantel-mobile .portrait {
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: 6px;
+}
+.mantel-mobile .foot {
+  display: flex; flex-direction: column; gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--wire-line);
+}
+.mantel-mobile .door-row {
+  display: flex; justify-content: space-between;
+}
+
+/* ─────────────────────────────────────────────
+   Approach B — THE EDITION
+   ───────────────────────────────────────────── */
+.edition-desktop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+}
+.edition-desktop .left {
+  position: relative;
+}
+.edition-desktop .left .img-bg {
+  position: absolute; inset: 0;
+}
+.edition-desktop .left .caption {
+  position: absolute; bottom: 20px; left: 20px; right: 20px;
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 11px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.5;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+}
+.edition-desktop .left .caption::before {
+  content: ""; display: block;
+  width: 24px; height: 1px;
+  background: rgba(255,255,255,0.6);
+  margin-bottom: 8px;
+}
+.edition-desktop .right {
+  padding: 22px 32px 22px;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 16px;
+  background: var(--wire-bg);
+}
+.edition-desktop .top-strip {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--wire-line);
+}
+.edition-desktop .nav-strip {
+  display: flex; gap: 18px;
+  font-family: var(--font-system); font-size: 9px; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--sand-600);
+}
+.edition-desktop .nav-strip .on { color: var(--ink-900); font-weight: 600; position: relative; }
+.edition-desktop .nav-strip .on::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -10px;
+  height: 1px; background: var(--royale-green);
+}
+.edition-desktop .masthead-row {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding-bottom: 4px;
+}
+.edition-desktop .session-block {
+  margin-top: 12px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.edition-desktop .h1-spread {
+  font-family: var(--font-body); font-weight: 200;
+  font-size: 36px; line-height: 0.98;
+  letter-spacing: -0.030em;
+  color: var(--ink-900);
+  text-wrap: balance;
+  max-width: 14ch;
+}
+.edition-desktop .h1-spread em {
+  font-family: var(--font-heart); font-style: italic;
+  color: var(--royale-green); font-weight: 400;
+}
+.edition-desktop .lede {
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 13.5px; line-height: 1.55;
+  color: var(--ink-700);
+  max-width: 36ch;
+}
+.edition-desktop .session-meta-line {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 11px;
+  color: var(--ink-700);
+  padding-top: 12px; border-top: 1px solid var(--wire-line);
+}
+.edition-desktop .practice-line {
+  display: flex; align-items: center; gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--wire-line);
+}
+.edition-desktop .practice-line .text {
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 12.5px;
+  color: var(--ink-700);
+}
+.edition-desktop .practice-line .text em { color: var(--royale-green); }
+.edition-desktop .colophon {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-system); font-size: 8.5px; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--sand-600);
+  padding-top: 10px; border-top: 1px solid var(--wire-line);
+}
+
+/* edition mobile */
+.edition-mobile {
+  display: grid;
+  grid-template-rows: 38% 1fr;
+}
+.edition-mobile .top {
+  position: relative;
+}
+.edition-mobile .top .star {
+  position: absolute; top: 14px; left: 14px;
+}
+.edition-mobile .top .cap {
+  position: absolute; bottom: 12px; left: 14px; right: 14px;
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 10px;
+  color: #fff;
+}
+.edition-mobile .body {
+  padding: 18px 18px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+/* ─────────────────────────────────────────────
+   Approach C — THE THRESHOLD
+   ───────────────────────────────────────────── */
+.threshold-desktop {
+  position: relative;
+  padding: 0;
+}
+.threshold-desktop .bg {
+  position: absolute; inset: 0;
+}
+.threshold-desktop .scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(15,30,18,0.45) 0%, rgba(15,30,18,0.15) 50%, rgba(15,30,18,0.55) 100%);
+}
+.threshold-desktop .chrome-tl {
+  position: absolute; top: 22px; left: 28px;
+  display: flex; align-items: center; gap: 12px;
+  color: rgba(255,255,255,0.92);
+}
+.threshold-desktop .chrome-tl .w-star {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.3);
+}
+.threshold-desktop .chrome-tl .w-star::after { color: #fff; }
+.threshold-desktop .chrome-tl .date {
+  font-family: var(--font-system); font-size: 9px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+}
+.threshold-desktop .chrome-tr {
+  position: absolute; top: 22px; right: 28px;
+  display: flex; align-items: center; gap: 8px;
+}
+.threshold-desktop .chrome-tr .icn {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+.threshold-desktop .plate {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 56%;
+  max-width: 540px;
+  padding: 32px 36px;
+  background: rgba(253,251,246,0.94);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.5);
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,0.4);
+}
+.threshold-desktop .plate .kicker {
+  font-family: var(--font-system); font-size: 9px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--royale-green);
+  display: inline-flex; align-items: center; gap: 9px;
+  margin-bottom: 14px;
+}
+.threshold-desktop .plate .kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--royale-green); }
+.threshold-desktop .plate h2 {
+  font-family: var(--font-body); font-weight: 200;
+  font-size: 28px; line-height: 1.18; letter-spacing: -0.018em;
+  color: var(--ink-900);
+  text-wrap: balance;
+}
+.threshold-desktop .plate h2 em {
+  font-family: var(--font-heart); font-style: italic;
+  color: var(--royale-green); font-weight: 400;
+}
+.threshold-desktop .plate .meta {
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 12.5px;
+  color: var(--ink-700);
+  margin-top: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.threshold-desktop .plate .actions {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--wire-line);
+}
+.threshold-desktop .pull-handle {
+  position: absolute;
+  left: 50%; bottom: 22px;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.85);
+}
+.threshold-desktop .pull-handle .l {
+  font-family: var(--font-heart); font-style: italic;
+  font-size: 11.5px;
+}
+.threshold-desktop .pull-handle .b {
+  width: 36px; height: 3px; border-radius: 100px;
+  background: rgba(255,255,255,0.7);
+}
+
+/* threshold mobile */
+.threshold-mobile {
+  position: relative;
+  padding: 0;
+}
+.threshold-mobile .bg { position: absolute; inset: 0; }
+.threshold-mobile .scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(15,30,18,0.4) 0%, rgba(15,30,18,0.15) 40%, rgba(15,30,18,0.65) 100%);
+}
+.threshold-mobile .chrome {
+  position: absolute; top: 18px; left: 18px; right: 18px;
+  display: flex; justify-content: space-between;
+}
+.threshold-mobile .plate {
+  position: absolute;
+  left: 16px; right: 16px; top: 50%;
+  transform: translateY(-50%);
+  background: rgba(253,251,246,0.95);
+  border-radius: 12px;
+  padding: 22px 20px;
+}
+.threshold-mobile .handle {
+  position: absolute; left: 50%; bottom: 20px;
+  transform: translateX(-50%);
+  width: 36px; height: 3px; border-radius: 100px;
+  background: rgba(255,255,255,0.7);
+}
+
+/* ─── responsive ─── */
+@media (max-width: 1100px) {
+  .page { padding: 56px 28px 120px; }
+  .stage { grid-template-columns: 1fr; gap: 36px; }
+  .stage .mobile { max-width: 320px; }
+  .pushback { grid-template-columns: 1fr; }
+  .approach-head { grid-template-columns: 1fr; }
+  .linking .grid { grid-template-columns: 1fr; }
+  .closing .options { grid-template-columns: 1fr; }
+  .annotations { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .page { padding: 36px 18px 80px; }
+  .masthead { grid-template-columns: 1fr; }
+  .masthead .right { text-align: left; margin-top: 14px; }
+  .masthead .left h1 { font-size: 36px; }
+  .section-h { font-size: 28px; }
+  .approach-head h2 { font-size: 32px; }
+  .stand { grid-template-columns: 1fr; gap: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═════════════ MASTHEAD ═════════════ -->
+  <header class="masthead">
+    <div class="left">
+      <div class="kicker">Today · working document · 01</div>
+      <h1>Three answers <em>to one question.</em></h1>
+    </div>
+    <div class="right">
+      <strong>Heelar</strong> &nbsp; · &nbsp; Consumer surface<br/>
+      Round 04 · post-keystone, post-journey<br/>
+      11 May 2026 · for Sarah
+    </div>
+  </header>
+
+  <!-- ═════════════ STAND ═════════════ -->
+  <section class="stand">
+    <div class="label">Where we are</div>
+    <div>
+      <p>Three previous attempts at <em>Today</em> have each failed in a specific, identifiable way. Keystone was a dashboard pretending to be calm. Journey v1 was a one-time experience asked to do daily duty. Journey v3 widened the sky but kept the scroll &mdash; <strong>beautiful at 6:47 AM on day 1, tiring by 11:15 on day 12</strong>.</p>
+      <p>Before drawing another version, I want to push back on three lines of the brief that I think are pulling us in the wrong direction. Then three radically different forms &mdash; <em>not variations</em>. Pick one. Or compose.</p>
+    </div>
+  </section>
+
+  <!-- ═════════════ PUSHBACK ═════════════ -->
+  <div class="section-eye">Pushback <span class="num">— three places the brief argues with itself</span></div>
+  <h2 class="section-h">Before I draw, <em>three things to disagree about.</em></h2>
+  <p class="section-lede">Better to argue now than to build in the wrong direction. None of this is fatal &mdash; the brief is mostly right. But three small misalignments will compound into a fourth failed attempt if I don't name them first.</p>
+
+  <div class="pushback">
+    <div class="item">
+      <div class="ord">i.</div>
+      <h3>The third answer is <em>the thing killing visits 2&ndash;5.</em></h3>
+      <p>The brief says Sarah needs three answers in three seconds: next session, practitioner's presence, one offered thing. The first two she wants every visit. The third <em>she wants once a day</em> &mdash; probably the 6:47 AM read.</p>
+      <p>By visit three the offered thing is noise. By visit five it's the reason she puts the phone down feeling subtly behind. I'd argue: <strong>two answers on the default surface. The third lives a single tap away</strong>, surfaced as a quiet line, never an image-heavy block.</p>
+      <div class="verdict"><span class="dot"></span>Reduce to two glance-answers</div>
+    </div>
+    <div class="item">
+      <div class="ord">ii.</div>
+      <h3>Editorial is the brand, <em>but Today is the colophon.</em></h3>
+      <p>The reference set &mdash; Kinfolk, Aesop, Cereal &mdash; is right for Heelar but wrong for Today specifically. Magazines reward the first read. <em>Today is the surface most opened, least read.</em></p>
+      <p>I'd argue: <strong>save the editorial-spread treatment for Discover and the offering pages</strong>. On Today, hold the same type system and voice but use less of it &mdash; closer to the masthead of a magazine than to the spread. A masthead is the same every issue. That's the point.</p>
+      <div class="verdict"><span class="dot"></span>Editorial voice, low-volume form</div>
+    </div>
+    <div class="item">
+      <div class="ord">iii.</div>
+      <h3>"Bookings" is missing <em>from the brief.</em></h3>
+      <p>The brief names her <em>next</em> session but says nothing about her future cadence with Luna. Sarah books fortnightly; six sessions are on the books at any time. She'll want a glance at <em>all of them</em> roughly once a week.</p>
+      <p>I'd argue: <strong>treat the practitioner relationship as the unit, not the session.</strong> The default shows the next instance; one tap reveals the whole cadence (with reschedule + cancel inline). No calendar grid. A list of dates, in Luna's voice. Bookings management is a sheet over Today, not its own page.</p>
+      <div class="verdict"><span class="dot"></span>Relationship &gt; session</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       APPROACH A — THE MANTEL
+       ═══════════════════════════════════════════ -->
+  <section class="approach">
+    <div class="approach-head">
+      <div class="left">
+        <div class="num">Approach A · the glance</div>
+        <h2>The mantel. <em>One viewport, never scrolls.</em></h2>
+      </div>
+      <div class="right">
+        <p class="premise">A single still composition: Luna's face, the date and time of the next session, one italic line that tells Sarah where she is in Luna's day. Below it, a hairline rule and three doorways to the rest of Heelar. The third "offered thing" appears only as a chip &mdash; <em>not a card, not an image</em> &mdash; one line that says what's available if she has the time.</p>
+        <div class="gain-loss">
+          <div class="col">
+            <div class="l">Reads in</div>
+            <div>1&ndash;2s. Eye lands on Luna's face, then time, then status line.</div>
+          </div>
+          <div class="col b">
+            <div class="l">Cost</div>
+            <div>Less &ldquo;arrival&rdquo; on the first visit. We trade a one-time moment for a calmer 5th visit.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <!-- Desktop wireframe -->
+      <div class="desktop">
+        <div class="frame-label">
+          <span>A.01 · Desktop · 1440px</span>
+          <em>Default state — fits one viewport, never scrolls</em>
+        </div>
+        <div class="wire desktop-canvas">
+          <div class="mantel-desktop" style="position:absolute; inset:0;">
+            <div class="chrome">
+              <div style="display:flex; align-items:center; gap:14px;">
+                <div class="w-star"></div>
+                <div>
+                  <div class="w-label" style="margin-bottom:2px;">Monday · 11 May</div>
+                  <div class="w-text-italic" style="font-size:12px;">good morning, Sarah</div>
+                </div>
+              </div>
+              <div class="right">
+                <div class="w-pill ghost">Search</div>
+                <div class="w-pill ghost">Journal</div>
+                <div class="w-pill ghost">Inbox · <span style="color:var(--royale-green);">●</span></div>
+              </div>
+            </div>
+
+            <div class="composition">
+              <div class="w-box-img warm luna-portrait"></div>
+              <div class="core">
+                <div class="w-label green date-line"><span class="w-dot"></span>Your next — tomorrow, 10:30</div>
+                <div class="w-text-l session-h">Crystal bowl sound bath, <em>for the body's evening.</em></div>
+                <div class="status-line"><span class="w-dot"></span>Luna has the room. <em>You have the day in between.</em></div>
+                <div class="meta-row">
+                  <div class="w-avatar"></div>
+                  <div class="w-text-italic" style="font-size:12px;">with <strong style="font-family:var(--font-body); font-style:normal; font-weight:500; color:var(--ink-900);">Luna Morales</strong> · 60 min · 1:1 video · your third</div>
+                </div>
+                <div class="actions">
+                  <div class="w-pill solid">Open the room — tomorrow 10:30</div>
+                  <div class="w-pill ghost">All sessions with Luna →</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="foot">
+              <div class="doorways">
+                <div class="doorway"><span class="num">01</span><span class="lbl">Discover</span></div>
+                <div class="doorway"><span class="num">02</span><span class="lbl">My Practice</span></div>
+                <div class="doorway"><span class="num">03</span><span class="lbl">Bazaar</span></div>
+              </div>
+              <div class="chip"><span class="w-dot"></span>A 2-min landing from Marcus, <em>if your morning has room.</em></div>
+            </div>
+          </div>
+
+          <!-- annotation tags -->
+          <div class="anno-tag" style="top: 20px; right: -180px; width: 170px; white-space: normal; text-align: left;">
+            <span style="display:block; width: 4px; height: 4px; border-radius: 50%; background: var(--royale-green); position: absolute; left: -7px; top: 12px;"></span>
+            chrome is the only thing that ever changes &mdash; ping arrives, the dot lights
+          </div>
+          <div class="anno-tag" style="top: 35%; right: -180px; width: 170px; white-space: normal; text-align: left;">
+            <span style="display:block; width: 4px; height: 4px; border-radius: 50%; background: var(--royale-green); position: absolute; left: -7px; top: 12px;"></span>
+            two answers (face + time) compose in &lt;1s of reading
+          </div>
+          <div class="anno-tag" style="bottom: 14%; right: -180px; width: 170px; white-space: normal; text-align: left;">
+            <span style="display:block; width: 4px; height: 4px; border-radius: 50%; background: var(--royale-green); position: absolute; left: -7px; top: 12px;"></span>
+            the third answer lives as one line &mdash; never an image, never a card
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile wireframe -->
+      <div class="mobile">
+        <div class="frame-label">
+          <span>A.02 · Mobile · 390px</span>
+          <em>One screen</em>
+        </div>
+        <div class="wire mobile-canvas">
+          <div class="mantel-mobile" style="position:absolute; inset:0;">
+            <div class="chrome">
+              <div class="w-star"></div>
+              <div style="display:flex; gap:6px;">
+                <div class="w-pill ghost" style="font-size:7px; padding:3px 8px;">⌕</div>
+                <div class="w-pill ghost" style="font-size:7px; padding:3px 8px;">●</div>
+              </div>
+            </div>
+
+            <div class="body">
+              <div class="w-label">Monday · 11 May</div>
+              <div class="w-box-img warm portrait"></div>
+              <div class="w-label green" style="display:inline-flex; align-items:center; gap:6px;"><span class="w-dot"></span>Tomorrow, 10:30</div>
+              <div class="w-text-l" style="font-size:22px;">Crystal bowl sound bath, <em>for the body's evening.</em></div>
+              <div class="w-text-italic" style="font-size:12px; color:var(--royale-green);">Luna has the room. You have the day in between.</div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <div class="w-avatar"></div>
+                <div class="w-text-italic" style="font-size:11px;">with Luna Morales · 60 min</div>
+              </div>
+              <div class="w-pill solid" style="margin-top:6px; align-self:stretch; justify-content:center;">Open the room tomorrow</div>
+              <div class="w-pill ghost" style="align-self:stretch; justify-content:center;">All sessions with Luna →</div>
+            </div>
+
+            <div class="foot">
+              <div class="w-text-italic" style="font-size:11px; padding-bottom: 8px;">A 2-min landing from Marcus, <em style="color:var(--royale-green);">if there's room</em>.</div>
+              <div class="door-row">
+                <div class="w-text-l" style="font-size:11px;">Discover</div>
+                <div class="w-text-l" style="font-size:11px;">My Practice</div>
+                <div class="w-text-l" style="font-size:11px;">Bazaar</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- annotations -->
+    <div class="annotations">
+      <div class="ann">
+        <div class="key">What it solves</div>
+        <h4>The page is the same at 6:47 AM and 9:30 PM.</h4>
+        <p>By visit two, Sarah doesn't read it &mdash; she <em>sees</em> it. The composition is dense enough to reward a slow look on day one (Luna's photograph, the warm light, the italic status line), and quiet enough that it disappears behind itself on day fifty.</p>
+        <p>Status changes are subtle: <strong>"preparing the room" &rarr; "in session with someone else" &rarr; "asleep in Brooklyn"</strong>. The line under Luna's face is the only thing that ever materially changes.</p>
+      </div>
+      <div class="ann">
+        <div class="key">What it gives up</div>
+        <h4>The grand arrival.</h4>
+        <p>This isn't a beautiful first impression. It's a calm thirtieth. The trade-off is intentional &mdash; <em>first-visit awe was killing visits 2&ndash;5</em>. If we want a moment of arrival, we earn it elsewhere (Discover, the practitioner profile).</p>
+        <p>Also: <strong>no decorative photography</strong>. Luna's portrait is the only image. It earns its weight by being the only one.</p>
+      </div>
+    </div>
+
+    <!-- linking to site -->
+    <div class="linking">
+      <div class="head">
+        <div class="t">How <em>Today</em> connects to the rest of Heelar</div>
+        <div class="sub">A is a hub, not a destination</div>
+      </div>
+      <div class="grid">
+        <div class="item">
+          <div class="from">Luna's portrait →</div>
+          <div class="to">Luna Morales · practitioner profile</div>
+          <div class="why">Same image, scaled up. Her bio, her cadence, her offerings, message thread.</div>
+        </div>
+        <div class="item">
+          <div class="from">Session title →</div>
+          <div class="to">Tomorrow's session · detail</div>
+          <div class="why">Time, address (video link), prep notes from Luna, intention from last session.</div>
+        </div>
+        <div class="item">
+          <div class="from">"Open the room" →</div>
+          <div class="to">Session room (when live)</div>
+          <div class="why">Available from 10:25 the morning of. Greyed out otherwise &mdash; not hidden.</div>
+        </div>
+        <div class="item">
+          <div class="from">"All sessions with Luna" →</div>
+          <div class="to">Inline sheet — cadence list</div>
+          <div class="why">Six dates as a list in italic Lora, <em>not a calendar grid</em>. Reschedule + cancel inline, in Luna's local time alongside Sarah's.</div>
+        </div>
+        <div class="item">
+          <div class="from">Marcus chip →</div>
+          <div class="to">2-minute landing player (modal)</div>
+          <div class="why">Audio opens in place. Persists as a footer mini-player. Closes when done. <em>Never opens a new page.</em></div>
+        </div>
+        <div class="item">
+          <div class="from">Doorways →</div>
+          <div class="to">Discover · My Practice · Bazaar</div>
+          <div class="why">Three named surfaces. No bottom tab bar (web). Star menu carries the same three plus account.</div>
+        </div>
+        <div class="item">
+          <div class="from">Star menu →</div>
+          <div class="to">Inbox · Bookings · Journal · Settings</div>
+          <div class="why">Less-frequent surfaces. Bookings here is the same sheet as "All sessions with Luna" but for <em>all</em> practitioners.</div>
+        </div>
+        <div class="item">
+          <div class="from">Journal pill →</div>
+          <div class="to">Inline drawer (over Today)</div>
+          <div class="why">Private by default. One toggle to share with Luna. Saved entries surface in next session's prep notes.</div>
+        </div>
+        <div class="item">
+          <div class="from">Inbox ping →</div>
+          <div class="to">Sheet — messages with Luna</div>
+          <div class="why">Threads with practitioners + Heelar editors. Asynchronous. Read-receipt off by default.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       APPROACH B — THE EDITION
+       ═══════════════════════════════════════════ -->
+  <section class="approach">
+    <div class="approach-head">
+      <div class="left">
+        <div class="num">Approach B · the spread</div>
+        <h2>The edition. <em>A daily spread, fits one viewport.</em></h2>
+      </div>
+      <div class="right">
+        <p class="premise">A two-column composition borrowed from a magazine opener. Left page: a single photograph of Luna's room (the morning light is the reason she works mornings). Right page: a masthead, the session line, Sarah's lede, and a hairline-separated practice link. Everything visible in one viewport &mdash; the scroll exists only for the curious. <em>Nothing animates. Nothing rotates daily.</em></p>
+        <div class="gain-loss">
+          <div class="col">
+            <div class="l">Reads in</div>
+            <div>2&ndash;3s. The masthead anchors the eye, then the italic session-line catches it.</div>
+          </div>
+          <div class="col b">
+            <div class="l">Cost</div>
+            <div>More chrome than A. Risks looking like a marketing page on visit 50.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <!-- desktop -->
+      <div class="desktop">
+        <div class="frame-label">
+          <span>B.01 · Desktop · 1440px</span>
+          <em>Fits one viewport — scroll for the curious</em>
+        </div>
+        <div class="wire desktop-canvas">
+          <div class="edition-desktop" style="position:absolute; inset:0;">
+            <div class="left">
+              <div class="w-box-img warm img-bg"></div>
+              <div class="caption">Luna's room, Brooklyn. <em>The light at this hour is the reason she works in the morning.</em></div>
+            </div>
+            <div class="right">
+              <div class="top-strip">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <div class="w-star"></div>
+                  <div class="w-text-italic" style="font-size:13px;">Today, <em style="color:var(--royale-green);">for Sarah.</em></div>
+                </div>
+                <div class="nav-strip">
+                  <span class="on">Today</span>
+                  <span>Discover</span>
+                  <span>Practice</span>
+                  <span>Bazaar</span>
+                </div>
+              </div>
+
+              <div class="masthead-row">
+                <div class="w-label">Monday · 11 May · No. 094</div>
+                <div class="w-label" style="color:var(--royale-green);">●  Luna in Brooklyn · 5:30 AM there</div>
+              </div>
+
+              <div class="session-block">
+                <div class="w-label green" style="display:inline-flex; align-items:center; gap:8px;"><span class="w-dot"></span>Your next — Tuesday, 10:30 your time</div>
+                <div class="h1-spread">Crystal bowl sound bath, <em>for the body's evening.</em></div>
+                <p class="lede">Luna has the room. You have the day in between. <em style="color:var(--royale-green);">Three quieter things below, when you have a moment.</em></p>
+                <div class="session-meta-line">
+                  <div class="w-avatar"></div>
+                  with <strong style="font-family:var(--font-body); font-style:normal; font-weight:500; color:var(--ink-900);">Luna Morales</strong> · 60 min · 1:1 video · your third together · <em style="color:var(--royale-green);">cadence with Luna →</em>
+                </div>
+              </div>
+
+              <div class="practice-line">
+                <div style="width:32px; height:32px; border-radius:6px; background:var(--wire-fill-2); border:1px solid var(--wire-line);"></div>
+                <div class="text"><em>A two-minute landing</em> from Marcus, posted this morning &mdash; <em>for mornings when the day starts before you do.</em></div>
+              </div>
+
+              <div class="colophon">
+                <span>Issued by Heelar &amp; her practitioners</span>
+                <span>Scroll for the rest of the day</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="anno-tag" style="top: 18px; right: -180px; width: 170px; white-space: normal; text-align: left;">
+            <span style="display:block; width: 4px; height: 4px; border-radius: 50%; background: var(--royale-green); position: absolute; left: -7px; top: 12px;"></span>
+            nav is text-thin, top-bound &mdash; not chrome
+          </div>
+          <div class="anno-tag" style="top: 42%; right: -180px; width: 170px; white-space: normal; text-align: left;">
+            <span style="display:block; width: 4px; height: 4px; border-radius: 50%; background: var(--royale-green); position: absolute; left: -7px; top: 12px;"></span>
+            session line uses Lora italic for <em>"for the body's evening"</em> &mdash; eye-hook
+          </div>
+          <div class="anno-tag" style="bottom: 18%; right: -180px; width: 170px; white-space: normal; text-align: left;">
+            <span style="display:block; width: 4px; height: 4px; border-radius: 50%; background: var(--royale-green); position: absolute; left: -7px; top: 12px;"></span>
+            "cadence with Luna →" answers pushback iii inline
+          </div>
+        </div>
+      </div>
+
+      <!-- mobile -->
+      <div class="mobile">
+        <div class="frame-label">
+          <span>B.02 · Mobile · 390px</span>
+          <em>Image collapses to top third</em>
+        </div>
+        <div class="wire mobile-canvas">
+          <div class="edition-mobile" style="position:absolute; inset:0;">
+            <div class="top">
+              <div class="w-box-img warm" style="position:absolute; inset:0;"></div>
+              <div class="w-star star"></div>
+              <div class="cap">Luna's room, Brooklyn. <em>5:30 AM there.</em></div>
+            </div>
+            <div class="body">
+              <div class="w-label">Monday · 11 May</div>
+              <div class="w-text-italic" style="font-size:13px;">Today, <em style="color:var(--royale-green);">for Sarah.</em></div>
+              <div class="w-rule"></div>
+              <div class="w-label green" style="display:inline-flex; align-items:center; gap:6px;"><span class="w-dot"></span>Tomorrow, 10:30</div>
+              <div class="w-text-l" style="font-size:22px;">Crystal bowl sound bath, <em>for the body's evening.</em></div>
+              <div class="w-text-italic" style="font-size:11px;">Luna has the room. <em style="color:var(--royale-green);">You have the day in between.</em></div>
+              <div style="display:flex; align-items:center; gap:6px; padding-top:8px; border-top:1px solid var(--wire-line);">
+                <div class="w-avatar"></div>
+                <div class="w-text-italic" style="font-size:10.5px;">with Luna Morales · cadence →</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; padding-top:8px; border-top:1px dashed var(--wire-line);">
+                <div style="width:24px; height:24px; border-radius:4px; background:var(--wire-fill-2);"></div>
+                <div class="w-text-italic" style="font-size:11px;"><em>2-min landing</em> from Marcus</div>
+              </div>
+              <div style="margin-top:auto; display:flex; gap:14px; padding-top:10px; border-top:1px solid var(--wire-line);">
+                <span class="w-label" style="color:var(--royale-green);">Today</span>
+                <span class="w-label">Discover</span>
+                <span class="w-label">Practice</span>
+                <span class="w-label">Bazaar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <div class="ann">
+        <div class="key">What it solves</div>
+        <h4>The brand lands on the home surface, intact.</h4>
+        <p>This is the version that <em>looks like Heelar</em> at first glance. The masthead, the practitioner's room, the italic line &mdash; all the things that make Heelar not-Calm appear in the first three seconds. The session line still reads in two seconds because it's the only italic-set Lora in the right column.</p>
+        <p>Importantly: <strong>the image never rotates</strong>. Same photograph every day. The "edition number" iterates (No. 094, No. 095) but the visual stays still. This is the masthead, not a feature carousel.</p>
+      </div>
+      <div class="ann">
+        <div class="key">What it gives up</div>
+        <h4>Decorative weight on a daily surface.</h4>
+        <p>The left page is a 50% real-estate commitment to a photograph. On visit 50, Sarah may resent it &mdash; the image takes up half her screen for a question she could've answered without it. <em>The bet is that the image becomes invisible the way a familiar room does</em>.</p>
+        <p>Mitigation: on subsequent visits in a single day, the left page subtly desaturates &mdash; <strong>same image, less colour</strong>. Returns to full saturation overnight.</p>
+      </div>
+    </div>
+
+    <div class="linking">
+      <div class="head">
+        <div class="t">How <em>Today</em> connects to the rest of Heelar</div>
+        <div class="sub">B is editorial — links read as cross-references</div>
+      </div>
+      <div class="grid">
+        <div class="item">
+          <div class="from">Top nav strip →</div>
+          <div class="to">Today · Discover · Practice · Bazaar</div>
+          <div class="why">Inter-thin, top-right of the right page. The persistent surface-switcher. Never iconified.</div>
+        </div>
+        <div class="item">
+          <div class="from">Left image →</div>
+          <div class="to">Luna Morales · profile</div>
+          <div class="why">Full-bleed photograph becomes her profile hero. <em>The same image, larger</em>.</div>
+        </div>
+        <div class="item">
+          <div class="from">Session line →</div>
+          <div class="to">Session detail page</div>
+          <div class="why">Routes to a full session page (intention, prep, Luna's notes).</div>
+        </div>
+        <div class="item">
+          <div class="from">"Cadence with Luna →"</div>
+          <div class="to">Practitioner relationship view</div>
+          <div class="why">All sessions past + future. List, not grid. Reschedule / cancel inline. <em>The bookings page, in Luna's voice</em>.</div>
+        </div>
+        <div class="item">
+          <div class="from">Practice line →</div>
+          <div class="to">Audio player (sheet)</div>
+          <div class="why">Opens a player as a bottom sheet; persists as mini-player across Today.</div>
+        </div>
+        <div class="item">
+          <div class="from">"Scroll for the rest of the day"</div>
+          <div class="to">Below the fold — paused threads</div>
+          <div class="why">Courses, audio she paused, programmes &mdash; <em>only if she scrolls</em>. Default fold is one viewport.</div>
+        </div>
+        <div class="item">
+          <div class="from">Star menu →</div>
+          <div class="to">Inbox · Bookings · Journal · Settings · Heelar+</div>
+          <div class="why">Identical menu surface across approaches; visual treatment differs.</div>
+        </div>
+        <div class="item">
+          <div class="from">Edition number</div>
+          <div class="to">(no link)</div>
+          <div class="why">Decorative only. Iterates daily. <em>Sarah will never click it. That's fine.</em></div>
+        </div>
+        <div class="item">
+          <div class="from">"Issued by Heelar &amp; her practitioners"</div>
+          <div class="to">About / editorial credits</div>
+          <div class="why">Quiet footer link &mdash; the colophon. Lands on Heelar's <em>About</em> page.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       APPROACH C — THE THRESHOLD
+       ═══════════════════════════════════════════ -->
+  <section class="approach">
+    <div class="approach-head">
+      <div class="left">
+        <div class="num">Approach C · the felt-presence form</div>
+        <h2>The threshold. <em>A door, not a dashboard.</em></h2>
+      </div>
+      <div class="right">
+        <p class="premise">The page <em>is</em> Luna's room. Full-bleed photograph behind a soft scrim. One small glass plate, centred: practitioner, time, one italic line. Nothing else on the default surface &mdash; <em>no offered content</em>, no threads, no chip. To see anything beyond Luna, Sarah pulls up a sheet from the bottom edge ("a little more &mdash;"). The form makes the practitioner relationship the <strong>entire</strong> screen.</p>
+        <div class="gain-loss">
+          <div class="col">
+            <div class="l">Reads in</div>
+            <div>&lt;1s. The face is the whole picture. The plate confirms.</div>
+          </div>
+          <div class="col b">
+            <div class="l">Cost</div>
+            <div>Aggressive. May feel under-built. Requires the sheet to do real work.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <!-- desktop -->
+      <div class="desktop">
+        <div class="frame-label">
+          <span>C.01 · Desktop · 1440px</span>
+          <em>The page is Luna's room — a single plate centred</em>
+        </div>
+        <div class="wire desktop-canvas">
+          <div class="threshold-desktop" style="position:absolute; inset:0;">
+            <div class="w-box-img warm bg"></div>
+            <div class="scrim"></div>
+            <div class="chrome-tl">
+              <div class="w-star"></div>
+              <div class="date">Monday · 11 May</div>
+            </div>
+            <div class="chrome-tr">
+              <div class="icn"></div>
+              <div class="icn"></div>
+            </div>
+            <div class="plate">
+              <div class="kicker"><span class="dot"></span>Tomorrow, 10:30 your time</div>
+              <h2>Luna has the room. <em>You have the day in between.</em></h2>
+              <div class="meta">
+                <div class="w-avatar"></div>
+                with <strong style="font-family:var(--font-body); font-style:normal; font-weight:500; color:var(--ink-900);">Luna Morales</strong> · crystal bowl sound bath, <em>for the body's evening</em> · 60 min
+              </div>
+              <div class="actions">
+                <div class="w-pill solid">Open the room — tomorrow 10:30</div>
+                <div class="w-pill ghost">Cadence with Luna →</div>
+              </div>
+            </div>
+            <div class="pull-handle">
+              <span class="l"><em>a little more</em></span>
+              <span class="b"></span>
+            </div>
+          </div>
+
+          <div class="anno-tag" style="top: 18px; right: -180px; width: 170px; white-space: normal; text-align: left;">
+            <span style="display:block; width: 4px; height: 4px; border-radius: 50%; background: var(--royale-green); position: absolute; left: -7px; top: 12px;"></span>
+            full-bleed photograph — same image every day
+          </div>
+          <div class="anno-tag" style="top: 45%; right: -180px; width: 170px; white-space: normal; text-align: left;">
+            <span style="display:block; width: 4px; height: 4px; border-radius: 50%; background: var(--royale-green); position: absolute; left: -7px; top: 12px;"></span>
+            one plate, one sentence — <em>the whole UI</em>
+          </div>
+          <div class="anno-tag" style="bottom: 8%; right: -180px; width: 170px; white-space: normal; text-align: left;">
+            <span style="display:block; width: 4px; height: 4px; border-radius: 50%; background: var(--royale-green); position: absolute; left: -7px; top: 12px;"></span>
+            everything else lives behind one pull-up sheet
+          </div>
+        </div>
+      </div>
+
+      <!-- mobile -->
+      <div class="mobile">
+        <div class="frame-label">
+          <span>C.02 · Mobile · 390px</span>
+          <em>Native swipe metaphor — pull up for more</em>
+        </div>
+        <div class="wire mobile-canvas">
+          <div class="threshold-mobile" style="position:absolute; inset:0;">
+            <div class="w-box-img warm bg"></div>
+            <div class="scrim"></div>
+            <div class="chrome">
+              <div class="w-star" style="background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.3);"></div>
+              <div style="display:flex; gap:6px;">
+                <div style="width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3);"></div>
+                <div style="width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3);"></div>
+              </div>
+            </div>
+            <div class="plate">
+              <div class="w-label green" style="display:inline-flex; align-items:center; gap:6px; margin-bottom:8px;"><span class="w-dot"></span>Tomorrow, 10:30</div>
+              <div class="w-text-l" style="font-size:18px; margin-bottom:8px;">Luna has the room. <em>You have the day in between.</em></div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <div class="w-avatar"></div>
+                <div class="w-text-italic" style="font-size:10.5px;">with Luna Morales · 60 min</div>
+              </div>
+              <div class="w-pill solid" style="margin-top:10px; align-self:stretch; justify-content:center; width:100%;">Open the room tomorrow</div>
+              <div class="w-pill ghost" style="margin-top:6px; align-self:stretch; justify-content:center; width:100%; border-color:var(--wire-line);">Cadence with Luna →</div>
+            </div>
+            <div class="handle"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <div class="ann">
+        <div class="key">What it solves</div>
+        <h4>The felt presence <em>is</em> the design.</h4>
+        <p>Brief asks for the practitioner's presence as one of three answers. C makes it the only answer on the default surface. Sarah doesn't read three things in three seconds &mdash; <strong>she feels one thing in one second</strong>. The status line ("preparing the room / asleep in Brooklyn / has opened the room") becomes the most-watched copy in the product.</p>
+        <p>The pull-up sheet is the third answer + everything else: today's practice, paused threads, journal entry, bookings. <em>Optional by design.</em></p>
+      </div>
+      <div class="ann">
+        <div class="key">What it gives up</div>
+        <h4>Almost everything in one bet.</h4>
+        <p>This is the riskiest of the three. The brief explicitly says "one offered thing if there's room for it" &mdash; C says <em>not on the default surface, ever</em>. If a user wants the offered thing, they pull up. That's a real product decision; it cuts impressions on Heelar+ content by ~70% vs A or B.</p>
+        <p>Also: this design lives or dies on the photography. <strong>If Luna's room isn't a beautiful, specific room, the whole composition fails.</strong> Approach A degrades gracefully with a worse photo; C doesn't.</p>
+      </div>
+    </div>
+
+    <div class="linking">
+      <div class="head">
+        <div class="t">How <em>Today</em> connects to the rest of Heelar</div>
+        <div class="sub">C is a doorway — most surfaces live behind one sheet</div>
+      </div>
+      <div class="grid">
+        <div class="item">
+          <div class="from">Background image →</div>
+          <div class="to">Luna's profile</div>
+          <div class="why">Full-bleed image is a tap target. Tap → Luna's page (same image continues as her hero).</div>
+        </div>
+        <div class="item">
+          <div class="from">Plate body →</div>
+          <div class="to">Tomorrow's session detail</div>
+          <div class="why">The plate is a single tap target. Lands on session prep page.</div>
+        </div>
+        <div class="item">
+          <div class="from">"Open the room"</div>
+          <div class="to">Live session room</div>
+          <div class="why">Becomes interactive from 10:25 the morning of. Greyed otherwise.</div>
+        </div>
+        <div class="item">
+          <div class="from">"Cadence with Luna"</div>
+          <div class="to">Practitioner relationship sheet</div>
+          <div class="why">Pulls up as a half-height sheet over the plate. Reschedule + cancel inline.</div>
+        </div>
+        <div class="item">
+          <div class="from">Pull-up sheet ("a little more —")</div>
+          <div class="to">Today's drawer · 5 sections</div>
+          <div class="why"><strong>1. Offered today.</strong> A practice, an article. <br/><strong>2. In progress.</strong> Paused audio, courses. <br/><strong>3. Journal.</strong> One entry, private or shared. <br/><strong>4. Bookings.</strong> All sessions across practitioners. <br/><strong>5. The rest.</strong> Discover · Practice · Bazaar.</div>
+        </div>
+        <div class="item">
+          <div class="from">Star (top-left)</div>
+          <div class="to">Identity / settings / Heelar+</div>
+          <div class="why">Sheet's <em>5. The rest</em> section duplicates the menu so the star isn't load-bearing.</div>
+        </div>
+        <div class="item">
+          <div class="from">Top-right icons</div>
+          <div class="to">Search · Inbox</div>
+          <div class="why">Two glass icons against the photograph. The only chrome over the image.</div>
+        </div>
+        <div class="item">
+          <div class="from">Date stamp (top-left)</div>
+          <div class="to">(no link)</div>
+          <div class="why">Decorative confirmation of arrival. Quiets to faint sand on subsequent visits same day.</div>
+        </div>
+        <div class="item">
+          <div class="from">Pull-down (from top)</div>
+          <div class="to">Sky / time-of-day affordance</div>
+          <div class="why"><em>Optional</em>: pulling down from the top of the page reveals "Luna in Brooklyn · 5:30 AM there · asleep". A second status surface. Mobile-native gesture.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ CLOSING ═════════════ -->
+  <section class="closing">
+    <div class="section-eye">Closing <span class="num">— what I'd ask next</span></div>
+    <h2>Pick one. <em>Or tell me which parts to compose.</em></h2>
+    <p>My instinct, written for the record before you read this: <strong>A with B's italic session line, and C's status copy</strong>. The mantel form gives the calm 5th visit; the spread's voice gives the 1st-visit identity; the threshold's <em>"Luna has the room"</em> is the single sentence that earns its weight every time.</p>
+    <p>But that's an instinct, not an argument. <em>Sarah's Tuesday is the test.</em> Tell me what to build and I'll hold every decision against her 6:47 AM, 8:20, 11:15, 3:40, 9:30.</p>
+
+    <div class="options">
+      <div class="option">
+        <div class="name">A · The Mantel</div>
+        <div class="desc"><em>Pick this if</em>: the daily-calm read of visit 5 is the most-important success metric, and we're willing to under-perform on first impression.</div>
+      </div>
+      <div class="option">
+        <div class="name">B · The Edition</div>
+        <div class="desc"><em>Pick this if</em>: brand expression on the home surface matters, and we trust the desaturation trick to handle subsequent visits.</div>
+      </div>
+      <div class="option">
+        <div class="name">C · The Threshold</div>
+        <div class="desc"><em>Pick this if</em>: the bet is that the practitioner relationship alone is enough on Today, and offered content can survive behind one pull-up.</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

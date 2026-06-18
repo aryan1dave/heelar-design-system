@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Reading view · written content (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-blog.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-100,#f9f7f4); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/blog-data.jsx"></script>
+<script type="text/babel" src="../client/app-blog.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, ReadingView } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Reading view · written content (native translation)"
+      subtitle={<>A faithful phone translation of <strong>client/blog-page.jsx</strong> — the surface where a practitioner’s essay, letter or note is <em>read</em> (reached from Practice, Discover, a practitioner’s grid, or Today). A calm <strong>reading experience, not a feed</strong>: typography is the hero and the chrome recedes. One surface whose body <strong>transforms by template</strong> — five, each with a distinct character. The reading <strong>breathes</strong>: pull-quotes and gentle inline <strong>pause prompts</strong>. The writing is a <strong>doorway to a human</strong> — every piece bridges to the practitioner’s profile and sessions. Accent: ink-ochre. <em>Native: status bar + safe areas, a receding top bar, scroll-driven progress, momentum reading, inline marginalia (no desktop gutter), Heelar+ soft gate. Scroll any board to watch the progress hairline fill.</em></>}
+      defaultZoom={0.5}>
+
+      <DCSection id="templates" title="Five templates — one surface, five characters" subtitle="The shell is constant (top bar, byline, reading-time, save, the practitioner bridge below); the body transforms. Essay breathes wide with a drop cap and woven pause; letter is warm paper, italic and intimate, signed at the end; annotated teaches with notes folded inline (the desktop margin gutter has nowhere to go on a phone); broadside goes dark and loud; quiet is spare and centred. Ink-ochre throughout.">
+        <DCArtboard id="bl-essay" label="Essay — drop cap, pull-quote, woven pause" width={404} height={858}><Phone><ReadingView template="essay" /></Phone></DCArtboard>
+        <DCArtboard id="bl-letter" label="Letter — warm paper, intimate, signed" width={404} height={858}><Phone><ReadingView template="letter" /></Phone></DCArtboard>
+        <DCArtboard id="bl-annotated" label="Annotated — teaching notes folded inline" width={404} height={858}><Phone><ReadingView template="annotated" /></Phone></DCArtboard>
+        <DCArtboard id="bl-broadside" label="Broadside — dark, declarative, massive type" width={404} height={858}><Phone><ReadingView template="broadside" /></Phone></DCArtboard>
+        <DCArtboard id="bl-quiet" label="Quiet — spare, centred, spacious" width={404} height={858}><Phone><ReadingView template="quiet" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="breathes" title="The reading breathes — and reaches a human" subtitle="A pull-quote lifts a line out of the flow; a pause prompt is a gentle inline moment, not a popup — a calm break in the scroll. Reading progress is a subtle hairline that fills as you read (these boards are set part-way through a long read). Below every piece, the writing becomes a doorway: the practitioner’s channel, more of her writing, and a quiet invitation to her sessions.">
+        <DCArtboard id="bl-pull" label="Pull-quote + woven pause (mid-essay)" width={404} height={858}><Phone><ReadingView template="essay" progress={52} /></Phone></DCArtboard>
+        <DCArtboard id="bl-progress" label="Long read — progress part-way" width={404} height={858}><Phone><ReadingView template="annotated" progress={68} /></Phone></DCArtboard>
+        <DCArtboard id="bl-bridge" label="Practitioner bridge → profile / sessions" width={404} height={858}><Phone><ReadingView template="essay" progress={100} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="states" title="States — Heelar+ soft gate, saved, loading, offline" subtitle="Heelar+ is an invitation, never a hard lock mid-sentence: you get a real taste, the text fades, and a calm offer follows (7 days free, then £8/month). Save keeps a piece in reach. Loading shows skeleton text in the reading’s own shape. Offline, your saved reads are still yours — said plainly.">
+        <DCArtboard id="bl-plus" label="Heelar+ — soft gate (taste, then invite)" width={404} height={858}><Phone><ReadingView template="essay" state="plus" progress={30} /></Phone></DCArtboard>
+        <DCArtboard id="bl-saved" label="Saved — kept in reach" width={404} height={858}><Phone><ReadingView template="letter" progress={100} scenario="offline" /></Phone></DCArtboard>
+        <DCArtboard id="bl-loading" label="Loading — skeleton in the reading’s shape" width={404} height={858}><Phone><ReadingView template="essay" scenario="loading" /></Phone></DCArtboard>
+        <DCArtboard id="bl-fail" label="Didn’t load — calm, on-our-side" width={404} height={858}><Phone><ReadingView template="essay" state="fail" /></Phone></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

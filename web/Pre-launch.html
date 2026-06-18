@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Creating change within</title>
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="pre-launch.css" />
+<link rel="stylesheet" href="onboarding-modals.css" />
+<link rel="stylesheet" href="modal-runtime.css" />
+</head>
+<body>
+<!-- ────────────────────────────────────────────────────────────
+     First-visit intro — Heelar star draws in, wordmark settles
+     beneath, whole overlay fades to reveal the page. ~2s total,
+     skippable on any scroll/click/key, once per session.
+     ──────────────────────────────────────────────────────────── -->
+<div id="intro" class="heelar-intro" aria-hidden="true">
+  <div class="heelar-intro-content">
+    <div class="heelar-intro-star">
+      <svg viewBox="0 0 1024 1024" fill="none">
+        <path class="hi-outer" d="M512.544 0C512.544 0 526.976 123.282 577.803 235.746C601.374 287.9 663.51 359.07 701.284 393.96C803.783 488.634 1024 505.18 1024 505.18C1024 505.18 841.894 551.407 730.907 611.252C667.978 653.332 633.289 709.039 610.526 752.886C556.123 857.678 512.277 1024 512.277 1024C512.277 1024 496.665 860.718 425.828 751.767C392.382 700.327 352.853 644.903 298.785 611.809C167.551 531.482 0 504.95 0 504.95C0 504.95 200.95 488.691 297.598 415.867C360.722 368.302 387.94 344.925 427.103 275.683C480.425 181.409 512.544 0 512.544 0Z" fill="#0f4e29"/>
+        <path class="hi-inner" d="M509.941 240.756C509.941 240.756 519.739 306.069 546.009 365.651C558.191 393.282 590.306 430.987 609.83 449.471C662.806 499.628 776.626 508.394 776.626 508.394C776.626 508.394 706.874 519.432 647.877 547.476C625.71 558.013 585.999 597.963 571.782 619.69C527.042 688.067 512.599 783.26 512.599 783.26C512.599 783.26 500.352 698.86 467.46 639.034C449.59 606.532 429.742 582.418 401.798 564.885C333.969 522.329 247.37 508.272 247.37 508.272C247.37 508.272 351.231 499.659 401.184 461.077C433.81 435.878 447.877 423.493 468.119 386.809C495.678 336.864 509.941 240.756 509.941 240.756Z" fill="#fdfcfa"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var intro = document.getElementById('intro');
+  if (!intro) return;
+  // If already seen this session, skip
+  if (sessionStorage.getItem('heelarIntroSeen')) {
+    intro.classList.add('skip');
+    return;
+  }
+  sessionStorage.setItem('heelarIntroSeen', '1');
+  document.documentElement.classList.add('intro-active');
+
+  var done = false;
+  var skip = function() {
+    if (done) return;
+    done = true;
+    intro.classList.add('dismiss');
+    document.documentElement.classList.remove('intro-active');
+    setTimeout(function() {
+      if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+    }, 700);
+  };
+
+  // Auto-dismiss after the choreography completes
+  var auto = setTimeout(skip, 4000);
+  // Skippable on first interaction
+  var onTouch = function() { clearTimeout(auto); skip(); };
+  window.addEventListener('wheel', onTouch, { once: true, passive: true });
+  window.addEventListener('touchmove', onTouch, { once: true, passive: true });
+  window.addEventListener('click', onTouch, { once: true });
+  window.addEventListener('keydown', onTouch, { once: true });
+})();
+</script>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<!-- image-slot web component (drag-and-drop photo targets) -->
+<script src="image-slot.js"></script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="pillar-icons.jsx"></script>
+<script type="text/babel" src="modal-runtime.jsx"></script>
+<script type="text/babel" src="pre-launch.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+/* eslint-disable */
+const { useEffect } = React;
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "density": "cozy",
+  "starIntensity": "default",
+  "heroVariant": "platform"
+}/*EDITMODE-END*/;
+
+const App = () => {
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  // Apply density + star intensity as body attributes so CSS can react.
+  useEffect(() => {
+    document.body.setAttribute('data-density', tweaks.density);
+    document.body.setAttribute('data-star', tweaks.starIntensity);
+  }, [tweaks.density, tweaks.starIntensity]);
+
+  // Forest hero — observe each of the three scenes; whichever is most
+  // in view sets data-scene on the forest-hero parent so CSS handles
+  // the photographic crossfade. body.in-forest hides nav chrome while
+  // the cinematic entrance is active.
+  useEffect(() => {
+    document.body.classList.add('in-forest');
+    document.body.classList.add('app-ready');
+
+    const forestEl = document.querySelector('.forest-hero');
+    const scenes = document.querySelectorAll('.forest-hero .forest-scene');
+
+    // Forest hero observers
+    let obs, forestObs, aboutObs;
+    if (forestEl && scenes.length) {
+      obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          const i = e.target.dataset.sceneI;
+          if (e.isIntersecting) {
+            e.target.classList.add('is-active');
+            forestEl.setAttribute('data-scene', i);
+          } else {
+            e.target.classList.remove('is-active');
+          }
+        });
+      }, { threshold: 0.5 });
+      scenes.forEach((s) => obs.observe(s));
+
+      forestObs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          document.body.classList.toggle('in-forest', e.isIntersecting);
+        });
+      }, { threshold: 0 });
+      forestObs.observe(forestEl);
+    }
+
+    // About-immersive observer — same pattern, drives data-scene on .about
+    const aboutEl = document.querySelector('.about');
+    const aboutScenes = document.querySelectorAll('.about .about-scene');
+    if (aboutEl && aboutScenes.length) {
+      aboutObs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          const i = e.target.dataset.aboutI;
+          if (e.isIntersecting) {
+            e.target.classList.add('is-active');
+            aboutEl.setAttribute('data-scene', i);
+            // Drive progress rail
+            document.querySelectorAll('.about-progress-dot').forEach((d, di) => {
+              d.classList.toggle('is-active', String(di + 1) === i);
+            });
+          } else {
+            e.target.classList.remove('is-active');
+          }
+        });
+      }, { threshold: 0.5 });
+      aboutScenes.forEach((s) => aboutObs.observe(s));
+
+      // body.in-about toggle for the floating progress rail visibility
+      const aboutBodyObs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          document.body.classList.toggle('in-about', e.isIntersecting);
+        });
+      }, { threshold: 0, rootMargin: '-10% 0px -10% 0px' });
+      aboutBodyObs.observe(aboutEl);
+    }
+
+    return () => {
+      obs?.disconnect();
+      forestObs?.disconnect();
+      aboutObs?.disconnect();
+    };
+  }, []);
+
+  // ─── Motion system ───
+  // 1) Trigger hero entry choreography on next frame.
+  // 2) Apply .scene-up + staggered delays to every major section header
+  //    + lede so they cascade in on scroll.
+  // 3) Standard reveal observer for both .reveal and .scene-up classes.
+  // 4) Spawn drifting motes inside #motes container.
+  // 5) Track section-level scroll progress as CSS vars for pillars eyebrow.
+  useEffect(() => {
+    // 1 — hero choreography starts after first paint
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => document.body.classList.add('loaded'));
+    });
+
+    // 2 — auto-stamp .scene-up on key elements
+    const targets = [
+      // Two-doors (legacy targets, kept for safety)
+      ['.door.seeker > *', 'door-stagger'],
+      ['.door.practitioner > *', 'door-stagger'],
+      // Thresholds (new TwoDoors)
+      ['.thresholds-head > *', 'door-stagger'],
+      ['.threshold-content > *', 'door-stagger'],
+      ['.threshold-frame', null],
+      ['.threshold-spine-star', null],
+      // Pillars
+      ['.pillars-eyebrow', null],
+      ['.pillars-tag', null],
+      ['.pillar', 'pillar-stagger'],
+      // About text
+      ['.about-scene-text .inner > *', null],
+      // Pull-quote
+      ['.quote-star', null],
+      ['.pull-quote-text-side > *', 'quote-stagger'],
+      // Profile header + bento
+      ['.profile-header > *', null],
+      ['.profile-hero > *', null],
+      ['.profile-bento .bento', 'bento-stagger'],
+      // Silence
+      ['.silence-line', null],
+      // For-practitioners
+      ['.fp-text > *', null],
+      ['.fp-preview > *', null],
+      // Cohort
+      ['.cohort-header > *', null],
+      ['.cohort-card', 'cohort-stagger'],
+      // Practices
+      ['.practices-header > *', null],
+      ['.teaser', null],
+      ['.practices-marquee-label', null],
+      // Mission
+      ['.mission-content > *', null],
+    ];
+    targets.forEach(([sel, stagger]) => {
+      const list = document.querySelectorAll(sel);
+      list.forEach((el, i) => {
+        el.classList.add('scene-up');
+        if (stagger) {
+          // 4 delay tiers — cycle through them so groups feel intentional
+          el.classList.add('s-d' + ((i % 4) + 1));
+        }
+      });
+    });
+
+    // 3 — single observer for .reveal + .scene-up
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          if (e.target.classList.contains('reveal')) e.target.classList.add('visible');
+          if (e.target.classList.contains('scene-up')) e.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal, .scene-up').forEach((el) => obs.observe(el));
+
+    // 4 — drifting motes (12). Skip on reduced-motion.
+    const motesEl = document.getElementById('motes');
+    if (motesEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (let i = 0; i < 12; i++) {
+        const m = document.createElement('span');
+        m.className = 'mote';
+        m.style.left = (Math.random() * 100) + '%';
+        m.style.top = (100 + Math.random() * 20) + 'vh';
+        m.style.animationDuration = (28 + Math.random() * 26) + 's';
+        m.style.animationDelay = (-Math.random() * 30) + 's';
+        m.style.opacity = (0.35 + Math.random() * 0.35);
+        motesEl.appendChild(m);
+      }
+    }
+
+    // 5 — section progress for pillars eyebrow
+    const pillarSection = document.querySelector('.pillars-strip');
+    let raf = null;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = null;
+        if (!pillarSection) return;
+        const r = pillarSection.getBoundingClientRect();
+        const vh = window.innerHeight;
+        // 0 when section is fully below viewport, 1 when its center crosses viewport center
+        const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height) * 1.4));
+        pillarSection.style.setProperty('--scroll-p', p.toFixed(3));
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    return () => {
+      obs.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  const {
+    TopChrome, ForestHero, Hero, TwoDoors, PillarsStrip, TrustStrip, About, PullQuote, Profile,
+    Silence, ForPractitioners, Cohort, Practices, Mission, Footer,
+  } = window.HeelarSections;
+
+  return (
+    <>
+      <div className="atmosphere" aria-hidden="true">
+        <div className="mist" />
+        <div className="grain" />
+      </div>
+      <div className="motes" id="motes" aria-hidden="true" />
+      <div className="about-progress" aria-hidden="true">
+        <div className="about-progress-dot" />
+        <div className="about-progress-dot" />
+        <div className="about-progress-dot" />
+        <div className="about-progress-dot" />
+      </div>
+      <TopChrome />
+      <main>
+        <ForestHero heroVariant={tweaks.heroVariant} />
+        <TwoDoors />
+        <PillarsStrip />
+        <TrustStrip />
+        <About />
+        <PullQuote />
+        <Profile />
+        <Silence
+          tone="1"
+          line="There is a kind of healing that takes its time."
+          em="This is for that."
+          slotId="forest-1"
+        />
+        <ForPractitioners />
+        <Silence
+          tone="2"
+          line="The work takes a different shape in every pair of hands."
+          em="These are the hands."
+          slotId="forest-2"
+        />
+        <Cohort />
+        <Practices />
+        <Silence
+          tone="3"
+          line="What you carry out is what stays."
+          em="Take it slowly."
+          slotId="forest-3"
+        />
+        <Mission />
+      </main>
+      <Footer />
+
+      {/* Live modal layer — listens to window.HeelarModal API */}
+      {window.HeelarModalRoot && <window.HeelarModalRoot />}
+
+      <TweaksPanel title="Tweaks">
+        <TweakSection label="Layout">
+          <TweakRadio
+            label="Density"
+            value={tweaks.density}
+            options={[
+              { value: 'cozy', label: 'Cozy' },
+              { value: 'default', label: 'Default' },
+              { value: 'airy', label: 'Airy' },
+            ]}
+            onChange={(v) => setTweak('density', v)}
+          />
+        </TweakSection>
+        <TweakSection label="Brand presence">
+          <TweakRadio
+            label="North Star motif"
+            value={tweaks.starIntensity}
+            options={[
+              { value: 'subtle', label: 'Subtle' },
+              { value: 'default', label: 'Default' },
+              { value: 'prominent', label: 'Prominent' },
+            ]}
+            onChange={(v) => setTweak('starIntensity', v)}
+          />
+        </TweakSection>
+          <TweakSection label="Hero headline">
+            <TweakSelect
+              label="Variation"
+              value={tweaks.heroVariant}
+              options={[
+                { value: 'platform', label: 'A platform connecting Clients to Practitioners.' },
+                { value: 'becoming', label: 'The slow work of becoming.' },
+                { value: 'doors',    label: 'Some doors only open from the inside.' },
+                { value: 'quiet',    label: 'Quiet is the medicine.' },
+              ]}
+              onChange={(v) => setTweak('heroVariant', v)}
+            />
+          </TweakSection>
+      </TweaksPanel>
+    </>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

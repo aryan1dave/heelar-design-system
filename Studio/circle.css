@@ -1,0 +1,397 @@
+/* ═══════════════════════════════════════════════════════════
+   HEELAR STUDIO — CIRCLE EDITOR
+   Teal accent. Rhythm + Membership + Rituals (with chat scaffold).
+   Scoped under .cr-teal where possible.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── PHASE 3: RHYTHM ─── */
+
+.cir-time {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 18px;
+  align-items: end;
+}
+@media (max-width: 720px) { .cir-time { grid-template-columns: 1fr; } }
+
+.cir-time-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cir-time-label {
+  font-family: var(--font-system);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--sand-500);
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+}
+
+/* ─── END-MODE / TWO-WAY PICKER (reused by membership "join window" too) ─── */
+.cir-end-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+@media (max-width: 720px) { .cir-end-modes { grid-template-columns: 1fr; } }
+
+.cir-end-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--sand-200);
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+.cir-end-mode:hover { border-color: var(--sand-400); }
+.cir-end-mode.active {
+  border-color: var(--royale-green);
+  background: var(--green-50);
+}
+.cir-end-mode.active::after {
+  content: '';
+  position: absolute; top: 14px; right: 14px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--royale-green);
+  background-image:
+    linear-gradient(45deg, transparent 38%, #fff 38%, #fff 42%, transparent 42%),
+    linear-gradient(-45deg, transparent 50%, #fff 50%, #fff 58%, transparent 58%);
+  background-size: 100% 100%;
+  background-position: 50% 56%, 53% 50%;
+  background-repeat: no-repeat;
+}
+.cir-end-mode-name {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--ink-900);
+  letter-spacing: -0.003em;
+}
+.cir-end-mode-sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--sand-500);
+  line-height: 1.5;
+}
+
+/* ─── RHYTHM PREVIEW (next 10 meetings) ─── */
+.cir-preview {
+  margin-top: 8px;
+  padding: 22px 24px 18px;
+  background: var(--sand-50);
+  border: 1px solid var(--sand-200);
+  border-radius: 14px;
+}
+.cir-preview.empty { padding: 22px 24px; }
+
+.cir-preview-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.cir-preview-eyebrow {
+  font-family: var(--font-system);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--royale-green);
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+}
+.cir-preview-meta {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--sand-500);
+}
+.cir-preview-empty {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--sand-500);
+  line-height: 1.55;
+  max-width: 56ch;
+  margin-top: 6px;
+}
+
+.cir-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--sand-200);
+  border: 1px solid var(--sand-200);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.cir-preview-row {
+  display: grid;
+  grid-template-columns: 14px 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  background: #fff;
+  font-family: var(--font-body);
+}
+.cir-preview-row:hover { background: var(--green-50); }
+.cir-preview-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--royale-green);
+  opacity: 0.6;
+}
+.cir-preview-when {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-800);
+  letter-spacing: -0.003em;
+}
+.cir-preview-time {
+  font-family: var(--font-system);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--ink-900);
+  font-variant-numeric: tabular-nums;
+}
+.cir-preview-dur {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 11.5px;
+  color: var(--sand-500);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ─── PHASE 5: RITUALS (text blocks) + CHAT SCAFFOLD ─── */
+
+.cir-ritual {
+  width: 100%;
+  background: var(--sand-50);
+  border: 1px solid var(--sand-200);
+  border-radius: 14px;
+  padding: 18px 22px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-800);
+  outline: none;
+  resize: vertical;
+  min-height: 100px;
+  transition: all 0.2s;
+  letter-spacing: -0.003em;
+}
+.cir-ritual:focus {
+  border-color: var(--royale-green);
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--input-ring);
+}
+.cir-ritual::placeholder { color: var(--sand-400); }
+
+/* ─── PROMPT CADENCE CARDS (3 across) ─── */
+.cir-cadence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 4px;
+}
+@media (max-width: 720px) { .cir-cadence-grid { grid-template-columns: 1fr; } }
+
+.cir-cadence-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--sand-200);
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.cir-cadence-card:hover { border-color: var(--sand-400); }
+.cir-cadence-card.active {
+  border-color: var(--royale-green);
+  background: var(--green-50);
+}
+.cir-cadence-card-name {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--ink-900);
+}
+.cir-cadence-card-sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--sand-500);
+  line-height: 1.5;
+}
+
+/* ─── CHAT SCAFFOLD (preview of the async circle space) ─── */
+.cir-chat {
+  background: #fff;
+  border: 1px solid var(--sand-200);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.cir-chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--green-50);
+  border-bottom: 1px solid var(--green-100);
+  gap: 16px;
+}
+.cir-chat-head-l { display: flex; align-items: center; gap: 12px; }
+.cir-chat-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--royale-green);
+  flex-shrink: 0;
+  position: relative;
+}
+.cir-chat-dot::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+}
+.cir-chat-name {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--ink-900);
+  letter-spacing: -0.003em;
+}
+.cir-chat-sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 11.5px;
+  color: var(--sand-500);
+}
+.cir-chat-head-r { flex-shrink: 0; }
+.cir-chat-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-system);
+  font-size: 11px;
+  color: var(--royale-green);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.cir-chat-online-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--royale-green);
+  animation: hs-breathe-soft 2.4s ease-in-out infinite;
+}
+
+/* messages */
+.cir-chat-body {
+  padding: 18px 18px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: linear-gradient(180deg, #fff 0%, var(--sand-50) 100%);
+}
+.cir-chat-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--sand-200);
+  border-radius: 10px;
+}
+.cir-chat-msg.you {
+  background: var(--green-50);
+  border-color: var(--green-100);
+}
+.cir-chat-msg.pinned {
+  background: #fff;
+  border-color: var(--royale-green);
+  border-left-width: 3px;
+  padding-left: 12px;
+}
+.cir-chat-msg-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cir-chat-msg-name {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--ink-900);
+  letter-spacing: -0.003em;
+}
+.cir-chat-msg-role {
+  font-family: var(--font-system);
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--royale-green);
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+  padding: 1px 7px;
+  background: var(--green-50);
+  border-radius: 100px;
+}
+.cir-chat-msg-pin {
+  font-family: var(--font-system);
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--royale-green);
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+}
+.cir-chat-msg-when {
+  font-family: var(--font-system);
+  font-size: 10.5px;
+  color: var(--sand-500);
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+.cir-chat-msg-body {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-800);
+  line-height: 1.55;
+  letter-spacing: -0.003em;
+}
+
+.cir-chat-foot {
+  padding: 12px 18px 16px;
+  border-top: 1px solid var(--sand-200);
+  background: #fff;
+}
+.cir-chat-composer {
+  display: block;
+  padding: 11px 14px;
+  background: var(--sand-50);
+  border: 1px solid var(--sand-200);
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--sand-500);
+}

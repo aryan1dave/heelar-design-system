@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Notifications (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-notify.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); position:relative; }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/app-notify.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, DCPostIt, LockScreen, PermissionPrimer, NotifySettings, ForbiddenStudy, AllOff } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Notifications (trusted, not nagging)"
+      subtitle={<>App-only, and the highest-stakes piece: notifications live <strong>outside</strong> the app, on the lock screen — the one channel every wellness app abuses. For a brand whose whole pitch is no-pressure, this is where that promise is kept or broken. So Heelar sends <strong>almost entirely transactional, expected, genuinely-useful</strong> messages (sessions, practitioner replies, circles, bookings, orders, reschedules) — and treats the lock screen as a <strong>privilege, not a growth lever</strong>. <strong>No</strong> win-back, <strong>no</strong> streaks, <strong>no</strong> guilt, <strong>no</strong> manufactured urgency. The one non-transactional message is a quiet, <strong>opt-in, user-timed “a moment to arrive”</strong> — never default-on. Voice: warm, spare, lowercase-leaning, names the human, no emoji. Permission is <strong>soft-asked after a meaningful moment</strong> (the first booking), never at onboarding. Granular per-category control, night silence, and <strong>opting out never degrades the app</strong>.</>}
+      defaultZoom={0.5}>
+
+      <DCSection id="trusted" title="The lock screen — only what you’re waiting for" subtitle="Everything here is something the person set in motion: a session about to start, a practitioner’s reply, a circle gathering, an accepted application, an order on its way. Expected, trusted, genuinely useful — and actionable where it helps (join, reschedule, quick-reply). The voice is warm, spare, lowercase-leaning, and names the human; no emoji, no exclaiming.">
+        <DCArtboard id="nt-set" label="A real day of Heelar — the trusted set" width={404} height={858}><Phone><LockScreen variant="set" /></Phone></DCArtboard>
+        <DCArtboard id="nt-session" label="Session reminder — with join / reschedule" width={404} height={858}><Phone><LockScreen variant="session" /></Phone></DCArtboard>
+        <DCArtboard id="nt-message" label="Practitioner replied — with quick reply" width={404} height={858}><Phone><LockScreen variant="message" /></Phone></DCArtboard>
+        <DCArtboard id="nt-reschedule" label="Practitioner rescheduled — see options" width={404} height={858}><Phone><LockScreen variant="reschedule" /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-64}>Booking changes are cross-actor &amp; expected — exempt from frequency caps. People WANT these. The test: did the person set it in motion?</DCPostIt>
+      </DCSection>
+
+      <DCSection id="permission" title="Permission — soft-asked after the first booking, never at onboarding" subtitle="No cold ‘Allow notifications?’ on launch. We wait for a meaningful moment — the first booking — then a warm primer explains the value before the system prompt ever appears. Decline, and we respect it (and can ask again later at another meaningful moment).">
+        <DCArtboard id="nt-primer" label="In-app primer — value before the system ask" width={404} height={858}><Phone><PermissionPrimer stage="primer" /></Phone></DCArtboard>
+        <DCArtboard id="nt-system" label="Then — and only then — the system prompt" width={404} height={858}><Phone><PermissionPrimer stage="system" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="control" title="Granular control — and the one gentle invitation" subtitle="‘How we reach you’ (in You → Account) gives a separate toggle per category — keep session reminders while silencing everything else. The single non-transactional message, ‘a moment to arrive’, is OFF by default, user-timed, and easily silenced — never a nag. Nothing is delivered during sleep hours; Focus and Do Not Disturb are honoured.">
+        <DCArtboard id="nt-settings" label="How we reach you — per-category, opt-in nudge" width={404} height={858}><Phone><NotifySettings /></Phone></DCArtboard>
+        <DCArtboard id="nt-night" label="Night / Focus — held gently until morning" width={404} height={858}><Phone><LockScreen variant="night" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="principle" title="The line we hold — and what happens if you opt out" subtitle="The forbidden list, made concrete: the manufactured re-engagement every other wellness app sends, and that Heelar never will. And if someone turns everything off, the app works exactly the same — opting out is never punished.">
+        <DCArtboard id="nt-never" label="What Heelar will never send" width={404} height={858}><Phone><ForbiddenStudy /></Phone></DCArtboard>
+        <DCArtboard id="nt-alloff" label="All off — the app still works fully" width={404} height={858}><Phone><AllOff /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-58}>Rising 7-day opt-out is the signal you’ve crossed the line. Over-notifying makes people disable EVERYTHING — so we never disguise marketing as utility.</DCPostIt>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

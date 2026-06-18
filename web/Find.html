@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Find (the paid catalogue)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/offering-cards.css" />
+<link rel="stylesheet" href="../client/find.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .find-artboard { width: 100%; height: 100%; }
+  /* offering cards inside find need the oc-host token scope */
+  .find-host { --oc-scope: 1; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/offering-cards.jsx"></script>
+<script type="text/babel" src="../client/find-data.jsx"></script>
+<script type="text/babel" src="../client/find-page.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, FindPage } = window;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Find · the paid catalogue"
+      subtitle={<>
+        Where the offering cards live at scale. A different psychology from free browsing — this is the <strong>commitment</strong> surface:
+        faces you can trust, prices in the open, calm scarcity, editorial curation. Airbnb/Spotify-grade browse, tuned to Heelar's register.
+        <strong> The type chips, pillar dots, and sort are live</strong> — pick a type and the shelves collapse into a sorted result grid.
+      </>}
+      defaultZoom={0.4}
+    >
+
+      {/* ─── 1 · DEFAULT VIEW ─── */}
+      <DCSection
+        id="default"
+        title="Default · warm user · hero + rails + feature heroes + catalogue"
+        subtitle="A returning user with history. Cinematic featured hero, then editorial rails broken up by a Quoted feature hero (member voice) and a Cohort feature hero (a standout journey), zoned into cool/warm chapters, with a practitioner spotlight. Personalized shelves ('Continuing your Mind season') because we have signal."
+      >
+        <DCArtboard id="find-desktop" label="Desktop · warm / returning user" width={1440} height={4480}>
+          <div className="find-artboard"><FindPage viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="find-mobile" label="Mobile · warm / returning user" width={390} height={4760}>
+          <div className="find-artboard"><FindPage viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 2 · COLD START ─── */}
+      <DCSection
+        id="coldstart"
+        title="Cold start · no history yet (the launch reality)"
+        subtitle="Most users arrive with no season, no bookings, nothing to personalize against — and the dream-state lies. So the page leans on EDITORIAL + OBJECTIVE curation instead of personal: 'The most-booked this month' replaces 'Continuing your Mind season', 'Practitioners taking new clients' replaces 'Guides for your Mind season'. The Quoted feature hero does the trust work personalization can't."
+      >
+        <DCArtboard id="find-cold-desktop" label="Desktop · cold start · editorial + social proof" width={1440} height={4480}>
+          <div className="find-artboard"><FindPage viewport="desktop" coldStart={true} /></div>
+        </DCArtboard>
+        <DCArtboard id="find-cold-mobile" label="Mobile · cold start" width={390} height={4760}>
+          <div className="find-artboard"><FindPage viewport="mobile" coldStart={true} /></div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 3 · FILTERED VIEW ─── */}
+      <DCSection
+        id="filtered"
+        title="Filtered · shelves collapse, a sorted result grid takes over"
+        subtitle="The moment a type or pillar is chosen, the editorial framing steps back and the catalogue becomes a focused, sortable result set — the way Airbnb pivots from inspiration to a filtered list. Count and clear affordance up top."
+      >
+        <DCArtboard id="find-filtered-workshop" label="Desktop · Workshops only" width={1440} height={1080}>
+          <div className="find-artboard"><FindPage viewport="desktop" initialType="workshop" /></div>
+        </DCArtboard>
+        <DCArtboard id="find-filtered-mind" label="Desktop · Circles · Mind pillar · soonest" width={1440} height={860}>
+          <div className="find-artboard"><FindPage viewport="desktop" initialType="circle" initialPillar="mind" initialSort="soonest" /></div>
+        </DCArtboard>
+        <DCArtboard id="find-filtered-mobile" label="Mobile · Sessions only" width={390} height={1640}>
+          <div className="find-artboard"><FindPage viewport="mobile" initialType="session" /></div>
+        </DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner Offerings + Content (libraries)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-shell.css" />
+<link rel="stylesheet" href="../../client/prac-calendar.css" />
+<link rel="stylesheet" href="../../client/prac-library.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .phone-tall { width:390px; height:100%; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-tall .phone-screen { height:100%; } .phone-tall .lb.mobile { height:auto; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-library-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-library.jsx"></script>
+<script type="text/babel" src="../../client/prac-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracShell, PracShellWeb } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+function PhoneTall({ children }){ return <div className="phone-tall"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Practitioner Offerings + Content (the two libraries)"
+      subtitle={<>Two library homes split by revenue model: <strong>Offerings</strong> (session · course · workshop · circle · journey — people book / enroll / subscribe) and <strong>Content</strong> (audio · video · blog — consumed on demand). Each a tended studio, not a CMS table: shadow-lifted cards on warm sand, per-type accents, type tabs + counts, search / status / sort, calm status chips (amber, never red), a hover ⋯ menu (Edit · Duplicate · Pause · Archive). Create via the existing TypeSelectionModal. Tap an item → its per-type management view. Every state; desktop + mobile; dark. Circle lives in Offerings only. No mint.</>}
+      defaultZoom={0.36}>
+
+      <DCSection id="off-web" title="Offerings · desktop (Studio frame)" subtitle="Header + Create, type tabs with counts, the search/status/sort toolbar, and a responsive grid of shadow-lifted cards (cover · type chip · status chip · title · one calm metric · last activity). Hover lifts the card and reveals the ⋯ actions.">
+        <DCArtboard id="off-web-grid" label="Offerings — the grid" width={1280} height={1080}><Desk><PracShellWeb tab="offerings" /></Desk></DCArtboard>
+        <DCArtboard id="off-web-menu" label="Card ⋯ actions — Edit / Duplicate / Pause / Archive" width={1280} height={1080}><Desk><PracShellWeb tab="offerings" calProps={{menu:'o1'}} /></Desk></DCArtboard>
+        <DCArtboard id="off-web-create" label="Create — TypeSelectionModal (offering types incl. Journey)" width={1280} height={1080}><Desk><PracShellWeb tab="offerings" calProps={{modal:true}} /></Desk></DCArtboard>
+        <DCArtboard id="off-web-dark" label="Offerings · dark" width={1280} height={1080}><Desk><PracShellWeb tab="offerings" dark /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="con-web" title="Content · desktop" subtitle="The same pattern for the on-demand library — audio · video · blog, with plays / views / reads as the calm metric. Create surfaces content types only.">
+        <DCArtboard id="con-web-grid" label="Content — the grid" width={1280} height={1000}><Desk><PracShellWeb tab="content" /></Desk></DCArtboard>
+        <DCArtboard id="con-web-create" label="Create — content types" width={1280} height={1000}><Desk><PracShellWeb tab="content" calProps={{modal:true}} /></Desk></DCArtboard>
+        <DCArtboard id="con-web-dark" label="Content · dark" width={1280} height={1000}><Desk><PracShellWeb tab="content" dark /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-states" title="Desktop · states (both homes)" subtitle="Empty / first-run (warm invitation, never pushy — each home its own), loading skeleton cards (shimmer, no pulsing), error (calm), archived (muted, restorable), and no-results.">
+        <DCArtboard id="st-empty-off" label="Offerings — empty / first-run" width={1280} height={620}><Desk><PracShellWeb tab="offerings" calProps={{state:'empty'}} /></Desk></DCArtboard>
+        <DCArtboard id="st-empty-con" label="Content — empty / first-run" width={1280} height={620}><Desk><PracShellWeb tab="content" calProps={{state:'empty'}} /></Desk></DCArtboard>
+        <DCArtboard id="st-loading" label="Loading — skeleton cards" width={1280} height={720}><Desk><PracShellWeb tab="offerings" calProps={{state:'loading'}} /></Desk></DCArtboard>
+        <DCArtboard id="st-archived" label="Archived — muted, restorable" width={1280} height={620}><Desk><PracShellWeb tab="offerings" calProps={{state:'archived', menu:'o10'}} /></Desk></DCArtboard>
+        <DCArtboard id="st-noresults" label="Search — no results" width={1280} height={560}><Desk><PracShellWeb tab="offerings" calProps={{state:'noresults'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob" title="Mobile · both homes (single-column, glass nav)" subtitle="Phone-native: title + sub, a horizontally-scrollable type-tab row with counts, search + a filter button that opens a bottom sheet (status + sort), and a single-column stack of horizontal-compact cards (thumbnail + body). A thumb-zone Create. Not a shrunk grid.">
+        <DCArtboard id="mob-off" label="Offerings — list" width={390} height={844}><Phone><PracShell tab="offerings" /></Phone></DCArtboard>
+        <DCArtboard id="mob-con" label="Content — list" width={390} height={844}><Phone><PracShell tab="content" /></Phone></DCArtboard>
+        <DCArtboard id="mob-filter" label="Filter sheet — status + sort" width={390} height={844}><Phone><PracShell tab="offerings" calProps={{sheet:true}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-create" label="Create — TypeSelectionModal (sheet)" width={390} height={844}><Phone><PracShell tab="offerings" calProps={{modal:true}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-menu" label="Card ⋯ actions" width={390} height={844}><Phone><PracShell tab="content" calProps={{menu:'c1'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-empty" label="Empty / first-run" width={390} height={844}><Phone><PracShell tab="offerings" calProps={{state:'empty'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-dark" label="Offerings · dark" width={390} height={844}><Phone><PracShell tab="offerings" dark /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob-full" title="Mobile · full scrolled views" subtitle="The complete library surfaces end-to-end, exactly as they scroll.">
+        <DCArtboard id="mob-full-off" label="Offerings · full scroll" width={390} height={1640}><PhoneTall><PracShell tab="offerings" /></PhoneTall></DCArtboard>
+        <DCArtboard id="mob-full-con-dark" label="Content · full scroll · dark" width={390} height={1500}><PhoneTall><PracShell tab="content" dark /></PhoneTall></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — sign in & sign out</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/onboarding.css" />
+<link rel="stylesheet" href="../client/signin.css" />
+<link rel="stylesheet" href="../client/magic-link.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:44px; overflow:hidden; background:var(--sand-100); box-shadow:0 30px 80px -28px rgba(0,0,0,.6); border:1px solid rgba(0,0,0,.3); }
+  .phone .si-host { height:100%; }
+  .web { width:1180px; height:760px; border-radius:14px; overflow:hidden; background:var(--sand-100); box-shadow:0 30px 80px -28px rgba(0,0,0,.6); }
+  .web .si-host { height:100%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/signin.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, SignIn } = window;
+function Web({ s }){ return <div className="web"><SignIn state={s} viewport="desktop" /></div>; }
+function Ph({ s }){ return <div className="phone"><SignIn state={s} viewport="mobile" /></div>; }
+function App(){
+  return (
+    <DesignCanvas title="Heelar — sign in & sign out · every edge case"
+      subtitle={<>The returning front door, for the <strong>web app</strong> (split brand panel + auth card) and mobile. <strong>Email-first, passwordless magic link is the primary path</strong> — one field → “a sign-in link is on its way” (a 15-minute token) → the landing. The 6-digit code stays as the step-up factor; practitioners keep password + 2FA. Every scenario: new device/location, lockout, social, suspended — and sign-out: confirm, signed-out, inactivity. Amber never red; nothing alarming.</>}
+      defaultZoom={0.42}>
+
+      <DCSection id="web-core" title="Web app — the core sign-in (magic link primary)" subtitle="A calm split: a warm brand panel beside the auth card. One field → Continue sends a sign-in link → ‘a link is on its way’ (15 minutes, any device, resend cooldown) → the landing opens the door. A password-holder sees a quiet ‘use your password instead’; the 6-digit code remains as a fallback.">
+        <DCArtboard id="w-welcome" label="Web · welcome back (email-first)" width={1180} height={760}><Web s="welcome-back" /></DCArtboard>
+        <DCArtboard id="w-check" label="Web · a sign-in link is on its way" width={1180} height={760}><Web s="check-email-pw" /></DCArtboard>
+        <DCArtboard id="w-magic2" label="Web · link clicked → signing you in" width={1180} height={760}><Web s="magic-link" /></DCArtboard>
+        <DCArtboard id="w-otp" label="Web · code fallback + trust this device" width={1180} height={760}><Web s="otp" /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-security" title="Web · security edge cases" subtitle="The scenarios real auth must handle: a sign-in from a new device/location (verify it's you), too many wrong codes (a gentle cooldown, never a harsh lockout), and a session that timed out (step back in, land where you left off).">
+        <DCArtboard id="w-newdevice" label="Web · new device / location" width={1180} height={760}><Web s="new-device" /></DCArtboard>
+        <DCArtboard id="w-locked" label="Web · too many attempts" width={1180} height={760}><Web s="locked" /></DCArtboard>
+        <DCArtboard id="w-expired" label="Web · session expired → re-auth" width={1180} height={760}><Web s="session-expired" /></DCArtboard>
+        <DCArtboard id="w-stepup" label="Web · step-up before a sensitive change" width={1180} height={760}><Web s="step-up" /></DCArtboard>
+        <DCArtboard id="w-suspended" label="Web · account needs attention" width={1180} height={760}><Web s="suspended" /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-signout" title="Web · sign-out" subtitle="Leaving is dignified, never a trap. Confirm, the signed-out rest screen, the auto sign-out after inactivity (especially on a shared device), and the magic-link landing.">
+        <DCArtboard id="w-soconfirm" label="Web · sign out — confirm" width={1180} height={760}><Web s="signout-confirm" /></DCArtboard>
+        <DCArtboard id="w-signedout" label="Web · signed out" width={1180} height={760}><Web s="signed-out" /></DCArtboard>
+        <DCArtboard id="w-inactivity" label="Web · paused for inactivity" width={1180} height={760}><Web s="inactivity" /></DCArtboard>
+        <DCArtboard id="w-magic" label="Web · magic-link landing" width={1180} height={760}><Web s="magic-link" /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mobile" title="Mobile — the same set" subtitle="Every scenario in the phone frame, single-card, Heelar-calm.">
+        <DCArtboard id="m-welcome" label="Mobile · welcome back (email-first)" width={390} height={844}><Ph s="welcome-back" /></DCArtboard>
+        <DCArtboard id="m-check" label="Mobile · link on its way" width={390} height={844}><Ph s="check-email-pw" /></DCArtboard>
+        <DCArtboard id="m-unrecognized" label="Mobile · email not recognised" width={390} height={844}><Ph s="unrecognized" /></DCArtboard>
+        <DCArtboard id="m-otp" label="Mobile · code fallback + trust device" width={390} height={844}><Ph s="otp" /></DCArtboard>
+        <DCArtboard id="m-otpwrong" label="Mobile · wrong / expired code" width={390} height={844}><Ph s="otp-wrong" /></DCArtboard>
+        <DCArtboard id="m-newdevice" label="Mobile · new device / location" width={390} height={844}><Ph s="new-device" /></DCArtboard>
+        <DCArtboard id="m-locked" label="Mobile · too many attempts" width={390} height={844}><Ph s="locked" /></DCArtboard>
+        <DCArtboard id="m-stepup" label="Mobile · step-up re-auth" width={390} height={844}><Ph s="step-up" /></DCArtboard>
+        <DCArtboard id="m-soconfirm" label="Mobile · sign out — confirm" width={390} height={844}><Ph s="signout-confirm" /></DCArtboard>
+        <DCArtboard id="m-signedout" label="Mobile · signed out" width={390} height={844}><Ph s="signed-out" /></DCArtboard>
+        <DCArtboard id="m-inactivity" label="Mobile · paused for inactivity" width={390} height={844}><Ph s="inactivity" /></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

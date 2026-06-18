@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Booking flow states (shared)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/booking.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .bk-artboard { width: 100%; height: 100%; }
+  /* minimal sheet wrapper so each state renders in the real container */
+  .fs-wrap { position: relative; width: 100%; height: 100%; background: var(--sand-100); display: flex; align-items: center; justify-content: center; padding: 28px; }
+  .fs-wrap.is-mobile { padding: 0; align-items: flex-end; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/booking-data.jsx"></script>
+<script type="text/babel" src="../client/booking-states.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, BkAuthStep, BkTakenStep, BkProcessingStep } = window;
+
+function Sheet({ children, mobile, footer }) {
+  return (
+    <div className={"bk-host" + (mobile ? ' is-mobile' : '')} style={{ minHeight: '100%' }}>
+      <div className={"fs-wrap" + (mobile ? ' is-mobile' : '')}>
+        <div className="bk-sheet">
+          <div className="bk-sheet-head">
+            <div className="bsh-img"><img src={window.BK_SESSION.cover} alt="" /></div>
+            <div className="bsh-info"><div className="bsh-title">{window.BK_SESSION.title}</div><div className="bsh-meta"><img src={window.BK_PRACTITIONER.portrait} alt="" />{window.BK_PRACTITIONER.name}</div></div>
+            <button className="bsh-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+          <div className="bk-body">{children}</div>
+          {footer}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const payFoot = <div className="bk-foot"><button className="bk-btn bk-btn-full">Continue</button></div>;
+const takenFoot = <div className="bk-foot"><button className="bk-btn bk-btn-full">Take 13:00 instead</button></div>;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Booking · shared flow states"
+      subtitle={<>Three states the engine can drop into <em>any</em> flow (Session/Workshop/Course): a gentle <strong>auth moment</strong> before payment, a <strong>slot-taken recovery</strong> when a 1:1 time gets booked mid-decision, and the <strong>processing</strong> beat between Pay and Confirmed (with a button loading state).</>}
+      defaultZoom={0.5}
+    >
+      <DCSection id="auth" title="Not signed in · a gentle moment, not a wall" subtitle="Folded in before payment. One-tap Apple/Google or an email magic link — no password to invent. Never a hard gate before the user has even chosen.">
+        <DCArtboard id="st-auth" label="Desktop · auth" width={1180} height={720}><div className="bk-artboard"><Sheet footer={payFoot}><BkAuthStep /></Sheet></div></DCArtboard>
+        <DCArtboard id="st-auth-m" label="Mobile · auth" width={390} height={720}><div className="bk-artboard"><Sheet mobile footer={payFoot}><BkAuthStep /></Sheet></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="taken" title="Slot taken while deciding · graceful recovery" subtitle="Two people, one 1:1 slot. The instant you hit pay, your time was booked. No charge, no dead end — the nearest openings, pre-selected.">
+        <DCArtboard id="st-taken" label="Desktop · slot taken" width={1180} height={720}><div className="bk-artboard"><Sheet footer={takenFoot}><BkTakenStep /></Sheet></div></DCArtboard>
+        <DCArtboard id="st-taken-m" label="Mobile · slot taken" width={390} height={720}><div className="bk-artboard"><Sheet mobile footer={takenFoot}><BkTakenStep /></Sheet></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="processing" title="Processing · the beat between Pay and Confirmed" subtitle="A calm hold (1–3s) while payment + the practitioner's calendar confirm. Double-tap protected. Plus the button's own loading state.">
+        <DCArtboard id="st-proc" label="Desktop · processing" width={1180} height={720}><div className="bk-artboard"><Sheet><BkProcessingStep /></Sheet></div></DCArtboard>
+        <DCArtboard id="st-btn" label="Button loading state" width={1180} height={360}>
+          <div className="bk-artboard"><div className="bk-host"><div style={{ padding: 40, background: 'var(--sand-100)', display: 'flex', gap: 16, alignItems: 'center', justifyContent: 'center', minHeight: '100%' }}>
+            <button className="bk-btn is-loading" style={{ minWidth: 200 }}>Pay £85 &amp; confirm</button>
+            <span style={{ fontSize: 13, color: 'var(--ink-700)' }}>← tap → loading, locked against double-submit</span>
+          </div></div></div>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

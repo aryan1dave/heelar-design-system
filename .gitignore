@@ -1,4 +1,4 @@
-.DS_Store
-Thumbs.db
-*.swp
-*~
+# Heelar Studio editor artifacts — not source
+uploads/
+*.state.json
+.thumbnail

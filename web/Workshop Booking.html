@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Workshop booking (Flow A · group)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/booking.css" />
+<link rel="stylesheet" href="../client/booking-workshop.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .bk-artboard { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/booking-data.jsx"></script>
+<script type="text/babel" src="../client/booking-workshop.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, WorkshopBooking } = window;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Flow A · Workshop booking"
+      subtitle={<>
+        Same commit-over-detail engine as Session, shaped for a <strong>group event</strong>: a fixed date, a live <strong>scarcity meter</strong>, and a
+        <strong> seats stepper</strong> (bring a friend). Two modes — <strong>open</strong> (seats → details → pay → confirm) and
+        <strong> application-gated</strong> (seats → apply → request to join → pending, no payment until the practitioner says yes). Plus the sold-out waitlist.
+      </>}
+      defaultZoom={0.42}
+    >
+      <DCSection id="open" title="Open workshop · instant book" subtitle="Fixed date card, scarcity meter (6 of 20 left), seats stepper, then details & consent → payment → seats held.">
+        <DCArtboard id="w-seats" label="1 · Seats (date + scarcity + stepper)" width={1180} height={820}><div className="bk-artboard"><WorkshopBooking viewport="desktop" mode="open" step="seats" /></div></DCArtboard>
+        <DCArtboard id="w-details" label="2 · Details & consent" width={1180} height={820}><div className="bk-artboard"><WorkshopBooking viewport="desktop" mode="open" step="details" /></div></DCArtboard>
+        <DCArtboard id="w-pay" label="3 · Payment (× seats)" width={1180} height={820}><div className="bk-artboard"><WorkshopBooking viewport="desktop" mode="open" step="pay" /></div></DCArtboard>
+        <DCArtboard id="w-done" label="4 · Seats held" width={1180} height={820}><div className="bk-artboard"><WorkshopBooking viewport="desktop" mode="open" step="done" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="gated" title="Application-gated workshop · the practitioner approves first" subtitle="Imogen keeps circles intimate. Seats → a short application → 'request to join' (no charge) → a pending state explaining the review. Payment only happens if she accepts.">
+        <DCArtboard id="g-seats" label="1 · Seats (application banner)" width={1180} height={820}><div className="bk-artboard"><WorkshopBooking viewport="desktop" mode="gated" step="seats" /></div></DCArtboard>
+        <DCArtboard id="g-apply" label="2 · Application" width={1180} height={820}><div className="bk-artboard"><WorkshopBooking viewport="desktop" mode="gated" step="apply" /></div></DCArtboard>
+        <DCArtboard id="g-done" label="3 · Pending review" width={1180} height={820}><div className="bk-artboard"><WorkshopBooking viewport="desktop" mode="gated" step="done" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mobile" title="Mobile · bottom sheet" subtitle="Same steps as a bottom sheet over the dimmed detail page.">
+        <DCArtboard id="w-seats-m" label="Mobile · seats" width={390} height={800}><div className="bk-artboard"><WorkshopBooking viewport="mobile" mode="open" step="seats" /></div></DCArtboard>
+        <DCArtboard id="g-apply-m" label="Mobile · application" width={390} height={800}><div className="bk-artboard"><WorkshopBooking viewport="mobile" mode="gated" step="apply" /></div></DCArtboard>
+        <DCArtboard id="w-done-m" label="Mobile · seats held" width={390} height={800}><div className="bk-artboard"><WorkshopBooking viewport="mobile" mode="open" step="done" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="states" title="Sold out · waitlist" subtitle="When all seats are taken, the flow routes to a calm waitlist instead of a dead end.">
+        <DCArtboard id="w-soldout" label="Sold out · waitlist" width={1180} height={820}><div className="bk-artboard"><WorkshopBooking viewport="desktop" mode="open" soldout={true} /></div></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

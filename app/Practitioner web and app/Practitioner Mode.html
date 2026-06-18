@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner mode (switch + dashboard)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-shell.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  /* lightweight client-app context backdrop (so the entry affordance reads in situ) */
+  .cc { position:absolute; inset:0; background:var(--bg-ground); padding:54px 18px 0; }
+  .cc-eye { font-size:11px; letter-spacing:.04em; color:var(--fg-4); margin-bottom:8px; }
+  .cc-h { font-size:26px; font-weight:300; color:var(--fg-1); margin:0 0 18px; }
+  .cc-h strong { font-weight:600; }
+  .cc-card { border-radius:20px; overflow:hidden; height:150px; position:relative; margin-bottom:13px; box-shadow:var(--shadow-card); }
+  .cc-card img { width:100%; height:100%; object-fit:cover; }
+  .cc-row { display:flex; gap:12px; align-items:center; padding:13px 14px; border-radius:18px; background:var(--bg-surface); box-shadow:var(--shadow-card); margin-bottom:11px; }
+  .cc-th { width:46px; height:46px; border-radius:13px; object-fit:cover; }
+  .cc-rt { font-size:14px; font-weight:600; color:var(--fg-1); } .cc-rs { font-size:12px; color:var(--fg-4); margin-top:2px; }
+  .cc-glass { position:absolute; left:12px; right:12px; bottom:14px; height:62px; border-radius:30px; background:var(--glass-tint,rgba(253,252,250,.7)); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); box-shadow:0 12px 40px -12px rgba(26,23,16,.3); display:flex; align-items:center; justify-content:space-around; padding:0 16px; }
+  .cc-glass span { width:24px; height:24px; border-radius:7px; background:var(--fill-subtle); opacity:.6; }
+  .cc-glass span.on { background:var(--royale-green); opacity:1; }
+  /* tall phone — fills the artboard so the dashboard shows fully unrolled (no internal clip) */
+  .phone-tall { width:390px; height:100%; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-tall .phone-screen { height:100%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracShell, PracShellWeb, PMThreshold, PMEnterBanner, PMEnterPopout, PMWebSwitch } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+function PhoneTall({ children }){ return <div className="phone-tall"><div className="phone-screen">{children}</div></div>; }
+
+// lightweight CLIENT-app context so the entry affordance reads in situ
+function ClientContext({ children }){
+  return (
+    <div className="phone-screen">
+      <div className="cc">
+        <div className="cc-eye">Good morning</div>
+        <h2 className="cc-h">Today, <strong>Aaron</strong></h2>
+        <div className="cc-card"><img src="https://images.unsplash.com/photo-1518609571773-39b7d303a87b?w=600&h=300&fit=crop" alt="" /></div>
+        <div className="cc-row"><img className="cc-th" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=120&h=120&fit=crop" alt="" /><div><div className="cc-rt">Breathwork for sleep</div><div className="cc-rs">A practice for tonight</div></div></div>
+        <div className="cc-row"><img className="cc-th" src="https://images.unsplash.com/photo-1591291621164-2c6367723315?w=120&h=120&fit=crop" alt="" /><div><div className="cc-rt">New moon circle</div><div className="cc-rs">Saturday evening</div></div></div>
+        <div className="cc-glass"><span /><span /><span className="on" /><span /><span /></div>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Practitioner mode · the switch + the redesigned Dashboard"
+      subtitle={<>The first practitioner build, both surfaces. <strong>Part 1</strong> — the deliberate <strong>mode switch</strong> (a user who is both client + accepted practitioner crosses into the studio as a conscious act, never a bolt-on). <strong>Part 2</strong> — the practitioner <strong>nav shell</strong> (its own world: a grounded bar / sidebar, royale-green identity). <strong>Part 3</strong> — the <strong>leading-first Dashboard</strong> on the REAL wired fields (today’s sessions + join · needs you · share today · this week’s money · reflections · quick create). Money-clarity + gentle resonance — <strong>no engagement scoreboard</strong>. Shared tokens, semantic dark-mode, the client-app polish bar.</>}
+      defaultZoom={0.4}>
+
+      <DCSection id="switch-m" title="Part 1 · The mode switch (mobile)" subtitle="Only shown to accepted practitioners — pure clients never see it. The primary entry is a calm bottom banner in the client app (present, unobtrusive); the secondary is a side pop-out from the You/profile area. Tapping it crosses a threshold into the studio.">
+        <DCArtboard id="sw-banner" label="Primary · bottom banner in the client app" width={404} height={844}><Phone><ClientContext><PMEnterBanner /></ClientContext></Phone></DCArtboard>
+        <DCArtboard id="sw-popout" label="Secondary · side pop-out from You/profile" width={404} height={844}><Phone><ClientContext><PMEnterPopout /></ClientContext></Phone></DCArtboard>
+        <DCArtboard id="sw-threshold" label="The crossing · a deliberate threshold (calm, not an app-swap)" width={404} height={844}><Phone><PMThreshold /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="switch-w" title="Part 1 · The mode switch (web)" subtitle="A clear switch in the account menu — ‘Switch to practitioner’ ↔ ‘Switch to client’. The crossing threshold mirrors mobile.">
+        <DCArtboard id="sw-web-menu" label="Account-menu switch (top bar)" width={420} height={300}><div style={{position:'relative',width:'100%',height:'100%',background:'var(--bg-surface)',borderRadius:14,boxShadow:'var(--shadow-float)',padding:14}}><PMWebSwitch /></div></DCArtboard>
+        <DCArtboard id="sw-web-threshold" label="The crossing · web" width={1100} height={620}><Desk><PMThreshold /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="dash-m" title="Part 2 + 3 · Practitioner shell + Dashboard (mobile)" subtitle="The studio’s own nav (Dashboard · Calendar · Create · Messages · More) on a floating glass bar, content scrolling under. The dashboard leads with what a practitioner needs the moment they open it: the next session + Join, then what needs them, a gentle share invitation, this week’s money, who’s connecting, and quick-create.">
+        <DCArtboard id="dash-mobile" label="Dashboard — the glass nav + the white ‘Up next’ card (top of scroll)" width={404} height={812}><Phone><PracShell tab="dashboard" /></Phone></DCArtboard>
+        <DCArtboard id="dash-mobile-dark" label="Dashboard · dark (top of scroll)" width={404} height={812}><Phone><PracShell tab="dashboard" dark /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="dash-m-full" title="Part 3 · Mobile dashboard — full, unrolled" subtitle="The complete mobile dashboard in one view — every section from the glass header through up-next, needs you, the §7 share card, this week’s money + week heatmap, who’s connecting, and quick-create. This is the whole scroll, end to end.">
+        <DCArtboard id="dash-m-full-light" label="Full dashboard · light (everything)" width={404} height={2300}><PhoneTall><PracShell tab="dashboard" /></PhoneTall></DCArtboard>
+        <DCArtboard id="dash-m-full-dark" label="Full dashboard · dark (everything)" width={404} height={2300}><PhoneTall><PracShell tab="dashboard" dark /></PhoneTall></DCArtboard>
+        <DCArtboard id="dash-m-full-empty" label="Full dashboard · no sessions today (calm)" width={404} height={2200}><PhoneTall><PracShell tab="dashboard" empty /></PhoneTall></DCArtboard>
+      </DCSection>
+
+      <DCSection id="dash-w" title="Part 2 + 3 · Practitioner shell + Dashboard (web)" subtitle="The Studio sidebar IA with the elevated visual language; the dashboard in a two-column command-center layout. Same leading-first order, same money-clarity, same no-scoreboard discipline.">
+        <DCArtboard id="dash-web" label="Dashboard — web (sidebar + two-column)" width={1280} height={1080}><Desk><PracShellWeb tab="dashboard" /></Desk></DCArtboard>
+        <DCArtboard id="dash-web-dark" label="Dashboard — web · dark" width={1280} height={1080}><Desk><PracShellWeb tab="dashboard" dark /></Desk></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

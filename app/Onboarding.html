@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — the front door</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/today.css" />
+<link rel="stylesheet" href="../client/onboarding.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:44px; overflow:hidden; background:var(--sand-100); box-shadow:0 30px 80px -28px rgba(0,0,0,.6); border:1px solid rgba(0,0,0,.3); }
+  .phone .today-host, .phone .ob-host { height:100%; }
+  .desk { width:1100px; height:720px; border-radius:18px; overflow:hidden; background:var(--sand-100); box-shadow:0 30px 80px -28px rgba(0,0,0,.6); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/today-data.jsx"></script>
+<script type="text/babel" src="../client/today-checkin.jsx"></script>
+<script type="text/babel" src="../client/onboarding.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, Onboarding } = window;
+function Phone({ children }){ return <div className="phone">{children}</div>; }
+function App(){
+  return (
+    <DesignCanvas
+      title="Heelar — the front door"
+      subtitle={<>Onboarding + auth as a <strong>warm threshold</strong>, not a form. Welcome → email → 6-digit code → the <strong>real arrival check-in</strong> (the “aha”, captured against a real account) → dissolves into Today. One calm thing per screen, in Heelar’s language. The interactive phone (first artboard) runs the whole happy path; the rest are frozen states.</>}
+      defaultZoom={0.52}
+    >
+      <DCSection id="happy" title="The happy path — interactive" subtitle="Welcome → step inside → email → send code → enter code → continue → the arrival check-in → Take me to Today. Tap through it; under 60 seconds, near-zero friction.">
+        <DCArtboard id="ob-live" label="Mobile · live flow (tap through)" width={390} height={844}><Phone><Onboarding viewport="mobile" onLand={()=>{}} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="spine" title="The spine, screen by screen" subtitle="One calm thing per screen — a warm welcome that earns the auth, frictionless email→OTP framed as ‘save your place’, then the check-in that IS the value.">
+        <DCArtboard id="ob-welcome" label="Welcome · the threshold" width={390} height={844}><Phone><Onboarding step="welcome" viewport="mobile" /></Phone></DCArtboard>
+        <DCArtboard id="ob-email" label="Email · save your place" width={390} height={844}><Phone><Onboarding step="email" viewport="mobile" /></Phone></DCArtboard>
+        <DCArtboard id="ob-otp" label="OTP · 6-digit, auto-advance" width={390} height={844}><Phone><Onboarding step="otp" viewport="mobile" /></Phone></DCArtboard>
+        <DCArtboard id="ob-checkin" label="Arrival check-in · the aha" width={390} height={844}><Phone><Onboarding step="checkin" viewport="mobile" /></Phone></DCArtboard>
+        <DCArtboard id="ob-landing" label="Landing · dissolves into Today" width={390} height={844}><Phone><Onboarding step="landing" viewport="mobile" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="auth-edges" title="Auth edge cases" subtitle="Code wrong/expired (gentle, resend with cooldown), slow network (calm waiting, not a spinner), email typo (soft inline), and the returning user — recognized, straight to Today, never onboarded twice.">
+        <DCArtboard id="ob-email-err" label="Email · gentle typo validation" width={390} height={844}><Phone><Onboarding step="email-invalid" viewport="mobile" /></Phone></DCArtboard>
+        <DCArtboard id="ob-otp-wrong" label="OTP · wrong / expired" width={390} height={844}><Phone><Onboarding step="otp-wrong" viewport="mobile" /></Phone></DCArtboard>
+        <DCArtboard id="ob-otp-slow" label="OTP · slow network waiting" width={390} height={844}><Phone><Onboarding step="otp-slow" viewport="mobile" /></Phone></DCArtboard>
+        <DCArtboard id="ob-returning" label="Returning · straight in" width={390} height={844}><Phone><Onboarding step="returning" viewport="mobile" /></Phone></DCArtboard>
+        <DCArtboard id="ob-loading" label="Loading · no white flash" width={390} height={844}><Phone><Onboarding step="loading" viewport="mobile" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="checkin-edges" title="Check-in edge cases — the vulnerable door" subtitle="The front door is exactly where someone may arrive in crisis. Distress in the very first check-in does NOT continue the flow — it routes to real human help. And the check-in can be skipped: Today still lands warm.">
+        <DCArtboard id="ob-distress" label="Distress · routes to help (carries through)" width={390} height={844}><Phone><Onboarding step="distress" viewport="mobile" /></Phone></DCArtboard>
+        <DCArtboard id="ob-skipped" label="Check-in skipped · still warm" width={390} height={844}><Phone><Onboarding step="skipped" viewport="mobile" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="desktop" title="Desktop" subtitle="Same calm threshold, composed for the wider frame.">
+        <DCArtboard id="ob-welcome-d" label="Desktop · welcome" width={1100} height={720}><div className="desk"><Onboarding step="welcome" viewport="desktop" /></div></DCArtboard>
+        <DCArtboard id="ob-email-d" label="Desktop · email" width={1100} height={720}><div className="desk"><Onboarding step="email" viewport="desktop" /></div></DCArtboard>
+        <DCArtboard id="ob-checkin-d" label="Desktop · arrival check-in" width={1100} height={720}><div className="desk"><Onboarding step="checkin" viewport="desktop" /></div></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

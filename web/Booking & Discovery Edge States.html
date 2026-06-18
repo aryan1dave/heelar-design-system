@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Booking &amp; discovery edge states (V1)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/booking.css" />
+<link rel="stylesheet" href="../client/booking-edge.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .bk-artboard { width: 100%; height: 100%; }
+  .fs-wrap { position: relative; width: 100%; height: 100%; background: var(--sand-100); display: flex; align-items: center; justify-content: center; padding: 28px; }
+  .fs-wrap.is-mobile { padding: 0; align-items: flex-end; }
+  /* plain card frame (You · Bookings context — cards on sand) */
+  .card-frame { width: 100%; min-height: 100%; background: var(--sand-100); display: flex; align-items: center; justify-content: center; padding: 32px; }
+  .card-frame.is-mobile { padding: 18px; align-items: flex-start; }
+  #themeToggle { position:fixed; inset-block-start:16px; inset-inline-end:16px; z-index:9999;
+    display:inline-flex; align-items:center; gap:8px; padding-block:8px; padding-inline:14px;
+    border-radius:100px; border:1px solid rgba(255,255,255,.16); background:rgba(20,18,12,.66);
+    color:#f3efe7; font-family:'Poppins',sans-serif; font-size:12.5px; font-weight:500; cursor:pointer;
+    backdrop-filter:blur(10px); transition:background .2s; }
+  #themeToggle:hover { background:rgba(20,18,12,.85); }
+  #themeToggle .tt-dot { width:9px; height:9px; border-radius:50%; background:#e9e2d4; box-shadow:inset -2px -2px 0 #b9b0a0; }
+  body.dark-on #themeToggle .tt-dot { background:#2f9e6b; box-shadow:none; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+<button id="themeToggle" aria-pressed="false"><span class="tt-dot"></span><span class="tt-label">Dark mode</span></button>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/booking-data.jsx"></script>
+<script type="text/babel" src="../client/booking-edge.jsx"></script>
+<script type="text/babel" src="../client/booking-cards.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard } = window;
+const { BkPolicyPreview, BkSoldOutMidCheckout, BkPriceChanged, BkAuthFailed, BkOverlapWarning, BkGrantBlock,
+        BkWorkshopApplied, BkCircleRequest, BkIntakeGate, BkVenueCard, BkFindZeroDemand } = window;
+
+// sheet shell — the booking sheet, offering in the header
+function Sheet({ children, mobile, footer, item = window.BK_SESSION, prac = window.BK_PRACTITIONER }) {
+  return (
+    <div className={"bk-host" + (mobile ? ' is-mobile' : '')} style={{ minHeight: '100%' }}>
+      <div className={"fs-wrap" + (mobile ? ' is-mobile' : '')}>
+        <span className="bk-sample"><span className="bk-sample-dot" />Sample</span>
+        <div className="bk-sheet">
+          <div className="bk-sheet-head">
+            <div className="bsh-img"><img src={item.cover} alt="" /></div>
+            <div className="bsh-info"><div className="bsh-title">{item.title}</div><div className="bsh-meta"><img src={prac.portrait || (item.practitioner && item.practitioner.portrait)} alt="" />{prac.name || (item.practitioner && item.practitioner.name)}</div></div>
+            <button className="bsh-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+          <div className="bk-body">{children}</div>
+          {footer}
+        </div>
+      </div>
+    </div>
+  );
+}
+// plain card frame (status cards live on You · Bookings, not in a sheet)
+function CardFrame({ children, mobile }) {
+  return <div className={"bk-host" + (mobile ? ' is-mobile' : '')}><div className={"card-frame" + (mobile ? ' is-mobile' : '')}><span className="bk-sample"><span className="bk-sample-dot" />Sample</span>{children}</div></div>;
+}
+
+const foot = (label) => <div className="bk-foot"><button className="bk-btn bk-btn-full">{label}</button></div>;
+const footTwo = (a, b) => <div className="bk-foot"><div className="bk-foot-row"><button className="bk-btn bk-btn-ghost" style={{flex:'0 0 auto'}}>{a}</button><button className="bk-btn" style={{flex:1}}>{b}</button></div></div>;
+
+function App() {
+  const W = window.BK_WORKSHOP, J = window.BK_JOURNEY;
+  return (
+    <DesignCanvas
+      title="Booking &amp; discovery · V1 edge states"
+      subtitle={<>The use-case matrix walk, given screens. Each state <strong>extends</strong> an existing pattern — the booking sheet, the You·Bookings status card, the Find empty-state — never invents one. Desktop <em>and</em> mobile (the app). The standing law throughout: <strong>no surprise fees, no dead ends, nothing charged without your say-so, amber never red.</strong></>}
+      defaultZoom={0.42}
+    >
+      {/* 1 */}
+      <DCSection id="policy" title="1 · Policy-consequence preview (cancel / reschedule)" subtitle="Before confirming, you see exactly what this moment costs — the refund-tier ladder as a quiet timeline, the rung you're standing on marked. Rescheduling shows the same honesty.">
+        <DCArtboard id="po-d" label="Desktop · cancel preview" width={1180} height={760}><Sheet footer={footTwo('Keep it', 'Cancel · full refund')}><BkPolicyPreview mode="cancel" /></Sheet></DCArtboard>
+        <DCArtboard id="po-m" label="App · cancel preview" width={390} height={760}><Sheet mobile footer={footTwo('Keep it', 'Cancel · full refund')}><BkPolicyPreview mode="cancel" /></Sheet></DCArtboard>
+        <DCArtboard id="po-r" label="App · reschedule preview" width={390} height={760}><Sheet mobile footer={foot('Choose a new time')}><BkPolicyPreview mode="reschedule" /></Sheet></DCArtboard>
+      </DCSection>
+
+      {/* 2 */}
+      <DCSection id="soldout" title="2 · Sold-out during checkout" subtitle="The workshop fills while you're paying. Nothing charged, no blame — one tap to the waitlist, your position shown.">
+        <DCArtboard id="sd-d" label="Desktop · just filled" width={1180} height={720}><Sheet item={W} prac={W.practitioner} footer={foot('Join the waitlist')}><BkSoldOutMidCheckout /></Sheet></DCArtboard>
+        <DCArtboard id="sd-m" label="App · just filled" width={390} height={720}><Sheet mobile item={W} prac={W.practitioner} footer={foot('Join the waitlist')}><BkSoldOutMidCheckout /></Sheet></DCArtboard>
+      </DCSection>
+
+      {/* 3 */}
+      <DCSection id="price" title="3 · Price changed at checkout" subtitle="A staged price went live mid-browse. We show the new number and ask again — never a silent charge. The soft local-currency hint is display-only.">
+        <DCArtboard id="pr-d" label="Desktop · price updated" width={1180} height={720}><Sheet item={W} prac={W.practitioner} footer={footTwo('Not now', 'Continue · £45')}><BkPriceChanged /></Sheet></DCArtboard>
+        <DCArtboard id="pr-m" label="App · price updated" width={390} height={720}><Sheet mobile item={W} prac={W.practitioner} footer={footTwo('Not now', 'Continue · £45')}><BkPriceChanged /></Sheet></DCArtboard>
+      </DCSection>
+
+      {/* 9 */}
+      <DCSection id="threeds" title="9 · 3DS return-failure + double-tap guard" subtitle="The bank's authentication didn't complete — nothing charged. Try again. Everywhere money moves, the button locks on first tap (idempotent).">
+        <DCArtboard id="ds-d" label="Desktop · auth didn't complete" width={1180} height={680}><Sheet item={W} prac={W.practitioner} footer={footTwo('Use another card', 'Try again')}><BkAuthFailed /></Sheet></DCArtboard>
+        <DCArtboard id="ds-m" label="App · auth didn't complete" width={390} height={680}><Sheet mobile item={W} prac={W.practitioner} footer={footTwo('Another card', 'Try again')}><BkAuthFailed /></Sheet></DCArtboard>
+      </DCSection>
+
+      {/* 10 */}
+      <DCSection id="overlap" title="10 · Overlap soft-warning" subtitle="Booking over an existing session — named, never hard-blocked. Book anyway, with eyes open.">
+        <DCArtboard id="ov-d" label="Desktop · overlaps your 5pm" width={1180} height={700}><Sheet item={W} prac={W.practitioner} footer={footTwo('Go back', 'Book anyway')}><BkOverlapWarning /></Sheet></DCArtboard>
+        <DCArtboard id="ov-m" label="App · overlaps your 5pm" width={390} height={700}><Sheet mobile item={W} prac={W.practitioner} footer={footTwo('Back', 'Book anyway')}><BkOverlapWarning /></Sheet></DCArtboard>
+      </DCSection>
+
+      {/* 11 */}
+      <DCSection id="grant" title="11 · Grant / scholarship seat (journey)" subtitle="The invite link opens the journey detail with a quiet held-place banner replacing the price block. Enrolment completes without payment — dignity intact, no 'FREE' badges, no fanfare.">
+        <DCArtboard id="gr-d" label="Desktop · a place held, gifted" width={1180} height={720}><Sheet item={J} prac={J.practitioner}><BkGrantBlock /></Sheet></DCArtboard>
+        <DCArtboard id="gr-m" label="App · a place held, gifted" width={390} height={720}><Sheet mobile item={J} prac={J.practitioner}><BkGrantBlock /></Sheet></DCArtboard>
+      </DCSection>
+
+      {/* 4 */}
+      <DCSection id="workshop-app" title="4 · Workshop application pipeline (pay-on-approval)" subtitle="The client side of the application gate, as You·Bookings status cards. No charge until approval — and only with your say-so. Applied → Approved (48h hold, honest) → Declined (her note + gentle alternatives).">
+        <DCArtboard id="wa-applied" label="Applied" width={480} height={420}><CardFrame><BkWorkshopApplied stage="applied" /></CardFrame></DCArtboard>
+        <DCArtboard id="wa-approved" label="Approved · complete payment" width={480} height={520}><CardFrame><BkWorkshopApplied stage="approved" /></CardFrame></DCArtboard>
+        <DCArtboard id="wa-declined" label="Declined · with care" width={480} height={500}><CardFrame><BkWorkshopApplied stage="declined" /></CardFrame></DCArtboard>
+        <DCArtboard id="wa-m" label="App · approved" width={390} height={560}><CardFrame mobile><BkWorkshopApplied stage="approved" /></CardFrame></DCArtboard>
+      </DCSection>
+
+      {/* 5 */}
+      <DCSection id="circle-req" title="5 · Circle request-mode" subtitle="Requested → Welcomed ('your membership starts now') → Declined kindly (her note + other circles you might love). Billing only begins once you're welcomed in.">
+        <DCArtboard id="cr-requested" label="Requested" width={480} height={400}><CardFrame><BkCircleRequest stage="requested" /></CardFrame></DCArtboard>
+        <DCArtboard id="cr-welcomed" label="Welcomed" width={480} height={420}><CardFrame><BkCircleRequest stage="welcomed" /></CardFrame></DCArtboard>
+        <DCArtboard id="cr-declined" label="Declined kindly" width={480} height={480}><CardFrame><BkCircleRequest stage="declined" /></CardFrame></DCArtboard>
+      </DCSection>
+
+      {/* 6 */}
+      <DCSection id="gate" title="6 · Intake / consent gate" subtitle="On the confirmed booking card: 'Before your first session: 2 things' — intake + consent chips, each opening its sheet. Nudges softly, never blocks the calendar; turns a quiet amber at T-24h if still incomplete.">
+        <DCArtboard id="ga-soft" label="Soft · complete any time" width={480} height={520}><CardFrame><BkIntakeGate /></CardFrame></DCArtboard>
+        <DCArtboard id="ga-urgent" label="T-24h · quiet amber" width={480} height={520}><CardFrame><BkIntakeGate urgent /></CardFrame></DCArtboard>
+        <DCArtboard id="ga-m" label="App · soft gate" width={390} height={560}><CardFrame mobile><BkIntakeGate /></CardFrame></DCArtboard>
+      </DCSection>
+
+      {/* 7 */}
+      <DCSection id="venue" title="7 · In-person venue states" subtitle="Pre-confirmation, the address stays protected ('shared once your booking confirms — Bristol area'); post-confirmation, the full venue card + 'directions arrive by email Wednesday'.">
+        <DCArtboard id="ve-pre" label="Before confirm · area only" width={480} height={420}><CardFrame><BkVenueCard stage="pre" /></CardFrame></DCArtboard>
+        <DCArtboard id="ve-post" label="After confirm · full venue" width={480} height={460}><CardFrame><BkVenueCard stage="post" /></CardFrame></DCArtboard>
+        <DCArtboard id="ve-m" label="App · full venue" width={390} height={500}><CardFrame mobile><BkVenueCard stage="post" /></CardFrame></DCArtboard>
+      </DCSection>
+
+      {/* 8 */}
+      <DCSection id="find" title="8 · Zero-results with demand capture (Find)" subtitle="The empty-state grows a mouth: 'Nothing for reiki near you yet — want us to write when one joins?' One tap registers the wish (it feeds the liquidity signal; the client sees only the kindness).">
+        <DCArtboard id="fi-d" label="Desktop · nothing yet → notify" width={1180} height={640}><CardFrame><div style={{width:'100%',maxWidth:560,background:'var(--sand-50)',borderRadius:24,boxShadow:'var(--shadow-card)'}}><BkFindZeroDemand /></div></CardFrame></DCArtboard>
+        <DCArtboard id="fi-m" label="App · nothing yet → notify" width={390} height={640}><CardFrame mobile><div style={{width:'100%',background:'var(--sand-50)',borderRadius:24,boxShadow:'var(--shadow-card)'}}><BkFindZeroDemand /></div></CardFrame></DCArtboard>
+        <DCArtboard id="fi-done" label="App · wish registered" width={390} height={640}><CardFrame mobile><div style={{width:'100%',background:'var(--sand-50)',borderRadius:24,boxShadow:'var(--shadow-card)'}}><BkFindZeroDemand done /></div></CardFrame></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+<script>
+  (function () {
+    var on = false, btn = document.getElementById('themeToggle');
+    function apply() { document.querySelectorAll('.bk-host').forEach(function (h) { h.classList.toggle('dark', on); }); }
+    btn.addEventListener('click', function () {
+      on = !on; document.body.classList.toggle('dark-on', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.querySelector('.tt-label').textContent = on ? 'Light mode' : 'Dark mode';
+      apply();
+    });
+    new MutationObserver(function () { if (on) apply(); }).observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
+</body>
+</html>

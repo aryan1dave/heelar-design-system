@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — You · My Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/you-hub.css" />
+<link rel="stylesheet" href="../client/you-learning.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; min-height:100vh; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .yh-artboard { width:100%; height:100%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/you-hub-data.jsx"></script>
+<script type="text/babel" src="../client/you-learning-data.jsx"></script>
+<script type="text/babel" src="../client/you-learning.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, YouLearning } = window;
+function App() {
+  return (
+    <DesignCanvas
+      title="You · My Learning"
+      subtitle={<>Where enrolments live. <strong>Courses</strong> read as a library you study (a progress bar + lessons, purple); <strong>journeys</strong> read as a path you walk (a chapter stepper + stage, terracotta) — never the same card. Sorted continue-next, with a clear 'pick up where you left off'. Fresh 0% enrolments invite a first step; completed items stay present but quiet, surfacing the credential. All states designed.</>}
+      defaultZoom={0.42}
+    >
+      <DCSection id="full" title="The list · continue-next" subtitle="Multiple in progress, mixed courses + journeys. A course shows % + '8 of 18 lessons' + 'Continue Lesson 8'; a journey shows a chapter stepper + 'Chapter 2 of 5 · The body remembers' + 'Continue the path'. A fresh 0% enrolment invites 'Begin here'. Completed sit quietly below, the course surfacing its credential.">
+        <DCArtboard id="lrn-full" label="Desktop · My Learning" width={1060} height={1280}><div className="yh-artboard"><YouLearning viewport="desktop" /></div></DCArtboard>
+        <DCArtboard id="lrn-full-m" label="Mobile · My Learning" width={390} height={2120}><div className="yh-artboard"><YouLearning viewport="mobile" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="withdrawn" title="Course/journey withdrawn by the practitioner · graceful end" subtitle="The practitioner unpublished a course you're partway through. Not a sudden 404 or broken card: an explained, apologetic notice in their voice; your access wound down with a date; the work you already did (lessons + notes) preserved; and a refund for what's unfinished, stated plainly. Sits at the top of the active list.">
+        <DCArtboard id="lrn-withdrawn" label="Desktop · withdrawn" width={1060} height={1480}><div className="yh-artboard"><YouLearning viewport="desktop" withdrawn /></div></DCArtboard>
+        <DCArtboard id="lrn-withdrawn-m" label="Mobile · withdrawn" width={390} height={2360}><div className="yh-artboard"><YouLearning viewport="mobile" withdrawn /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="empty" title="Empty · the launch default" subtitle="Nothing enrolled. A warm pointer toward courses & journeys in Discover — a beginning, not an empty shelf.">
+        <DCArtboard id="lrn-empty" label="Desktop · empty" width={1060} height={620}><div className="yh-artboard"><YouLearning viewport="desktop" mode="empty" /></div></DCArtboard>
+        <DCArtboard id="lrn-empty-m" label="Mobile · empty" width={390} height={720}><div className="yh-artboard"><YouLearning viewport="mobile" mode="empty" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="loading" title="Loading · before progress arrives" subtitle="Cards read as calm skeletons with a 10s breathing shimmer.">
+        <DCArtboard id="lrn-loading" label="Desktop · loading" width={1060} height={760}><div className="yh-artboard"><YouLearning viewport="desktop" mode="loading" /></div></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+/* ════════════════════════════════════════════════════════════
+ HEELAR — BAZAAR PDP
+ Product detail. Moonrise's hierarchy, our elevated style:
+ gallery + buy box → Inspired Connection + Metaphysical Details
+ (gem-icon rows) → ethical sourcing + supply chain → learn →
+ reviews → similar gems. Reuses .bz-host tokens + .bp card.
+ ════════════════════════════════════════════════════════════ */
+
+.bz-host .pdp-page { max-width: var(--page-w); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* breadcrumb reused from collection (.c-crumb) */
+
+/* ─── top: gallery + buy box ─── */
+.bz-host .pdp-top { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; padding: 24px 0 8px; }
+.bz-host.is-mobile .pdp-top { grid-template-columns: 1fr; gap: 24px; padding: 16px 0 0; }
+
+.bz-host .pdp-gallery { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 16px; align-self: start; }
+.bz-host.is-mobile .pdp-gallery { position: static; }
+.bz-host .pdp-hero-img { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 1/1; background: var(--sand-200); box-shadow: var(--shadow-card); }
+.bz-host .pdp-hero-img img { width: 100%; height: 100%; object-fit: cover; }
+.bz-host .pdp-hero-save { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; border-radius: 50%; background: rgba(253,250,242,0.92); backdrop-filter: blur(8px); display: grid; place-items: center; color: var(--ink-700); transition: all .2s var(--ease); }
+.bz-host .pdp-hero-save:hover { color: var(--accent-journey); }
+.bz-host .pdp-hero-save svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.bz-host .pdp-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.bz-host .pdp-thumb { border-radius: 14px; overflow: hidden; aspect-ratio: 1/1; cursor: pointer; border: 2px solid transparent; transition: border-color .2s var(--ease); }
+.bz-host .pdp-thumb.on { border-color: var(--royale-green); }
+.bz-host .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* buy box */
+.bz-host .pdp-buy { padding-top: 6px; }
+.bz-host .pdp-rating { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.bz-host .pdp-stars { display: inline-flex; gap: 2px; color: var(--accent-workshop); }
+.bz-host .pdp-stars svg { width: 15px; height: 15px; }
+.bz-host .pdp-rating-link { font-size: 13px; font-weight: 500; color: var(--accent-circle); }
+.bz-host .pdp-title { font-family: var(--font-body); font-weight: 200; font-size: clamp(36px, 4.6vw, 54px); letter-spacing: -0.026em; color: var(--ink-900); line-height: 1.0; margin-bottom: 8px; }
+.bz-host .pdp-energy { font-family: var(--font-heart); font-style: italic; font-weight: 500; font-size: 19px; color: var(--accent-course); margin-bottom: 18px; }
+.bz-host .pdp-price { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.bz-host .pdp-price .pp-amt { font-family: var(--font-body); font-weight: 500; font-size: 30px; color: var(--price-green); letter-spacing: -0.01em; }
+.bz-host .pdp-price .pp-unit { font-size: 14px; color: var(--ink-700); }
+.bz-host .pdp-eta { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; color: var(--ink-700); margin-bottom: 24px; }
+.bz-host .pdp-eta svg { width: 16px; height: 16px; color: var(--royale-green); }
+.bz-host .pdp-eta strong { color: var(--ink-900); font-weight: 500; }
+
+.bz-host .pdp-sizelbl { font-size: 13px; font-weight: 500; color: var(--ink-900); margin-bottom: 10px; }
+.bz-host .pdp-sizes { display: flex; gap: 10px; margin-bottom: 24px; }
+.bz-host .pdp-size { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 22px; border-radius: 14px; border: 1.5px solid var(--sand-300); background: #fff; cursor: pointer; transition: all .2s var(--ease); min-width: 110px; }
+.bz-host .pdp-size:hover { border-color: var(--sand-400); }
+.bz-host .pdp-size.on { border-color: var(--royale-green); background: var(--green-50); }
+.bz-host .pdp-size .ps-label { font-size: 14px; font-weight: 600; color: var(--ink-900); }
+.bz-host .pdp-size .ps-sub { font-size: 11.5px; color: var(--sand-500); }
+
+.bz-host .pdp-cartrow { display: flex; gap: 12px; margin-bottom: 26px; }
+.bz-host .pdp-qty { display: flex; align-items: center; border: 1.5px solid var(--sand-300); border-radius: 100px; overflow: hidden; }
+.bz-host .pdp-qty button { width: 44px; height: 52px; display: grid; place-items: center; color: var(--ink-700); font-size: 18px; transition: background .2s var(--ease); }
+.bz-host .pdp-qty button:hover { background: var(--sand-150); }
+.bz-host .pdp-qty span { min-width: 36px; text-align: center; font-size: 15px; font-weight: 500; color: var(--ink-900); }
+.bz-host .pdp-addcart { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 100px; background: var(--royale-green); color: #fff; font-size: 14.5px; font-weight: 600; transition: all .25s var(--ease); }
+.bz-host .pdp-addcart:hover { background: var(--green-800); transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.bz-host .pdp-addcart svg { width: 16px; height: 16px; }
+
+/* accordions */
+.bz-host .pdp-acc { border-top: 1px solid var(--sand-200); }
+.bz-host .pdp-acc-item { border-bottom: 1px solid var(--sand-200); }
+.bz-host .pdp-acc-head { display: flex; align-items: center; gap: 12px; padding: 16px 2px; cursor: pointer; }
+.bz-host .pdp-acc-ico { width: 22px; height: 22px; border-radius: 6px; background: var(--green-50); display: grid; place-items: center; color: var(--royale-green); flex-shrink: 0; transition: transform .25s var(--ease); }
+.bz-host .pdp-acc-ico svg { width: 12px; height: 12px; }
+.bz-host .pdp-acc-item.open .pdp-acc-ico { transform: rotate(45deg); }
+.bz-host .pdp-acc-title { font-size: 14.5px; font-weight: 500; color: var(--ink-900); }
+.bz-host .pdp-acc-body { font-size: 13.5px; line-height: 1.65; color: var(--ink-700); padding: 0 2px 16px 34px; }
+
+/* ─── Inspired Connection + Metaphysical Details ─── */
+.bz-host .pdp-section { padding: 56px 0; }
+.bz-host.is-mobile .pdp-section { padding: 38px 0; }
+.bz-host .pdp-inspired { max-width: 760px; }
+.bz-host .pdp-inspired .pi-eye { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: none; color: var(--accent-course); display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.bz-host .pdp-inspired .pi-eye::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: 0.5; }
+.bz-host .pdp-inspired p { font-family: var(--font-heart); font-style: italic; font-weight: 500; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.4; color: var(--ink-900); text-wrap: pretty; }
+
+/* metaphysical — light, airy, no heavy card */
+.bz-host .pdp-meta { margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--sand-200); }
+.bz-host .pdp-meta-head { font-family: var(--font-body); font-weight: 400; font-size: 18px; color: var(--ink-900); letter-spacing: -0.01em; margin-bottom: 18px; }
+.bz-host .pdp-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+.bz-host .pdp-tag { padding: 8px 16px; border-radius: 100px; background: var(--green-50); border: 1px solid rgba(15,78,41,0.12); font-size: 13px; font-weight: 500; color: var(--royale-green); }
+.bz-host .pdp-meta-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 32px 24px; }
+.bz-host .pdp-meta-label { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: none; color: var(--sand-500); margin-bottom: 16px; }
+.bz-host .pdp-gems { display: flex; flex-wrap: wrap; gap: 20px; }
+/* gem — just a colour-faceted glyph + label, no box */
+.bz-host .pdp-gem { display: flex; flex-direction: column; align-items: center; gap: 9px; }
+.bz-host .pdp-gem-ico { width: 36px; height: 36px; color: var(--g, var(--royale-green)); filter: drop-shadow(0 4px 10px color-mix(in oklab, var(--g, #0f4e29) 35%, transparent)); }
+.bz-host .pdp-gem-ico svg { width: 100%; height: 100%; }
+.bz-host .pdp-gem-name { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: none; color: var(--ink-800); }
+
+/* ─── review quote callout ─── */
+.bz-host .pdp-quote { margin-top: 36px; display: flex; gap: 20px; align-items: flex-start; padding: 28px 32px; border-radius: 20px; background: linear-gradient(135deg, var(--purple-50, #F2EDF7), #fff 80%); border: 1px solid rgba(70,46,138,0.12); }
+.bz-host.is-mobile .pdp-quote { padding: 22px 20px; gap: 14px; }
+.bz-host .pdp-quote-mark { font-family: var(--font-heart); font-style: italic; font-size: 56px; line-height: 0.7; color: var(--accent-course); opacity: 0.4; flex-shrink: 0; }
+.bz-host .pdp-quote-body .pqb-text { font-family: var(--font-heart); font-style: italic; font-weight: 500; font-size: 18px; line-height: 1.5; color: var(--ink-900); margin-bottom: 12px; }
+.bz-host .pdp-quote-body .pqb-by { font-size: 12.5px; color: var(--ink-700); }
+.bz-host .pdp-quote-body .pqb-by strong { color: var(--ink-900); font-weight: 600; }
+
+/* ─── ethical sourcing band ─── */
+.bz-host .pdp-ethical { max-width: var(--page-w); margin: 0 auto; }
+.bz-host .pdp-eth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; margin-bottom: 48px; }
+.bz-host.is-mobile .pdp-eth-grid { grid-template-columns: 1fr; gap: 28px; }
+.bz-host .pdp-eth-intro h2 { font-family: var(--font-body); font-weight: 200; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.022em; color: var(--ink-900); line-height: 1.06; margin-bottom: 14px; }
+.bz-host .pdp-eth-intro h2 em { font-family: var(--font-heart); font-style: italic; font-weight: 500; color: var(--royale-green); }
+.bz-host .pdp-eth-intro p { font-size: 14.5px; line-height: 1.7; color: var(--ink-700); max-width: 44ch; }
+.bz-host .pdp-eth-card { background: transparent; border: none; border-left: 1px solid var(--sand-200); border-radius: 0; padding: 4px 0 4px 44px; }
+.bz-host.is-mobile .pdp-eth-card { border-left: none; border-top: 1px solid var(--sand-200); padding: 24px 0 0; }
+.bz-host .pdp-eth-card .pec-title { font-family: var(--font-body); font-weight: 500; font-size: 16px; color: var(--royale-green); margin-bottom: 8px; }
+.bz-host .pdp-eth-card p { font-size: 14px; line-height: 1.65; color: var(--ink-700); margin-bottom: 22px; max-width: 40ch; }
+.bz-host .pdp-eth-badges { display: flex; flex-wrap: wrap; gap: 16px 22px; }
+.bz-host .pdp-eth-badge { display: inline-flex; align-items: center; gap: 9px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: none; color: var(--royale-green); }
+.bz-host .pdp-eth-badge svg { width: 20px; height: 20px; }
+
+.bz-host .pdp-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 36px 0; border-top: 1px solid var(--sand-200); border-bottom: 1px solid var(--sand-200); margin-bottom: 56px; }
+.bz-host.is-mobile .pdp-stats { grid-template-columns: 1fr 1fr; gap: 32px 0; }
+.bz-host .pdp-stat { text-align: center; position: relative; }
+.bz-host .pdp-stat + .pdp-stat::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); height: 46px; width: 1px; background: var(--sand-200); }
+.bz-host.is-mobile .pdp-stat:nth-child(odd) + .pdp-stat::before { display: none; }
+.bz-host .pdp-stat-n { font-family: var(--font-body); font-weight: 200; font-size: 46px; letter-spacing: -0.02em; color: var(--royale-green); line-height: 1; }
+.bz-host .pdp-stat-l { font-size: 12px; color: var(--ink-700); margin-top: 10px; letter-spacing: 0.01em; }
+
+/* supply chain — a flowing connected journey */
+.bz-host .pdp-supply-head { text-align: center; margin-bottom: 44px; }
+.bz-host .pdp-supply-head h3 { font-family: var(--font-body); font-weight: 300; font-size: 28px; letter-spacing: -0.018em; color: var(--ink-900); }
+.bz-host .pdp-supply-head .psh-sub { font-family: var(--font-heart); font-style: italic; font-size: 15px; color: var(--accent-circle); margin-top: 6px; }
+.bz-host .pdp-chain { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.bz-host.is-mobile .pdp-chain { grid-template-columns: 1fr; gap: 36px; }
+/* the flowing line threading the nodes */
+.bz-host .pdp-chain::before { content: ""; position: absolute; top: 34px; left: 16.66%; right: 16.66%; height: 2px; z-index: 0; background: linear-gradient(90deg, var(--accent-journey), var(--accent-workshop) 50%, var(--royale-green)); opacity: 0.4; }
+.bz-host.is-mobile .pdp-chain::before { top: 0; bottom: 0; left: 33px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent-journey), var(--royale-green)); }
+.bz-host .pdp-chain-step { position: relative; z-index: 1; text-align: center; padding: 0 16px; }
+.bz-host.is-mobile .pdp-chain-step { display: grid; grid-template-columns: 68px 1fr; gap: 18px; text-align: left; align-items: start; padding: 0; }
+.bz-host .pdp-chain-ico { position: relative; width: 68px; height: 68px; border-radius: 50%; background: var(--royale-green); color: #fff; display: grid; place-items: center; margin: 0 auto 20px; box-shadow: 0 0 0 8px var(--bg-page, #f9f7f4), 0 8px 22px -6px rgba(15,78,41,0.45); }
+.bz-host.is-mobile .pdp-chain-ico { margin: 0; }
+.bz-host .pdp-chain-ico svg { width: 24px; height: 24px; }
+.bz-host .pdp-chain-num { position: absolute; top: -4px; right: -4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: var(--royale-green); font-size: 11px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(26,23,16,0.12); }
+.bz-host .pdp-chain-step h4 { font-family: var(--font-body); font-weight: 500; font-size: 17px; color: var(--ink-900); margin-bottom: 8px; }
+.bz-host.is-mobile .pdp-chain-step h4 { margin-top: 18px; }
+.bz-host .pdp-chain-step p { font-size: 12.5px; line-height: 1.6; color: var(--ink-700); max-width: 30ch; margin: 0 auto; }
+.bz-host.is-mobile .pdp-chain-step p { margin: 0; }
+
+/* ─── learn article ─── */
+.bz-host .pdp-learn { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0; border-radius: 20px; overflow: hidden; background: var(--sand-50); border: 1px solid var(--sand-200); }
+.bz-host.is-mobile .pdp-learn { grid-template-columns: 1fr; }
+.bz-host .pdp-learn-body { padding: 36px 40px; display: flex; flex-direction: column; justify-content: center; }
+.bz-host.is-mobile .pdp-learn-body { padding: 28px 22px; }
+.bz-host .pdp-learn-eye { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: none; color: var(--royale-green); margin-bottom: 12px; }
+.bz-host .pdp-learn-body h3 { font-family: var(--font-body); font-weight: 300; font-size: 26px; letter-spacing: -0.016em; color: var(--ink-900); line-height: 1.1; margin-bottom: 8px; }
+.bz-host .pdp-learn-meta { font-family: var(--font-heart); font-style: italic; font-size: 12.5px; color: var(--accent-circle); margin-bottom: 14px; }
+.bz-host .pdp-learn-body p { font-size: 14px; line-height: 1.65; color: var(--ink-700); margin-bottom: 18px; }
+.bz-host .pdp-learn-link { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; color: var(--royale-green); align-self: flex-start; transition: gap .2s var(--ease); }
+.bz-host .pdp-learn-link:hover { gap: 13px; }
+.bz-host .pdp-learn-link svg { width: 13px; height: 13px; }
+.bz-host .pdp-learn-img { position: relative; min-height: 240px; overflow: hidden; }
+.bz-host .pdp-learn-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ─── reviews ─── */
+.bz-host .pdp-reviews-head { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: center; margin-bottom: 36px; }
+.bz-host.is-mobile .pdp-reviews-head { grid-template-columns: 1fr; gap: 24px; }
+.bz-host .pdp-rev-score { text-align: center; padding: 28px; background: var(--sand-50); border: 1px solid var(--sand-200); border-radius: 20px; }
+.bz-host .pdp-rev-score .prs-n { font-family: var(--font-body); font-weight: 200; font-size: 56px; color: var(--ink-900); line-height: 1; letter-spacing: -0.02em; }
+.bz-host .pdp-rev-score .prs-stars { display: inline-flex; gap: 3px; color: var(--accent-workshop); margin: 10px 0 6px; }
+.bz-host .pdp-rev-score .prs-stars svg { width: 16px; height: 16px; }
+.bz-host .pdp-rev-score .prs-count { font-size: 12.5px; color: var(--ink-700); }
+.bz-host .pdp-rev-bars { display: flex; flex-direction: column; gap: 9px; }
+.bz-host .pdp-rev-bar { display: flex; align-items: center; gap: 12px; }
+.bz-host .pdp-rev-bar .prb-label { font-size: 12px; color: var(--ink-700); width: 44px; }
+.bz-host .pdp-rev-bar .prb-track { flex: 1; height: 6px; border-radius: 6px; background: var(--sand-200); overflow: hidden; }
+.bz-host .pdp-rev-bar .prb-fill { height: 100%; background: var(--accent-workshop); border-radius: 6px; }
+.bz-host .pdp-rev-bar .prb-pct { font-size: 11.5px; color: var(--sand-500); width: 34px; text-align: right; }
+
+.bz-host .pdp-rev-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.bz-host.is-mobile .pdp-rev-list { grid-template-columns: 1fr; }
+.bz-host .pdp-rev { padding: 22px 24px; border: 1px solid var(--sand-200); border-radius: 16px; background: #fff; }
+.bz-host .pdp-rev-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.bz-host .pdp-rev-who { font-size: 13.5px; font-weight: 600; color: var(--ink-900); }
+.bz-host .pdp-rev-who .prw-place { color: var(--sand-500); font-weight: 400; }
+.bz-host .pdp-rev-verified { font-size: 11px; color: var(--royale-green); display: inline-flex; align-items: center; gap: 5px; margin-top: 2px; }
+.bz-host .pdp-rev-verified svg { width: 11px; height: 11px; }
+.bz-host .pdp-rev-stars { display: inline-flex; gap: 2px; color: var(--accent-workshop); }
+.bz-host .pdp-rev-stars svg { width: 13px; height: 13px; }
+.bz-host .pdp-rev-text { font-size: 13.5px; line-height: 1.6; color: var(--ink-700); }
+.bz-host .pdp-rev-date { font-size: 11.5px; color: var(--sand-500); margin-top: 10px; }
+.bz-host .pdp-rev-all { display: flex; justify-content: center; margin-top: 28px; }
+.bz-host .pdp-rev-all button { padding: 13px 30px; border-radius: 100px; border: 1px solid var(--sand-300); background: rgba(255,255,255,0.6); font-size: 13px; font-weight: 600; color: var(--ink-800); transition: all .2s var(--ease); }
+.bz-host .pdp-rev-all button:hover { border-color: var(--royale-green); color: var(--royale-green); }
+
+/* ─── similar gems ─── */
+.bz-host .pdp-similar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.bz-host.is-mobile .pdp-similar-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* sticky mobile add-to-cart bar */
+.bz-host .pdp-stickybuy { display: none; }
+.bz-host.is-mobile .pdp-stickybuy { position: absolute; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 12px 18px 16px; background: rgba(253,252,250,0.96); backdrop-filter: blur(16px); border-top: 1px solid rgba(15,78,41,0.10); }
+.bz-host .pdp-stickybuy .psb-price { font-family: var(--font-body); font-weight: 500; font-size: 18px; color: var(--price-green); white-space: nowrap; }
+.bz-host .pdp-stickybuy .psb-cta { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 14px; border-radius: 100px; background: var(--royale-green); color: #fff; font-size: 14px; font-weight: 600; }
+.bz-host .pdp-stickybuy .psb-cta svg { width: 15px; height: 15px; }

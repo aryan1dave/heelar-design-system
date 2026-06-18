@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Bazaar PDP · product detail (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-bazaar.css" />
+<link rel="stylesheet" href="../client/app-pdp.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-50,#fdfcfa); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/bazaar-data.jsx"></script>
+<script type="text/babel" src="../client/pdp-data.jsx"></script>
+<script type="text/babel" src="../client/app-bazaar.jsx"></script>
+<script type="text/babel" src="../client/app-pdp.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PdpView } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Bazaar PDP · apothecary product detail (native translation)"
+      subtitle={<>A faithful phone translation of <strong>client/pdp-page.jsx</strong> — the product detail page, the sharp end of the Bazaar gradient where intent becomes purchase. Reached from the souk landing or a collection. <strong>Product-forward</strong>: a native swipe <strong>gallery</strong> + buy box on top, an <strong>accordion</strong> of detail, gem-colour metaphysical detail (chakra jewel tones), the ethical-sourcing story + supply chain, reviews, and similar gems. The key phone-commerce move: the <strong>Add-to-cart CTA sticks in the thumb zone</strong>, always reachable as you scroll. <strong>No dark patterns</strong> — gentle low-stock, honest sold-out, clear 14-day Heelar-owned returns. Native: status bar + safe areas, swipe gallery, sticky buy bar, optimistic add. <em>Tip: swipe the gallery; tap Add to cart to see the gentle confirm.</em></>}
+      defaultZoom={0.5}>
+
+      <DCSection id="pdp" title="Gallery + buy box → the sharp end of the gradient" subtitle="Native paged swipe gallery (full-bleed, thumbnail rail + dots), then the buy box: rating, title, energy, price, delivery, size variants, quantity, and an accordion of detail. The Add-to-cart CTA sticks at the bottom in the thumb zone. The first board is live — swipe the gallery, change size/qty, tap Add to cart.">
+        <DCArtboard id="pdp-default" label="Standard product (live — swipe, add to cart)" width={404} height={858}><Phone><PdpView /></Phone></DCArtboard>
+        <DCArtboard id="pdp-low" label="Low stock — gentle, no false scarcity" width={404} height={858}><Phone><PdpView scenario="low" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="states" title="Honest commerce states" subtitle="Sold out is honest — no dead Add button, a calm ‘Notify me’ instead. Loading shows a gallery + buy-box skeleton. Offline lets you browse the cached piece but is clear that checkout needs a connection. The metaphysical gem detail, ethical sourcing, supply chain, reviews and similar gems all carry through faithfully.">
+        <DCArtboard id="pdp-sold" label="Sold out — honest, ‘Notify me’ (no dead button)" width={404} height={858}><Phone><PdpView scenario="sold" /></Phone></DCArtboard>
+        <DCArtboard id="pdp-loading" label="Loading — gallery + buy-box skeleton" width={404} height={858}><Phone><PdpView scenario="loading" /></Phone></DCArtboard>
+        <DCArtboard id="pdp-offline" label="Offline — browse cached, checkout waits" width={404} height={858}><Phone><PdpView scenario="offline" /></Phone></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

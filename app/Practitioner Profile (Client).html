@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner profile (client-facing)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-cards.css" />
+<link rel="stylesheet" href="../client/app-profile.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150); }
+  .phone-screen .pp { border-radius:41px; }
+  /* desktop frame — the profile is its own calm centred column on web */
+  .desk { width:1440px; height:100%; position:relative; background:var(--bg-ground, #faf7f0); overflow:hidden; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/app-cards.jsx"></script>
+<script type="text/babel" src="../client/app-profile.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PractitionerProfile } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="desk">{children}</div>; }
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Practitioner profile · client-facing (the living grid)"
+      subtitle={<>The designed profile, promoted to its place in the client app — <strong>faithfully</strong>: the breathing header, sticky <strong>Grid / Offerings / About</strong> tabs, the practitioner-curated bento (tap a content tile → the reel; offering tiles → their detail), the Letter, and the thumb-zone book bar. Desktop is the design's own web behavior — the same calm centred column, more air. <em>The first board is live: scroll, switch tabs, tap a tile.</em></>}
+      defaultZoom={0.42}>
+
+      <DCSection id="app" title="App · 390 — the three tabs" subtitle="Grid is the hero: the practitioner's wall, filtered (All / Sessions / Photos / Quotes / Audio). Offerings holds the canonical cards with the 'start here' featured session. About is the Letter — first-person, signed — with training & lineage. Follow · Book · Message stay in the thumb zone.">
+        <DCArtboard id="a-grid" label="Grid (live · scroll, tap a tile)" width={404} height={858}><Phone><PractitionerProfile state="rich" tab="grid" /></Phone></DCArtboard>
+        <DCArtboard id="a-grid-mid" label="Grid · scrolled · the wall" width={404} height={858}><Phone><PractitionerProfile state="rich" tab="grid" initScroll={260} /></Phone></DCArtboard>
+        <DCArtboard id="a-grid-deep" label="Grid · deep scroll" width={404} height={858}><Phone><PractitionerProfile state="rich" tab="grid" initScroll={1620} /></Phone></DCArtboard>
+        <DCArtboard id="a-off" label="Offerings · featured first" width={404} height={858}><Phone><PractitionerProfile state="rich" tab="offerings" /></Phone></DCArtboard>
+        <DCArtboard id="a-off-scroll" label="Offerings · scrolled" width={404} height={858}><Phone><PractitionerProfile state="rich" tab="offerings" initScroll={760} /></Phone></DCArtboard>
+        <DCArtboard id="a-book" label="Book a session → choose the 1:1" width={404} height={858}><Phone><PractitionerProfile state="rich" tab="grid" bookSheet /></Phone></DCArtboard>
+        <DCArtboard id="a-about" label="About · the Letter" width={404} height={858}><Phone><PractitionerProfile state="rich" tab="about" /></Phone></DCArtboard>
+        <DCArtboard id="a-about-scroll" label="About · signature + lineage" width={404} height={858}><Phone><PractitionerProfile state="rich" tab="about" initScroll={900} /></Phone></DCArtboard>
+        <DCArtboard id="a-mini" label="Scrolled · glass mini-header" width={404} height={858}><Phone><PractitionerProfile state="rich" tab="grid" collapsed /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="reel" title="App · the reel" subtitle="The universal tap-in, scoped to this practitioner: photo, video, audio, article, and the green quote card — each handing off to its full player. Offerings never open the reel; they go to their detail page.">
+        <DCArtboard id="r-photo" label="Reel · photo + caption" width={404} height={858}><Phone><PractitionerProfile state="rich" tab="grid" reel="photo" /></Phone></DCArtboard>
+        <DCArtboard id="r-video" label="Reel · video" width={404} height={858}><Phone><PractitionerProfile state="rich" tab="grid" reel="video" /></Phone></DCArtboard>
+        <DCArtboard id="r-quote" label="Reel · the quote card" width={404} height={858}><Phone><PractitionerProfile state="rich" tab="grid" reel="quote" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="states" title="App · states" subtitle="Sparse is a warm beginning, never empty. Paused is amber and gentle — Book becomes 'Notify me'. Loading keeps the header's shape with the 10s breathing shimmer.">
+        <DCArtboard id="s-sparse" label="Sparse · just getting started" width={404} height={858}><Phone><PractitionerProfile state="sparse" tab="grid" /></Phone></DCArtboard>
+        <DCArtboard id="s-sparse-about" label="Sparse · About (no reflections yet)" width={404} height={858}><Phone><PractitionerProfile state="sparse" tab="about" initScroll={600} /></Phone></DCArtboard>
+        <DCArtboard id="s-away" label="Fully booked — book ahead" width={404} height={858}><Phone><PractitionerProfile state="away" tab="grid" /></Phone></DCArtboard>
+        <DCArtboard id="s-away-sheet" label="Away · the sheet books ahead" width={404} height={858}><Phone><PractitionerProfile state="away" tab="grid" bookSheet /></Phone></DCArtboard>
+        <DCArtboard id="s-single" label="One bookable session — no chooser" width={404} height={858}><Phone><PractitionerProfile state="rich" tab="grid" bookSheet singleSession /></Phone></DCArtboard>
+        <DCArtboard id="s-error" label="Couldn’t load · retry" width={404} height={858}><Phone><PractitionerProfile state="error" /></Phone></DCArtboard>
+        <DCArtboard id="s-paused" label="Paused · resting" width={404} height={858}><Phone><PractitionerProfile state="paused" tab="grid" /></Phone></DCArtboard>
+        <DCArtboard id="s-loading" label="Loading" width={404} height={858}><Phone><PractitionerProfile state="loading" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web" title="Desktop · 1440 — the Studio profile's widths, client-side" subtitle="Left-aligned editorial header (portrait · identity · Follow / Book / Message at the header's right), the 1100 wrap, left-set tabs and filters, and a tighter 3-across bento with dense flow — wide tiles span two. The Letter reads beside its lineage. Same design language as the app, given desktop room.">
+        <DCArtboard id="w-grid" label="Desktop · Grid" width={1440} height={2880}><Desk><PractitionerProfile web state="rich" tab="grid" /></Desk></DCArtboard>
+        <DCArtboard id="w-off" label="Desktop · Offerings" width={1440} height={1340}><Desk><PractitionerProfile web state="rich" tab="offerings" /></Desk></DCArtboard>
+        <DCArtboard id="w-about" label="Desktop · About (letter · facts · reflections)" width={1440} height={2280}><Desk><PractitionerProfile web state="rich" tab="about" /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-states" title="Desktop · states" subtitle="The same three states at desktop width.">
+        <DCArtboard id="ws-sparse" label="Desktop · sparse" width={1440} height={1240}><Desk><PractitionerProfile web state="sparse" tab="grid" /></Desk></DCArtboard>
+        <DCArtboard id="ws-paused" label="Desktop · paused" width={1440} height={2980}><Desk><PractitionerProfile web state="paused" tab="grid" /></Desk></DCArtboard>
+        <DCArtboard id="ws-away" label="Desktop · fully booked" width={1440} height={1100}><Desk><PractitionerProfile web state="away" tab="grid" /></Desk></DCArtboard>
+        <DCArtboard id="ws-error" label="Desktop · couldn’t load" width={1440} height={760}><Desk><PractitionerProfile web state="error" /></Desk></DCArtboard>
+        <DCArtboard id="ws-loading" label="Desktop · loading" width={1440} height={980}><Desk><PractitionerProfile web state="loading" /></Desk></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

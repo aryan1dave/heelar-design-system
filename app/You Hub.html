@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — You hub + Bookings (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/glass-shell.css" />
+<link rel="stylesheet" href="../client/app-session.css" />
+<link rel="stylesheet" href="../client/app-you.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/heelar-mark.jsx"></script>
+<script type="text/babel" src="../client/glass-shell.jsx"></script>
+<script type="text/babel" src="../client/you-hub-data.jsx"></script>
+<script type="text/babel" src="../client/you-bookings-data.jsx"></script>
+<script type="text/babel" src="../client/app-you.jsx"></script>
+<script type="text/babel" src="../client/app-report.jsx"></script>
+<script type="text/babel" src="../client/app-you-bookings.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, GlassShell, YouHub, YouBookings, YouPeople } = window;
+function Phone({ children, scroll }){
+  const ref = React.useRef(null);
+  React.useEffect(()=>{
+    if(!scroll) return;
+    let tries=0; const go=()=>{ const root=ref.current; if(!root) return;
+      const tgt=root.querySelector(scroll); const sc=root.querySelector('.yn-scroll')||root.querySelector('.ci-page')||root;
+      if(tgt && sc){ const tr=tgt.getBoundingClientRect(), sr=sc.getBoundingClientRect(); sc.scrollTop += (tr.top - sr.top) - 120; }
+      else if(++tries<24) setTimeout(go,200);
+    };
+    requestAnimationFrame(go);
+  },[scroll]);
+  return <div className="phone" ref={ref}><div className="phone-screen">{children}</div></div>;
+}
+// The hub is the tab-level You surface — it consumes the shared GlassShell (You active).
+// Bookings is a pushed sub-page: its own back bar, no tab bar (the star bar is retired).
+function HubShell({ ...props }){ return <Phone><GlassShell tab="you"><YouHub inShell {...props} /></GlassShell></Phone>; }
+function App(){
+  return (
+    <DesignCanvas title="Heelar — You hub + Bookings (native translation)"
+      subtitle={<>Where the booking funnel lands. The hub is the <strong>archive, not a dashboard</strong> — a calm single-column scroll of summary blocks (a frontispiece, a lifetime ledger, then a block per area), each opening its full section. <strong>You = what you’ve gathered; Today = the moment.</strong> Calmest, not busiest — subtraction wins. Bookings = the native list (upcoming/past) every booking lands in, with reschedule/cancel as bottom sheets and money always explicit. Reached via the avatar or the You tab.</>}
+      defaultZoom={0.5}>
+      <DCSection id="hub" title="The hub landing — states" subtitle="A summary surface: the frontispiece + lifetime ledger, then a block per area (bookings is the feature, then learning, memberships, saved, orders, credentials, account). Brand-new gets one warm welcome, not seven empty blocks; partial invites without looking broken; urgent surfaces one time-sensitive thing gently without becoming Today.">
+        <DCArtboard id="hub-full" label="Full · the populated almanac" width={404} height={858}><HubShell state="full" /></DCArtboard>
+        <DCArtboard id="hub-people" label="Full · scrolled — Your people" width={404} height={858}><HubShell state="full" initScroll={820} /></DCArtboard>
+        <DCArtboard id="hub-urgent" label="One urgent thing (a ribbon)" width={404} height={858}><HubShell state="urgent" /></DCArtboard>
+        <DCArtboard id="hub-partial" label="Partially populated" width={404} height={858}><HubShell state="partial" /></DCArtboard>
+        <DCArtboard id="hub-new" label="Brand-new · one warm welcome" width={404} height={858}><HubShell state="new" /></DCArtboard>
+        <DCArtboard id="hub-loading" label="Loading · skeleton" width={404} height={858}><HubShell state="loading" /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="dualrole" title="CD-28-R · the dual-role person — one Heelar, two seats" subtitle="A person who both attends and guides. The switch is calm and reversible: a header chip, a home-surface bar under the ledger, an account-menu row, and a confirm sheet that names both seats. Their clients never know which seat they're in.">
+        <DCArtboard id="dr-hub" label="Home surface · chip + switch bar" width={404} height={858}><Phone><YouHub state="full" dualRole={true} /></Phone></DCArtboard>
+        <DCArtboard id="dr-account" label="Account menu · the switch row" width={404} height={858}><Phone scroll=".yn-acctswitch"><YouHub state="full" dualRole={true} /></Phone></DCArtboard>
+        <DCArtboard id="dr-sheet" label="Confirm sheet · where would you like to be?" width={404} height={858}><Phone><YouHub state="full" dualRole={true} openMode={true} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="bookings" title="Bookings — the funnel’s landing" subtitle="Tapping the Bookings block pushes here. Upcoming (soonest first) + Past; per-booking actions (join when near, reschedule, cancel) via a bottom sheet. Live now joins in one tap; pending/waitlisted read clearly; past offers reflect / book-again.">
+        <DCArtboard id="bk-upcoming" label="Upcoming · mixed states" width={404} height={858}><Phone><YouBookings tab="upcoming" /></Phone></DCArtboard>
+        <DCArtboard id="bk-menu" label="A booking’s actions (menu)" width={404} height={858}><Phone><YouBookings tab="upcoming" openMenuId="u2" /></Phone></DCArtboard>
+        <DCArtboard id="bk-past" label="Past · reflect / book again" width={404} height={858}><Phone><YouBookings tab="past" /></Phone></DCArtboard>
+        <DCArtboard id="bk-travel" label="After travel · re-zoned to GST + venue time held" width={404} height={858}><Phone><YouBookings tab="upcoming" travelled={true} /></Phone></DCArtboard>
+        <DCArtboard id="bk-empty" label="Empty · warm pointer" width={404} height={858}><Phone><YouBookings empty={true} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="people" title="Your people — who you follow" subtitle="Tapping the Your-people block pushes here: the followed list with each practitioner’s freshness (new work in green), Following → unfollow as a quiet toggle (their work stops reaching your Today — reversible in place), a dashed ‘find someone new’ door to Find, and the privacy line: practitioners see a count, never names.">
+        <DCArtboard id="ppl-list" label="The followed list (live · tap Following)" width={404} height={858}><Phone><YouPeople /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="cross" title="Cross-actor & money states" subtitle="The practitioner cancelled or rescheduled on you — warm, refund explicit, never a dead end (a rebook path). Reschedule >24h is free; <24h becomes a request. Cancel refundable shows amount + timing; non-refundable is £0 with no shame.">
+        <DCArtboard id="bk-cancelled" label="Practitioner cancelled on you" width={404} height={858}><Phone><YouBookings tab="upcoming" cancelled={true} /></Phone></DCArtboard>
+        <DCArtboard id="sh-resched" label="Reschedule >24h (free)" width={404} height={858}><Phone><YouBookings tab="upcoming" sheet="reschedule" /></Phone></DCArtboard>
+        <DCArtboard id="sh-resched-late" label="Reschedule <24h (request)" width={404} height={858}><Phone><YouBookings tab="upcoming" sheet="reschedule" sheetVariant="late" /></Phone></DCArtboard>
+        <DCArtboard id="sh-cancel" label="Cancel · refundable (amount)" width={404} height={858}><Phone><YouBookings tab="upcoming" sheet="cancel" /></Phone></DCArtboard>
+        <DCArtboard id="sh-cancel-late" label="Cancel <24h · non-refundable (£0)" width={404} height={858}><Phone><YouBookings tab="upcoming" sheet="cancel" sheetVariant="late" /></Phone></DCArtboard>
+        <DCArtboard id="sh-cancel-prorated" label="Cancel a course · pro-rated refund math" width={404} height={920}><Phone><YouBookings tab="upcoming" sheet="cancel" sheetVariant="prorated" /></Phone></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

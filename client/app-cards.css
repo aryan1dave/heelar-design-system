@@ -1,0 +1,78 @@
+/* ════════════════════════════════════════════════════════════
+   Heelar — the canonical card system.
+   ONE shell: white card, warm-ink soft shadow, no border, no top-bar.
+   Identity = accent-dot eyebrow (sentence case) + per-type cover anatomy.
+   Inherits --td-lift / --td-lift-hi from the Today host (with fallback).
+   ════════════════════════════════════════════════════════════ */
+.hc {
+  --hc-lift: var(--td-lift, 0 4px 16px rgba(26,23,16,.10), 0 1px 4px rgba(26,23,16,.07));
+  --hc-lift-hi: var(--td-lift-hi, 0 10px 30px rgba(26,23,16,.14), 0 2px 8px rgba(26,23,16,.08));
+  position:relative; flex-shrink:0; display:flex; flex-direction:column; text-align:left;
+  border:0; padding:0; background:var(--bg-surface); border-radius:var(--radius-3xl,20px); overflow:hidden;
+  box-shadow:var(--hc-lift); cursor:pointer; font-family:var(--font-body);
+  transition:transform var(--dur-slow) var(--ease,ease), box-shadow var(--dur-slow) var(--ease,ease); scroll-snap-align:start;
+}
+.hc:active { transform:scale(.975); box-shadow:var(--hc-lift-hi); }
+.hc * { box-sizing:border-box; }
+
+/* cover — full-bleed, aspect set per type below */
+.hc-cover { position:relative; display:block; overflow:hidden; background:var(--bg-mute); }
+.hc-cover img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s var(--ease,ease); }
+.hc:active .hc-cover img { transform:scale(1.02); }
+.hc-scrim { position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,30,22,.18) 0%, transparent 32%, transparent 64%, rgba(20,30,22,.28) 100%); pointer-events:none; }
+
+/* glyph badge — what kind of thing this is (top-left) */
+.hc-glyph { position:absolute; top:11px; left:11px; width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+  background:rgba(253,252,250,.92); color:var(--a); backdrop-filter:blur(6px); box-shadow:0 2px 8px rgba(26,23,16,.18); }
+.hc-glyph svg { width:15px; height:15px; }
+
+/* over-cover pill — media duration / offering price (bottom-right) */
+.hc-pill { position:absolute; right:11px; bottom:11px; padding:5px 11px; border-radius:100px; font-size:12px; font-weight:600; backdrop-filter:blur(6px); }
+.hc-dur { background:rgba(20,30,22,.56); color:#fff; }
+.hc-price { background:rgba(253,252,250,.94); color:var(--ink-900); }
+.hc-free { position:absolute; left:11px; bottom:11px; padding:4px 10px; border-radius:100px; font-size:11px; font-weight:600; background:rgba(253,252,250,.94); color:var(--royale-green); }
+/* non-bookable status (sold-out / paused) — amber, honest, never red; ties to detail-page states */
+.hc-status { position:absolute; left:11px; bottom:11px; padding:5px 11px; border-radius:100px; font-size:11.5px; font-weight:600; background:color-mix(in oklab, var(--amber) 92%, #000 0%); color:#fff; }
+.hc-held .hc-cover img { filter:saturate(.72) brightness(.96); }
+.hc-held .hc-playbtn { display:none; }
+
+/* center play affordance for media */
+.hc-playbtn { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:46px; height:46px; border-radius:50%;
+  background:rgba(253,250,242,.92); color:var(--royale-green); display:grid; place-items:center; box-shadow:0 4px 14px rgba(26,23,16,.28); }
+.hc-playbtn svg { width:18px; height:18px; margin-left:2px; }
+
+/* body */
+.hc-body { display:flex; flex-direction:column; gap:5px; padding:14px 15px 15px; flex:1; min-width:0; }
+.hc-eye { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; letter-spacing:.04em; color:var(--a); }
+.hc-dot { width:6px; height:6px; border-radius:50%; background:var(--a); flex-shrink:0; }
+.hc-title { font-family:var(--font-body); font-weight:500; font-size:16.5px; line-height:1.22; letter-spacing:-.012em; color:var(--fg-1); text-wrap:pretty; }
+.hc-who { display:inline-flex; align-items:center; gap:7px; margin-top:2px; font-family:var(--font-heart,Georgia,serif); font-style:italic; font-size:13px; color:var(--fg-3); }
+.hc-who img { width:22px; height:22px; border-radius:50%; object-fit:cover; }
+.hc-meta { font-size:12.5px; line-height:1.4; color:var(--fg-4); text-wrap:pretty; }
+.hc-prog { position:relative; height:4px; border-radius:4px; background:var(--bg-mute); margin-top:8px; }
+.hc-prog-fill { display:block; height:100%; border-radius:4px; background:var(--a); }
+.hc-prog em { position:absolute; left:0; top:9px; font-style:normal; font-size:11.5px; font-weight:500; color:var(--a); white-space:nowrap; }
+
+/* ── shapes ── */
+.hc-rail { width:230px; }
+.hc-wide { width:262px; }
+.hc-hero { width:100%; }
+.hc-row  { flex-direction:row; width:100%; align-items:stretch; }
+.hc-row .hc-cover { width:108px; flex-shrink:0; } .hc-row .hc-body { padding:14px 16px; justify-content:center; }
+.hc-row .hc-playbtn { width:38px; height:38px; } .hc-row .hc-glyph { top:8px; left:8px; width:26px; height:26px; }
+
+/* ── per-type cover aspect (the anatomy that makes each kind distinct) ── */
+.hc-k-video .hc-cover { aspect-ratio:16/9; }
+.hc-k-audio .hc-cover { aspect-ratio:1/1; }
+.hc-k-session .hc-cover  { aspect-ratio:4/3; }
+.hc-k-course .hc-cover   { aspect-ratio:3/2; }
+.hc-k-workshop .hc-cover { aspect-ratio:3/2; }
+.hc-k-circle .hc-cover   { aspect-ratio:4/3; }
+.hc-k-journey .hc-cover  { aspect-ratio:4/5; }
+.hc-row .hc-cover { aspect-ratio:auto !important; height:auto; }
+/* progress reserves a little room beneath */
+.hc-k-course .hc-body, .hc-k-journey .hc-body { padding-bottom:18px; }
+.hc-prog ~ .hc-prog { display:none; }
+.hc-body:has(.hc-prog) { padding-bottom:26px; }
+
+@media (prefers-reduced-motion: reduce) { .hc, .hc-cover img { transition:none; } }

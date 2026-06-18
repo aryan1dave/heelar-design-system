@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Audio surface (client)</title>
+
+<link rel="stylesheet" href="heelar-tokens.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="audio.css">
+
+<style>
+  /* canvas chrome */
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+
+  /* artboards: the AudioPage component fills the artboard width.
+     We let the artboard set a width and the page renders responsively. */
+  .audio-artboard {
+    width: 100%;
+    /* height is allowed to grow with content */
+  }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="audio-page.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard } = window;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Audio · consumption surface"
+      subtitle={<>Cold-traffic free-content page · landing-first, the page <em>is</em> the player · accent <span style={{color:'#7d6b8a'}}>ink-dusk</span></>}
+      defaultZoom={0.55}
+    >
+      <DCSection
+        id="rest"
+        title="At rest — Luna's twenty-minute body scan"
+        subtitle="Free audio. Landing-first: you arrive on the surface, the player is ready, you choose to press play."
+      >
+        <DCArtboard id="rest-desktop" label="Desktop · free, at rest" width={1280} height={1800}>
+          <div className="audio-artboard"><window.AudioPage state="free-rest" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="rest-mobile" label="Mobile · free, at rest" width={390} height={2400}>
+          <div className="audio-artboard"><window.AudioPage state="free-rest" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="playing"
+        title="Playing — with the mini-player that follows"
+        subtitle="Press play and the practice begins. A persistent mini-player stays as you wander on through Heelar."
+      >
+        <DCArtboard id="play-desktop" label="Desktop · playing + mini" width={1280} height={1800}>
+          <div className="audio-artboard"><window.AudioPage state="free-playing" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="play-mobile" label="Mobile · playing + mini" width={390} height={2400}>
+          <div className="audio-artboard"><window.AudioPage state="free-playing" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="plus"
+        title="Heelar+ exclusive — the play action is the invitation"
+        subtitle="Soft freemium. No lock icon, no scrim. Press play — your first 7 days of Heelar+ are free."
+      >
+        <DCArtboard id="plus-desktop" label="Desktop · Heelar+ invitation" width={1280} height={1840}>
+          <div className="audio-artboard"><window.AudioPage state="plus" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="plus-mobile" label="Mobile · Heelar+ invitation" width={390} height={2440}>
+          <div className="audio-artboard"><window.AudioPage state="plus" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="fail" title="Media won’t load — calm, recoverable" subtitle="Network or source error. Only the player area shows the problem — the chrome, channel, and keep-going stay. Human copy + a retry, never a raw error or a blank player.">
+        <DCArtboard id="fail-desktop" label="Desktop · media failed" width={1280} height={1400}>
+          <div className="audio-artboard"><window.AudioPage state="fail" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="fail-mobile" label="Mobile · media failed" width={390} height={1700}>
+          <div className="audio-artboard"><window.AudioPage state="fail" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

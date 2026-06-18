@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner onboarding (becoming a practitioner)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-onboard.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:760px; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-onboard-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-onboard.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracOnboard } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Practitioner onboarding · welcome, not funnel"
+      subtitle={<>A practitioner’s first ten minutes. <strong>Welcome over funnel</strong> — the aha is emotional (“this feels like me / I belong here”), not a sale. Modality-first, a few progressive decisions with a <strong>live preview forming</strong>, suggested starter tiles (the populated destination), a soft landing into the Studio — and the serious steps (identity, payouts) sequenced thoughtfully when-relevant, never a KYC wall at the door. Builds on the existing ProfileOnboarding. Lora heart-voice, royale-green, no mint.</>}
+      defaultZoom={0.5}>
+
+      <DCSection id="web" title="Desktop · the journey" subtitle="Grounded in the vetted 7-step application — we DON'T re-ask. Moment 0 welcomes an APPROVED practitioner; Moment 1 REFLECTS BACK their verified modalities (training, years, certificate, Approved badge) + experience/location/insurance pulled from the application; Moment 2 adds the only-new layer (photo + a tagline pre-drafted from their real modalities + city + years) with the live preview already wearing their verified chips; Moment 3 starter tiles shaped from their actual modality; Moment 4 the warm landing — identity + insurance already done, only payouts remain.">
+        <DCArtboard id="web-0" label="Moment 0 · welcome, you're approved" width={1100} height={760}><Desk><PracOnboard viewport="web" step={0} /></Desk></DCArtboard>
+        <DCArtboard id="web-1" label="Moment 1 · recognition — what you already told us (verified modalities, training, insurance)" width={1100} height={760}><Desk><PracOnboard viewport="web" step={1} /></Desk></DCArtboard>
+        <DCArtboard id="web-2" label="Moment 2 · make it yours — photo + pre-filled tagline + live preview" width={1100} height={760}><Desk><PracOnboard viewport="web" step={2} /></Desk></DCArtboard>
+        <DCArtboard id="web-3" label="Moment 3 · first tiles, shaped from your modality" width={1100} height={760}><Desk><PracOnboard viewport="web" step={3} /></Desk></DCArtboard>
+        <DCArtboard id="web-4" label="Moment 4 · welcome into the studio (no tour)" width={1100} height={760}><Desk><PracOnboard viewport="web" step={4} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-dark" title="Desktop · dark" subtitle="The evening palette — same warmth.">
+        <DCArtboard id="web-1-d" label="Recognition · dark" width={1100} height={760}><Desk><PracOnboard viewport="web" step={1} dark /></Desk></DCArtboard>
+        <DCArtboard id="web-2-d" label="Make it yours + preview · dark" width={1100} height={760}><Desk><PracOnboard viewport="web" step={2} dark /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob" title="Mobile · the journey (light, personal on a phone)" subtitle="Each step thumb-friendly; photo crop as easy as Instagram; the live preview stacks below on Moment 2.">
+        <DCArtboard id="mob-0" label="Threshold" width={390} height={844}><Phone><PracOnboard viewport="mobile" step={0} /></Phone></DCArtboard>
+        <DCArtboard id="mob-1" label="Recognition — verified modalities" width={390} height={844}><Phone><PracOnboard viewport="mobile" step={1} /></Phone></DCArtboard>
+        <DCArtboard id="mob-2" label="Make it yours + preview" width={390} height={844}><Phone><PracOnboard viewport="mobile" step={2} /></Phone></DCArtboard>
+        <DCArtboard id="mob-3" label="First tiles" width={390} height={844}><Phone><PracOnboard viewport="mobile" step={3} /></Phone></DCArtboard>
+        <DCArtboard id="mob-4" label="Welcome into the studio" width={390} height={844}><Phone><PracOnboard viewport="mobile" step={4} /></Phone></DCArtboard>
+        <DCArtboard id="mob-1-d" label="Recognition · dark" width={390} height={844}><Phone><PracOnboard viewport="mobile" step={1} dark /></Phone></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

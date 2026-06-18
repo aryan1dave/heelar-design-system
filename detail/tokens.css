@@ -1,0 +1,375 @@
+/* ═══════════════════════════════════════════════════════════
+   HEELAR — Colors & Type
+   Single source of truth for color tokens, type scale, and the
+   semantic typography that ships across the platform.
+   Mirrors src/styles/neurodesign/tokens.css from the production
+   codebase, plus a layer of semantic shorthands (h1, h2, p, …)
+   that designers and Claude can drop into prototypes directly.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── FONTS ─── */
+/* Poppins (Body Voice) + Lora (Heart Voice — substitute for Athelas)
+   + Inter (System Voice) come from Google Fonts. Heelar's V1 spec
+   used Apple's Athelas; Lora is the documented web substitute. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ─────────────────────────────────────────────────────────
+     TYPOGRAPHY — three voices, each with a neurological purpose
+     ──────────────────────────────────────────────────────── */
+
+  /* Body Voice — Poppins. ALL UI: headings, body, cards, buttons, nav.
+     Geometric sans with circular counters; rounded letterforms avoid
+     amygdala threat response. */
+  --font-body: 'Poppins', system-ui, -apple-system, sans-serif;
+
+  /* Heart Voice — italic Poppins, NOT a serif. (Standing ruling, 11 Jun:
+     Lora/Athelas dropped platform-wide; the heart voice IS Poppins italic.)
+     Emotional moments ONLY: the tagline "Creating Change Within" (italic),
+     pull-quotes, practitioner bios, onboarding prompts, journaling. */
+  --font-heart: 'Poppins', system-ui, -apple-system, sans-serif;
+
+  /* System Voice — Inter. Dashboard chrome, data-dense contexts,
+     sidebar nav, tables, forms, analytics. */
+  --font-system: 'Inter', system-ui, sans-serif;
+
+  /* ─── Type scale ─── */
+  --text-xs: 10px;
+  --text-sm: 11px;
+  --text-base: 12px;
+  --text-md: 13px;
+  --text-lg: 14px;
+  --text-xl: 15px;
+  --text-2xl: 16px;
+  --text-3xl: 18px;
+  --text-4xl: 20px;
+  --text-5xl: 24px;
+  --text-6xl: 30px;
+  --text-7xl: 36px;
+  --text-8xl: 42px;
+  --text-9xl: 48px;
+
+  /* Weights */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Line heights — body text NEVER below 1.4 */
+  --leading-tight: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+  --leading-loose: 1.7;
+
+  /* ─────────────────────────────────────────────────────────
+     COLOUR — Royale Green is the North Star.
+     ──────────────────────────────────────────────────────── */
+
+  --royale-green: #0f4e29;
+  --tea-green:    #ACD790;
+  --accent-green: #12B76A;
+
+  /* Green scale — sessions, primary CTAs */
+  --green-900: #004520;
+  --green-800: #005A2A;
+  --green-700: #007038;
+  --green-600: #008548;
+  --green-500: #009B5C;
+  --green-400: #36AF74;
+  --green-300: #64C38E;
+  --green-200: #8FD5AC;
+  --green-100: #BCE7CC;
+  --green-50:  #E8F7EE;
+  --green-mist: #E8F0EC;
+
+  /* Purple scale — courses (Emotional dimension) */
+  --purple-900: #462E8A;
+  --purple-800: #59449A;
+  --purple-700: #6652A1;
+  --purple-600: #6F5CA7;
+  --purple-500: #5D4FA0;
+  --purple-400: #997BB6;
+  --purple-300: #B595C5;
+  --purple-200: #CEB1D4;
+  --purple-100: #E6CFE4;
+  --purple-50:  #F7EDF5;
+
+  /* Orange scale — workshops (Physical dimension) */
+  --orange-900: #5A3010;
+  --orange-800: #763E1A;
+  --orange-700: #904F22;
+  --orange-600: #A96127;
+  --orange-500: #F9A333;
+  --orange-400: #E9A04E;
+  --orange-300: #F5BA7A;
+  --orange-200: #FDD4AC;
+  --orange-100: #FFF1E3;
+
+  /* Teal scale — circles, community (Mental dimension) */
+  --teal-700: #0c5f73;
+  --teal-600: #0e7490;
+  --teal-400: #22d3ee;
+  --teal-50:  #e6f7fa;
+
+  /* Content-type accents */
+  --accent-session:  var(--royale-green);
+  --accent-course:   var(--purple-900);
+  --accent-workshop: var(--orange-600);
+  --accent-circle:   var(--teal-600);
+
+  --accent-session-soft:  var(--green-50);
+  --accent-course-soft:   var(--purple-50);
+  --accent-workshop-soft: var(--orange-100);
+  --accent-circle-soft:   var(--teal-50);
+
+  /* ─── Warm neutrals — user-facing surfaces ───
+     Sand replaces pure white/grey. Limbic association with natural
+     materials = safety signal. */
+  --sand-50:  #fdfcfa;
+  --sand-100: #f9f7f4;
+  --sand-200: #f0ece5;
+  --sand-300: #e0d9ce;
+  --sand-400: #c4baa8;
+  --sand-500: #9c917e;
+
+  --ink-900: #1a1710;
+  --ink-800: #2a2618;
+  --ink-700: #3d3929;
+
+  /* Brand-named neutrals */
+  --natural-grey: #F4F4F4;
+  --quill-grey:   #D4D5CF;
+  --fossil-grey:  #ACA299;
+  --iron-grey:    #787272;
+
+  /* Dashboard UI neutrals (Inter context) */
+  --ui-border:       #EAECF0;
+  --ui-border-input: #D0D5DD;
+  --ui-text:         #344054;
+  --ui-text-muted:   #667085;
+  --ui-bg-subtle:    #F9FAFB;
+  --ui-bg-hover:     #E8F7EE;
+  --ui-bg-page:      #F2F9F7;
+
+  --white: #ffffff;
+  --black: #000000;
+  --warm-white: #FAFBF8;
+
+  /* ⚠ NO RED IN USER-FACING UI.
+     Red triggers amygdala activation + cortisol spike.
+     Errors use warm amber (#B45309). */
+  --error:      #B45309;
+  --error-soft: #FEF3E2;
+  --warning:    #F79009;
+  --success:    #12B76A;
+  --info:       #2563eb;
+
+  /* ─── Foreground / background semantic aliases ─── */
+  --bg-page:    var(--sand-50);
+  --bg-surface: var(--white);
+  --bg-subtle:  var(--sand-100);
+  --bg-mute:    var(--sand-200);
+
+  --fg-1: var(--ink-900);  /* primary text */
+  --fg-2: var(--ink-800);  /* default body */
+  --fg-3: var(--ink-700);  /* secondary body */
+  --fg-4: var(--sand-500); /* muted text */
+  --fg-5: var(--sand-400); /* disabled / hint */
+  --fg-on-green: var(--white);
+
+  --border-soft:   var(--sand-200);
+  --border-medium: var(--sand-300);
+  --border-strong: var(--sand-400);
+
+  /* ─── Radii ─── */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   14px;
+  --radius-2xl:  16px;
+  --radius-3xl:  20px;
+  --radius-4xl:  24px;
+  --radius-full: 100px;
+
+  /* ─── Shadows — warm-toned, never neutral grey ─── */
+  --shadow-card:       0 1px 3px rgba(26,23,16,0.06), 0 4px 16px rgba(26,23,16,0.04);
+  --shadow-hover:      0 8px 32px rgba(26,23,16,0.10), 0 2px 8px rgba(26,23,16,0.06);
+  --shadow-float:      0 20px 60px rgba(26,23,16,0.14), 0 4px 16px rgba(26,23,16,0.06);
+  --shadow-book:       0 6px 24px rgba(26,23,16,0.07), 0 1px 4px rgba(26,23,16,0.04);
+  --shadow-book-hover: 0 8px 32px rgba(26,23,16,0.10), 0 2px 8px rgba(26,23,16,0.06);
+
+  /* ─── Motion — 0.1Hz breathing rhythm anchors all animation ─── */
+  --breath-cycle:    10s;
+  --ease-breath:     ease-in-out;
+  --ease-default:    cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-fast:       0.15s ease;
+  --duration-press:  0.4s;
+  --duration-release: 0.65s;
+  --duration-hover:  0.35s;
+  --duration-page:   0.55s;
+  --transition:      0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* ─── Spacing ─── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SEMANTIC TYPOGRAPHY — drop-in classes that match the codebase
+   ──────────────────────────────────────────────────────────── */
+
+.h-display {
+  /* Hero / story moments. Light + heart-italic accent. */
+  font-family: var(--font-body);
+  font-weight: var(--weight-light);
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--fg-1);
+}
+.h-display em {
+  font-family: var(--font-heart);
+  font-style: italic;
+  font-weight: var(--weight-regular);
+  color: var(--royale-green);
+}
+
+.h1 {
+  font-family: var(--font-body);
+  font-weight: var(--weight-light);
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--fg-1);
+}
+.h1 strong { font-weight: var(--weight-semibold); }
+.h1 em {
+  font-family: var(--font-heart);
+  font-style: italic;
+  color: var(--royale-green);
+}
+
+.h2 {
+  font-family: var(--font-body);
+  font-weight: var(--weight-light);
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.25;
+  color: var(--fg-1);
+}
+.h2 strong { font-weight: var(--weight-semibold); }
+.h2 em {
+  font-family: var(--font-heart);
+  font-style: italic;
+  color: var(--royale-green);
+}
+
+.h3 {
+  font-family: var(--font-body);
+  font-weight: var(--weight-semibold);
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--fg-1);
+}
+
+.h4 {
+  font-family: var(--font-body);
+  font-weight: var(--weight-semibold);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--fg-1);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--royale-green);
+}
+
+.heart {
+  /* The Heart Voice — italic Lora. Tagline, quotes, emotional UI. */
+  font-family: var(--font-heart);
+  font-style: italic;
+  font-weight: var(--weight-regular);
+  color: var(--royale-green);
+  line-height: 1.5;
+}
+
+blockquote, .quote {
+  font-family: var(--font-heart);
+  font-style: italic;
+  font-size: clamp(18px, 2.4vw, 26px);
+  line-height: 1.5;
+  color: var(--royale-green);
+  max-width: 640px;
+}
+
+.p, p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: var(--weight-regular);
+  line-height: 1.7;
+  color: var(--fg-3);
+}
+
+.p-sm {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--fg-4);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  color: var(--fg-2);
+}
+
+.caption {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: var(--weight-regular);
+  color: var(--fg-4);
+  letter-spacing: 0.02em;
+}
+
+.code, code {
+  font-family: var(--font-system);
+  font-size: 12px;
+  background: var(--sand-100);
+  color: var(--ink-800);
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+}
+
+/* ─── Dashboard / system context ─── */
+.system,
+.system * {
+  font-family: var(--font-system);
+}
+.system .h3 { font-weight: 600; font-size: 16px; }
+.system .p  { font-size: 13px; color: var(--ui-text); }
+
+/* ─── Body resets ─── */
+.heelar-body {
+  font-family: var(--font-body);
+  background: var(--bg-page);
+  color: var(--fg-2);
+  line-height: var(--leading-relaxed);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

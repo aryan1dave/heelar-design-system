@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Manage a workshop offering (dated event · roster + capacity)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-shell.css" />
+<link rel="stylesheet" href="../../client/prac-calendar.css" />
+<link rel="stylesheet" href="../../client/workshop.css" />
+<link rel="stylesheet" href="../../client/prac-manage-audio.css" />
+<link rel="stylesheet" href="../../client/prac-manage-session.css" />
+<link rel="stylesheet" href="../../client/prac-manage-workshop.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .phone-tall { width:390px; height:100%; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-tall .phone-screen { height:100%; } .phone-tall .ma.mobile { height:auto; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/app-session.jsx"></script>
+<script type="text/babel" src="../../client/workshop-page-a.jsx"></script>
+<script type="text/babel" src="../../client/workshop-page-b.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-workshop-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-manage-workshop.jsx"></script>
+<script type="text/babel" src="../../client/prac-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracShell, PracShellWeb } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+function PhoneTall({ children }){ return <div className="phone-tall"><div className="phone-screen">{children}</div></div>; }
+const aReg = () => window.WKS_ATTENDEES.registered[0];
+const aWait = () => window.WKS_ATTENDEES.waitlist[0];
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Manage a workshop · a dated group event (roster + capacity + waitlist)"
+      subtitle={<>Offerings → tap a workshop. The anchor is <strong>the date</strong>. Segmented <strong>Roster · Stats · Preview · Edit</strong>. Roster leads with the event header (date · capacity bar · waitlist · countdown / join-when-live) then the attendees — with per-attendee actions and event-level ones (message all · reschedule · cancel-with-refunds). Lifecycle: before → day-of → after. Workshop orange. Every state, both surfaces, dark.</>}
+      defaultZoom={0.38}>
+
+      <DCSection id="web-roster" title="Desktop · Roster (the event + who's coming)" subtitle="The event header is the anchor: date chip, time, location, a capacity bar (18 of 25, with waitlist when full), countdown, and the event-level actions. Then Registered / Waitlist, each attendee a calm row.">
+        <DCArtboard id="web-reg" label="Roster · Registered (filling)" width={1280} height={1000}><Desk><PracShellWeb tab="manage-workshop" calProps={{tab:'roster', wfilter:'registered'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-wait" label="Roster · Waitlist (invite next)" width={1280} height={820}><Desk><PracShellWeb tab="manage-workshop" calProps={{tab:'roster', wfilter:'waitlist'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-actions" title="Desktop · attendee + event actions" subtitle="Tap an attendee → their panel (message · view client · cancel registration; waitlist → offer a seat; returning attendees feel seen). Event-level: message all (one-to-many), reschedule (notifies all), cancel event (refunds all per global policy — a weighty calm confirm).">
+        <DCArtboard id="web-att" label="Attendee · registered" width={1280} height={1000}><Desk><PracShellWeb tab="manage-workshop" calProps={{tab:'roster', attendee:aReg()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-wl" label="Waitlist · offer a seat" width={1280} height={820}><Desk><PracShellWeb tab="manage-workshop" calProps={{tab:'roster', wfilter:'waitlist', attendee:aWait()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-msgall" label="Event · message all attendees" width={1280} height={1000}><Desk><PracShellWeb tab="manage-workshop" calProps={{tab:'roster', event:'messageall'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-cancel" label="Event · cancel (refund all, weighty calm)" width={1280} height={1000}><Desk><PracShellWeb tab="manage-workshop" calProps={{tab:'roster', event:'cancel'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-lifecycle" title="Desktop · the lifecycle" subtitle="Day-of (start the live room prominent), after (mark attended / no-show, reviews come in), rescheduled (new date, attendees notified), full + waitlist, and draft.">
+        <DCArtboard id="web-dayof" label="Day of · start the live room" width={1280} height={1000}><Desk><PracShellWeb tab="manage-workshop" calProps={{tab:'roster', state:'dayof'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-rollcall" label="Live room · roll call (check people in)" width={1280} height={1100}><Desk><PracShellWeb tab="manage-workshop" calProps={{tab:'roster', state:'live'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-after" label="After · attended / no-show" width={1280} height={920}><Desk><PracShellWeb tab="manage-workshop" calProps={{tab:'roster', state:'after'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-resch" label="Rescheduled · new date" width={1280} height={1000}><Desk><PracShellWeb tab="manage-workshop" calProps={{tab:'roster', state:'rescheduled'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-cancelled" label="Cancelled · all refunded" width={1280} height={820}><Desk><PracShellWeb tab="manage-workshop" calProps={{tab:'roster', state:'cancelled'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-rest" title="Desktop · Stats · Preview · Edit + states" subtitle="Stats (registered-vs-capacity · waitlist · rating · revenue · how-it-tends-to-fill across past instances · reflections, sample-marked). Preview (Listing + Live, App/Desktop). Edit (authoring entry, duplicate = run it again). Zero & dark.">
+        <DCArtboard id="web-stats" label="Stats" width={1280} height={1040}><Desk><PracShellWeb tab="manage-workshop" calProps={{tab:'stats'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-preview" label="Preview — real Workshop Detail (Listing + Live)" width={1280} height={1000}><Desk><PracShellWeb tab="manage-workshop" calProps={{tab:'preview'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-edit" label="Edit — authoring entry (Event/Enrollment/Care/Exchange/Review)" width={1280} height={900}><Desk><PracShellWeb tab="manage-workshop" calProps={{tab:'edit'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-zero" label="No registrations yet" width={1280} height={720}><Desk><PracShellWeb tab="manage-workshop" calProps={{tab:'roster', state:'zero'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-dark" label="Roster · dark" width={1280} height={1000}><Desk><PracShellWeb tab="manage-workshop" dark calProps={{tab:'roster'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob" title="Mobile · the management view" subtitle="Glass top bar + back; cover with glass Workshop + status pills; segmented Roster / Stats / Preview / Edit; event header card + filter chips + attendee cards; tap → attendee sheet; event actions via the header.">
+        <DCArtboard id="mob-roster" label="Roster · the event + registered" width={390} height={844}><Phone><PracShell tab="manage-workshop" calProps={{tab:'roster'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-att" label="Attendee sheet" width={390} height={844}><Phone><PracShell tab="manage-workshop" calProps={{tab:'roster', attendee:aReg()}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-cancel" label="Cancel event · refund all" width={390} height={844}><Phone><PracShell tab="manage-workshop" calProps={{tab:'roster', event:'cancel'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-dayof" label="Day of · start live room" width={390} height={844}><Phone><PracShell tab="manage-workshop" calProps={{tab:'roster', state:'dayof'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-rollcall" label="Live room · roll call" width={390} height={844}><Phone><PracShell tab="manage-workshop" calProps={{tab:'roster', state:'live'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-stats" label="Stats" width={390} height={844}><Phone><PracShell tab="manage-workshop" calProps={{tab:'stats'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-dark" label="Roster · dark" width={390} height={844}><Phone><PracShell tab="manage-workshop" dark calProps={{tab:'roster'}} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob-full" title="Mobile · full scrolled" subtitle="Roster and Stats end-to-end.">
+        <DCArtboard id="mob-full-roster" label="Roster · full scroll" width={390} height={1320}><PhoneTall><PracShell tab="manage-workshop" calProps={{tab:'roster'}} /></PhoneTall></DCArtboard>
+        <DCArtboard id="mob-full-stats" label="Stats · full scroll · dark" width={390} height={1480}><PhoneTall><PracShell tab="manage-workshop" dark calProps={{tab:'stats'}} /></PhoneTall></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

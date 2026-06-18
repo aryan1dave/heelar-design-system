@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A walk through the forest — Heelar</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500&family=Lora:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════════════════
+   HEELAR — A WALK THROUGH THE FOREST (v2)
+
+   Designed against six well-evidenced techniques mapped to
+   Heelar's four pillars — body · heart · mind · spirit —
+   and held together by co-regulation (Marcus, with you).
+
+     scene 0 — arrive · co-regulation (polyvagal, ventral vagal)
+     scene 1 — body   · interoception (feet, ground, gravity)
+     scene 2 — breath · coherent breathing (5–6 bpm, HRV)
+     scene 3 — heart  · bilateral tapping (butterfly hug)
+     scene 4 — mind   · soft fascination (ART, Kaplan)
+     scene 5 — spirit · integration (one word forward)
+
+   Technical:
+   — true image meld. Scroll position drives a continuous
+     "progress" 0→5 across six layers. Each layer's opacity
+     is a triangle around its index, with blur scaling with
+     distance. They are never fully off; the forest deepens.
+   — slow continuous Ken Burns on every layer so transitions
+     read as motion, not cuts.
+   — a fixed atmospheric layer (mist, dappled cyan) sits on
+     top of all photographs and binds them.
+   — breath pacer becomes the centerpiece in scene 2.
+   — bilateral cue appears in scene 3 (left/right alternating).
+   ════════════════════════════════════════════════════════════ */
+:root {
+  --font-body: 'Poppins', system-ui, sans-serif;
+  --font-heart: 'Lora', Georgia, serif;
+  --font-system: 'Inter', system-ui, sans-serif;
+
+  --royale-green: #0f4e29;
+  --green-100: #cfeadc;
+  --green-50: #e8f7ee;
+  --sand-50: #fdfcfa;
+  --ink-900: #003318;
+
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --ease-spring: cubic-bezier(.34,1.34,.64,1);
+  --ease-breath: cubic-bezier(.42,0,.18,1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+html, body {
+  background: #0a0e08;
+  color: #f5efde;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a, button { font-family: inherit; cursor: pointer; color: inherit; text-decoration: none; background: none; border: none; padding: 0; }
+img { display: block; max-width: 100%; }
+em { font-family: var(--font-body); font-style: italic; font-weight: 500; }
+.heart, em.heart, .heart em { font-family: var(--font-heart); font-style: italic; font-weight: 400; }
+
+/* ════════════════════════════════════════════
+   STAGE — six layers, all live, opacity & blur
+   driven by scroll. The forest deepens.
+   ════════════════════════════════════════════ */
+.stage {
+  position: fixed; inset: 0; z-index: 0;
+  background: #0a0e08;
+}
+.stage .layer {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  will-change: opacity, filter, transform;
+  /* slow continuous Ken-Burns so transitions read as motion */
+  animation: kenBurns 38s var(--ease-breath) infinite alternate;
+}
+.stage .layer.l-2 { animation-delay: -6s; animation-duration: 42s; }
+.stage .layer.l-3 { animation-delay: -12s; animation-duration: 36s; }
+.stage .layer.l-4 { animation-delay: -18s; animation-duration: 40s; }
+.stage .layer.l-5 { animation-delay: -24s; animation-duration: 44s; }
+.stage .layer.l-6 { animation-delay: -30s; animation-duration: 38s; }
+@keyframes kenBurns {
+  0%   { transform: scale(1.04) translate(0, 0); }
+  100% { transform: scale(1.12) translate(-2%, -1%); }
+}
+
+.stage .l-1 { background-image: url("https://images.unsplash.com/photo-1448375240586-882707db888b?w=1800&q=80"); }
+.stage .l-2 { background-image: url("https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?w=1800&q=80"); }
+.stage .l-3 { background-image: url("https://images.unsplash.com/photo-1473773508845-188df298d2d1?w=1800&q=80"); }
+.stage .l-4 { background-image: url("https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1800&q=80"); }
+.stage .l-5 { background-image: url("https://images.unsplash.com/photo-1511497584788-876760111969?w=1800&q=80"); }
+.stage .l-6 { background-image: url("https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=1800&q=80"); }
+
+/* atmospheric binder — fixed, sits over every photograph.
+   This is the layer that makes them feel like one forest. */
+.mist {
+  position: fixed; inset: 0; z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 20%, rgba(184,226,199,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 70% at 80% 60%, rgba(15,40,25,0.30) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 10% 80%, rgba(15,40,25,0.35) 0%, transparent 60%);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+.scrim {
+  position: fixed; inset: 0; z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8,14,9,0.55) 0%, rgba(8,14,9,0.18) 30%, rgba(8,14,9,0.18) 70%, rgba(8,14,9,0.78) 100%);
+}
+.grain {
+  position: fixed; inset: 0; z-index: 3; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  opacity: 0.08; mix-blend-mode: overlay;
+}
+
+/* drifting motes — slow, just at the edge of perception */
+.motes {
+  position: fixed; inset: 0; z-index: 4; pointer-events: none;
+  overflow: hidden;
+}
+.mote {
+  position: absolute;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: rgba(207,234,220,0.6);
+  filter: blur(1px);
+  opacity: 0;
+  animation: moteDrift linear infinite;
+}
+@keyframes moteDrift {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.6; }
+  100% { opacity: 0; transform: translate(40px, -120vh); }
+}
+
+/* ════════════════════════════════════════════
+   CHROME
+   ════════════════════════════════════════════ */
+.chrome-tl {
+  position: fixed; top: 24px; left: 24px; z-index: 50;
+  display: flex; align-items: center; gap: 14px;
+  transition: opacity .8s var(--ease);
+}
+.chrome-tl.dim { opacity: 0.35; }
+.exit {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 16px 10px 12px;
+  border-radius: 100px;
+  background: rgba(8,14,9,0.45);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.88);
+  font-family: var(--font-system); font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.20em; text-transform: uppercase;
+  transition: all .25s var(--ease);
+}
+.exit:hover {
+  background: rgba(8,14,9,0.7);
+  border-color: rgba(255,255,255,0.32);
+  color: #fff;
+}
+.exit svg { width: 13px; height: 13px; transition: transform .25s var(--ease); }
+.exit:hover svg { transform: translateX(-3px); }
+.tl-meta {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 13px; color: rgba(255,255,255,0.6); letter-spacing: 0.01em;
+}
+.tl-meta em { color: var(--green-100); }
+
+.chrome-tr {
+  position: fixed; top: 24px; right: 24px; z-index: 50;
+  display: flex; gap: 8px; align-items: center;
+}
+.t-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 14px 9px 12px;
+  border-radius: 100px;
+  background: rgba(8,14,9,0.40);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.16);
+  color: rgba(255,255,255,0.80);
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 12.5px;
+  transition: all .25s var(--ease);
+}
+.t-btn:hover { background: rgba(8,14,9,0.7); color: #fff; }
+.t-btn .wave {
+  display: inline-flex; align-items: center; gap: 2px;
+  height: 12px;
+}
+.t-btn .wave span {
+  display: inline-block; width: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  animation: wave 1.6s ease-in-out infinite;
+}
+.t-btn .wave span:nth-child(1) { height: 6px; animation-delay: 0s; }
+.t-btn .wave span:nth-child(2) { height: 10px; animation-delay: .2s; }
+.t-btn .wave span:nth-child(3) { height: 4px; animation-delay: .4s; }
+.t-btn .wave span:nth-child(4) { height: 8px; animation-delay: .15s; }
+@keyframes wave { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+.t-btn.muted .wave span { animation: none; transform: scaleY(0.3); }
+
+/* progress + breath pacer (center bottom) */
+.pacer {
+  position: fixed; bottom: 32px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  pointer-events: none;
+  transition: transform .8s var(--ease-breath);
+}
+/* In the breath scene the pacer scales up to take the moment. */
+.pacer.featured { transform: translateX(-50%) scale(1.45); }
+.pacer.featured .word { color: rgba(207,234,220,0.95); }
+.pacer .ring-wrap {
+  position: relative;
+  width: 64px; height: 64px;
+}
+.pacer .ring-progress {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  transform: rotate(-90deg);
+}
+.pacer .ring-progress circle {
+  fill: none;
+  stroke: rgba(255,255,255,0.10);
+  stroke-width: 1.2;
+}
+.pacer .ring-progress circle.fill {
+  stroke: rgba(207,234,220,0.9);
+  stroke-width: 1.4;
+  stroke-dasharray: 188;
+  stroke-dashoffset: 188;
+  transition: stroke-dashoffset .3s linear;
+}
+.pacer .breath {
+  position: absolute; left: 50%; top: 50%;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: rgba(207,234,220,0.85);
+  transform: translate(-50%, -50%);
+  animation: pacerBreath 12s var(--ease-breath) infinite;
+  box-shadow: 0 0 24px rgba(207,234,220,0.5);
+}
+@keyframes pacerBreath {
+  0%   { transform: translate(-50%, -50%) scale(0.55); opacity: 0.55; }
+  42%  { transform: translate(-50%, -50%) scale(1.55); opacity: 1; }
+  58%  { transform: translate(-50%, -50%) scale(1.55); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0.55); opacity: 0.55; }
+}
+.pacer .word {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.04em;
+  min-width: 90px; text-align: center;
+}
+.pacer .rate {
+  font-family: var(--font-system); font-size: 9px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(255,255,255,0.42);
+  opacity: 0;
+  transition: opacity .6s var(--ease);
+}
+.pacer.featured .rate { opacity: 1; }
+
+/* ════════════════════════════════════════════
+   PILLAR INDICATOR — top center
+   Shows the current pillar (body/heart/mind/spirit)
+   in a faint badge. Anchors the technique-driven scenes.
+   ════════════════════════════════════════════ */
+.pillar {
+  position: fixed; top: 32px; left: 50%;
+  transform: translateX(-50%) translateY(-12px);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .8s var(--ease-breath), transform .8s var(--ease-breath);
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 9px 18px;
+  background: rgba(8,14,9,0.40);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 100px;
+}
+.pillar.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+.pillar .compass {
+  position: relative;
+  width: 18px; height: 18px;
+}
+.pillar .compass .ring {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(207,234,220,0.4);
+}
+.pillar .compass .pt {
+  position: absolute;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: rgba(207,234,220,0.4);
+  transition: background .4s var(--ease), transform .4s var(--ease-spring);
+}
+.pillar .compass .pt.body  { top: -1px;    left: 50%; transform: translateX(-50%); }
+.pillar .compass .pt.heart { right: -1px;  top: 50%;  transform: translateY(-50%); }
+.pillar .compass .pt.mind  { bottom: -1px; left: 50%; transform: translateX(-50%); }
+.pillar .compass .pt.spirit{ left: -1px;   top: 50%;  transform: translateY(-50%); }
+.pillar[data-pillar="body"]   .compass .pt.body,
+.pillar[data-pillar="heart"]  .compass .pt.heart,
+.pillar[data-pillar="mind"]   .compass .pt.mind,
+.pillar[data-pillar="spirit"] .compass .pt.spirit {
+  background: var(--green-100);
+  width: 6px; height: 6px;
+  box-shadow: 0 0 8px rgba(207,234,220,0.8);
+}
+.pillar[data-pillar="body"]   .compass .pt.body   { top: -3px; }
+.pillar[data-pillar="heart"]  .compass .pt.heart  { right: -3px; }
+.pillar[data-pillar="mind"]   .compass .pt.mind   { bottom: -3px; }
+.pillar[data-pillar="spirit"] .compass .pt.spirit { left: -3px; }
+.pillar .lbl {
+  font-family: var(--font-system); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.30em; text-transform: uppercase;
+  color: rgba(255,255,255,0.78);
+}
+.pillar .lbl em {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  text-transform: none; letter-spacing: 0;
+  color: rgba(207,234,220,0.9);
+  font-size: 12.5px;
+  margin-left: 6px;
+}
+
+/* ════════════════════════════════════════════
+   SCROLL FLOW
+   ════════════════════════════════════════════ */
+.flow { position: relative; z-index: 10; width: 100%; }
+.scene {
+  position: relative;
+  min-height: 130vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 36px;
+}
+/* The breath scene gets MORE room to breathe — literally. */
+.scene[data-scene="2"] { min-height: 180vh; }
+.scene[data-scene="3"] { min-height: 160vh; }
+
+.copy {
+  position: sticky;
+  top: 50%;
+  transform: translateY(-50%) translateY(20px);
+  max-width: 720px;
+  width: 100%;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-breath), transform 1.4s var(--ease-breath);
+}
+.scene.in .copy {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+.copy .eye {
+  font-family: var(--font-system); font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.30em; text-transform: uppercase;
+  color: rgba(255,255,255,0.62);
+  display: inline-flex; align-items: center; gap: 14px;
+  margin-bottom: 26px;
+}
+.copy .eye::before, .copy .eye::after {
+  content: ""; width: 24px; height: 1px;
+  background: rgba(255,255,255,0.4);
+}
+.copy h2 {
+  font-family: var(--font-body); font-weight: 200;
+  font-size: clamp(36px, 4.8vw, 64px);
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  color: #fff;
+  text-wrap: balance;
+  margin-bottom: 22px;
+  max-width: 18ch;
+  margin-left: auto; margin-right: auto;
+}
+.copy h2 em {
+  font-weight: 400;
+  color: var(--green-100);
+  font-family: var(--font-heart);
+  font-style: italic;
+}
+.copy .lede {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.6;
+  color: rgba(255,255,255,0.92);
+  max-width: 38ch;
+  margin: 0 auto;
+  text-wrap: pretty;
+  letter-spacing: -0.006em;
+}
+.copy .lede em { color: var(--green-100); }
+
+/* Tiny "technique" footnote — names what's happening
+   without breaking the spell. Sits below the lede. */
+.tech {
+  margin-top: 36px;
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 100px;
+  background: rgba(8,14,9,0.30);
+  backdrop-filter: blur(8px);
+}
+.tech .lbl {
+  font-family: var(--font-system); font-size: 9px; font-weight: 600;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: rgba(207,234,220,0.85);
+}
+.tech .name {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 13px;
+  color: rgba(255,255,255,0.78);
+}
+.tech .name em { color: var(--green-100); }
+
+.copy .voice {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.70);
+  margin-top: 24px;
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.copy .voice::before { content: ""; width: 22px; height: 1px; background: rgba(255,255,255,0.32); }
+.copy .voice em { color: var(--green-100); }
+
+/* ─── arrival ─── */
+.scene-arrive .copy { padding-bottom: 40px; }
+.scene-arrive .kicker {
+  font-family: var(--font-system); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.30em; text-transform: uppercase;
+  color: rgba(207,234,220,0.7);
+  margin-bottom: 22px;
+}
+.scene-arrive .title-main {
+  font-family: var(--font-body); font-weight: 200;
+  font-size: clamp(48px, 6.4vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.034em;
+  color: #fff;
+  margin-bottom: 28px;
+  text-wrap: balance;
+  max-width: 14ch;
+  margin-left: auto; margin-right: auto;
+}
+.scene-arrive .title-main em { font-weight: 400; color: var(--green-100); font-family: var(--font-heart); font-style: italic; }
+.scene-arrive .by {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 16px;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 36px;
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.scene-arrive .by .av {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.scene-arrive .by .av img { width: 100%; height: 100%; object-fit: cover; }
+.scene-arrive .by em { color: var(--green-100); }
+.scene-arrive .duration {
+  font-family: var(--font-system); font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  display: inline-flex; align-items: center; gap: 14px;
+  margin-bottom: 36px;
+}
+.scene-arrive .duration .dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+}
+/* small map of the four pillars Marcus's walk crosses */
+.pillar-map {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin: 36px auto 0;
+  padding: 18px 22px;
+  border-top: 1px solid rgba(255,255,255,0.18);
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+.pillar-map .pm {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+  min-width: 64px;
+}
+.pillar-map .pm .lbl {
+  font-family: var(--font-system); font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(207,234,220,0.85);
+}
+.pillar-map .pm .word {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 12px;
+  color: rgba(255,255,255,0.55);
+}
+.pillar-map .sep {
+  width: 1px; height: 26px;
+  background: rgba(255,255,255,0.18);
+}
+.scene-arrive .scroll-cue {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 12px;
+  margin-top: 40px;
+  color: rgba(255,255,255,0.7);
+}
+.scene-arrive .scroll-cue .word {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+}
+.scene-arrive .scroll-cue .line {
+  width: 1px; height: 56px;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,0.7), transparent);
+  animation: cueDrop 2.6s ease-in-out infinite;
+}
+@keyframes cueDrop {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6) translateY(-10px); }
+  50%      { opacity: 1; transform: scaleY(1) translateY(0); }
+}
+
+/* ─── breath scene (centerpiece) ─── */
+.scene-breath .copy h2 {
+  font-family: var(--font-heart); font-style: italic;
+  font-weight: 400;
+  font-size: clamp(30px, 3.8vw, 44px);
+  letter-spacing: -0.012em;
+  line-height: 1.25;
+  max-width: 22ch;
+}
+.scene-breath .copy h2 em { font-style: italic; color: var(--green-100); }
+
+/* ─── heart scene — butterfly hug ─── */
+.bilateral {
+  margin: 40px auto 0;
+  display: inline-flex; align-items: center; gap: 32px;
+  padding: 18px 28px;
+  background: rgba(8,14,9,0.35);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 18px;
+}
+.bilateral .side {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  position: relative;
+}
+.bilateral .pulse {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: rgba(207,234,220,0.4);
+  transition: all .25s var(--ease-spring);
+  position: relative;
+}
+.bilateral .pulse.on {
+  background: var(--green-100);
+  transform: scale(1.5);
+  box-shadow: 0 0 24px rgba(207,234,220,0.85);
+}
+.bilateral .pulse.on::after {
+  content: ""; position: absolute; inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(207,234,220,0.5);
+  animation: pulseExpand 1.6s ease-out infinite;
+}
+@keyframes pulseExpand {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.bilateral .lbl {
+  font-family: var(--font-system); font-size: 9px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+.bilateral .center {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.82);
+  max-width: 18ch;
+  line-height: 1.4;
+  text-align: center;
+}
+.bilateral .center em { color: var(--green-100); }
+
+/* ─── return / spirit ─── */
+.scene-return .copy { padding-top: 20px; }
+.scene-return .carry {
+  margin: 40px auto 0;
+  padding: 28px 28px 24px;
+  max-width: 480px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(8,14,9,0.35);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+}
+.scene-return .carry .prompt {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 14.5px;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 16px;
+}
+.scene-return .carry .prompt em { color: var(--green-100); }
+.scene-return .word-options {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  margin-bottom: 14px;
+}
+.word-chip {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 14px;
+  color: rgba(255,255,255,0.92);
+  padding: 9px 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all .2s var(--ease);
+}
+.word-chip:hover {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+}
+.word-chip.on {
+  background: rgba(232,247,238,0.9);
+  border-color: rgba(232,247,238,0.9);
+  color: var(--ink-900);
+}
+.scene-return .return-block {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+.scene-return .return-block .small {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 14.5px;
+  color: rgba(255,255,255,0.78);
+  margin-bottom: 24px;
+}
+.scene-return .return-block .small em { color: var(--green-100); }
+.scene-return .return-actions {
+  display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+}
+.return-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 22px;
+  background: rgba(253,250,242,0.96);
+  color: var(--ink-900);
+  border-radius: 100px;
+  font-family: var(--font-body); font-size: 13.5px; font-weight: 500;
+  transition: all .25s var(--ease);
+}
+.return-btn:hover { transform: translateY(-1px); background: #fff; }
+.return-btn svg { width: 13px; height: 13px; transition: transform .2s var(--ease); }
+.return-btn:hover svg { transform: translateX(3px); }
+.return-btn.ghost {
+  background: transparent;
+  color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.return-btn.ghost:hover {
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+}
+.signed {
+  font-family: var(--font-body); font-style: italic; font-weight: 500;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 60px;
+}
+
+/* responsive */
+@media (max-width: 720px) {
+  .scene { min-height: 110vh; padding: 0 24px; }
+  .scene[data-scene="2"] { min-height: 150vh; }
+  .copy h2 { font-size: 32px; }
+  .scene-arrive .title-main { font-size: 48px; }
+  .pacer { bottom: 22px; }
+  .pacer .ring-wrap { width: 52px; height: 52px; }
+  .pacer.featured { transform: translateX(-50%) scale(1.2); }
+  .chrome-tl, .chrome-tr, .pillar { top: 16px; }
+  .chrome-tl { left: 16px; gap: 10px; }
+  .chrome-tr { right: 16px; }
+  .tl-meta { display: none; }
+  .pillar { padding: 7px 14px; }
+  .pillar .lbl em { display: none; }
+  .pillar-map { flex-wrap: wrap; gap: 8px; }
+  .pillar-map .sep { display: none; }
+  .bilateral { gap: 18px; padding: 14px 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ───── fixed stage ───── -->
+<div class="stage" id="stage">
+  <div class="layer l-1"></div>
+  <div class="layer l-2"></div>
+  <div class="layer l-3"></div>
+  <div class="layer l-4"></div>
+  <div class="layer l-5"></div>
+  <div class="layer l-6"></div>
+</div>
+<div class="mist"></div>
+<div class="scrim"></div>
+<div class="grain"></div>
+<div class="motes" id="motes"></div>
+
+<!-- ───── chrome ───── -->
+<div class="chrome-tl" id="chromeTl">
+  <a href="Today.html" class="exit">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+    Leave
+  </a>
+  <span class="tl-meta">A walk through the forest · <em>with Marcus</em></span>
+</div>
+
+<div class="pillar" id="pillarBadge" data-pillar="">
+  <span class="compass">
+    <span class="ring"></span>
+    <span class="pt body"></span>
+    <span class="pt heart"></span>
+    <span class="pt mind"></span>
+    <span class="pt spirit"></span>
+  </span>
+  <span class="lbl" id="pillarLabel"></span>
+</div>
+
+<div class="chrome-tr">
+  <button class="t-btn" id="audioBtn" aria-label="Toggle sound">
+    <span class="wave"><span></span><span></span><span></span><span></span></span>
+    <em id="audioLbl">ambience on</em>
+  </button>
+</div>
+
+<!-- ───── breath pacer ───── -->
+<div class="pacer" id="pacer">
+  <div class="ring-wrap">
+    <svg class="ring-progress" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30"/>
+      <circle cx="32" cy="32" r="30" class="fill" id="progressRing"/>
+    </svg>
+    <span class="breath"></span>
+  </div>
+  <span class="word" id="pacerWord">breathe in</span>
+  <span class="rate">5 breaths per minute · coherent</span>
+</div>
+
+<!-- ──────────────────── FLOW ──────────────────── -->
+<main class="flow">
+
+  <!-- 0 · arrive — co-regulation -->
+  <section class="scene scene-arrive" data-scene="0" data-pillar="" data-pillar-label="">
+    <div class="copy">
+      <div class="kicker">A practice from Marcus · 5–7 minutes</div>
+      <h1 class="title-main">A walk <em>through the forest.</em></h1>
+      <div class="by">
+        <span class="av"><img src="https://i.pravatar.cc/64?img=12" alt="Marcus" /></span>
+        <span>with <em>Marcus Reeve</em></span>
+      </div>
+      <div class="duration">
+        <span>5 min</span>
+        <span class="dot"></span>
+        <span>headphones if you have them</span>
+        <span class="dot"></span>
+        <span>scroll at your own pace</span>
+      </div>
+      <p class="lede">You don't need to do anything. Just keep moving, slowly. <em>I'll be next to you the whole way.</em></p>
+
+      <div class="pillar-map">
+        <span class="pm"><span class="lbl">Body</span><span class="word">feet</span></span>
+        <span class="sep"></span>
+        <span class="pm"><span class="lbl">Breath</span><span class="word">five-and-five</span></span>
+        <span class="sep"></span>
+        <span class="pm"><span class="lbl">Heart</span><span class="word">butterfly</span></span>
+        <span class="sep"></span>
+        <span class="pm"><span class="lbl">Mind</span><span class="word">canopy</span></span>
+        <span class="sep"></span>
+        <span class="pm"><span class="lbl">Spirit</span><span class="word">one word</span></span>
+      </div>
+
+      <div class="scroll-cue">
+        <span class="line"></span>
+        <span class="word">begin</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 · body — interoception, feet -->
+  <section class="scene" data-scene="1" data-pillar="body" data-pillar-label="The body">
+    <div class="copy">
+      <div class="eye">One · the body</div>
+      <h2>Find your feet. <em>Let the ground be doing its job.</em></h2>
+      <p class="lede">Notice your weight, where it sits. The arches, the heels. <em>The ground has been holding you the whole time — you don't have to thank it; just feel it.</em></p>
+      <div class="tech">
+        <span class="lbl">Technique</span>
+        <span class="name"><em>Interoception</em> — the sixth sense, your body talking to itself</span>
+      </div>
+      <div class="voice"><em>Marcus, softly</em> — the forest doesn't need you to do anything.</div>
+    </div>
+  </section>
+
+  <!-- 2 · breath — coherent breathing -->
+  <section class="scene scene-breath" data-scene="2" data-pillar="body" data-pillar-label="The breath">
+    <div class="copy">
+      <div class="eye">Two · the breath</div>
+      <h2>Now follow the pacer below. <em>Five in, five out — the body's own rhythm.</em></h2>
+      <p class="lede">When breath slows to about six cycles a minute, the nervous system settles itself. <em>You don't have to make it happen. You just have to not interrupt it.</em></p>
+      <div class="tech">
+        <span class="lbl">Technique</span>
+        <span class="name"><em>Coherent breathing</em> — HRV-led parasympathetic activation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · heart — bilateral butterfly hug -->
+  <section class="scene" data-scene="3" data-pillar="heart" data-pillar-label="The heart">
+    <div class="copy">
+      <div class="eye">Three · the heart</div>
+      <h2>Cross your arms. <em>Tap, left then right.</em></h2>
+      <p class="lede">Slow taps, palms to the upper arms. Left, right, left, right. <em>The body crosses its own midline; the heart remembers something older than this morning.</em></p>
+
+      <div class="bilateral">
+        <div class="side">
+          <span class="pulse" id="biLeft"></span>
+          <span class="lbl">Left</span>
+        </div>
+        <div class="center">match the pulses — <em>or let them match you</em></div>
+        <div class="side">
+          <span class="pulse" id="biRight"></span>
+          <span class="lbl">Right</span>
+        </div>
+      </div>
+
+      <div class="tech">
+        <span class="lbl">Technique</span>
+        <span class="name"><em>Bilateral stimulation</em> — the butterfly hug, after EMDR / Jarero</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · mind — soft fascination -->
+  <section class="scene" data-scene="4" data-pillar="mind" data-pillar-label="The mind">
+    <div class="copy">
+      <div class="eye">Four · the mind</div>
+      <h2>Look up. <em>Let the canopy do the looking.</em></h2>
+      <p class="lede">A soft, wide gaze. Not staring — letting the light come to you. <em>The mind is a muscle that doesn't know how to rest until you let it look at something bigger than itself.</em></p>
+      <div class="tech">
+        <span class="lbl">Technique</span>
+        <span class="name"><em>Soft fascination</em> — Attention Restoration, Kaplan &amp; Kaplan</span>
+      </div>
+      <div class="voice"><em>Marcus, softly</em> — the canopy is older than every problem you brought in here.</div>
+    </div>
+  </section>
+
+  <!-- 5 · spirit — integration / one word -->
+  <section class="scene scene-return" data-scene="5" data-pillar="spirit" data-pillar-label="The return">
+    <div class="copy">
+      <div class="eye">Five · the return</div>
+      <h2>Carry a little of this <em>back with you.</em></h2>
+      <p class="lede">The forest doesn't end at the edge of the forest. <em>The breath you took here works in the kitchen, too.</em></p>
+
+      <div class="carry">
+        <div class="prompt"><em>One word, to take into your day —</em></div>
+        <div class="word-options" id="wordOpts">
+          <button class="word-chip">slower</button>
+          <button class="word-chip">held</button>
+          <button class="word-chip">enough</button>
+          <button class="word-chip">soft</button>
+          <button class="word-chip">awake</button>
+          <button class="word-chip">here</button>
+        </div>
+        <div class="tech">
+          <span class="lbl">Technique</span>
+          <span class="name"><em>Integration anchor</em> — a single token to bridge state back into life</span>
+        </div>
+      </div>
+
+      <div class="return-block">
+        <p class="small">Luna has the room tomorrow at 10:30. <em>You'll be ready.</em></p>
+        <div class="return-actions">
+          <a href="Today.html" class="return-btn">
+            Back to today
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <button class="return-btn ghost" id="walkAgain">Walk it again</button>
+        </div>
+      </div>
+
+      <p class="signed">Marcus, Heelar · <em>thank you for walking with me</em></p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function() {
+  const layers = document.querySelectorAll('.stage .layer');
+  const scenes = document.querySelectorAll('.scene');
+  const progressRing = document.getElementById('progressRing');
+  const pacerWord = document.getElementById('pacerWord');
+  const pacer = document.getElementById('pacer');
+  const audioBtn = document.getElementById('audioBtn');
+  const audioLbl = document.getElementById('audioLbl');
+  const chromeTl = document.getElementById('chromeTl');
+  const walkAgain = document.getElementById('walkAgain');
+  const pillarBadge = document.getElementById('pillarBadge');
+  const pillarLabel = document.getElementById('pillarLabel');
+  const motesContainer = document.getElementById('motes');
+  const biLeft = document.getElementById('biLeft');
+  const biRight = document.getElementById('biRight');
+  const wordOpts = document.getElementById('wordOpts');
+
+  const N = layers.length; // 6
+
+  /* ──────────────────────────────────────────
+     IMAGE MELD — continuous scroll-driven opacity & blur.
+     Each layer is a triangle around its scene index.
+     They never hard-cut; the forest deepens.
+     ────────────────────────────────────────── */
+  let ticking = false;
+  function tick() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+    const sceneProgress = p * (N - 1); // 0 .. 5
+
+    layers.forEach((layer, i) => {
+      const dist = Math.abs(i - sceneProgress);
+      // wider triangle = longer overlap = more melding
+      const opacity = Math.max(0, 1 - dist / 1.4);
+      const blur = Math.min(10, dist * 5);
+      const scale = 1 + Math.max(0, dist) * 0.01;
+      layer.style.opacity = opacity.toFixed(3);
+      layer.style.filter = `blur(${blur.toFixed(2)}px)`;
+      // gentle parallax adds to the continuity
+      layer.style.transform += '';
+    });
+
+    // ring progress
+    progressRing.style.strokeDashoffset = (188 * (1 - p)).toFixed(2);
+
+    ticking = false;
+  }
+  function onScroll() {
+    if (!ticking) {
+      window.requestAnimationFrame(tick);
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  tick();
+
+  /* ──────────────────────────────────────────
+     SCENE TRIGGERS — mark scenes "in" + pillar badge
+     ────────────────────────────────────────── */
+  const sceneObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        const pillar = e.target.dataset.pillar;
+        const label  = e.target.dataset.pillarLabel;
+        const scene  = e.target.dataset.scene;
+
+        // pillar badge
+        if (pillar) {
+          pillarBadge.dataset.pillar = pillar;
+          pillarLabel.innerHTML = `${pillar} <em>${label}</em>`;
+          pillarBadge.classList.add('on');
+        } else {
+          pillarBadge.classList.remove('on');
+        }
+
+        // breath pacer becomes featured in the breath scene
+        pacer.classList.toggle('featured', scene === '2');
+      }
+    });
+  }, { threshold: 0.4 });
+  scenes.forEach(s => sceneObs.observe(s));
+
+  /* ──────────────────────────────────────────
+     PACER WORD CYCLE — 5-in, 5-out, with a soft hold.
+     Total 12s (5 bpm). Within the body's coherence band.
+     ────────────────────────────────────────── */
+  const cycle = [
+    { t: 0,    w: 'breathe in' },
+    { t: 5000, w: 'and out' },
+    { t: 10500, w: 'rest' },
+  ];
+  const tStart = Date.now();
+  function tickWord() {
+    const elapsed = (Date.now() - tStart) % 12000;
+    let word = 'breathe in';
+    for (let i = cycle.length - 1; i >= 0; i--) {
+      if (elapsed >= cycle[i].t) { word = cycle[i].w; break; }
+    }
+    if (pacerWord.textContent !== word) pacerWord.textContent = word;
+  }
+  setInterval(tickWord, 250);
+
+  /* ──────────────────────────────────────────
+     BILATERAL PULSE — left / right alternating
+     ~0.9s each, total ~1.8s cycle (slow body pace)
+     ────────────────────────────────────────── */
+  let biState = 0;
+  setInterval(() => {
+    biLeft.classList.toggle('on', biState === 0);
+    biRight.classList.toggle('on', biState === 1);
+    biState = (biState + 1) % 2;
+  }, 900);
+
+  /* ──────────────────────────────────────────
+     CHROME DIM while scrolling
+     ────────────────────────────────────────── */
+  let dimTimer;
+  window.addEventListener('scroll', () => {
+    chromeTl.classList.add('dim');
+    clearTimeout(dimTimer);
+    dimTimer = setTimeout(() => chromeTl.classList.remove('dim'), 1200);
+  }, { passive: true });
+
+  /* ──────────────────────────────────────────
+     AUDIO TOGGLE — visual only
+     ────────────────────────────────────────── */
+  let audioOn = true;
+  audioBtn.addEventListener('click', () => {
+    audioOn = !audioOn;
+    audioBtn.classList.toggle('muted', !audioOn);
+    audioLbl.textContent = audioOn ? 'ambience on' : 'ambience off';
+  });
+
+  /* ──────────────────────────────────────────
+     WORD CHIPS — single select for the integration anchor
+     ────────────────────────────────────────── */
+  wordOpts.addEventListener('click', (e) => {
+    const t = e.target.closest('.word-chip');
+    if (!t) return;
+    wordOpts.querySelectorAll('.word-chip').forEach(c => c.classList.remove('on'));
+    t.classList.add('on');
+    // persist for the trip back to Today
+    try { sessionStorage.setItem('heelar:carry-word', t.textContent.trim()); } catch (e) {}
+  });
+
+  /* ──────────────────────────────────────────
+     WALK AGAIN
+     ────────────────────────────────────────── */
+  walkAgain.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ──────────────────────────────────────────
+     DRIFTING MOTES — slow, ambient, just at the edge
+     ────────────────────────────────────────── */
+  for (let i = 0; i < 18; i++) {
+    const m = document.createElement('span');
+    m.className = 'mote';
+    m.style.left = (Math.random() * 100) + '%';
+    m.style.top  = (100 + Math.random() * 20) + 'vh';
+    m.style.animationDuration = (24 + Math.random() * 30) + 's';
+    m.style.animationDelay    = (-Math.random() * 30) + 's';
+    m.style.opacity = (0.4 + Math.random() * 0.4);
+    motesContainer.appendChild(m);
+  }
+})();
+</script>
+</body>
+</html>

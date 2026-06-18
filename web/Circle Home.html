@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Circle home</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/circle-home.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; min-height:100vh; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .ci-artboard { width:100%; height:100%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/circle-home-data.jsx"></script>
+<script type="text/babel" src="../client/circle-home.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, CircleHome } = window;
+function App() {
+  return (
+    <DesignCanvas
+      title="Circle home · the member space"
+      subtitle={<>A living room you return to between gatherings — NOT a feed. <strong>Rhythm leads</strong> (the next gathering is the heartbeat); <strong>the room is known faces</strong>, not a count; the practitioner's <strong>rituals + after-note</strong> are the container. Interaction is deliberately bounded — a prompt, short single lines, light reactions (no reply-threads, no DMs): witnessing, not advising. Works fully <strong>with or without</strong> an async space. Quiet is healthy — no metrics, no posting pressure. Theo Imoh's men's circle: monthly, last Sunday, 14 seats, 11 months running.</>}
+      defaultZoom={0.36}
+    >
+      <DCSection id="between" title="Between gatherings · the default" subtitle="Next meeting weeks away; calm. The gathering anchor (rhythm + countdown), the room as faces, Theo's rituals + after-note, the gentle space with a few members' lines + light reactions, and dignified membership.">
+        <DCArtboard id="ci-between" label="Desktop · between gatherings" width={980} height={2280}><div className="ci-artboard"><CircleHome viewport="desktop" mode="between" /></div></DCArtboard>
+        <DCArtboard id="ci-between-m" label="Mobile · between gatherings" width={390} height={2680}><div className="ci-artboard"><CircleHome viewport="mobile" mode="between" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="soon" title="Gathering today · the anchor rises" subtitle="As it nears, the join path becomes prominent (join shortly before); the rest of the room stays calm beneath.">
+        <DCArtboard id="ci-soon" label="Desktop · gathering today" width={980} height={2280}><div className="ci-artboard"><CircleHome viewport="desktop" mode="soon" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="joined" title="Just joined · before the first circle" subtitle="Welcoming, calm anticipation — 'your first Sunday is 29 June · here's who you'll be sitting with', the rhythm set, nothing to do yet.">
+        <DCArtboard id="ci-joined" label="Desktop · just joined" width={980} height={1620}><div className="ci-artboard"><CircleHome viewport="desktop" mode="joined" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="nospace" title="No async space · the practitioner's choice" subtitle="The whole home holds on rhythm + room + rituals + Theo's notes alone — intentional and complete, never an empty shell.">
+        <DCArtboard id="ci-nospace" label="Desktop · no async space" width={980} height={1820}><div className="ci-artboard"><CircleHome viewport="desktop" mode="nospace" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="quiet" title="Gentle space, quiet · restful not dead" subtitle="Async enabled but nobody's posted lately — the prompt sits patiently; reads as restful and fine, never failing.">
+        <DCArtboard id="ci-quiet" label="Desktop · gentle space quiet" width={980} height={2080}><div className="ci-artboard"><CircleHome viewport="desktop" mode="quiet" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="seat" title="A seat opens · dignified, never a growth nudge" subtitle="3 of 14 open; if referral holds are on, a quiet 'invite someone you trust' — warmth, not a growth metric.">
+        <DCArtboard id="ci-seat" label="Desktop · open seat / referral" width={980} height={2360}><div className="ci-artboard"><CircleHome viewport="desktop" mode="seat" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="loading" title="Loading" subtitle="Skeleton for the gathering anchor + room, 10s breathing shimmer.">
+        <DCArtboard id="ci-load" label="Desktop · loading" width={980} height={680}><div className="ci-artboard"><CircleHome viewport="desktop" mode="loading" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="past" title="Past gatherings · the circle's memory" subtitle="A quiet history below membership — recent gatherings first, each holding Theo's after-note + that month's prompt/lines, and a recording ONLY where one exists and is in its replay window (members-only, never shareable; expired ones gracefully return to note + lines). Memory, not a media library — it never competes with the next gathering up top. Older months collapse behind 'see earlier'.">
+        <DCArtboard id="ci-past" label="Desktop · between, with past gatherings" width={980} height={3140}><div className="ci-artboard"><CircleHome viewport="desktop" mode="between" /></div></DCArtboard>
+        <DCArtboard id="ci-past-m" label="Mobile · past gatherings" width={390} height={3560}><div className="ci-artboard"><CircleHome viewport="mobile" mode="between" /></div></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

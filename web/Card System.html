@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — the card system</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-cards.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  /* warm sand ground so the white cards float, exactly as on Today */
+  .board { background:var(--sand-150,#f4f0e9); --td-lift:0 4px 16px rgba(26,23,16,.10),0 1px 4px rgba(26,23,16,.07); --td-lift-hi:0 10px 30px rgba(26,23,16,.14),0 2px 8px rgba(26,23,16,.08); padding:30px; border-radius:20px; }
+  .board-h { font-family:'Poppins'; font-weight:500; font-size:15px; color:var(--ink-900); margin:0 0 4px; }
+  .board-s { font-size:12.5px; color:var(--sand-500); margin:0 0 20px; }
+  .row { display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; }
+  .col { display:flex; flex-direction:column; gap:14px; width:340px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/app-cards.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, HCard } = window;
+const IMG = {
+  audio:'https://images.unsplash.com/photo-1591291621164-2c6367723315?w=500&h=500&fit=crop',
+  video:'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=640&h=360&fit=crop',
+  session:'https://images.unsplash.com/photo-1518609571773-39b7d303a87b?w=600&h=450&fit=crop',
+  course:'https://images.unsplash.com/photo-1545389336-cf090694435e?w=600&h=400&fit=crop',
+  workshop:'https://images.unsplash.com/photo-1524863479829-916d8e77f114?w=600&h=400&fit=crop',
+  circle:'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=600&h=450&fit=crop',
+  journey:'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=480&h=600&fit=crop',
+};
+const AV = n => `https://i.pravatar.cc/80?img=${n}`;
+function App(){
+  return (
+    <DesignCanvas title="Heelar — the canonical card system"
+      subtitle={<>One shell — white card on warm sand, soft warm-ink shadow, no border, no top-bar; identity carried by an <strong>accent-dot eyebrow</strong> (sentence case, never all-caps) and the Lora practitioner line. The <strong>anatomy differs per type</strong> so a video never looks like a session: video = 16:9 + timecode, audio = square + duration + headphones, session = portrait-led + price, course = progress + lessons, workshop/circle = date·seats, journey = tall arc. Distilled from the real web cards.</>}
+      defaultZoom={0.62}>
+      <DCSection id="all" title="Every content type — same shell, distinct anatomy" subtitle="Rail shape (the Today/Discover shelf card). Each reads instantly as its kind.">
+        <DCArtboard id="cards-all" label="The seven cards" width={1180} height={720}>
+          <div className="board"><div className="row">
+            <HCard kind="audio" cover={IMG.audio} title="Singing bowls for deep rest" mins="18 min" free who={{name:'Luna Morales', av:AV(25)}} />
+            <HCard kind="video" cover={IMG.video} title="What a somatic hour actually feels like" timecode="8:30" who={{name:'Luna Vargas', av:AV(44)}} />
+            <HCard kind="session" cover={IMG.session} title="Embodiment 1:1" meta="60 min · online" price={75} who={{name:'Aria Thompson', av:AV(38)}} />
+            <HCard kind="course" cover={IMG.course} title="Reading the body" weeks={4} lessons={12} progress={38} who={{name:'James Okafor', av:AV(12)}} />
+          </div>
+          <div className="row" style={{marginTop:'16px'}}>
+            <HCard kind="workshop" cover={IMG.workshop} title="Breath & sound bath" when="Sat 14 Jun" price={28} who={{name:'Marcus Chen', av:AV(13)}} />
+            <HCard kind="circle" cover={IMG.circle} title="The Stillness Circle" meta="monthly · last Sunday" seats="3 of 14 seats open" price={22} sub who={{name:'Imogen Bell', av:AV(47)}} />
+            <HCard kind="journey" cover={IMG.journey} title="After the Noise" weeks={12} who={{name:'Mara Lindqvist', av:AV(31)}} />
+          </div></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="shapes" title="The shapes the shell flexes to" subtitle="Same anatomy, different footprint: rail (shelf), hero (the one-thing), row (compact list / continue).">
+        <DCArtboard id="cards-shapes" label="Rail · hero · row" width={760} height={900}>
+          <div className="board"><div className="col">
+            <HCard kind="session" shape="hero" cover={IMG.session} title="An hour with Luna" meta="somatic unwinding · 5:00pm" price={85} who={{name:'Luna Vargas', av:AV(44)}} />
+            <HCard kind="audio" shape="row" cover={IMG.audio} title="The long exhale" mins="6 min" free who={{name:'Marcus Chen', av:AV(13)}} />
+            <HCard kind="course" shape="row" cover={IMG.course} title="Breath & Body · week 3" progress={38} who={{name:'Marcus Chen', av:AV(13)}} />
+          </div></div>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner Certificates (the credentials you issue)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-shell.css" />
+<link rel="stylesheet" href="../../client/prac-calendar.css" />
+<link rel="stylesheet" href="../../client/prac-reviews.css" />
+<link rel="stylesheet" href="../../client/prac-manage-audio.css" />
+<link rel="stylesheet" href="../../client/prac-manage-session.css" />
+<link rel="stylesheet" href="../../client/prac-certificates.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .phone-tall { width:390px; height:100%; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-tall .phone-screen { height:100%; } .phone-tall .ct.mobile { height:auto; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-certificates-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-certificates.jsx"></script>
+<script type="text/babel" src="../../client/prac-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, DCPostIt, PracShell, PracShellWeb, PracCertificates } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+function PhoneTall({ children }){ return <div className="phone-tall"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Certificates · the credentials you issue (design · issue · verify)"
+      subtitle={<>Cross-cutting surface #3 — a Heelar differentiator. <strong>Templates</strong>: design a styled certificate (four real styles, accent, lettering, QR/signature/date) with a <strong>premium live preview</strong> — the practitioner’s name goes on it. <strong>Issued</strong>: manage real <strong>blockchain-verifiable</strong> credentials (serial, PDF, QR verify, revoke-with-reason). Auto-issued on course/journey completion. Kept distinct from the practitioner’s OWN verified credentials (Settings). Royale-green + per-type accents. Both surfaces, all states, dark.</>}
+      defaultZoom={0.42}>
+
+      <DCSection id="web-tpl" title="Desktop · Templates (the design craft)" subtitle="Template cards each show a mini live preview + which offerings award it. The distinct-from-own-credentials note keeps the two concepts separate. ‘Design a certificate’ opens the design view.">
+        <DCArtboard id="web-templates" label="Templates — cards + mini previews" width={1080} height={900}><Desk><PracShellWeb tab="certificates" calProps={{tab:'templates'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-design" label="Design view — style picker + options + LIVE premium preview" width={1080} height={1080}><Desk><PracShellWeb tab="certificates" calProps={{designId:'t1'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-design-new" label="Design a new one — warm-earth style" width={1080} height={1080}><Desk><PracShellWeb tab="certificates" calProps={{designId:'t2'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-iss" title="Desktop · Issued (verifiable credentials)" subtitle="Recipient · offering · date · serial (the verifiable ID) · status. Tap → the cert detail: the rendered certificate, blockchain verification (QR + serial), revoke-with-reason (weighty), resend, view PDF. Auto-issued on completion.">
+        <DCArtboard id="web-issued" label="Issued — list (issued / preparing / revoked)" width={1080} height={780}><Desk><PracShellWeb tab="certificates" calProps={{tab:'issued'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-detail" label="Cert detail — verify + revoke" width={1080} height={980}><Desk><PracShellWeb tab="certificates" calProps={{tab:'issued', issued:'i3'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-revoked" label="A revoked cert — verifies honestly as revoked" width={1080} height={980}><Desk><PracShellWeb tab="certificates" calProps={{tab:'issued', issued:'i5'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-states" title="Desktop · states" subtitle="No templates yet (inviting), no certs issued yet, and dark.">
+        <DCArtboard id="web-empty-tpl" label="No templates yet" width={1080} height={620}><Desk><PracShellWeb tab="certificates" calProps={{tab:'templates', state:'empty-tpl'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-empty-iss" label="No certs issued yet" width={1080} height={620}><Desk><PracShellWeb tab="certificates" calProps={{tab:'issued', state:'empty-iss'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-dark" label="Templates · dark" width={1080} height={900}><Desk><PracShellWeb tab="certificates" dark calProps={{tab:'templates'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob" title="Mobile · design + issue on the go" subtitle="Glass top bar; segmented Templates · Issued; the design flow (preview on top, controls below); issued cards → cert detail sheet (verify, revoke, resend).">
+        <DCArtboard id="mob-templates" label="Templates" width={390} height={844}><Phone><PracShell tab="certificates" calProps={{tab:'templates'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-design" label="Design view · preview + controls" width={390} height={844}><Phone><PracShell tab="certificates" calProps={{designId:'t1'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-issued" label="Issued" width={390} height={844}><Phone><PracShell tab="certificates" calProps={{tab:'issued'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-detail" label="Cert detail sheet · verify + revoke" width={390} height={844}><Phone><PracShell tab="certificates" calProps={{tab:'issued', issued:'i3'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-dark" label="Templates · dark" width={390} height={844}><Phone><PracShell tab="certificates" dark calProps={{tab:'templates'}} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob-full" title="Mobile · full scrolled" subtitle="The design flow end-to-end — live preview then all controls.">
+        <DCArtboard id="mob-full-design" label="Design · full scroll" width={390} height={1700}><PhoneTall><PracShell tab="certificates" calProps={{designId:'t2'}} /></PhoneTall></DCArtboard>
+      </DCSection>
+
+      <DCSection id="verify-v7" title="The public verify page · V7" subtitle={<>What anyone scanning the QR sees — a clean, branded verify page, no Studio chrome. Genuine confirms the credential against its original issue record. After the holder deletes their account, the chain truth is spoken kindly: <strong>“This credential’s holder has removed their data — verification is no longer available.”</strong> The salt law, honest on both surfaces (the deletion sheet warns; the verify page tells the truth gently).</>}>
+        <DCArtboard id="vp-ok" label="Verify — genuine" width={520} height={620}><Desk><PracCertificates verify="valid" /></Desk></DCArtboard>
+        <DCArtboard id="vp-gone" label="Verify — holder removed their data (no longer available)" width={520} height={620}><Desk><PracCertificates verify="holder-deleted" /></Desk></DCArtboard>
+        <DCArtboard id="vp-rev" label="Verify — revoked (verifies honestly as revoked)" width={520} height={620}><Desk><PracCertificates verify="revoked" /></Desk></DCArtboard>
+        <DCArtboard id="vp-gone-m" label="Mobile · holder removed their data" width={390} height={720}><Phone><PracCertificates viewport="mobile" verify="holder-deleted" /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-58}>Item 2, decided: a credential’s verification proofs become void when the holder’s data deletes — so the deletion sheet says “download them first”, and the public page tells the truth kindly. Decided.</DCPostIt>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

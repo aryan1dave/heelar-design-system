@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — magic link & the auth states</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/onboarding.css" />
+<link rel="stylesheet" href="../client/signin.css" />
+<link rel="stylesheet" href="../client/magic-link.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:44px; overflow:hidden; background:var(--sand-100); box-shadow:0 30px 80px -28px rgba(0,0,0,.6); border:1px solid rgba(0,0,0,.3); }
+  .phone .si-host { height:100%; }
+  .web { width:1180px; height:760px; border-radius:14px; overflow:hidden; background:var(--sand-100); box-shadow:0 30px 80px -28px rgba(0,0,0,.6); }
+  .web .si-host { height:100%; }
+  .email { width:780px; height:900px; border-radius:14px; overflow:hidden; box-shadow:0 30px 80px -28px rgba(0,0,0,.6); }
+  .email .ml-email-stage { height:100%; }
+  /* review affordance — a discreet theme toggle (canvas chrome, never inside a screen) */
+  #themeToggle { position:fixed; inset-block-start:16px; inset-inline-end:16px; z-index:9999;
+    display:inline-flex; align-items:center; gap:8px; padding-block:8px; padding-inline:14px;
+    border-radius:100px; border:1px solid rgba(255,255,255,.16); background:rgba(20,18,12,.66);
+    color:#f3efe7; font-family:'Poppins',sans-serif; font-size:12.5px; font-weight:500; cursor:pointer;
+    backdrop-filter:blur(10px); transition:background .2s; }
+  #themeToggle:hover { background:rgba(20,18,12,.85); }
+  #themeToggle .tt-dot { width:9px; height:9px; border-radius:50%; background:#e9e2d4; box-shadow:inset -2px -2px 0 #b9b0a0; }
+  body.dark-on #themeToggle .tt-dot { background:#2f9e6b; box-shadow:none; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<button id="themeToggle" aria-pressed="false"><span class="tt-dot"></span><span class="tt-label">Dark mode</span></button>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/magic-link.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, MagicAuth, MagicEmail } = window;
+function Web({ s, h=760 }){ return <div className="web" style={{height:h}}><MagicAuth state={s} viewport="desktop" /></div>; }
+function Ph({ s }){ return <div className="phone"><MagicAuth state={s} viewport="mobile" /></div>; }
+function Email({ k }){ return <div className="email"><MagicEmail kind={k} /></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — magic link & the auth states"
+      subtitle={<>The signer’s missing faces. The HMAC signer already mints <strong>15-minute magic tokens</strong> with dual-key rotation — these are the screens that wear them. Magic link is <strong>v1 primary for clients</strong> (email-first, passwordless); practitioners and admin keep password + 2FA, with a magic-link option as a secondary. One door, no fork anxiety; sessions stay long-lived on trusted devices so the link is rare, not a ritual. Heelar language throughout · amber never red · sentence case · RTL-aware (logical properties, mirrored arrows).</>}
+      defaultZoom={0.42}>
+
+      <DCSection id="entry" title="1 · Email-first sign-in — one door" subtitle="The entry, reworked gently: one field. Continue routes you — a known account gets a sign-in link; an unknown email flows into the existing onboarding. No fork to choose, no password to fail.">
+        <DCArtboard id="w-entry" label="Web · the one field" width={1180} height={760}><Web s="email-entry" /></DCArtboard>
+        <DCArtboard id="m-entry" label="Mobile · the one field" width={390} height={844}><Ph s="email-entry" /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="check" title="2 · Check your email" subtitle="The link is on its way to a masked address, good for 15 minutes. Resend carries a visible cooldown, “wrong address?” is one tap back, and the cross-device truth is stated plainly. Password-holders see a quiet “use your password instead” beneath — never pushed.">
+        <DCArtboard id="w-check" label="Web · link sent (resend cooling)" width={1180} height={760}><Web s="check-email" /></DCArtboard>
+        <DCArtboard id="w-check-pw" label="Web · password-holder (quiet fallback)" width={1180} height={760}><Web s="check-email-pw" /></DCArtboard>
+        <DCArtboard id="w-client-pw" label="Web · client chose password →" width={1180} height={760}><Web s="client-password" /></DCArtboard>
+        <DCArtboard id="w-check-resend" label="Web · cooldown elapsed → resend" width={1180} height={760}><Web s="check-email-resend" /></DCArtboard>
+        <DCArtboard id="m-check" label="Mobile · link sent" width={390} height={844}><Ph s="check-email-pw" /></DCArtboard>
+        <DCArtboard id="m-client-pw" label="Mobile · password fallback" width={390} height={844}><Ph s="client-password" /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="landing" title="3 · The landing — link clicked" subtitle="A brief verifying beat, then the door just opens — straight to where they were headed. The deep-link is preserved: a link from a booking email lands on the booking. No celebratory interstitial; nothing to dismiss.">
+        <DCArtboard id="w-verify" label="Web · verifying → deep-link kept" width={1180} height={760}><Web s="verifying" /></DCArtboard>
+        <DCArtboard id="m-verify" label="Mobile · verifying" width={390} height={844}><Ph s="verifying" /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="states" title="4 · Expired / invalid / used — one screen, three copies" subtitle="The three ways a link can fail to open a door, each calm with a single action. Expired and invalid frame in amber; “already used” reassures first, then offers a quiet “secure my account” for the rare case it wasn’t you.">
+        <DCArtboard id="w-expired" label="Web · expired (15 min passed)" width={1180} height={760}><Web s="link-expired" /></DCArtboard>
+        <DCArtboard id="w-invalid" label="Web · invalid (malformed)" width={1180} height={760}><Web s="link-invalid" /></DCArtboard>
+        <DCArtboard id="w-used" label="Web · already used (single-use)" width={1180} height={760}><Web s="link-used" /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="email" title="5 · The email itself — registry template" subtitle="Locale-keyed per the law (the header shows the resolved locale). The sign-in button, the 15-minute line, a copy-paste fallback, and the anti-phishing footer the signer already provides for — “didn’t request this? Report it” wired to the report_unauthorized landing.">
+        <DCArtboard id="e-signin" label="Email · sign-in link" width={780} height={900}><Email k="signin" /></DCArtboard>
+        <DCArtboard id="e-unlock" label="Email · account unlock" width={780} height={900}><Email k="unlock" /></DCArtboard>
+        <DCArtboard id="w-report" label="Web · the “report it” landing" width={1180} height={800}><Web s="report-landing" h={800} /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="lock" title="6 · Account lock → self-unlock" subtitle="The signer’s 24-hour lock, faced. Too many attempts pauses sign-in; the unlock email lifts it; the unlock landing confirms it’s you and reassures — then a fresh sign-in. No support ticket for the common case.">
+        <DCArtboard id="w-locked" label="Web · paused for safety" width={1180} height={760}><Web s="locked" /></DCArtboard>
+        <DCArtboard id="w-unlocked" label="Web · unlocked → sign in fresh" width={1180} height={760}><Web s="unlock-landing" /></DCArtboard>
+        <DCArtboard id="m-locked" label="Mobile · paused for safety" width={390} height={844}><Ph s="locked" /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="prac" title="7 · Practitioner & admin — unchanged path" subtitle="Money and moderation deserve the second factor, so practitioners keep password + 2FA. The only addition: a magic-link option as a secondary, for the days the password won’t come.">
+        <DCArtboard id="w-prac" label="Web · password + 2FA + link option" width={1180} height={860}><Web s="prac-signin" h={860} /></DCArtboard>
+        <DCArtboard id="w-prac-2fa" label="Web · second step" width={1180} height={760}><Web s="prac-2fa" /></DCArtboard>
+        <DCArtboard id="m-prac" label="Mobile · practitioner sign-in" width={390} height={844}><Ph s="prac-signin" /></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+<script>
+  // Dark-mode review toggle: flips .dark on every app-screen host (the
+  // email stays a light transactional artifact, by design). Re-applies
+  // after the canvas re-renders (drag-reorder, focus overlay).
+  (function () {
+    var on = false;
+    var btn = document.getElementById('themeToggle');
+    function apply() {
+      document.querySelectorAll('.si-host').forEach(function (h) { h.classList.toggle('dark', on); });
+    }
+    btn.addEventListener('click', function () {
+      on = !on;
+      document.body.classList.toggle('dark-on', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.querySelector('.tt-label').textContent = on ? 'Light mode' : 'Dark mode';
+      apply();
+    });
+    // keep dark applied to any hosts the canvas mounts later
+    new MutationObserver(function () { if (on) apply(); }).observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
+</body>
+</html>

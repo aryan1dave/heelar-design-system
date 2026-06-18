@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Journal (bookshelf · reader · release ritual)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/journal.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .jr-artboard { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/journal-data.jsx"></script>
+<script type="text/babel" src="../client/journal-page.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, JournalPage } = window;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Journal · the inner record + the release ritual"
+      subtitle={<>
+        Three levels — a <strong>bookshelf</strong> of journals (some auto-kept, some written to you), a <strong>reader</strong>, and the editor.
+        Plus <strong>Release</strong>: write what you need to put down, then <em>hold to burn</em> — a ceremony, not a delete. Fire is warm amber, never red.
+        The bookshelf, reader, create-sheet and confirm are live; the burn ritual is shown across its stages.
+      </>}
+      defaultZoom={0.42}
+    >
+
+      {/* ─── 1 · BOOKSHELF + READER ─── */}
+      <DCSection
+        id="core"
+        title="Bookshelf → reader · the everyday surface"
+        subtitle="A shelf of journal 'books' with real covers. 'Session Notes' is auto-kept after each session; 'From My Practitioners' is written TO you (shared-in). Every journal carries a private/shared marker. Open one → date-grouped entries + the reading view, with a released-note ash marker in the timeline."
+      >
+        <DCArtboard id="jr-shelf" label="Desktop · bookshelf · click a journal" width={1280} height={1180}>
+          <div className="jr-artboard"><JournalPage viewport="desktop" screen="shelf" /></div>
+        </DCArtboard>
+        <DCArtboard id="jr-reader" label="Desktop · reader (entry list + entry)" width={1280} height={1040}>
+          <div className="jr-artboard"><JournalPage viewport="desktop" screen="reader" /></div>
+        </DCArtboard>
+        <DCArtboard id="jr-shelf-mobile" label="Mobile · bookshelf" width={390} height={1720}>
+          <div className="jr-artboard"><JournalPage viewport="mobile" screen="shelf" /></div>
+        </DCArtboard>
+        <DCArtboard id="jr-reader-mobile-list" label="Mobile · reader · entry list (tap to open)" width={390} height={1180}>
+          <div className="jr-artboard"><JournalPage viewport="mobile" screen="reader" /></div>
+        </DCArtboard>
+        <DCArtboard id="jr-reader-mobile-entry" label="Mobile · reader · entry pushed open (← back)" width={390} height={1000}>
+          <div className="jr-artboard"><JournalPage viewport="mobile" screen="reader" mobileEntryOpen={true} /></div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 2 · NEW ENTRY + BLOCK SYSTEM ─── */}
+      <DCSection
+        id="editor"
+        title="New entry · the editor + inline block system"
+        subtitle="Reached from a 'Write' button on the shelf, a 'New entry' button atop any journal, or a mobile FAB. Date auto-stamped, autosave indicator, mood row, title, free writing — then a '+' drops in blocks. Blocks are how a journal entry holds more than prose: a mood, a body scan, a linked session, a quote, a prompt, a marked breath, a photo."
+      >
+        <DCArtboard id="jr-editor-new" label="New entry · blank, with a prompt nudge" width={1280} height={840}>
+          <div className="jr-artboard"><JournalPage viewport="desktop" screen="editor" editorDraft="new" /></div>
+        </DCArtboard>
+        <DCArtboard id="jr-editor-blocks" label="Mid-compose · mood + body scan + prompt + session blocks" width={1280} height={1180}>
+          <div className="jr-artboard"><JournalPage viewport="desktop" screen="editor" editorDraft="compose" /></div>
+        </DCArtboard>
+        <DCArtboard id="jr-editor-menu" label="The '+' block menu · what you can add" width={1280} height={1040}>
+          <div className="jr-artboard"><JournalPage viewport="desktop" screen="editor" editorDraft="compose" editorMenu={true} /></div>
+        </DCArtboard>
+        <DCArtboard id="jr-editor-mobile" label="Mobile · new entry" width={390} height={900}>
+          <div className="jr-artboard"><JournalPage viewport="mobile" screen="editor" editorDraft="compose" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 3 · THE RELEASE RITUAL ─── */}
+      <DCSection
+        id="release"
+        title="Release · write to let go, hold to burn"
+        subtitle="A distinct candle-lit mode. The entry is NEVER saved — the only exits are 'keep this instead' or burning it. Press and hold the flame; a ring fills over ~2.5s (let go early and it goes out). The text ignites, embers rise, it burns top-to-bottom to nothing — then a breath."
+      >
+        <DCArtboard id="jr-release-idle" label="1 · Release mode · idle (hold to release)" width={460} height={720}>
+          <div className="jr-artboard"><JournalPage viewport="mobile" screen="release" burnStage="idle" /></div>
+        </DCArtboard>
+        <DCArtboard id="jr-release-burning" label="2 · Burning · embers + ash sweep" width={460} height={720}>
+          <div className="jr-artboard"><JournalPage viewport="mobile" screen="release" burnStage="burning" frozen={true} /></div>
+        </DCArtboard>
+        <DCArtboard id="jr-release-after" label="3 · Aftermath · it's gone, a breath" width={460} height={720}>
+          <div className="jr-artboard"><JournalPage viewport="mobile" screen="release" burnStage="after" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 4 · MODALS + EDGE STATES ─── */}
+      <DCSection
+        id="states"
+        title="Modals + edge states"
+        subtitle="Burning a SAVED entry needs a gentle confirm — with a hold-to-release button and a warning when the entry is linked to a session. Plus the create-journal cover sheet, and the empty bookshelf for a brand-new user."
+      >
+        <DCArtboard id="jr-confirm" label="Confirm · burn a saved entry (hold to release)" width={1280} height={900}>
+          <div className="jr-artboard"><JournalPage viewport="desktop" screen="reader" modal="confirm" /></div>
+        </DCArtboard>
+        <DCArtboard id="jr-create" label="Create journal · cover + name sheet" width={1280} height={900}>
+          <div className="jr-artboard"><JournalPage viewport="desktop" screen="shelf" modal="create" /></div>
+        </DCArtboard>
+        <DCArtboard id="jr-empty" label="Empty · a brand-new user" width={1280} height={620}>
+          <div className="jr-artboard"><JournalPage viewport="desktop" screen="shelf" empty={true} /></div>
+        </DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

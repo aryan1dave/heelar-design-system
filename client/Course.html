@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Course detail page (client)</title>
+
+<link rel="stylesheet" href="heelar-tokens.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="offering-states.css">
+
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .c-artboard { width: 100%; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="course-data.jsx"></script>
+<script type="text/babel" src="course-page-a.jsx"></script>
+<script type="text/babel" src="course-page-b.jsx"></script>
+<script type="text/babel" src="offering-states.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, CoursePage } = window;
+function App() {
+  return (
+    <DesignCanvas
+      title="Course · detail page"
+      subtitle={<>Self-paced 8-week somatic course. Eira Lindqvist, Stockholm. Accent <span style={{color:'#462E8A'}}>Course Purple</span>. Inline free-preview lessons, curriculum tree, payment-plan enrol modal.</>}
+      defaultZoom={0.50}
+    >
+      <DCSection
+        id="rest"
+        title="At rest — landing"
+        subtitle="Cold visitor lands. Hero with modules/lessons/level, payment-plan price hint, free-lesson secondary CTA."
+      >
+        <DCArtboard id="rest-desktop" label="Desktop · at rest" width={1280} height={10800}>
+          <div className="c-artboard"><CoursePage state="rest" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="rest-mobile" label="Mobile · at rest" width={390} height={14600}>
+          <div className="c-artboard"><CoursePage state="rest" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="scroll"
+        title="Past the hero — sticky CTA active"
+        subtitle="Sticky bottom bar appears with modules · lessons · price · enrol button."
+      >
+        <DCArtboard id="scroll-desktop" label="Desktop · sticky CTA on" width={1280} height={10800}>
+          <div className="c-artboard"><CoursePage state="scroll" viewport="desktop" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="enroling"
+        title="Enrol modal — payment plan picker"
+        subtitle="Three plans (once / 3 monthly / 6 monthly), inclusions list, refund window. 3-monthly preselected to show the selected state."
+      >
+        <DCArtboard id="enrol-desktop" label="Desktop · enrol modal" width={1280} height={10800}>
+          <div className="c-artboard"><CoursePage state="enroling" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="enrol-mobile" label="Mobile · enrol modal" width={390} height={14600}>
+          <div className="c-artboard"><CoursePage state="enroling" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="soldout" title="Enrolment closed — notify on next intake" subtitle="Eira runs this in cohorts and this one's underway. The hero, sticky, and commit CTAs become a 'notify me when the next intake opens' path — distinct from a withdrawn course, never a dead 'Enrol'.">
+        <DCArtboard id="cosold-desktop" label="Desktop · enrolment closed → notify" width={1280} height={9200}>
+          <div className="c-artboard"><CoursePage state="rest" avail="soldout" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="cosold-mobile" label="Mobile · enrolment closed → notify" width={390} height={12000}>
+          <div className="c-artboard"><CoursePage state="rest" avail="soldout" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="paused" title="Practitioner paused — the shared pattern" subtitle="Eira has paused new bookings — the one cross-type pattern, in the course page's purple language: a gentle reason + notify me / explore similar. Not bookable, never a dead end.">
+        <DCArtboard id="copaused-desktop" label="Desktop · Eira paused" width={1280} height={9200}>
+          <div className="c-artboard"><CoursePage state="rest" avail="paused" viewport="desktop" /></div>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

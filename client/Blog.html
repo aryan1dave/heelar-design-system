@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Blog surface (client)</title>
+
+<link rel="stylesheet" href="heelar-tokens.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .b-artboard { width: 100%; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="blog-page.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, BlogPage } = window;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Blog · consumption surface"
+      subtitle={<>Long-form reading. Accent <span style={{color:'#a96127'}}>ink-ochre</span>. The shell is constant — chrome, by-line, react, channel, keep-going, bridge — the body transforms across <strong>five templates</strong> the practitioner chose in Studio.</>}
+      defaultZoom={0.50}
+    >
+      <DCSection
+        id="essay"
+        title="The Essay — quiet long-form with a drop-cap"
+        subtitle="Anya's seven-minute piece on softening. Default treatment for anything that wants to be read slowly. Has a pull-quote and a pause-line."
+      >
+        <DCArtboard id="essay-desktop" label="Desktop · The Essay" width={1280} height={2700}>
+          <div className="b-artboard"><BlogPage template="essay" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="essay-mobile" label="Mobile · The Essay" width={390} height={3400}>
+          <div className="b-artboard"><BlogPage template="essay" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="letter"
+        title="The Letter — warm paper, italic dateline, signed at the bottom"
+        subtitle="A four-minute note. No cover image, narrower column, italic title. Use when the writing is intimate."
+      >
+        <DCArtboard id="letter-desktop" label="Desktop · The Letter" width={1280} height={2200}>
+          <div className="b-artboard"><BlogPage template="letter" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="letter-mobile" label="Mobile · The Letter" width={390} height={2700}>
+          <div className="b-artboard"><BlogPage template="letter" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="annotated"
+        title="The Annotated — two columns, marginalia in the right gutter"
+        subtitle="An eleven-minute teaching piece. Body capped at 56ch with a 200px notes column. Stacks under the body on mobile."
+      >
+        <DCArtboard id="anno-desktop" label="Desktop · The Annotated" width={1280} height={2400}>
+          <div className="b-artboard"><BlogPage template="annotated" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="anno-mobile" label="Mobile · The Annotated" width={390} height={3100}>
+          <div className="b-artboard"><BlogPage template="annotated" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="broadside"
+        title="The Broadside — dark, massive, single statement"
+        subtitle="Three-minute manifesto. 76px Poppins-light on warm-ink black. Use sparingly — for the things you say once."
+      >
+        <DCArtboard id="broad-desktop" label="Desktop · The Broadside" width={1280} height={2400}>
+          <div className="b-artboard"><BlogPage template="broadside" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="broad-mobile" label="Mobile · The Broadside" width={390} height={2700}>
+          <div className="b-artboard"><BlogPage template="broadside" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="quiet"
+        title="The Quiet — spare, centred, narrow"
+        subtitle="A one-minute note for a long day. Narrow centred column, italic title, no cover, generous whitespace."
+      >
+        <DCArtboard id="quiet-desktop" label="Desktop · The Quiet" width={1280} height={2000}>
+          <div className="b-artboard"><BlogPage template="quiet" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="quiet-mobile" label="Mobile · The Quiet" width={390} height={2300}>
+          <div className="b-artboard"><BlogPage template="quiet" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="gate" title="Heelar+ — a soft gate, not a wall" subtitle="Gated writing opens, the piece begins, then a warm invitation to continue with Heelar+ (7 days free). An invitation, never a hard lock or a nag.">
+        <DCArtboard id="gate-desktop" label="Desktop · Heelar+ gate" width={1280} height={1500}>
+          <div className="b-artboard"><BlogPage template="essay" state="plus" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="gate-mobile" label="Mobile · Heelar+ gate" width={390} height={1500}>
+          <div className="b-artboard"><BlogPage template="essay" state="plus" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="fail" title="Content won’t load — calm, recoverable" subtitle="Network or source error. A human “this isn’t loading” with a retry, never a broken or blank reader.">
+        <DCArtboard id="fail-desktop" label="Desktop · content failed" width={1280} height={900}>
+          <div className="b-artboard"><BlogPage template="essay" state="fail" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="fail-mobile" label="Mobile · content failed" width={390} height={1000}>
+          <div className="b-artboard"><BlogPage template="essay" state="fail" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

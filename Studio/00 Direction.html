@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Heelar Studio — Direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --royale-green: #0f4e29;
+    --green-100: #BCE7CC;
+    --green-50:  #E8F7EE;
+    --green-mist: #e8f0ec;
+
+    --sand-50:  #fdfcfa;
+    --sand-100: #f9f7f4;
+    --sand-200: #f0ece5;
+    --sand-300: #e0d9ce;
+    --sand-400: #c4baa8;
+    --sand-500: #9c917e;
+
+    --ink-900: #1a1710;
+    --ink-800: #2a2618;
+    --ink-700: #3d3929;
+
+    --font-body: 'Poppins', system-ui, sans-serif;
+    /* Emotional voice = Poppins italic. No Lora; Athelas reserved for very rare future use. */
+    --font-heart: 'Poppins', system-ui, sans-serif;
+    --font-system: 'Inter', system-ui, sans-serif;
+
+    /* Locked service colors — referenced */
+    --c-session: #0f4e29;
+    --c-course: #462E8A;
+    --c-workshop: #a96127;
+    --c-circle: #0e7490;
+
+    /* Proposed content & marker colors (rationale below) */
+    --c-video: #2a3a44;        /* slate ink */
+    --c-audio: #7d6b8a;        /* dusk */
+    --c-blog:  #8b6940;        /* inkwell ochre */
+    --c-plus:  #b89058;        /* gold leaf — Heelar+ tier */
+    --c-journey: #2c3a5e;      /* night indigo */
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    color: var(--ink-800);
+    background: var(--sand-50);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  em { font-family: var(--font-heart); font-style: italic; font-weight: 400; color: var(--royale-green); }
+
+  .page { max-width: 760px; margin: 0 auto; padding: 96px 32px 160px; }
+  @media (max-width: 720px) { .page { padding: 56px 22px 96px; } }
+
+  /* ─── Cover ─── */
+  .cover {
+    border-bottom: 1px solid var(--sand-200);
+    padding-bottom: 64px;
+    margin-bottom: 80px;
+  }
+  .mark {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 56px;
+  }
+  .mark svg { width: 18px; height: 18px; }
+  .mark span {
+    font-family: var(--font-system);
+    font-size: 11px; font-weight: 500;
+    text-transform: lowercase; letter-spacing: 0.12em;
+    color: var(--sand-500);
+  }
+  .doc-meta {
+    display: flex; align-items: baseline; gap: 14px;
+    font-family: var(--font-system); font-size: 11px;
+    text-transform: lowercase; letter-spacing: 0.08em;
+    color: var(--sand-500);
+    margin-bottom: 32px;
+  }
+  .doc-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--sand-400); }
+  h1 {
+    margin: 0 0 28px;
+    font-family: var(--font-body);
+    font-weight: 200;
+    font-size: clamp(40px, 5.6vw, 62px);
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+    color: var(--ink-900);
+  }
+  h1 em { color: var(--royale-green); font-size: 0.93em; }
+  .standfirst {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-700);
+    max-width: 36em;
+    margin: 0;
+  }
+  .standfirst em { font-size: 1.02em; }
+
+  /* ─── Sections ─── */
+  section { margin-bottom: 88px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-system);
+    font-size: 11px; font-weight: 500;
+    text-transform: lowercase; letter-spacing: 0.12em;
+    color: var(--royale-green);
+    margin-bottom: 18px;
+  }
+  .eyebrow .num {
+    font-family: var(--font-heart); font-style: italic;
+    color: var(--sand-500);
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  h2 {
+    margin: 0 0 28px;
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: clamp(26px, 3.4vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -0.014em;
+    color: var(--ink-900);
+  }
+  h2 em { font-size: 0.96em; }
+  h3 {
+    margin: 40px 0 14px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--ink-900);
+    letter-spacing: -0.005em;
+  }
+  p { margin: 0 0 18px; max-width: 36em; }
+  p:last-child { margin-bottom: 0; }
+  strong { font-weight: 500; color: var(--ink-900); }
+
+  ul.cleanlist {
+    list-style: none;
+    margin: 18px 0 0; padding: 0;
+  }
+  ul.cleanlist li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 12px;
+    line-height: 1.55;
+    max-width: 36em;
+  }
+  ul.cleanlist li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 11px;
+    width: 8px; height: 1px;
+    background: var(--sand-400);
+  }
+
+  /* ─── Pull quote ─── */
+  .pull {
+    margin: 32px 0 0;
+    padding: 28px 0 28px 28px;
+    border-left: 1px solid var(--sand-300);
+    font-family: var(--font-heart);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink-800);
+    max-width: 28em;
+  }
+  .pull span {
+    display: block;
+    margin-top: 14px;
+    font-family: var(--font-system);
+    font-size: 11px;
+    font-style: normal;
+    letter-spacing: 0.08em;
+    text-transform: lowercase;
+    color: var(--sand-500);
+  }
+
+  /* ─── Morning moment sketch ─── */
+  .moment {
+    margin: 32px 0 0;
+    background: linear-gradient(170deg, #07331a 0%, var(--royale-green) 60%, #0a3d22 100%);
+    border-radius: 18px;
+    padding: 64px 32px 56px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .moment::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(172, 215, 144, 0.18) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .moment-crest {
+    width: 28px; height: 28px;
+    margin: 0 auto 22px;
+    position: relative;
+    z-index: 1;
+  }
+  .moment-crest svg { width: 100%; height: 100%; display: block; }
+  .moment-mark {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    color: #fff;
+    margin: 0 0 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .moment-line {
+    font-family: var(--font-heart); font-style: italic;
+    font-size: 17px;
+    color: var(--green-100);
+    margin: 0 0 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .moment-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green-100);
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    animation: breathe 6s ease-in-out infinite;
+    opacity: 0.6;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(0.85); opacity: 0.55; }
+    50%      { transform: scale(1.1); opacity: 0.95; }
+  }
+  .moment-cap {
+    margin-top: 16px;
+    font-family: var(--font-system);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: lowercase;
+    color: rgba(255, 255, 255, 0.5);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── Color swatch grid ─── */
+  .palette {
+    margin: 28px 0 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--sand-200);
+    border: 1px solid var(--sand-200);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .swatch {
+    display: grid;
+    grid-template-columns: 96px 1fr auto;
+    align-items: center;
+    background: #fff;
+    padding: 18px 22px;
+    gap: 22px;
+  }
+  .swatch-chip {
+    width: 64px; height: 64px;
+    border-radius: 10px;
+    position: relative;
+  }
+  .swatch-chip::after {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+  }
+  .swatch-body { min-width: 0; }
+  .swatch-name {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--ink-900);
+    letter-spacing: -0.005em;
+  }
+  .swatch-rationale {
+    font-size: 13px;
+    color: var(--ink-700);
+    line-height: 1.5;
+    margin-top: 4px;
+    max-width: 36em;
+  }
+  .swatch-meta {
+    font-family: var(--font-system);
+    font-size: 11px;
+    color: var(--sand-500);
+    text-align: right;
+    letter-spacing: 0.06em;
+    text-transform: lowercase;
+    white-space: nowrap;
+  }
+  .swatch-meta b {
+    display: block;
+    font-family: var(--font-system);
+    font-weight: 500;
+    color: var(--ink-800);
+    font-size: 12px;
+    letter-spacing: 0;
+    text-transform: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .swatch.locked .swatch-name::after {
+    content: 'locked';
+    display: inline-block;
+    margin-left: 10px;
+    font-family: var(--font-system);
+    font-weight: 500;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sand-500);
+    background: var(--sand-100);
+    padding: 2px 7px;
+    border-radius: 100px;
+    vertical-align: 2px;
+  }
+  .swatch.proposed .swatch-name::after {
+    content: 'proposed';
+    display: inline-block;
+    margin-left: 10px;
+    font-family: var(--font-system);
+    font-weight: 500;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--royale-green);
+    background: var(--green-50);
+    padding: 2px 7px;
+    border-radius: 100px;
+    vertical-align: 2px;
+  }
+  @media (max-width: 620px) {
+    .swatch { grid-template-columns: 64px 1fr; gap: 16px; padding: 16px; }
+    .swatch-chip { width: 48px; height: 48px; }
+    .swatch-meta { grid-column: 2; text-align: left; margin-top: 4px; }
+  }
+
+  /* ─── Type specimen ─── */
+  .specimen {
+    margin: 28px 0 0;
+    border: 1px solid var(--sand-200);
+    border-radius: 14px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .specimen-row {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--sand-200);
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 28px;
+    align-items: baseline;
+  }
+  .specimen-row:last-child { border-bottom: none; }
+  .specimen-label {
+    font-family: var(--font-system);
+    font-size: 10.5px;
+    color: var(--sand-500);
+    letter-spacing: 0.1em;
+    text-transform: lowercase;
+    padding-top: 6px;
+  }
+  .specimen-label b {
+    display: block;
+    font-family: var(--font-system);
+    font-weight: 500;
+    color: var(--ink-800);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+  }
+  .spec-1 {
+    font-family: var(--font-body);
+    font-weight: 200;
+    font-size: 40px;
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+    color: var(--ink-900);
+  }
+  .spec-1 em { font-size: 0.95em; }
+  .spec-2 {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 26px;
+    line-height: 1.18;
+    letter-spacing: -0.012em;
+    color: var(--ink-900);
+  }
+  .spec-3 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--ink-900);
+    letter-spacing: -0.005em;
+  }
+  .spec-4 {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--ink-700);
+    line-height: 1.6;
+    max-width: 32em;
+  }
+  .spec-5 {
+    font-family: var(--font-heart);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--royale-green);
+  }
+  .spec-6 {
+    font-family: var(--font-system);
+    font-size: 13px;
+    color: var(--ink-700);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 620px) {
+    .specimen-row { grid-template-columns: 1fr; gap: 8px; padding: 18px; }
+    .specimen-label { padding-top: 0; }
+  }
+
+  /* ─── References pull ─── */
+  .refs {
+    margin: 24px 0 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ref {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 22px;
+    padding: 18px 0;
+    border-top: 1px solid var(--sand-200);
+  }
+  .ref:last-of-type { border-bottom: 1px solid var(--sand-200); }
+  .ref-name {
+    font-family: var(--font-system);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink-900);
+    text-transform: lowercase;
+  }
+  .ref-name b {
+    display: block;
+    font-family: var(--font-system);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    color: var(--sand-500);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .ref-note { font-size: 14px; line-height: 1.55; color: var(--ink-700); }
+  .ref-note em { font-size: 1.02em; }
+  @media (max-width: 620px) {
+    .ref { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  /* ─── Spec callout (autosave / sidebar / drag link sketches) ─── */
+  .spec-card {
+    margin: 28px 0 0;
+    background: #fff;
+    border: 1px solid var(--sand-200);
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .spec-card-eyebrow {
+    font-family: var(--font-system);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: lowercase;
+    color: var(--sand-500);
+    margin-bottom: 14px;
+  }
+  .spec-card h3 { margin-top: 0; }
+
+  /* ─── Sidebar sketch ─── */
+  .sidebar-sketch {
+    margin: 18px 0 0;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .sb-card {
+    background: var(--sand-50);
+    border: 1px solid var(--sand-200);
+    border-radius: 14px;
+    padding: 18px 16px;
+    font-family: var(--font-body);
+  }
+  .sb-id {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 8px 16px;
+    border-bottom: 1px solid var(--sand-200);
+    margin-bottom: 8px;
+  }
+  .sb-id-av {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-100), var(--sand-300));
+  }
+  .sb-id-name { font-size: 12px; color: var(--ink-800); font-weight: 500; }
+  .sb-id-sub { font-size: 10px; color: var(--sand-500); letter-spacing: 0.06em; text-transform: lowercase; }
+  .sb-section {
+    font-family: var(--font-heart); font-style: italic;
+    font-size: 11px; color: var(--sand-500);
+    padding: 14px 12px 6px;
+    letter-spacing: 0;
+  }
+  .sb-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px; color: var(--ink-700);
+  }
+  .sb-item.active {
+    background: #fff;
+    color: var(--ink-900);
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(26,23,16,0.04);
+  }
+  .sb-item .glyph {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--sand-400);
+    flex-shrink: 0;
+  }
+  .sb-item.active .glyph { background: var(--royale-green); }
+  .sidebar-notes p { font-size: 14px; line-height: 1.55; }
+
+  /* ─── Autosave indicator sketch ─── */
+  .autosave-sketch {
+    margin: 18px 0 0;
+    display: flex; gap: 28px; flex-wrap: wrap;
+  }
+  .autosave-state {
+    flex: 1; min-width: 200px;
+    background: var(--sand-50);
+    border: 1px solid var(--sand-200);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .as-glyph {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+  }
+  .as-glyph.idle { background: var(--sand-300); }
+  .as-glyph.saving {
+    background: var(--royale-green);
+    animation: breathe-glyph 1.4s ease-in-out infinite;
+  }
+  .as-glyph.saved { background: var(--royale-green); opacity: 0.6; }
+  @keyframes breathe-glyph {
+    0%, 100% { transform: scale(0.7); opacity: 0.6; }
+    50%      { transform: scale(1.1); opacity: 1; }
+  }
+  .as-label {
+    font-family: var(--font-system);
+    font-size: 11px; color: var(--ink-700);
+    letter-spacing: 0.04em;
+  }
+  .as-when {
+    margin-top: 4px;
+    font-family: var(--font-heart); font-style: italic;
+    font-size: 12px;
+    color: var(--sand-500);
+  }
+
+  /* ─── Footer ─── */
+  .signoff {
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid var(--sand-200);
+    color: var(--sand-500);
+    font-family: var(--font-system);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  .signoff em { font-family: var(--font-heart); font-style: italic; color: var(--ink-700); font-size: 14px; }
+
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       COVER
+       ═══════════════════════════════════════════════════════════ -->
+  <header class="cover">
+    <div class="mark">
+      <svg viewBox="0 0 1024 1024" fill="none">
+        <path d="M512.544 0C512.544 0 526.976 123.282 577.803 235.746C601.374 287.9 663.51 359.07 701.284 393.96C803.783 488.634 1024 505.18 1024 505.18C1024 505.18 841.894 551.407 730.907 611.252C667.978 653.332 633.289 709.039 610.526 752.886C556.123 857.678 512.277 1024 512.277 1024C512.277 1024 496.665 860.718 425.828 751.767C392.382 700.327 352.853 644.903 298.785 611.809C167.551 531.482 0 504.95 0 504.95C0 504.95 200.95 488.691 297.598 415.867C360.722 368.302 387.94 344.925 427.103 275.683C480.425 181.409 512.544 0 512.544 0Z" fill="#0f4e29"/>
+      </svg>
+      <span>heelar / studio · direction</span>
+    </div>
+
+    <div class="doc-meta">
+      <span>v01 · 2026-05-23</span>
+      <span class="dot"></span>
+      <span>round 01 of n</span>
+      <span class="dot"></span>
+      <span>before any pixels</span>
+    </div>
+
+    <h1>On building Heelar Studio — <em>a letter before the work</em></h1>
+
+    <p class="standfirst">
+      Thirteen pages, eight creation flows, one new surface with no precedent, and a register
+      that lives between functional and felt. Before I touch a frame, this is what I'm holding
+      — <em>the voice, the palette, the references</em>, and the order of operations I'd like
+      your blessing on.
+    </p>
+  </header>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       1 · WHAT I'M READING
+       ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="eyebrow"><span class="num">i</span> what I'm reading</div>
+    <h2>The work is <em>not</em> from zero. It's an escalation.</h2>
+
+    <p>
+      The mid-fi file has roughly <strong>seventy-five named screens</strong> across all eight
+      flows, plus ops states, suspension banners, twins (what the client sees after publish),
+      and a redesigned listing-card system. IA is well-explored. The Session editor is broken
+      into eight phases — Intent → Description → Shape → Availability → Logistics → Exchange →
+      Care touches → Review — and Course, Workshop, Circle, Video, Audio, Blog reuse that
+      eight-phase scaffold with type-specific blocks.
+    </p>
+    <p>
+      That changes my job. I'm not architecting flows; I'm <strong>committing the visual
+      register</strong>. Where the wireframes hold, I escalate. Where they don't (the
+      Dashboard's morning beat, Learning Journey, the sidebar's modern face, autosave + drag
+      affordances), I propose new ground.
+    </p>
+
+    <div class="pull">
+      Get the creation flows right.
+      <span>— Aryan, in the brief</span>
+    </div>
+
+    <p style="margin-top: 28px;">
+      I read this as the brief's true north. Everything serves that one sentence. If the
+      Session editor doesn't feel like writing a letter, nothing else matters.
+    </p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       2 · THE VOICE — 35 on the dial
+       ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="eyebrow"><span class="num">ii</span> the voice</div>
+    <h2>Functional first. <em>Editorial in the margins.</em></h2>
+
+    <p>
+      You set the dial at 35 of 100. That's the right call. Studio is where a practitioner
+      <em>runs their business</em> — not a brochure. At 35, the work is unmistakably calm and
+      considered, but the italic voice appears only at <strong>three intentional
+      moments</strong>:
+    </p>
+
+    <ul class="cleanlist">
+      <li><strong>The Dashboard's opening crest.</strong> One italic tagline beneath the wordmark. The page's only emotional beat — then onto the work.</li>
+      <li><strong>Section dividers in the sidebar.</strong> "manage", "business", "account" — set in Poppins italic at 11px. Quiet labels, not shouted caps.</li>
+      <li><strong>The Profile editor's letter block.</strong> The one section where italic takes the body, not the eyebrow. A real letter to clients.</li>
+    </ul>
+
+    <p style="margin-top: 28px;">
+      Everywhere else, Poppins does the speaking. Inter handles numbers, sidebar items,
+      timestamps, anything tabular. That's it. No italic on KPI cards. No italic on field
+      labels. No italic on toasts. Restraint is the whole point.
+    </p>
+
+    <h3>Type specimen</h3>
+
+    <div class="specimen">
+      <div class="specimen-row">
+        <div class="specimen-label"><b>display</b>Poppins 200<br/>40 / 1.04 / -2.2%</div>
+        <div class="spec-1">Name your <em>session</em></div>
+      </div>
+      <div class="specimen-row">
+        <div class="specimen-label"><b>page title</b>Poppins 300<br/>26 / 1.18 / -1.2%</div>
+        <div class="spec-2">Today, three sessions held</div>
+      </div>
+      <div class="specimen-row">
+        <div class="specimen-label"><b>card head</b>Poppins 500<br/>15 / -0.5%</div>
+        <div class="spec-3">What to expect</div>
+      </div>
+      <div class="specimen-row">
+        <div class="specimen-label"><b>body</b>Poppins 400<br/>15 / 1.6</div>
+        <div class="spec-4">
+          A space where the body remembers it knows how to soften. Sixty minutes, one to one,
+          conducted in person or held over a quiet call.
+        </div>
+      </div>
+      <div class="specimen-row">
+        <div class="specimen-label"><b>emotional</b>Poppins italic<br/>22 / 1.4</div>
+        <div class="spec-5">Creating change within</div>
+      </div>
+      <div class="specimen-row">
+        <div class="specimen-label"><b>data</b>Inter 500<br/>13 / tabular</div>
+        <div class="spec-6">£4,260 MTD · 47 sessions · 4.9 avg</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       3 · THE MORNING MOMENT
+       ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="eyebrow"><span class="num">iii</span> the morning moment</div>
+    <h2>A composed crest — <em>not a sentence</em>.</h2>
+
+    <p>
+      You chose the aesthetic, non-text option for the Dashboard's first beat. I think that's
+      the braver call. The composed crest reads as a moment of arrival, not a personalised
+      pep-talk. The same crest greets every practitioner, every morning, every login — which
+      is precisely what gives it weight. A shared threshold rather than a directed mood.
+    </p>
+
+    <p>
+      It's three elements, vertically composed, on a royale-green field that occupies roughly
+      a third of the viewport above the KPI strip:
+    </p>
+
+    <div class="moment" role="img" aria-label="Mock of the morning crest">
+      <div class="moment-crest">
+        <svg viewBox="0 0 1024 1024" fill="none">
+          <path d="M512.544 0C512.544 0 526.976 123.282 577.803 235.746C601.374 287.9 663.51 359.07 701.284 393.96C803.783 488.634 1024 505.18 1024 505.18C1024 505.18 841.894 551.407 730.907 611.252C667.978 653.332 633.289 709.039 610.526 752.886C556.123 857.678 512.277 1024 512.277 1024C512.277 1024 496.665 860.718 425.828 751.767C392.382 700.327 352.853 644.903 298.785 611.809C167.551 531.482 0 504.95 0 504.95C0 504.95 200.95 488.691 297.598 415.867C360.722 368.302 387.94 344.925 427.103 275.683C480.425 181.409 512.544 0 512.544 0Z" fill="#BCE7CC"/>
+        </svg>
+      </div>
+      <p class="moment-mark">heelar</p>
+      <p class="moment-line">Creating change <em style="color:#fff;font-family:var(--font-heart);font-style:italic;">within</em></p>
+      <div class="moment-dot" aria-hidden="true"></div>
+      <p class="moment-cap">a quiet pulse · ~0.1 hz</p>
+    </div>
+
+    <h3>What it isn't</h3>
+
+    <p>
+      It is not a hero card. It is not a CTA. It is not personalised. It is not animated past
+      the breath. There is no "good morning, Luna." There is no link to anywhere. <em>Below
+      this band the page is functional</em> — KPI strip, today's schedule, alerts, recent
+      activity. The crest is the only place we ask the practitioner to feel before they begin.
+    </p>
+
+    <h3>Why this works at 35-on-the-dial</h3>
+
+    <p>
+      A line like "Yesterday you held three sessions" is intimate but fragile — it punishes
+      the morning after a hard day. A composed crest carries the same calm and never
+      misfires. The italic moves once, slowly. The breath dot continues at one cycle per ten
+      seconds, the same rhythm encoded in your motion tokens. Then the work begins.
+    </p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       4 · COLOR EXTENSIONS
+       ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="eyebrow"><span class="num">iv</span> color extensions</div>
+    <h2>The four service colors stay. <em>Content needs a quieter palette.</em></h2>
+
+    <p>
+      The brief locks green / purple / orange / teal to Session / Course / Workshop / Circle.
+      Video, Audio, Blog need their own register. My recommendation is to <strong>not extend
+      the chromatic system to content</strong>. Content is something the practitioner makes;
+      services are something they hold. They should read differently.
+    </p>
+
+    <p>
+      Service accents stay <em>chromatic</em>. Content accents become <strong>neutral with
+      temperature</strong> — slate, dusk, ochre. Heelar+ gets gold leaf — the only accent
+      with warmth and weight, because it's the tier toggle that appears on every type. Learning
+      Journey gets night indigo — because a journey is deeper than a session, and deserves a
+      color that reads "container" not "category."
+    </p>
+
+    <div class="palette" role="table">
+      <div class="swatch locked" role="row">
+        <div class="swatch-chip" style="background:#0f4e29;"></div>
+        <div class="swatch-body">
+          <div class="swatch-name">Session — royale green</div>
+          <p class="swatch-rationale">Held space. The platform's primary. Unchanged from the brief.</p>
+        </div>
+        <div class="swatch-meta">#0f4e29<b>--royale-green</b></div>
+      </div>
+      <div class="swatch locked" role="row">
+        <div class="swatch-chip" style="background:#462E8A;"></div>
+        <div class="swatch-body">
+          <div class="swatch-name">Course — deep violet</div>
+          <p class="swatch-rationale">Structured time. Multi-week containers. Unchanged.</p>
+        </div>
+        <div class="swatch-meta">#462E8A<b>--purple-900</b></div>
+      </div>
+      <div class="swatch locked" role="row">
+        <div class="swatch-chip" style="background:#a96127;"></div>
+        <div class="swatch-body">
+          <div class="swatch-name">Workshop — fired clay</div>
+          <p class="swatch-rationale">Singular events. A date, a fire, a gathering. Unchanged.</p>
+        </div>
+        <div class="swatch-meta">#a96127<b>--orange-600</b></div>
+      </div>
+      <div class="swatch locked" role="row">
+        <div class="swatch-chip" style="background:#0e7490;"></div>
+        <div class="swatch-body">
+          <div class="swatch-name">Circle — still water</div>
+          <p class="swatch-rationale">Ongoing community. Recurring rhythm. Unchanged.</p>
+        </div>
+        <div class="swatch-meta">#0e7490<b>--teal-600</b></div>
+      </div>
+
+      <div class="swatch proposed" role="row">
+        <div class="swatch-chip" style="background:#2a3a44;"></div>
+        <div class="swatch-body">
+          <div class="swatch-name">Video — slate ink</div>
+          <p class="swatch-rationale">A near-black blue. Reads as archival, considered. Avoids the YouTube-red trope entirely and pairs with sand without fighting the service colors.</p>
+        </div>
+        <div class="swatch-meta">#2a3a44<b>--ink-slate</b></div>
+      </div>
+      <div class="swatch proposed" role="row">
+        <div class="swatch-chip" style="background:#7d6b8a;"></div>
+        <div class="swatch-body">
+          <div class="swatch-name">Audio — dusk</div>
+          <p class="swatch-rationale">Desaturated mauve. The colour of low light, of meditation, of soundscape. Sits adjacent to Course-violet without confusion because it's lighter and warmer.</p>
+        </div>
+        <div class="swatch-meta">#7d6b8a<b>--ink-dusk</b></div>
+      </div>
+      <div class="swatch proposed" role="row">
+        <div class="swatch-chip" style="background:#8b6940;"></div>
+        <div class="swatch-body">
+          <div class="swatch-name">Blog — inkwell ochre</div>
+          <p class="swatch-rationale">A bookprint brown. Reads as type, paper, an editorial. Pulls Workshop-orange one tone darker and one tone less saturated so the two never collide.</p>
+        </div>
+        <div class="swatch-meta">#8b6940<b>--ink-ochre</b></div>
+      </div>
+      <div class="swatch proposed" role="row">
+        <div class="swatch-chip" style="background:#b89058;"></div>
+        <div class="swatch-body">
+          <div class="swatch-name">Heelar+ — gold leaf</div>
+          <p class="swatch-rationale">Reserved for the access-tier toggle, the Heelar+ badge, and revenue-share callouts. Warm gold reads as "considered investment", not "premium gloss".</p>
+        </div>
+        <div class="swatch-meta">#b89058<b>--gold-leaf</b></div>
+      </div>
+      <div class="swatch proposed" role="row">
+        <div class="swatch-chip" style="background:#2c3a5e;"></div>
+        <div class="swatch-body">
+          <div class="swatch-name">Learning Journey — night indigo</div>
+          <p class="swatch-rationale">A deeper blue than slate. Reads as container, as arc, as a long multi-week thing you cross into rather than book. Distinct enough from every other accent that the type-picker reads instantly.</p>
+        </div>
+        <div class="swatch-meta">#2c3a5e<b>--ink-night</b></div>
+      </div>
+    </div>
+
+    <h3>Soft / border companions</h3>
+
+    <p>
+      Each new accent ships with a <code>-soft</code> background (the same hue at ~6% opacity
+      over sand-50) and a <code>-border</code> (the hue at ~18%). Same pattern as the existing
+      service tokens. Engineering can fold them into <code>tokens.css</code> as a single block.
+    </p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       5 · REFERENCES
+       ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="eyebrow"><span class="num">v</span> references</div>
+    <h2>What I'm borrowing. <em>What I'm refusing.</em></h2>
+
+    <p>
+      You asked me to look at the best-in-class creation flows before designing. Here's the
+      short version of what I found and where I'm landing on each.
+    </p>
+
+    <div class="refs">
+      <div class="ref">
+        <div class="ref-name"><b>borrow</b>Airbnb host</div>
+        <div class="ref-note">
+          The way a long onboarding gets cut into legible phases with one big visual per
+          step, one question per screen, and a quiet progress bar at the bottom. <em>I will
+          adopt this for the eight-phase Session editor</em> — one phase at a time, generous
+          column, the phone preview sitting as a quiet companion to the side. <strong>What I
+          refuse</strong>: their hyper-local "hosts in your area are earning $X" — that's
+          exactly the vanity register Heelar opposes.
+        </div>
+      </div>
+      <div class="ref">
+        <div class="ref-name"><b>borrow</b>Notion blocks</div>
+        <div class="ref-note">
+          Slash-menu, drag handles on hover only, inline-edit by default. <em>I will adopt
+          this for Course curriculum + Learning Journey weeks</em>. Every editable region
+          should feel like writing in a document, not filling a form. <strong>What I
+          refuse</strong>: the floating toolbar — too busy for a calm context. Selection
+          actions appear in the right rail instead.
+        </div>
+      </div>
+      <div class="ref">
+        <div class="ref-name"><b>borrow</b>Calendly slots</div>
+        <div class="ref-note">
+          The way availability rules collapse from "every weekday 9-5 in your timezone" into
+          a tight visual grid, with overrides as soft strikethroughs on specific dates. <em>I
+          will adopt this for the Calendar page</em> — the weekly rule is the default state;
+          calendar overlays are clear amendments to it.
+        </div>
+      </div>
+      <div class="ref">
+        <div class="ref-name"><b>refuse</b>Kajabi</div>
+        <div class="ref-note">
+          The platform itself is a productivity reference, but its <em>visual register is the
+          wrong direction for Heelar</em> — heavy product nav, busy dashboards, conversion-rate
+          language. What I will lift is the <strong>module → lesson → media discipline</strong>
+          of its course builder, nothing more. The voice stays Heelar's.
+        </div>
+      </div>
+      <div class="ref">
+        <div class="ref-name"><b>refuse</b>Mighty Networks</div>
+        <div class="ref-note">
+          Closer in spirit to Circle, but the visual treatment leans community-app-bright with
+          gradient buttons and engagement-metric cards. <em>For Heelar Circles, the editor
+          must read as tending a space, not running a community business.</em> The Circle
+          editor (teal accent) should feel like writing in a journal.
+        </div>
+      </div>
+      <div class="ref">
+        <div class="ref-name"><b>borrow</b>YouTube Studio</div>
+        <div class="ref-note">
+          For ContentUploadWorkspace only. The drop-zone → progress → metadata flow, and the
+          chaptered-timestamp table input. <em>I will replace their progress percentage with
+          a breathing-rhythm indicator</em> so a 600 MB upload doesn't feel like a stress
+          test. "Your file is settled. Adding the details next."
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       6 · THE CREATION PATTERN
+       ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="eyebrow"><span class="num">vi</span> the creation pattern</div>
+    <h2>Session is canon. <em>Everything else extends.</em></h2>
+
+    <p>
+      Looking at the eight-phase scaffold across the wireframes, 80% of the layout is shared.
+      The differences are in <em>which phase carries which type-specific block</em>:
+    </p>
+
+    <ul class="cleanlist">
+      <li><strong>Session</strong> — Shape becomes 1:1 / small-group / hybrid. Logistics carries venue.</li>
+      <li><strong>Course</strong> — Shape becomes Curriculum (a Notion-style module tree). Adds drip + welcome cadence.</li>
+      <li><strong>Workshop</strong> — Shape becomes a single date, single time, capacity, agenda.</li>
+      <li><strong>Circle</strong> — Shape becomes Rhythm (recurrence) + Rituals (the between-call container).</li>
+      <li><strong>Video / Audio</strong> — Compressed to six phases. Upload becomes phase 1.</li>
+      <li><strong>Blog</strong> — Compressed to five. Phase 2 is the writing surface itself.</li>
+      <li><strong>Learning Journey</strong> — Eight phases, but Shape is the new editorial surface (see §vii).</li>
+    </ul>
+
+    <p style="margin-top:28px;">
+      <strong>What this means for sequencing.</strong> I build the Session editor as the canonical
+      shell — the typography, the right rail, the phase rail, the autosave indicator, the inline
+      chips, the gallery, the description block, the things-to-know accordion, the live preview
+      — all of it. Once that shell is settled, the other six are extensions, not redesigns.
+      <em>One careful escalation, then six fast ones.</em>
+    </p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       7 · LEARNING JOURNEY — A FIRST POSITION
+       ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="eyebrow"><span class="num">vii</span> learning journey</div>
+    <h2>Not a Gantt chart. <em>A folio of weeks.</em></h2>
+
+    <p>
+      The brief says the Journey is the most creative surface and gives me a full canvas. My
+      initial position — to be tested when we build it:
+    </p>
+
+    <p>
+      <strong>The editing surface reads as an editorial folio.</strong> Weeks (or phases)
+      stack vertically as <em>full-width cards</em> with three layers: an italic intention at
+      top, the woven elements in the middle (Sessions, Course modules, journal prompts,
+      checkpoints), and the close of the week at the bottom. Cards expand inline to edit.
+      No timeline. No Gantt. No "drag this lesson to week 3" — instead, <strong>drag-link
+      chips from a side drawer of existing assets</strong> into the week.
+    </p>
+
+    <p>
+      <strong>Journal prompts are typeset in italic</strong> at preview. The editor uses
+      upright Poppins; preview shows them in Poppins italic, the only place italic carries
+      the body rather than an accent.
+    </p>
+
+    <p>
+      <strong>The arc has a final close.</strong> Not a thank-you screen, not a certificate
+      modal. A real editorial close — a single italic line composed by the practitioner,
+      typeset large, on the night-indigo field. Like the last page of a book.
+    </p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       8 · SIDEBAR + CHROME
+       ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="eyebrow"><span class="num">viii</span> sidebar + chrome</div>
+    <h2>A floating card, not a panel.</h2>
+
+    <p>
+      The existing shell.css already has the sidebar as a white floating card with a 24px
+      right-radius. Good instinct. I'll keep that, but propose three small moves to push it
+      from "competent SaaS sidebar" to "quiet workshop sidebar":
+    </p>
+
+    <ul class="cleanlist">
+      <li><strong>Section labels in Poppins italic</strong>, 11px, lowercase, sand-500. Replaces the current uppercase-Inter tracking. Same information, a different voice.</li>
+      <li><strong>Active state by left tick, not full pill.</strong> A 3px royale-green vertical mark, 20px tall, and a barely-darker text weight. Removes the "selected button" look.</li>
+      <li><strong>Identity tile at top</strong> — a circle of the practitioner's avatar with a single italic verb beneath: "practising as Luna Morales." Replaces the "name + role-pill" pattern.</li>
+    </ul>
+
+    <div class="sidebar-sketch">
+      <div class="sb-card">
+        <div class="sb-id">
+          <div class="sb-id-av"></div>
+          <div>
+            <div class="sb-id-name">Luna Morales</div>
+            <div class="sb-id-sub">practising as</div>
+          </div>
+        </div>
+        <div class="sb-section">manage</div>
+        <div class="sb-item active"><span class="glyph"></span>Dashboard</div>
+        <div class="sb-item"><span class="glyph"></span>Profile</div>
+        <div class="sb-item"><span class="glyph"></span>Content</div>
+        <div class="sb-item"><span class="glyph"></span>Services</div>
+        <div class="sb-item"><span class="glyph"></span>Calendar</div>
+        <div class="sb-section">business</div>
+        <div class="sb-item"><span class="glyph"></span>Clients</div>
+        <div class="sb-item"><span class="glyph"></span>Messages</div>
+      </div>
+      <div class="sidebar-notes">
+        <p>
+          Section dividers in Poppins italic. Active item carries a thin green tick instead of a
+          filled background. Glyphs replaced by 6-pixel dots — restrained, brand-cohesive,
+          legible. Icons return only where they aid recognition (notifications, search).
+        </p>
+        <p>
+          280px width and structural pattern preserved per the locked constraint. The
+          collapse toggle behaviour and avatar-at-bottom <em>cluster</em> stay; the avatar
+          chip moves to the top because that's where identity belongs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       9 · AUTOSAVE
+       ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="eyebrow"><span class="num">ix</span> autosave + readiness</div>
+    <h2>A breath, not a percentage.</h2>
+
+    <p>
+      The brief flags the autosave indicator as open ground. The current percentage bar is
+      functional but loud. My proposal:
+    </p>
+
+    <div class="autosave-sketch">
+      <div class="autosave-state">
+        <div class="as-glyph idle"></div>
+        <div class="as-label">held</div>
+        <div class="as-when">since you stopped typing</div>
+      </div>
+      <div class="autosave-state">
+        <div class="as-glyph saving"></div>
+        <div class="as-label">writing</div>
+        <div class="as-when">a moment</div>
+      </div>
+      <div class="autosave-state">
+        <div class="as-glyph saved"></div>
+        <div class="as-label">saved</div>
+        <div class="as-when">just now · 11:32</div>
+      </div>
+    </div>
+
+    <p style="margin-top:28px;">
+      A single 8-pixel dot in the topbar carries all three states. Idle is dim sand. Saving
+      breathes at one cycle per 1.4 seconds. Saved settles at half-opacity green. The labels
+      sit next to it in Inter 11; the "when" — italic — gives the only soft moment.
+      Readiness becomes a sibling thin track, not a percentage with a number.
+    </p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       10 · SEQUENCING
+       ═══════════════════════════════════════════════════════════ -->
+  <section>
+    <div class="eyebrow"><span class="num">x</span> sequencing</div>
+    <h2>What I'd like to build first.</h2>
+
+    <p>
+      You picked option A — shell + Dashboard + Session creation as canon. Concretely, that
+      means three artefacts in this order, each landing in <code>Studio/</code> as it's done:
+    </p>
+
+    <ul class="cleanlist">
+      <li><strong>Round 01a — Studio shell + canonical Session editor.</strong> The full eight-phase Session creation flow as a single navigable HTML prototype. Topbar, sidebar, creator-topbar, phase rail, all eight phases, autosave + readiness, RightPanel, phone preview, full-preview overlay. This is where every visual decision in this letter lands as pixels.</li>
+      <li><strong>Round 01b — Dashboard.</strong> The composed crest above the fold, KPIs + today + alerts + recent activity below. Inherits everything from the shell. One additional novel artefact: the morning crest itself.</li>
+      <li><strong>Round 01c — Type-selection modal.</strong> Now meaningful because every type accent is defined. The full eight-card picker, in editorial layout.</li>
+    </ul>
+
+    <p style="margin-top: 28px;">
+      Then we pause, and you tell me which moments to push further. After your sign-off on
+      voice + colour + chrome, the remaining seven flows (Course, Workshop, Circle, Video,
+      Audio, Blog, Learning Journey) become a single focused round, because the shell is
+      already settled.
+    </p>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SIGNOFF
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="signoff">
+    <p style="font-family: var(--font-heart); font-style: italic; color: var(--ink-700); font-size: 16px; margin: 0 0 14px;">
+      That's the ground. With your blessing on voice + palette I'll begin the shell.
+    </p>
+    <p style="margin:0;">designed for heelar / round 01 · before pixels · 2026-05-23</p>
+  </div>
+
+</main>
+</body>
+</html>

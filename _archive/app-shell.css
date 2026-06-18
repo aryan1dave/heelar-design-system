@@ -1,0 +1,109 @@
+/* ════════════════════════════════════════════════════════════
+   Heelar — Native app SHELL (Phase 1)
+   Thumb-first · content over chrome · recessive header ·
+   docking mini-player · the centre arrival star.
+   Sits inside a 390-wide device frame.
+   ════════════════════════════════════════════════════════════ */
+.ash { position:relative; width:100%; height:100%; display:flex; flex-direction:column; background:var(--sand-100); font-family:var(--font-body); color:var(--ink-900); overflow:hidden; }
+.ash * { box-sizing:border-box; }
+.ash button { font-family:inherit; cursor:pointer; }
+
+/* ── recessive global header — translucent, brand + avatar only ── */
+.ash-header { position:absolute; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; justify-content:space-between;
+  padding:12px 20px; height:54px; transition:background .3s var(--ease,ease), backdrop-filter .3s, border-color .3s;
+  background:transparent; border-bottom:1px solid transparent; }
+.ash-header.is-scrolled { background:rgba(253,252,250,0.86); backdrop-filter:blur(12px); border-bottom-color:var(--sand-200); }
+.ash-brand { display:inline-flex; align-items:center; gap:8px; font-size:16px; font-weight:600; letter-spacing:-.01em; color:#fff; text-shadow:0 1px 12px rgba(0,0,0,.3); transition:color .3s, text-shadow .3s; }
+.ash-header.is-scrolled .ash-brand { color:var(--ink-900); text-shadow:none; }
+.ash-brand-star { width:20px; height:20px; color:#fff; display:inline-grid; place-items:center; transition:color .3s; } .ash-header.is-scrolled .ash-brand-star { color:var(--royale-green); }
+.ash-brand-star svg { width:20px; height:20px; }
+.ash-avatar { width:34px; height:34px; border-radius:50%; overflow:hidden; border:1.5px solid rgba(255,255,255,.7); background:0; padding:0; flex-shrink:0; transition:border-color .3s; } .ash-header.is-scrolled .ash-avatar { border-color:var(--sand-300); }
+.ash-avatar img { width:100%; height:100%; object-fit:cover; }
+
+/* tab transitions — calm near-instant cross-fade, never a directional slide */
+.ash-fade { animation:ash-tabfade .32s var(--ease,ease); }
+@keyframes ash-tabfade { from { opacity:0; } to { opacity:1; } }
+
+/* ── the scrolling body — content runs under the header (content over chrome) ── */
+.ash-body { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+.ash-body::-webkit-scrollbar { display:none; } .ash-body { scrollbar-width:none; }
+
+/* ── the dock: mini-player + tab bar, pinned to the thumb zone ── */
+.ash-dock { position:relative; z-index:25; flex-shrink:0; }
+
+/* docking mini-player — settles up above the bar like a real object */
+.ash-mini { position:relative; display:flex; align-items:center; gap:12px; margin:0 10px 6px; padding:8px 10px; border-radius:16px;
+  background:rgba(20,40,28,0.96); backdrop-filter:blur(14px); box-shadow:0 12px 34px -14px rgba(0,0,0,.5); cursor:pointer; overflow:hidden;
+  animation:ash-dock-in .5s var(--ease,ease); will-change:transform; }
+@keyframes ash-dock-in { from { transform:translateY(70px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+.ash-mini-grip { position:absolute; top:4px; left:50%; transform:translateX(-50%); width:28px; height:3px; border-radius:3px; background:rgba(255,255,255,.22); }
+.ash-mini-cover { width:42px; height:42px; border-radius:10px; overflow:hidden; flex-shrink:0; } .ash-mini-cover img { width:100%; height:100%; object-fit:cover; }
+.ash-mini-mid { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.ash-mini-title { font-size:13.5px; font-weight:500; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ash-mini-by { font-size:11.5px; color:rgba(255,255,255,.62); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ash-mini-btn { width:40px; height:40px; border-radius:50%; flex-shrink:0; background:rgba(255,255,255,.14); color:#fff; border:0; display:grid; place-items:center; } .ash-mini-btn svg { width:17px; height:17px; }
+.ash-mini-x { width:30px; height:40px; flex-shrink:0; background:0; border:0; color:rgba(255,255,255,.5); display:grid; place-items:center; } .ash-mini-x svg { width:15px; height:15px; }
+.ash-mini-progress { position:absolute; left:0; right:0; bottom:0; height:2px; background:rgba(255,255,255,.14); } .ash-mini-progress span { display:block; height:100%; background:#8fd3b3; }
+
+/* tab bar */
+.ash-tabbar { position:relative; display:flex; align-items:flex-start; justify-content:space-around; padding:8px 8px 22px;
+  background:rgba(253,252,250,0.92); backdrop-filter:blur(14px); border-top:1px solid var(--sand-200); }
+.ash-tab { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; background:0; border:0; padding:6px 0 0; color:var(--sand-500); min-height:48px; transition:color .25s var(--ease,ease); }
+.ash-tab.on { color:var(--royale-green); }
+.ash-tab-ico { width:25px; height:25px; display:grid; place-items:center; } .ash-tab-ico svg { width:24px; height:24px; }
+.ash-tab-av { width:25px; height:25px; border-radius:50%; object-fit:cover; border:1.5px solid currentColor; }
+.ash-tab.on .ash-tab-av { border-width:2px; }
+.ash-tab-lbl { font-size:10.5px; font-weight:500; letter-spacing:.01em; }
+
+/* the centre arrival star — raised, the soul of the bar */
+.ash-arrival { position:relative; flex:0 0 auto; width:60px; height:60px; margin-top:-18px; border:0; background:0; display:grid; place-items:center; }
+.ash-arrival-halo { position:absolute; inset:6px; border-radius:50%; background:radial-gradient(circle, rgba(15,78,41,.22), transparent 70%); animation:ash-breathe 10s var(--ease-breath,ease-in-out) infinite; }
+.ash-arrival-star { position:relative; width:56px; height:56px; border-radius:50%; display:grid; place-items:center; color:var(--royale-green);
+  background:linear-gradient(165deg, #fdfcfa, #f0ece5); box-shadow:0 8px 22px -6px rgba(15,78,41,.5), inset 0 1px 0 rgba(255,255,255,.8); transition:transform .4s var(--ease,ease); }
+.ash-arrival:hover .ash-arrival-star { transform:translateY(-2px); } .ash-arrival:active .ash-arrival-star { transform:scale(.94); }
+.ash-arrival-star svg { width:30px; height:30px; }
+/* resting breath — reads as living/inviting (arrive, not create); barely-there */
+.ash-arrival-star { animation:ash-star-breath 10s var(--ease-breath,ease-in-out) infinite; }
+@keyframes ash-star-breath { 0%,100% { transform:scale(1); box-shadow:0 8px 22px -6px rgba(15,78,41,.5), inset 0 1px 0 rgba(255,255,255,.8); } 50% { transform:scale(1.045); box-shadow:0 10px 28px -6px rgba(15,78,41,.6), inset 0 1px 0 rgba(255,255,255,.8); } }
+.ash-arrival:active .ash-arrival-star { animation:none; transform:scale(.94); }
+@keyframes ash-breathe { 0%,100% { opacity:.5; transform:scale(.9); } 50% { opacity:1; transform:scale(1.05); } }
+
+/* ── demo body so the shell sits over real content ── */
+.ash-demo { min-height:100%; }
+.ash-demo-hero { position:relative; height:420px; } .ash-demo-hero img { width:100%; height:100%; object-fit:cover; }
+.ash-demo-veil { position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,40,24,.32) 0, rgba(13,32,20,.1) 40%, rgba(249,247,244,0) 70%, var(--sand-100) 100%); }
+.ash-demo-herotext { position:absolute; left:24px; right:24px; top:88px; }
+.ash-demo-eye { font-size:12px; font-weight:600; letter-spacing:.04em; color:rgba(255,255,255,.9); margin-bottom:10px; }
+.ash-demo-h { font-family:var(--font-body); font-weight:300; font-size:34px; line-height:1.08; letter-spacing:-.022em; color:#fff; margin:0; } .ash-demo-h em { font-family:var(--font-heart,Georgia,serif); font-style:italic; font-weight:500; }
+.ash-demo-note { padding:28px 24px 80px; font-size:13px; font-style:italic; color:var(--sand-500); text-align:center; }
+
+/* ════ the immersive arrival overlay — the app falls away ════ */
+.ash-arrival-overlay { position:absolute; inset:0; z-index:60; display:flex; flex-direction:column;
+  background:linear-gradient(180deg, #f4d9b0 0%, #d8a774 24%, #6e6b58 54%, #133024 100%);
+  opacity:0; transform:scale(.9); transform-origin:50% 100%; transition:opacity .5s var(--ease,ease), transform .55s var(--ease,ease); }
+.ash-arrival-overlay.in { opacity:1; transform:scale(1); }
+.ash-ar-sky { position:absolute; inset:0; background:radial-gradient(120% 56% at 72% 8%, rgba(255,244,214,.5), transparent 60%); pointer-events:none; }
+.ash-ar-close { position:absolute; top:16px; left:50%; transform:translateX(-50%); z-index:3; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); color:#fff; backdrop-filter:blur(8px); display:grid; place-items:center; } .ash-ar-close svg { width:20px; height:20px; }
+.ash-ar-body { position:relative; z-index:2; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px 32px 60px; }
+.ash-ar-eye { display:inline-flex; align-items:center; gap:9px; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.8); margin-bottom:18px; }
+.ash-ar-dot { width:7px; height:7px; border-radius:50%; background:#8fd3b3; box-shadow:0 0 10px #8fd3b3; animation:ash-breathe 10s var(--ease-breath,ease-in-out) infinite; }
+.ash-ar-prompt { font-family:var(--font-heart,Georgia,serif); font-weight:400; font-size:30px; line-height:1.3; color:#fff; margin:0 0 40px; max-width:15ch; text-shadow:0 2px 30px rgba(0,0,0,.25); } .ash-ar-prompt em { font-style:italic; font-weight:500; }
+.ash-ar-orb { position:relative; width:108px; height:108px; border-radius:50%; border:0; display:grid; place-items:center; color:#fff;
+  background:radial-gradient(circle at 40% 34%, #fff 0%, #5fb49a 44%, #2f7d68 78%, #1f5446 100%);
+  box-shadow:0 0 60px -6px rgba(95,180,154,.6), inset -8px -10px 24px rgba(15,60,42,.5), inset 6px 6px 20px rgba(255,255,255,.4);
+  animation:ash-orb 9s var(--ease-breath,ease-in-out) infinite; transition:transform .4s var(--ease,ease); }
+.ash-ar-orb:active { transform:scale(.95); }
+.ash-ar-orb::before, .ash-ar-orb::after { content:''; position:absolute; inset:0; border-radius:50%; border:1.5px solid rgba(150,210,190,.5); animation:ash-ripple 3.4s var(--ease,ease-out) infinite; }
+.ash-ar-orb::after { animation-delay:1.7s; } .ash-ar-orb svg { width:30px; height:30px; position:relative; z-index:1; }
+@keyframes ash-orb { 0%,100% { transform:scale(.96);} 50% { transform:scale(1.05);} }
+@keyframes ash-ripple { 0% { transform:scale(1); opacity:.6;} 100% { transform:scale(2.1); opacity:0;} }
+.ash-ar-tap { margin-top:22px; font-size:13px; font-style:italic; color:rgba(255,255,255,.74); }
+.ash-ar-write { display:flex; align-items:center; gap:8px; width:min(330px,86%); margin-top:18px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.26); border-radius:100px; padding:6px 6px 6px 20px; backdrop-filter:blur(10px); }
+.ash-ar-write input { flex:1; background:0; border:0; outline:0; color:#fff; font-family:inherit; font-size:14.5px; } .ash-ar-write input::placeholder { color:rgba(255,255,255,.6); font-style:italic; }
+.ash-ar-write button { width:38px; height:38px; border-radius:50%; flex-shrink:0; background:#fff; color:var(--royale-green); border:0; display:grid; place-items:center; } .ash-ar-write button svg { width:16px; height:16px; }
+.ash-ar-body.reflected .ash-ar-mark { color:#fff; margin-bottom:24px; } .ash-ar-mark svg { width:46px; height:46px; animation:ash-breathe 10s var(--ease-breath,ease-in-out) infinite; }
+.ash-ar-reflect { font-family:var(--font-heart,Georgia,serif); font-style:italic; font-size:24px; line-height:1.46; color:#fff; margin:0 0 36px; max-width:22ch; text-shadow:0 2px 30px rgba(0,0,0,.3); }
+.ash-ar-step { display:inline-flex; align-items:center; gap:10px; padding:15px 30px; border-radius:100px; background:#fff; color:var(--royale-green); font-size:15px; font-weight:600; border:0; } .ash-ar-step svg { width:16px; height:16px; }
+.ash-ar-soft { margin-top:16px; background:0; border:0; color:rgba(255,255,255,.74); font-size:13px; font-weight:500; }
+
+@media (prefers-reduced-motion: reduce) { .ash-arrival-halo, .ash-ar-dot, .ash-ar-orb, .ash-ar-orb::before, .ash-ar-orb::after, .ash-ar-mark svg, .ash-arrival-overlay, .ash-arrival-star, .ash-fade, .ash-mini { animation:none !important; transition:none !important; } }

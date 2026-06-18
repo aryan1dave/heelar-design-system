@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Money edge states (V2)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/money-edge.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .me-artboard { width: 100%; height: 100%; }
+  /* review affordance — discreet theme toggle (canvas chrome, never inside a screen) */
+  #themeToggle { position:fixed; inset-block-start:16px; inset-inline-end:16px; z-index:9999;
+    display:inline-flex; align-items:center; gap:8px; padding-block:8px; padding-inline:14px;
+    border-radius:100px; border:1px solid rgba(255,255,255,.16); background:rgba(20,18,12,.66);
+    color:#f3efe7; font-family:'Poppins',sans-serif; font-size:12.5px; font-weight:500; cursor:pointer;
+    backdrop-filter:blur(10px); transition:background .2s; }
+  #themeToggle:hover { background:rgba(20,18,12,.85); }
+  #themeToggle .tt-dot { width:9px; height:9px; border-radius:50%; background:#e9e2d4; box-shadow:inset -2px -2px 0 #b9b0a0; }
+  body.dark-on #themeToggle .tt-dot { background:#2f9e6b; box-shadow:none; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<button id="themeToggle" aria-pressed="false"><span class="tt-dot"></span><span class="tt-label">Dark mode</span></button>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/money-edge.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard } = window;
+const { MeRefundTimeline, MeProRatedRefund, MeRefundMathStudio, MeSeasoningBanner, MePayoutMethodChange, MeClawbackNotice, MeSplitRow, MeInstallmentSchedule, MeReceiptsRoom, MeProblemWithPurchase, MeYearEndStatement } = window;
+
+function F({ children, mobile }) {
+  return <div className="me-host"><div className={"me-frame" + (mobile ? ' is-mobile' : '')}><span className="me-sample"><span className="me-sample-dot" />Sample</span>{children}</div></div>;
+}
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Money · V2 edge states"
+      subtitle={<>The money matrix walk, given screens. Client app receipts &amp; cards, and the Studio earnings room — each state <strong>extends</strong> an existing anatomy. The constants: <strong>one math two windows, the split stays visible, refunds say issued vs arrived, nothing hidden, amber never red</strong>. Refund reassurance follows the house rule — a hairline and a calm green check, never a tinted disc.</>}
+      defaultZoom={0.5}
+    >
+      {/* CLIENT */}
+      <DCSection id="refund-time" title="1 · Refund timing honesty (client)" subtitle="The issued-vs-arrived distinction support always has to field — a quiet timeline on the refund card. Never just 'refunded'. Follows the house treatment: hairline + green check + plain text.">
+        <DCArtboard id="rt-d" label="Desktop · refund on its way" width={680} height={560}><F><MeRefundTimeline /></F></DCArtboard>
+        <DCArtboard id="rt-m" label="App · refund on its way" width={390} height={560}><F mobile><MeRefundTimeline /></F></DCArtboard>
+      </DCSection>
+
+      <DCSection id="a1-promath" title="A1 · The pro-rated refund math (client)" subtitle={<>The anti-argument state, on the refund card itself: between the header and the timeline, the arithmetic shows its working (the AD3d principle — never black-box). Four states: pro-rated, the half-refund window, a flat full refund (block absent), and the kindest edge — zero lessons, full refund, stating itself.</>}>
+        <DCArtboard id="a1-pro" label="Pro-rated · £24 of £40" width={680} height={760}><F><MeRefundTimeline mode="prorated" /></F></DCArtboard>
+        <DCArtboard id="a1-half" label="Half-refund window · £20 of £40" width={680} height={760}><F><MeRefundTimeline mode="half" /></F></DCArtboard>
+        <DCArtboard id="a1-full" label="Full refund · math block absent" width={680} height={560}><F><MeRefundTimeline mode="full" /></F></DCArtboard>
+        <DCArtboard id="a1-zero" label="Zero lessons · full refund per policy" width={680} height={760}><F><MeRefundTimeline mode="zero" /></F></DCArtboard>
+        <DCArtboard id="a1-m" label="App · pro-rated math" width={390} height={780}><F mobile><MeRefundTimeline mode="prorated" /></F></DCArtboard>
+      </DCSection>
+
+      <DCSection id="a2-promath" title="A2 · The same math, practitioner-framed (Studio)" subtitle={<>The identical arithmetic in the earnings row — the numbers are <strong>literally the same</strong> as the client's, or the state has failed. The 85/15 applies to the refund too: both shares shrink together; the practitioner never eats the platform's portion. Pending (ghosted), settled, and the already-paid-out case (offset from the next payout).</>}>
+        <DCArtboard id="a2-pending" label="Refund pending · ghosted" width={680} height={560}><F><MeRefundMathStudio state="pending" /></F></DCArtboard>
+        <DCArtboard id="a2-settled" label="Settled · £20.40 + £3.60" width={680} height={560}><F><MeRefundMathStudio state="settled" /></F></DCArtboard>
+        <DCArtboard id="a2-paidout" label="Already paid out · offset next payout" width={680} height={580}><F><MeRefundMathStudio state="paidout" /></F></DCArtboard>
+        <DCArtboard id="a2-m" label="Studio app · settled" width={390} height={580}><F mobile><MeRefundMathStudio state="settled" /></F></DCArtboard>
+      </DCSection>
+
+      <DCSection id="prorate" title="2 · The pro-rated math, shown (both windows)" subtitle="A consumption-based course refund renders its arithmetic — and the client and the practitioner see the identical line. One math, two windows, zero arguments.">
+        <DCArtboard id="pm-client" label="Client · the receipt" width={680} height={560}><F><MeProRatedRefund side="client" /></F></DCArtboard>
+        <DCArtboard id="pm-prac" label="Practitioner · the booking (same numbers)" width={680} height={560}><F><MeProRatedRefund side="prac" /></F></DCArtboard>
+      </DCSection>
+
+      <DCSection id="installments" title="5 · Installment schedule (client)" subtitle="Extends the subscription card: upcoming installments listed, change-card action, each past installment receipted.">
+        <DCArtboard id="in-d" label="Desktop · 3 × £40, 2 remaining" width={680} height={620}><F><MeInstallmentSchedule /></F></DCArtboard>
+        <DCArtboard id="in-m" label="App · payment plan" width={390} height={620}><F mobile><MeInstallmentSchedule /></F></DCArtboard>
+      </DCSection>
+
+      <DCSection id="receipts" title="6 · Receipts room (client)" subtitle="Every purchase's receipt in-app — date, item, practitioner, amount, the VAT line where applicable (Bazaar), download — beside the emailed copies. Consumer prices are tax-inclusive and final.">
+        <DCArtboard id="re-d" label="Desktop · receipts" width={680} height={620}><F><MeReceiptsRoom /></F></DCArtboard>
+        <DCArtboard id="re-m" label="App · receipts" width={390} height={640}><F mobile><MeReceiptsRoom /></F></DCArtboard>
+      </DCSection>
+
+      <DCSection id="problem" title="7 · 'Problem with this purchase?' (client)" subtitle="A quiet link on every purchase card opens a support thread pre-filled with the booking context — the gentler sibling of the evidence pack, resolving most disputes before they become disputes.">
+        <DCArtboard id="pp-link" label="The quiet link on the card" width={680} height={420}><F><MeProblemWithPurchase stage="link" /></F></DCArtboard>
+        <DCArtboard id="pp-thread" label="→ a support thread, context attached" width={680} height={560}><F><MeProblemWithPurchase stage="thread" /></F></DCArtboard>
+        <DCArtboard id="pp-m" label="App · the link" width={390} height={420}><F mobile><MeProblemWithPurchase stage="link" /></F></DCArtboard>
+      </DCSection>
+
+      {/* STUDIO */}
+      <DCSection id="clawback" title="3 · Per-event clawback notice (Studio)" subtitle="When a refund touches paid-out earnings — the single-event, gentle version (distinct from the negative-balance explainer). 'A refund was issued for Thursday's session — £34 returns from your coming earnings. Nothing to do.'">
+        <DCArtboard id="cl-d" label="Studio · earnings row notice" width={680} height={440}><F><MeClawbackNotice /></F></DCArtboard>
+        <DCArtboard id="cl-m" label="Studio app · earnings row" width={390} height={440}><F mobile><MeClawbackNotice /></F></DCArtboard>
+      </DCSection>
+
+      <DCSection id="split" title="4 · The split, transparent (Studio earnings rows)" subtitle="Every earning line shows its anatomy on tap: '£40 booking · £34 to you · £6 platform (15%)'. The split is the deal; the deal stays visible. Card processing is absorbed inside the 15%.">
+        <DCArtboard id="sp-open" label="Tapped open · the anatomy" width={680} height={420}><F><MeSplitRow open={true} /></F></DCArtboard>
+        <DCArtboard id="sp-m" label="Studio app · split" width={390} height={420}><F mobile><MeSplitRow open={true} /></F></DCArtboard>
+      </DCSection>
+
+      <DCSection id="yearend" title="8 · Year-end statement (Studio)" subtitle="The practitioner-facing end of the year-end run — 'Your 2026 statement' download card, appearing each January. Payout currency is fixed at rail setup; changing it is a support path, named here.">
+        <DCArtboard id="ye-d" label="Studio · 2026 statement" width={680} height={560}><F><MeYearEndStatement /></F></DCArtboard>
+        <DCArtboard id="ye-m" label="Studio app · 2026 statement" width={390} height={580}><F mobile><MeYearEndStatement /></F></DCArtboard>
+      </DCSection>
+
+      <DCSection id="b1-season" title="B1 · First-payout seasoning (Studio)" subtitle={<>A fraud-control face: invisible policy becomes visible protection. Present from approval until the first payout releases; gone forever after. Calm, never amber — the word “hold” never appears, because this is seasoning, framed as protection. Pre-first-session, awaiting Friday, and released (the one-time “Your first payout” badge).</>}>
+        <DCArtboard id="b1-pre" label="Pre-first-session" width={680} height={320}><F><MeSeasoningBanner state="pre" /></F></DCArtboard>
+        <DCArtboard id="b1-await" label="Session done · awaiting Friday" width={680} height={320}><F><MeSeasoningBanner state="awaiting" /></F></DCArtboard>
+        <DCArtboard id="b1-released" label="Released · first-payout badge" width={680} height={320}><F><MeSeasoningBanner state="released" /></F></DCArtboard>
+        <DCArtboard id="b1-m" label="Studio app · awaiting" width={390} height={360}><F mobile><MeSeasoningBanner state="awaiting" /></F></DCArtboard>
+      </DCSection>
+
+      <DCSection id="b2-method" title="B2 · Payout method change (Studio)" subtitle={<>The full flow, every step designed: the 2FA step (enroll if needed, lock after three tries), the confirm sheet that lists every consequence <strong>before</strong> it happens, the 7-day old-contact notice, and the conditional 48h hold chip (only over £250, within 48h — otherwise no mention).</>}>
+        <DCArtboard id="b2-2fa" label="Step 1 · confirm it’s you (2FA)" width={680} height={460}><F><MePayoutMethodChange step="2fa" /></F></DCArtboard>
+        <DCArtboard id="b2-enroll" label="Not enrolled · set up two-factor" width={680} height={420}><F><MePayoutMethodChange step="enroll" /></F></DCArtboard>
+        <DCArtboard id="b2-locked" label="Three tries · paused 1 hour" width={680} height={460}><F><MePayoutMethodChange step="locked" /></F></DCArtboard>
+        <DCArtboard id="b2-confirm" label="Step 2 · confirm with consequences" width={680} height={600}><F><MePayoutMethodChange step="confirm" /></F></DCArtboard>
+        <DCArtboard id="b2-notice" label="After · the 7-day notice" width={680} height={420}><F><MePayoutMethodChange step="notice" /></F></DCArtboard>
+        <DCArtboard id="b2-hold" label="Conditional · the 48h hold chip" width={680} height={420}><F><MePayoutMethodChange step="hold" /></F></DCArtboard>
+        <DCArtboard id="b2-m" label="Studio app · confirm" width={390} height={620}><F mobile><MePayoutMethodChange step="confirm" /></F></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+<script>
+  (function () {
+    var on = false, btn = document.getElementById('themeToggle');
+    function apply() { document.querySelectorAll('.me-frame').forEach(function (h) { h.classList.toggle('dark', on); }); }
+    btn.addEventListener('click', function () {
+      on = !on; document.body.classList.toggle('dark-on', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.querySelector('.tt-label').textContent = on ? 'Light mode' : 'Dark mode';
+      apply();
+    });
+    new MutationObserver(function () { if (on) apply(); }).observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
+</body>
+</html>

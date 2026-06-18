@@ -1,0 +1,39 @@
+/* ════════════════════════════════════════════════════════════
+ HEELAR — BOOKING · Journey additions (Flow A · cohort)
+ Reuses .bk-host chrome + course/workshop patterns. Adds:
+ cohort start banner, the arc (phases), accepted-to-pay state.
+ ════════════════════════════════════════════════════════════ */
+
+.bk-host .jo-cohort { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 16px; background: var(--sand-150); margin-bottom: 20px; }
+.bk-host .jo-cohort-cal { width: 56px; height: 56px; border-radius: 14px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: var(--shadow-card); }
+.bk-host .jo-cohort-cal .jcc-m { font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: none; color: var(--accent-journey); }
+.bk-host .jo-cohort-cal .jcc-d { font-family: var(--font-body); font-weight: 300; font-size: 24px; line-height: 1; color: var(--ink-900); }
+.bk-host .jo-cohort-when { font-size: 14.5px; font-weight: 600; color: var(--ink-900); letter-spacing: -0.008em; }
+.bk-host .jo-cohort-meta { font-size: 12.5px; color: var(--accent-journey); margin-top: 3px; font-weight: 500; }
+.bk-host .jo-places { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-700); margin-top: 5px; }
+.bk-host .jo-places strong { color: var(--accent-journey); font-weight: 600; }
+
+/* the arc */
+.bk-host .jo-arc-head { font-size: 13px; font-weight: 500; color: var(--ink-900); margin-bottom: 14px; }
+.bk-host .jo-arc { position: relative; display: flex; flex-direction: column; gap: 0; margin-bottom: 22px; }
+.bk-host .jo-phase { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 14px; padding-bottom: 20px; }
+.bk-host .jo-phase:last-child { padding-bottom: 0; }
+.bk-host .jo-phase::before { content: ""; position: absolute; left: 13px; top: 24px; bottom: -4px; width: 1.5px; background: var(--sand-300); }
+.bk-host .jo-phase:last-child::before { display: none; }
+.bk-host .jo-phase-dot { width: 28px; height: 28px; border-radius: 50%; background: color-mix(in oklab, var(--accent-journey) 14%, #fff); border: 1.5px solid color-mix(in oklab, var(--accent-journey) 32%, transparent); display: grid; place-items: center; flex-shrink: 0; z-index: 1; }
+.bk-host .jo-phase-dot span { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-journey); }
+.bk-host .jo-phase-when { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: none; color: var(--accent-journey); }
+.bk-host .jo-phase-title { font-size: 14.5px; font-weight: 500; color: var(--ink-900); margin-top: 3px; letter-spacing: -0.006em; }
+.bk-host .jo-phase-note { font-size: 12.5px; color: var(--ink-700); margin-top: 2px; line-height: 1.45; }
+
+.bk-host .jo-includes { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+.bk-host .jo-inc { display: flex; align-items: flex-start; gap: 11px; font-size: 13.5px; color: var(--ink-800); }
+.bk-host .jo-inc-tick { width: 20px; height: 20px; border-radius: 50%; background: color-mix(in oklab, var(--accent-journey) 14%, #fff); display: grid; place-items: center; color: var(--accent-journey); flex-shrink: 0; margin-top: 1px; }
+.bk-host .jo-inc-tick svg { width: 11px; height: 11px; }
+
+/* accepted → pay banner */
+.bk-host .jo-accepted { display: flex; gap: 13px; padding: 16px 18px; border-radius: 16px; background: color-mix(in oklab, var(--royale-green) 9%, #fff); border: 1px solid color-mix(in oklab, var(--royale-green) 24%, transparent); margin-bottom: 22px; }
+.bk-host .jo-accepted img { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; }
+.bk-host .jo-accepted .ja-title { font-size: 13.5px; font-weight: 600; color: var(--ink-900); margin-bottom: 3px; }
+.bk-host .jo-accepted .ja-text { font-size: 12.5px; line-height: 1.5; color: var(--ink-700); }
+.bk-host .jo-accepted .ja-text em { font-style: italic; }

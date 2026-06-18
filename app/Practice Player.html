@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — The Practice Player (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-player.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150,#f4f0e9); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/app-player.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracticePlayer } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function App(){
+  return (
+    <DesignCanvas title="Heelar — The Practice Player (the convergence screen)"
+      subtitle={<>Everything hands off here — Today’s Continue, every course/journey/circle element, the reel’s audio, a session recording. The docking mini-player’s full form. <strong>Three acts</strong>: human on the way in (the practitioner present, a voice-note intro) → <strong>completely immersive</strong> while playing (the app falls away, chrome recedes, tap to summon controls) → a dignified <strong>afterglow</strong> (reflect / book a 1:1 / return to your path — finishing is the feature, never an autoplay grab). Matches the craft (Spotify polish · Insight Timer ritual · YouTube full↔mini) but wins on the three: <strong>a doorway to a person, a dignified ending, it remembers your path</strong>. Honours the practitioner-traced content model. <em>Native-audio table stakes — background / lock-screen / true offline — are an engineering dependency (Expo + react-native-track-player + native background-mode config); represented here as states.</em></>}
+      defaultZoom={0.46}>
+      <DCSection id="three" title="The three acts — human, immersive, human" subtitle="The shape: you’re about to sit with a person (entering), the app falls away so you can be in it (playing), and finishing lands you softly with a real next step (afterglow). The bracket of a human on either side is the move none of Spotify / YouTube / Insight Timer make.">
+        <DCArtboard id="a-enter" label="1 · Entering · audio (the human)" width={404} height={858}><Phone><PracticePlayer medium="audio" act="enter" /></Phone></DCArtboard>
+        <DCArtboard id="a-play" label="2 · Playing · audio (immersive, controls hidden)" width={404} height={858}><Phone><PracticePlayer medium="audio" act="play" variant="default" /></Phone></DCArtboard>
+        <DCArtboard id="a-controls" label="2b · Playing · controls summoned (tap)" width={404} height={858}><Phone><PracticePlayer medium="audio" act="play" variant="controls" /></Phone></DCArtboard>
+        <DCArtboard id="a-after" label="3 · Afterglow · from a path (the win)" width={404} height={858}><Phone><PracticePlayer medium="audio" act="afterglow" variant="default" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="video" title="Video practice — same shape, immersive cinema" subtitle="Video runs the same three acts: the practitioner present on the way in, full-bleed immersive with captions + chapters while playing (controls fade, tap to summon), and PiP on leave. Rotating to landscape gives a full cinema view. The afterglow can stand alone when launched outside a path.">
+        <DCArtboard id="v-enter" label="Entering · video" width={404} height={858}><Phone><PracticePlayer medium="video" act="enter" /></Phone></DCArtboard>
+        <DCArtboard id="v-play" label="Playing · video (controls summoned)" width={404} height={858}><Phone><PracticePlayer medium="video" act="play" variant="controls" /></Phone></DCArtboard>
+        <DCArtboard id="v-landscape" label="Landscape · rotated cinema view" width={872} height={420}><div className="phone" style={{width:858,height:404,borderRadius:38}}><div className="phone-screen" style={{borderRadius:33}}><PracticePlayer medium="video" act="landscape" /></div></div></DCArtboard>
+        <DCArtboard id="v-after" label="Afterglow · standalone (no path to return to)" width={404} height={858}><Phone><PracticePlayer medium="video" act="afterglow" variant="standalone" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="dock" title="Docking & background — one object, two sizes" subtitle="Drag the full player down and it becomes the mini-player above the tab bar (the same object, smaller — keeps playing, survives navigation; a tap rises back). Backgrounded or locked, it’s the system now-playing with real artwork + controls. These native-audio capabilities are an ENGINEERING dependency — flagged.">
+        <DCArtboard id="d-mini" label="Docked · mini-player above the tabs" width={404} height={858}><Phone><PracticePlayer medium="audio" act="mini" /></Phone></DCArtboard>
+        <DCArtboard id="d-lock" label="Locked · system now-playing" width={404} height={858}><Phone><PracticePlayer medium="audio" act="lockscreen" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="edges" title="Edge states — calm, never broken" subtitle="The price of being believed as a real player: a voice-note intro on the way in, buffering that breathes (never a spinner-stall), media-failed that’s warm and keeps your place, true offline (downloaded plays / not-downloaded offers what is saved), and Heelar+ gated content as a soft taste, never a hard lock mid-practice.">
+        <DCArtboard id="e-voicenote" label="Entering · voice-note intro (the doorway)" width={404} height={858}><Phone><PracticePlayer medium="audio" act="enter" variant="voicenote" /></Phone></DCArtboard>
+        <DCArtboard id="e-buffer" label="Buffering · breathes, never stalls" width={404} height={858}><Phone><PracticePlayer medium="audio" act="play" variant="buffering" /></Phone></DCArtboard>
+        <DCArtboard id="e-failed" label="Media failed · warm, keeps your place" width={404} height={858}><Phone><PracticePlayer medium="audio" act="play" variant="failed" /></Phone></DCArtboard>
+        <DCArtboard id="e-off-yes" label="Offline · downloaded, plays anyway" width={404} height={858}><Phone><PracticePlayer medium="audio" act="offline" variant="offline-yes" /></Phone></DCArtboard>
+        <DCArtboard id="e-off-no" label="Offline · not saved, here’s what is" width={404} height={858}><Phone><PracticePlayer medium="audio" act="offline" variant="offline-no" /></Phone></DCArtboard>
+        <DCArtboard id="e-gated" label="Heelar+ · soft taste, not a hard lock" width={404} height={858}><Phone><PracticePlayer medium="audio" act="enter" variant="gated" /></Phone></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

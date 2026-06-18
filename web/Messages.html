@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Messages</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/messages.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; min-height:100vh; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .mg-artboard { width:100%; height:100%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/messages-data.jsx"></script>
+<script type="text/babel" src="../client/messages.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, Messages } = window;
+function App() {
+  return (
+    <DesignCanvas
+      title="Messages · the inbox"
+      subtitle={<>Where a client's conversations with practitioners live — <strong>client ↔ practitioner only</strong>, never client-to-client. WhatsApp-familiar (bubbles, voice notes, attachments, presence) but a <strong>calm correspondence</strong>, not a pinging chat app. Every thread anchors to a real practitioner + the work shared (journey / sessions). A persistent <strong>safeguarding line</strong> keeps contact &amp; payment on-platform; a quiet report/block path exists. List + thread; mobile stacks.</>}
+      defaultZoom={0.4}
+    >
+      <DCSection id="main" title="List + thread · the inbox" subtitle="Conversations left (practitioner face, context tag — journey/general/past, preview, time, gentle unread). The open thread right: the held exchange with Mara — her journey letter as an attachment, a voice note, the client's own messages distinct, read receipts only where they help. A persistent safeguarding banner; the composer carries attach + voice. Calm, human, not a busy chat client.">
+        <DCArtboard id="mg-desktop" label="Desktop · list + thread (journey)" width={1180} height={820}><div className="mg-artboard"><Messages viewport="desktop" mode="default" /></div></DCArtboard>
+        <DCArtboard id="mg-mobile-list" label="Mobile · conversation list" width={390} height={800}><div className="mg-artboard"><Messages viewport="mobile" mode="default" mobileThread={false} /></div></DCArtboard>
+        <DCArtboard id="mg-mobile-thread" label="Mobile · open thread" width={390} height={800}><div className="mg-artboard"><Messages viewport="mobile" mode="default" mobileThread={true} /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="safeguard" title="Safeguarding · report a concern" subtitle="Heelar monitors for safety: the persistent banner discourages sharing phone/address/bank details or moving off-platform (reducing practitioners pulling clients elsewhere). The thread menu carries a quiet report/block path; reporting is confidential and calm, never punitive-feeling.">
+        <DCArtboard id="mg-report" label="Desktop · report sheet" width={1180} height={820}><div className="mg-artboard"><Messages viewport="desktop" mode="report" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="support" title="Heelar Support · client ↔ platform" subtitle="Support lives in the inbox too — pinned above practitioners, but clearly the platform, not a person you're working with: the Heelar star (no face), a 'care team · usually replies within a day' line, and quick-start topics. This also closes the safeguarding loop — a reported concern is answered here.">
+        <DCArtboard id="mg-support" label="Desktop · Heelar Support thread" width={1180} height={820}><div className="mg-artboard"><Messages viewport="desktop" mode="default" view="support" /></div></DCArtboard>
+        <DCArtboard id="mg-support-m" label="Mobile · Heelar Support" width={390} height={800}><div className="mg-artboard"><Messages viewport="mobile" mode="default" mobileThread={true} view="support" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="edges" title="Edge states" subtitle="Empty (the launch default — a beginning, pointer to Discover); no conversation selected (desktop right pane); loading (skeleton list + thread).">
+        <DCArtboard id="mg-empty" label="Empty · launch default" width={1180} height={620}><div className="mg-artboard"><Messages viewport="desktop" mode="empty" /></div></DCArtboard>
+        <DCArtboard id="mg-empty-m" label="Mobile · empty" width={390} height={680}><div className="mg-artboard"><Messages viewport="mobile" mode="empty" /></div></DCArtboard>
+        <DCArtboard id="mg-nopick" label="Desktop · no thread selected" width={1180} height={760}><div className="mg-artboard"><Messages viewport="desktop" mode="nopick" /></div></DCArtboard>
+        <DCArtboard id="mg-loading" label="Desktop · loading" width={1180} height={760}><div className="mg-artboard"><Messages viewport="desktop" mode="loading" /></div></DCArtboard>
+      </DCSection>
+      <DCSection id="trust-v6" title="The lived moments · V6 trust edge states" subtitle={<>The leakage UX as a calm system, both sides. The <strong>masking moment</strong> is symmetric — the sender keeps their line intact, the receiver sees a quiet masked span, and both get the same why. A single <strong>nudge card</strong> follows (value-first, dismissible, never stacks). An off-platform payment ask meets the <strong>intercept</strong> — an invitation in the brand’s voice, offering picker inline. <strong>Block</strong> lists its consequences plainly; the blocked side gets <em>silence over salt</em> — no “you’ve been blocked”, no delivery theatre. The static <strong>support resources</strong> link lives in message settings — present, never triggered.</>}>
+        <DCArtboard id="mg-mask-send" label="Desktop · masking — sender keeps their own line" width={1180} height={820}><div className="mg-artboard"><Messages viewport="desktop" mode="default" maskView="sender" /></div></DCArtboard>
+        <DCArtboard id="mg-mask-recv" label="Desktop · masking — receiver sees the masked span" width={1180} height={820}><div className="mg-artboard"><Messages viewport="desktop" mode="default" maskView="receiver" /></div></DCArtboard>
+        <DCArtboard id="mg-intercept" label="Desktop · payment intercept — book it properly" width={1180} height={820}><div className="mg-artboard"><Messages viewport="desktop" mode="default" intercept={true} /></div></DCArtboard>
+        <DCArtboard id="mg-block" label="Desktop · block — consequences, plainly" width={1180} height={820}><div className="mg-artboard"><Messages viewport="desktop" mode="block" /></div></DCArtboard>
+        <DCArtboard id="mg-blocked" label="Desktop · blocked side — quiet non-attribution" width={1180} height={820}><div className="mg-artboard"><Messages viewport="desktop" mode="default" blocked={true} /></div></DCArtboard>
+        <DCArtboard id="mg-settings" label="Desktop · message settings — support resources" width={1180} height={820}><div className="mg-artboard"><Messages viewport="desktop" mode="settings" /></div></DCArtboard>
+        <DCArtboard id="mg-mask-recv-m" label="Mobile · masking — the masked span + why" width={390} height={800}><div className="mg-artboard"><Messages viewport="mobile" mode="default" mobileThread={true} maskView="receiver" /></div></DCArtboard>
+        <DCArtboard id="mg-intercept-m" label="Mobile · payment intercept" width={390} height={800}><div className="mg-artboard"><Messages viewport="mobile" mode="default" mobileThread={true} intercept={true} /></div></DCArtboard>
+        <DCArtboard id="mg-block-m" label="Mobile · block — consequences" width={390} height={800}><div className="mg-artboard"><Messages viewport="mobile" mode="block" mobileThread={true} /></div></DCArtboard>
+        <DCArtboard id="mg-blocked-m" label="Mobile · blocked side" width={390} height={800}><div className="mg-artboard"><Messages viewport="mobile" mode="default" mobileThread={true} blocked={true} /></div></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

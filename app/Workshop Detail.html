@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Workshop detail + booking (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-session.css" />
+<link rel="stylesheet" href="../client/app-workshop.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/app-report.jsx"></script>
+<script type="text/babel" src="../client/app-session.jsx"></script>
+<script type="text/babel" src="../client/app-workshop.jsx"></script>
+<script type="text/babel" src="../client/app-workshop-book.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, WorkshopDetail } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Workshop detail + booking (native translation)"
+      subtitle={<>The web workshop UX, translated to phone ergonomics on the proven session pattern — full-bleed detail scroll, the pace bar (the evening’s agenda as a proportional ribbon), and booking as a <strong>drag-to-dismiss bottom sheet</strong>. A workshop is a <strong>group, seats-based</strong> offering with TWO variants: <strong>application-gated</strong> (no charge until Yara accepts) and <strong>standard</strong> (seats → pay). Accent is workshop orange. <em>Tip: the first board is live — tap “Apply for a seat.”</em></>}
+      defaultZoom={0.5}>
+      <DCSection id="detail" title="The detail surface" subtitle="Native momentum scroll: full-bleed hero, an event card with date + ‘N seats left’ scarcity, the Letter, the agenda pace bar, reactions, and the frame. The thumb-zone CTA reads ‘Apply for a seat’ (gated) and a strip notes ‘no charge until accepted.’ Paused/sold-out covered.">
+        <DCArtboard id="wk-live" label="Detail · gated (tap to apply)" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="gated" /></Phone></DCArtboard>
+        <DCArtboard id="wk-open" label="Detail · standard (open booking)" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="open" /></Phone></DCArtboard>
+        <DCArtboard id="wk-soldout" label="Sold out → waitlist" width={404} height={858}><Phone><WorkshopDetail avail="soldout" mode="gated" /></Phone></DCArtboard>
+        <DCArtboard id="wk-paused" label="Practitioner paused" width={404} height={858}><Phone><WorkshopDetail avail="paused" mode="gated" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="scrolled" title="The detail, section by section" subtitle="Every screen of the page as scrolled — long-form copy lightened with the same tap-to-expand accordions as the session.">
+        <DCArtboard id="wk-title" label="Title · event · facts" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="gated" initScroll=".sd-head" /></Phone></DCArtboard>
+        <DCArtboard id="wk-letter" label="The Letter" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="gated" initScroll=".sd-letter" /></Phone></DCArtboard>
+        <DCArtboard id="wk-pace" label="The pace bar — the evening" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="gated" initScroll=".sd-pace" /></Phone></DCArtboard>
+        <DCArtboard id="wk-frame" label="The frame (accordions)" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="gated" initScroll=".sd-frame" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="gated" title="Booking — application-gated" subtitle="The intimate variant: seats → a short application → ‘request to join’ (NO charge) → a clear pending state. Payment only happens if Yara accepts.">
+        <DCArtboard id="g-seats" label="1 · Seats (date + scarcity)" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="gated" booking="seats" /></Phone></DCArtboard>
+        <DCArtboard id="g-apply" label="2 · Application" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="gated" booking="apply" /></Phone></DCArtboard>
+        <DCArtboard id="g-pending" label="3 · Request sent → pending" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="gated" booking="done" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="open" title="Booking — standard" subtitle="The open variant: pick number of seats → details & consent (never pre-checked) → pay × seats → ‘your seats are held’, landing in the hub.">
+        <DCArtboard id="o-seats" label="1 · Seats (stepper)" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="open" booking="seats" /></Phone></DCArtboard>
+        <DCArtboard id="o-details" label="2 · Details & consent" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="open" booking="details" /></Phone></DCArtboard>
+        <DCArtboard id="o-pay" label="3 · Pay × seats" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="open" booking="pay" /></Phone></DCArtboard>
+        <DCArtboard id="o-done" label="4 · Seats held → hub" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="open" booking="done" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="states" title="Shared states" subtitle="Reproduced in the native sheet: sold-out → waitlist, the processing beat, card declined, returning saved card, soft auth before pay, and offline.">
+        <DCArtboard id="s-waitlist" label="Sold out · waitlist" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="open" booking="waitlist" /></Phone></DCArtboard>
+        <DCArtboard id="s-processing" label="Processing beat" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="open" booking="processing" /></Phone></DCArtboard>
+        <DCArtboard id="s-declined" label="Card declined" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="open" booking="declined" /></Phone></DCArtboard>
+        <DCArtboard id="s-saved" label="Returning · saved card" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="open" booking="saved" /></Phone></DCArtboard>
+        <DCArtboard id="s-auth" label="Soft auth before pay" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="open" booking="auth" /></Phone></DCArtboard>
+        <DCArtboard id="s-offline" label="Offline · seats held" width={404} height={858}><Phone><WorkshopDetail avail="open" mode="open" booking="offline" /></Phone></DCArtboard>
+        <DCArtboard id="s-loading" label="Loading · skeleton" width={404} height={858}><Phone><WorkshopDetail avail="loading" mode="gated" /></Phone></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

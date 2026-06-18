@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Gaurav Harchwani</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<style>
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:var(--bg-ground,#faf7f1); font-family:'Poppins',system-ui,sans-serif; color:var(--fg-1,#1f1c16);}
+  *{scrollbar-width:none;} *::-webkit-scrollbar{display:none;}
+  .wrap{width:1180px; min-height:980px; padding:46px 64px 64px;}
+  .inner{max-width:1040px; margin:0 auto;}
+
+  /* ── header ── */
+  .hd{display:flex; gap:34px; align-items:flex-start; padding-bottom:30px; border-bottom:1px solid var(--sand-200,#eadfce);}
+  .hd-av{position:relative; flex-shrink:0;}
+  .hd-av img{width:128px; height:128px; border-radius:50%; object-fit:cover; box-shadow:0 8px 30px rgba(26,23,16,.14); border:3px solid #fff;}
+  .hd-av .dot{position:absolute; right:8px; bottom:10px; width:18px; height:18px; border-radius:50%; background:#36AF74; border:3px solid var(--bg-ground,#faf7f1);}
+  .hd-mid{flex:1; min-width:0; padding-top:4px;}
+  .hd-crest{display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; letter-spacing:.04em; color:var(--royale-green,#0F4E29); margin-bottom:11px;}
+  .hd-crest .st{width:13px; height:13px;}
+  .hd-crest .sep{width:3px; height:3px; border-radius:50%; background:var(--sand-400,#cbb79a);}
+  .hd-crest .loc{color:var(--fg-4,#857c6b); font-weight:500; letter-spacing:0;}
+  .hd-name{font-size:38px; font-weight:300; letter-spacing:-.026em; line-height:1.04;}
+  .hd-name strong{font-weight:500;}
+  .hd-name .pr{font-size:15px; font-weight:400; color:var(--fg-4,#857c6b); margin-left:12px; letter-spacing:0;}
+  .hd-tag{font-family:'Poppins',system-ui,sans-serif; font-weight:300; font-style:italic; font-size:18px; line-height:1.55; color:var(--fg-2,#4a4538); margin:14px 0 0; max-width:46ch;}
+  .hd-mods{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+  .hd-mod{padding:7px 15px; border-radius:100px; border:1px solid var(--sand-300,#ddcdb0); background:transparent; font-size:13px; color:var(--fg-2,#4a4538);}
+  .hd-stats{display:flex; align-items:center; gap:20px; margin-top:18px;}
+  .hd-stat{display:flex; align-items:baseline; gap:7px; font-size:14px; color:var(--fg-3,#6b6354);}
+  .hd-stat b{font-weight:600; color:var(--fg-1,#1f1c16); font-size:15px;}
+  .hd-stat .star{color:var(--orange-600,#A96127);}
+  .hd-stats .vd{width:1px; height:15px; background:var(--sand-300,#ddcdb0);}
+  .hd-right{flex-shrink:0; display:flex; flex-direction:column; gap:10px; padding-top:6px; width:210px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:13px 22px; border-radius:100px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; border:0;}
+  .btn-book{background:var(--royale-green,#0F4E29); color:#fff;}
+  .btn-row{display:flex; gap:10px;}
+  .btn-follow{flex:1; background:transparent; border:1.5px solid var(--sand-300,#ddcdb0); color:var(--fg-1,#1f1c16);}
+  .btn-msg{width:50px; flex-shrink:0; padding:13px 0; background:var(--green-50,#e7f0ea); color:var(--royale-green,#0F4E29);}
+  .btn svg{width:15px; height:15px;}
+
+  /* ── tabs ── */
+  .tabs{display:flex; gap:30px; margin:26px 0 4px;}
+  .tab{position:relative; padding:8px 2px 16px; font-size:15px; font-weight:500; color:var(--fg-4,#857c6b); background:0; border:0; cursor:pointer; font-family:inherit;}
+  .tab.on{color:var(--royale-green,#0F4E29); font-weight:600;}
+  .tab.on::after{content:''; position:absolute; left:0; right:0; bottom:0; height:2px; border-radius:2px; background:var(--royale-green,#0F4E29);}
+
+  /* ── grid (masonry) ── */
+  .grid{column-count:3; column-gap:18px; padding-top:24px;}
+  .tile{position:relative; break-inside:avoid; margin-bottom:18px; border-radius:18px; overflow:hidden; box-shadow:0 4px 16px rgba(26,23,16,.08),0 1px 4px rgba(26,23,16,.05); background:var(--sand-200,#eadfce); cursor:pointer;}
+  .tile img{width:100%; display:block;}
+  .tile .veil{position:absolute; inset:0; background:linear-gradient(180deg,transparent 42%,rgba(12,30,18,.66) 100%);}
+  .tile .cap{position:absolute; left:0; right:0; bottom:0; padding:15px;}
+  .tile .t{color:#fff; font-size:15.5px; font-weight:500; line-height:1.25; text-shadow:0 1px 10px rgba(0,0,0,.4);}
+  .tile .m{color:rgba(255,255,255,.85); font-size:12.5px; margin-top:3px;}
+  .badge{position:absolute; top:12px; left:12px; padding:5px 12px; border-radius:100px; font-size:11px; font-weight:600; background:rgba(253,250,242,.94); backdrop-filter:blur(6px);}
+  .badge.session{color:var(--royale-green,#0F4E29);}
+  .badge.free{color:var(--royale-green,#0F4E29);}
+  .dur{position:absolute; top:12px; right:12px; padding:4px 9px; border-radius:100px; font-size:11px; font-weight:600; color:#fff; background:rgba(13,32,20,.62); backdrop-filter:blur(6px);}
+  .play{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:48px; height:48px; border-radius:50%; background:rgba(253,250,242,.92); display:grid; place-items:center;}
+  .play svg{width:17px; height:17px; fill:var(--royale-green,#0F4E29); margin-left:3px;}
+  .tile.quote{background:var(--green-mist,#d7e6dd); padding:26px 22px; display:flex; flex-direction:column; justify-content:center;}
+  .tile.quote .qm{font-family:'Poppins',system-ui,sans-serif; font-weight:600; font-size:46px; line-height:.4; color:var(--royale-green,#0F4E29); opacity:.28; margin-bottom:14px;}
+  .tile.quote .qt{font-family:'Poppins',system-ui,sans-serif; font-weight:300; font-style:italic; font-size:18px; line-height:1.55; color:var(--fg-1,#1f1c16);}
+  .tile.quote .qa{font-size:12px; color:var(--royale-green,#0F4E29); margin-top:14px; font-weight:500;}
+  .tile.wide{column-span:all; display:flex; align-items:flex-end; min-height:200px;}
+  .tile.wide .datepill{position:absolute; top:14px; left:14px; background:rgba(253,250,242,.94); border-radius:12px; padding:7px 12px; text-align:center; line-height:1;}
+  .tile.wide .datepill .mon{display:block; font-size:10px; font-weight:600; letter-spacing:.06em; color:var(--orange-600,#A96127);}
+  .tile.wide .datepill .day{display:block; font-size:18px; font-weight:600; color:var(--fg-1,#1f1c16); margin-top:2px;}
+  .tile.wide .cap{display:flex; align-items:flex-end; justify-content:space-between; gap:20px;}
+  .tile.wide .reg{flex-shrink:0; padding:11px 22px; border-radius:100px; background:var(--orange-500,#C77C36); color:#fff; font-size:13px; font-weight:600;}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+
+  <div class="hd">
+    <div class="hd-av">
+      <img src="https://i.pravatar.cc/240?img=68" alt="" />
+      <span class="dot"></span>
+    </div>
+    <div class="hd-mid">
+      <div class="hd-crest">
+        <svg class="st" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M512.544 0C512.544 0 526.976 123.282 577.803 235.746C601.374 287.9 663.51 359.07 701.284 393.96C803.783 488.634 1024 505.18 1024 505.18C1024 505.18 841.894 551.407 730.907 611.252C667.978 653.332 633.289 709.039 610.526 752.886C556.123 857.678 512.277 1024 512.277 1024C512.277 1024 496.665 860.718 425.828 751.767C392.382 700.327 352.853 644.903 298.785 611.809C167.551 531.482 0 504.95 0 504.95C0 504.95 200.95 488.691 297.598 415.867C360.722 368.302 387.94 344.925 427.103 275.683C480.425 181.409 512.544 0 512.544 0Z" fill="currentColor"/></svg>
+        Practitioner <span class="sep"></span> <span class="loc">Founding cohort</span>
+      </div>
+      <div class="hd-name">Phanibushan</div>
+      <p class="hd-tag">“A chart is not a verdict — it’s the timing of a life, read with care.”</p>
+      <div class="hd-mods">
+        <span class="hd-mod">Chinese astrology</span>
+        <span class="hd-mod">Bazi · Four Pillars</span>
+      </div>
+      <div class="hd-stats">
+        <span class="hd-stat"><span class="star">★</span> <b>4.9</b> · 127 reviews</span>
+        <span class="vd"></span>
+        <span class="hd-stat"><b>842</b> followers</span>
+        <span class="vd"></span>
+        <span class="hd-stat"><b>3</b> offerings</span>
+      </div>
+    </div>
+    <div class="hd-right">
+      <button class="btn btn-book">Book a session</button>
+      <div class="btn-row">
+        <button class="btn btn-follow">Follow</button>
+        <button class="btn btn-msg" aria-label="Message"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on">Grid</button>
+    <button class="tab">Offerings</button>
+    <button class="tab">About</button>
+  </div>
+
+  <div class="grid">
+    <div class="tile">
+      <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=760&fit=crop" alt="" />
+      <div class="veil"></div>
+      <div class="cap"><div class="m">Where I begin with new clients</div></div>
+    </div>
+    <div class="tile">
+      <img src="https://images.unsplash.com/photo-1591291621164-2c6367723315?w=600&h=520&fit=crop" alt="" />
+      <span class="badge session">Session · £85</span>
+      <div class="veil"></div>
+      <div class="cap"><div class="t">Your year ahead — a Bazi reading</div><div class="m">60 min · 1:1</div></div>
+    </div>
+    <div class="tile">
+      <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=600&h=820&fit=crop" alt="" />
+      <span class="dur">2:14</span>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="veil"></div>
+      <div class="cap"><div class="t">How I came to the charts</div></div>
+    </div>
+    <div class="tile quote">
+      <div class="qm">“</div>
+      <div class="qt">Your chart doesn’t decide for you. It shows you the timing — and timing can be worked with.</div>
+      <div class="qa">— Phanibushan</div>
+    </div>
+    <div class="tile">
+      <img src="https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=600&h=560&fit=crop" alt="" />
+      <span class="badge free">Free · 8:24</span>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="veil"></div>
+      <div class="cap"><div class="t">What Chinese astrology really is</div></div>
+    </div>
+    <div class="tile">
+      <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&h=640&fit=crop" alt="" />
+      <div class="veil"></div>
+      <div class="cap"><div class="m">Before a private session</div></div>
+    </div>
+    <div class="tile">
+      <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600&h=600&fit=crop" alt="" />
+      <span class="badge free">Free · audio</span>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="veil"></div>
+      <div class="cap"><div class="t">The month ahead, read aloud</div><div class="m">12 min</div></div>
+    </div>
+    <div class="tile wide">
+      <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=1200&h=420&fit=crop" alt="" />
+      <div class="datepill"><span class="mon">APR</span><span class="day">28</span></div>
+      <div class="veil"></div>
+      <div class="cap">
+        <div><div class="t">Lunar new year: your year ahead</div><div class="m">90 min · Group · £25</div></div>
+        <span class="reg">Register</span>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Bazaar Collection (category · chakra · curated)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/bazaar.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .bz-artboard { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/bazaar-data.jsx"></script>
+<script type="text/babel" src="../client/bazaar-landing.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, CollectionPage } = window;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Bazaar · collection page"
+      subtitle={<>
+        One collection template, three contexts coming off the landing. <strong>Category</strong> (tap a stall) and <strong>Chakra</strong> (tap an orb) are
+        faceted — a sticky filter rail + sort + active chips + grid + load-more. <strong>Curated</strong> (tap a ritual) is editorial — a hand-picked story
+        with a curator's note and no filter rail. Same product card and ethical trust band throughout.
+      </>}
+      defaultZoom={0.4}
+    >
+      <DCSection
+        id="category"
+        title="A · Category — tap a stall (e.g. Candles)"
+        subtitle="A contained image header with the category name + count, then the faceted body: filter rail (chakra · element · intention · stone · color · price), sort, active-filter chips, product grid, and a load-more with progress."
+      >
+        <DCArtboard id="col-cat" label="Desktop · Category (Candles)" width={1280} height={1500}>
+          <div className="bz-artboard"><CollectionPage viewport="desktop" context="category" categoryId="candles" /></div>
+        </DCArtboard>
+        <DCArtboard id="col-cat-mobile" label="Mobile · Category" width={390} height={2000}>
+          <div className="bz-artboard"><CollectionPage viewport="mobile" context="category" categoryId="candles" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="chakra"
+        title="B · Chakra — an immersive 'attune' entry"
+        subtitle="Tap an orb and the page tunes to that energy: a breathing chakra orb with concentric color rings, sanskrit name, the seat of its feeling, what it heals, element/note chips — and a switcher to glide between all seven energy centres. Faceted grid below."
+      >
+        <DCArtboard id="col-chakra" label="Desktop · Chakra (Heart)" width={1280} height={1640}>
+          <div className="bz-artboard"><CollectionPage viewport="desktop" context="chakra" chakraId="heart" /></div>
+        </DCArtboard>
+        <DCArtboard id="col-chakra-root" label="Desktop · Chakra (Root)" width={1280} height={1640}>
+          <div className="bz-artboard"><CollectionPage viewport="desktop" context="chakra" chakraId="root" /></div>
+        </DCArtboard>
+        <DCArtboard id="col-chakra-mobile" label="Mobile · Chakra (Heart)" width={390} height={2200}>
+          <div className="bz-artboard"><CollectionPage viewport="mobile" context="chakra" chakraId="heart" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="intention"
+        title="C · Intention — the same attune treatment"
+        subtitle="Tap an intention portal and the page blooms to its colour: an abstract energy orb, a poetic line, and a switcher to shift the intention. Faceted grid below, drawn from every category."
+      >
+        <DCArtboard id="col-intent" label="Desktop · Intention (Calm)" width={1280} height={1620}>
+          <div className="bz-artboard"><CollectionPage viewport="desktop" context="intention" chakraId="calm" /></div>
+        </DCArtboard>
+        <DCArtboard id="col-intent-love" label="Desktop · Intention (Love)" width={1280} height={1620}>
+          <div className="bz-artboard"><CollectionPage viewport="desktop" context="intention" chakraId="love" /></div>
+        </DCArtboard>
+        <DCArtboard id="col-intent-mobile" label="Mobile · Intention (Calm)" width={390} height={2180}>
+          <div className="bz-artboard"><CollectionPage viewport="mobile" context="intention" chakraId="calm" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="curated"
+        title="D · Curated set — tap a ritual (e.g. Full Moon Favorites)"
+        subtitle="Hand-picked, not filtered. A centred editorial header with the North Star, the collection's story, and a curator's note — then a clean grid in curated order, no facet rail. The 'manual collection' from the admin model."
+      >
+        <DCArtboard id="col-curated" label="Desktop · Curated (Full Moon Favorites)" width={1280} height={1320}>
+          <div className="bz-artboard"><CollectionPage viewport="desktop" context="curated" collectionId="fullmoon" /></div>
+        </DCArtboard>
+        <DCArtboard id="col-curated-mobile" label="Mobile · Curated" width={390} height={1820}>
+          <div className="bz-artboard"><CollectionPage viewport="mobile" context="curated" collectionId="fullmoon" /></div>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

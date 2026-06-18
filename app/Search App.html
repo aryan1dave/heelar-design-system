@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Search</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-cards.css" />
+<link rel="stylesheet" href="../client/app-search.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/app-cards.jsx"></script>
+<script type="text/babel" src="../client/app-search.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, SearchScreen } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Search · the intentful marketplace (Phase 4)"
+      subtitle={<>Calm intent, never a filter wall — the Spotify/Insight-Timer model, not Airbnb’s cold facets. The healing-space innovation: you search by <strong>what you’re moving through</strong> (topic blocks), not by SKU. The <strong>practitioner is foregrounded</strong> — search is the most intentful path to a human. Never a blank box, never a dead end. Full-screen mode, dismissible back to where it was summoned from.</>}
+      defaultZoom={0.5}>
+      <DCSection id="rest" title="At rest — never a blank box" subtitle="The innovation leads: ‘what are you moving through?’ topic blocks (grief, anxiety, burnout, heartbreak, sleep, self-worth, change, loneliness), then recents, browse-by-pillar, and suggested practitioners. Warm + useful, never an empty field.">
+        <DCArtboard id="s-rest" label="At rest · returning user" width={404} height={858}><Phone><SearchScreen state="rest" /></Phone></DCArtboard>
+        <DCArtboard id="s-restnew" label="At rest · brand-new (no recents)" width={404} height={858}><Phone><SearchScreen state="restNew" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="typing" title="As you type — predictive, grouped, the human leads" subtitle="Results appear grouped by kind, with Practitioners foregrounded (‘the people for this’). Each row/card opens its detail via the shared-element handoff. Calm ‘Refine’ summons the tray — never imposed.">
+        <DCArtboard id="s-typing" label="Typing ‘grief’ · grouped results" width={404} height={858}><Phone><SearchScreen state="typing" /></Phone></DCArtboard>
+        <DCArtboard id="s-loading" label="Loading · skeleton in shape" width={404} height={858}><Phone><SearchScreen state="loading" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="filters" title="Filters — a gentle tray, not a wall" subtitle="Summoned by ‘Refine’: chips not checkboxes, a live result count, easy reset. The one good thing borrowed from Airbnb — feedback that refinement is working — without the transactional weight.">
+        <DCArtboard id="s-filters" label="Filter tray · chips + live count" width={404} height={858}><Phone><SearchScreen state="typing" filters={true} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="deadends" title="Never a dead end" subtitle="Zero results (a near-miss) shows ‘here’s what’s close’ + related practitioners + a wander-to-Discover off-ramp. Filtered-to-zero names the offending filters and offers to loosen. Warm, Heelar-voiced — never a cold ‘no results’.">
+        <DCArtboard id="s-zero" label="Zero · ‘no exact match — here’s what’s close’" width={404} height={858}><Phone><SearchScreen state="zero" /></Phone></DCArtboard>
+        <DCArtboard id="s-fzero" label="Filtered to zero · loosen a filter" width={404} height={858}><Phone><SearchScreen state="typing" filteredZero={true} /></Phone></DCArtboard>
+        <DCArtboard id="s-offline" label="Offline · search what’s saved" width={404} height={858}><Phone><SearchScreen state="offline" /></Phone></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

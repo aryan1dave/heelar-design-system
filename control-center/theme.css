@@ -1,0 +1,168 @@
+/* ─────────────────────────────────────────────────────────────
+   Heelar Control Center — theme layer
+   Functional admin language. Light + warm-ink dark.
+   --cc-* tokens map onto Heelar design-system tokens. Dark surfaces
+   are a documented derivation (the DS ships no dark-surface set; we
+   keep Heelar's "warm-ink, never cool-blue" shadow rule).
+   ───────────────────────────────────────────────────────────── */
+
+:root,
+[data-theme="light"] {
+  /* surfaces — warm, dense, not pure white page */
+  --cc-bg:        #F4F1EB;   /* page (warm sand) */
+  --cc-surface:   #FFFFFF;   /* cards / chrome */
+  --cc-surface-2: #FBFAF7;   /* subtle inset / hover */
+  --cc-surface-3: #F2EEE7;   /* deep inset */
+  --cc-border:    #E7E2D8;   /* hairline (warm) */
+  --cc-border-2:  #DAD3C6;   /* stronger hairline */
+
+  /* text */
+  --cc-text:   #1A1710;      /* ink-900 */
+  --cc-text-2: #3D3929;      /* ink-700 */
+  --cc-text-3: #807966;      /* muted */
+  --cc-text-4: #A89F8C;      /* faint / placeholder */
+
+  /* brand */
+  --cc-accent:       #0F4E29;  /* royale green */
+  --cc-accent-press: #0B3D20;
+  --cc-accent-soft:  #E8F2EC;
+  --cc-on-accent:    #FFFFFF;
+  --cc-nav-icon:     #36AF74;  /* green-400 — sidebar resting icon (matches original) */
+  --cc-live:         #12B76A;  /* breathing dot / live */
+
+  /* content-type accents (exhaustive set) */
+  --cc-session: #0F4E29;  --cc-session-soft: #E8F2EC;
+  --cc-course:  #462E8A;  --cc-course-soft:  #EFEAF7;
+  --cc-workshop:#A96127;  --cc-workshop-soft:#FBEEE0;
+  --cc-circle:  #0E7490;  --cc-circle-soft:  #E2F1F5;
+  --cc-journey: #B0552F;  --cc-journey-soft: #FAE9E0;
+
+  /* semantic — no red, amber stands in */
+  --cc-amber:      #B45309;
+  --cc-amber-soft: #FBEEDC;
+  --cc-amber-line: #E7C79B;
+  --cc-warn:       #B7791F;
+  --cc-ok:         #0F8A4D;
+
+  --cc-shadow-sm: 0 1px 2px rgba(26,23,16,.06), 0 1px 1px rgba(26,23,16,.04);
+  --cc-shadow:    0 1px 3px rgba(26,23,16,.07), 0 6px 18px rgba(26,23,16,.05);
+  --cc-shadow-lg: 0 18px 50px rgba(26,23,16,.16), 0 4px 14px rgba(26,23,16,.08);
+
+  --cc-scrim: rgba(26,23,16,.42);
+}
+
+[data-theme="dark"] {
+  --cc-bg:        #14120C;   /* warm near-black page */
+  --cc-surface:   #1C1A12;   /* cards / chrome */
+  --cc-surface-2: #232014;   /* subtle inset / hover */
+  --cc-surface-3: #2A2618;   /* deep inset */
+  --cc-border:    #322D20;   /* hairline (warm) */
+  --cc-border-2:  #423B2A;   /* stronger hairline */
+
+  --cc-text:   #F6F2E8;
+  --cc-text-2: #CDC6B5;
+  --cc-text-3: #948C78;
+  --cc-text-4: #6E6757;
+
+  --cc-accent:       #36B16C;  /* lifted green — legible on dark */
+  --cc-accent-press: #2C9A5B;
+  --cc-accent-soft:  #16301F;
+  --cc-on-accent:    #08160D;
+  --cc-nav-icon:     #36B16C;
+  --cc-live:         #3FD083;
+
+  --cc-session: #36B16C;  --cc-session-soft: #16301F;
+  --cc-course:  #9F8BDE;  --cc-course-soft:  #221C36;
+  --cc-workshop:#E0944A;  --cc-workshop-soft:#33240F;
+  --cc-circle:  #3FB5D1;  --cc-circle-soft:  #102A31;
+  --cc-journey: #DB8157;  --cc-journey-soft: #331E12;
+
+  --cc-amber:      #E89B4B;
+  --cc-amber-soft: #2E2008;
+  --cc-amber-line: #5C431B;
+  --cc-warn:       #D69A3A;
+  --cc-ok:         #36B16C;
+
+  --cc-shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+  --cc-shadow:    0 1px 3px rgba(0,0,0,.45), 0 8px 22px rgba(0,0,0,.4);
+  --cc-shadow-lg: 0 22px 60px rgba(0,0,0,.6), 0 6px 16px rgba(0,0,0,.45);
+
+  --cc-scrim: rgba(0,0,0,.6);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  height: 100%;
+  background: var(--cc-bg);
+  color: var(--cc-text);
+  font-family: 'Inter', -apple-system, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root { height: 100%; }
+
+/* Poppins for headings/labels, Inter for data/body */
+.f-body { font-family: 'Poppins', sans-serif; }
+.f-sys  { font-family: 'Inter', sans-serif; }
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+::selection { background: var(--cc-accent-soft); }
+
+/* scrollbars */
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-thumb { background: var(--cc-border-2); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-thumb:hover { background: var(--cc-text-4); background-clip: padding-box; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* breathing dot — 0.1Hz brand rhythm, slowed to a calm pulse */
+@keyframes ccBreathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .35; transform: scale(.82); }
+}
+.cc-breathe { animation: ccBreathe 2.4s var(--cc-ease, cubic-bezier(.4,0,.2,1)) infinite; }
+
+@keyframes ccHalo {
+  0%, 100% { opacity: .5; transform: scale(1); }
+  50% { opacity: 0; transform: scale(2.4); }
+}
+
+@keyframes ccFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* page-level rise must NEVER hold content invisible (throttled iframes
+   freeze fill-mode animations at 0%), so it animates transform only */
+@keyframes ccRise {
+  from { transform: translateY(8px); }
+  to   { transform: translateY(0); }
+}
+.cc-rise { animation: ccRise .45s cubic-bezier(.22,.61,.36,1) both; }
+@media (prefers-reduced-motion: reduce) { .cc-rise { animation: none !important; } }
+
+@keyframes ccShimmer {
+  0% { background-position: -460px 0; }
+  100% { background-position: 460px 0; }
+}
+.cc-skel {
+  background: linear-gradient(90deg, var(--cc-surface-2) 0%, var(--cc-surface-3) 40%, var(--cc-surface-2) 80%);
+  background-size: 920px 100%;
+  animation: ccShimmer 3.2s linear infinite;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-breathe, .cc-rise, .cc-skel { animation: none !important; }
+}
+
+/* generic focus ring — soft royale, not hard outline */
+button:focus-visible, [tabindex]:focus-visible, input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cc-accent) 28%, transparent);
+}
+
+button { font-family: inherit; cursor: pointer; }
+input { font-family: inherit; }

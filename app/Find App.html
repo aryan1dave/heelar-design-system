@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Find (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/glass-shell.css" />
+<link rel="stylesheet" href="../client/app-cards.css" />
+<link rel="stylesheet" href="../client/app-find.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/heelar-mark.jsx"></script>
+<script type="text/babel" src="../client/glass-shell.jsx"></script>
+<script type="text/babel" src="../client/app-you.jsx"></script>
+<script type="text/babel" src="../client/app-cards.jsx"></script>
+<script type="text/babel" src="../client/find-data.jsx"></script>
+<script type="text/babel" src="../client/app-find.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, GlassShell, FindApp } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+// Find consumes the shared GlassShell (standard chrome) with the Find tab active.
+function FindShell({ scroll=0, ...props }){
+  return <Phone><GlassShell tab="find" scroll={scroll}><FindApp inShell {...props} /></GlassShell></Phone>;
+}
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Find (native · the marketplace front room)"
+      subtitle={<>Intent architecture (locked): <strong>Find = intentful browse</strong> of the paid-offerings catalogue — a featured hero, curated shelves, a practitioner spotlight, and a result grid. <strong>Search lives at the top of Find</strong>; typing enters query-mode, and <strong>Find’s filtered state + Search’s results converge on the same grid</strong>. <strong>Find is the central tab</strong> — also reached from Today’s “explore sessions”. Now wears the shared GlassShell (standard chrome · Find tab). Native: thumb-zone, refine as a bottom <strong>sheet</strong>, skeletons, the five content accents, sentence case. Distinct from Discover (pure wandering).</>}
+      defaultZoom={0.5}>
+      <DCSection id="browse" title="Browse — the front room" subtitle="Opens into a featured hero, then curated editorial shelves (featured, continuing-your-season, most-loved, starting-soon) and a practitioner spotlight (paid browsing is trust-led — you commit to a person). The search field sits at the very top; type chips offer browse-with-intent. Offering cards are the canonical HCard — consistent with Today, the profile, everywhere.">
+        <DCArtboard id="fn-browse" label="Browse · top (hero + chips)" width={404} height={858}><FindShell mode="browse" /></DCArtboard>
+        <DCArtboard id="fn-browse-shelves" label="Browse · scrolled to shelves" width={404} height={858}><FindShell scroll={520} mode="browse" /></DCArtboard>
+        <DCArtboard id="fn-browse-more" label="Browse · scrolled to more shelves" width={404} height={858}><FindShell scroll={1180} mode="browse" /></DCArtboard>
+        <DCArtboard id="fn-browse-prac" label="Browse · practitioner spotlight" width={404} height={858}><FindShell scroll={1960} mode="browse" /></DCArtboard>
+        <DCArtboard id="fn-loading" label="Loading · skeleton" width={404} height={858}><FindShell mode="loading" /></DCArtboard>
+        <DCArtboard id="fn-sparse" label="Sparse catalogue · still editorial" width={404} height={858}><FindShell scroll={1200} mode="sparse" /></DCArtboard>
+        <DCArtboard id="fn-offline" label="Offline · cached, booking limited" width={404} height={858}><FindShell mode="offline" /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="query" title="Search — the other door into the marketplace" subtitle="Tapping the field enters query-mode (recents + suggestions). A query resolves to the result grid — the same grid Find’s filters land on. A no-match is calm and honest (Heelar is small and tended), never a dead end — widen, or notify-me.">
+        <DCArtboard id="fn-searching" label="Searching · recents + suggestions" width={404} height={858}><FindShell mode="searching" /></DCArtboard>
+        <DCArtboard id="fn-search" label="Search results (converged grid)" width={404} height={858}><FindShell mode="search" /></DCArtboard>
+        <DCArtboard id="fn-search-scrolled" label="Search results · scrolled" width={404} height={858}><FindShell scroll={620} mode="search" /></DCArtboard>
+        <DCArtboard id="fn-empty" label="No match · calm, not a dead end" width={404} height={858}><FindShell mode="empty" /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="filter" title="Filtered + refine sheet" subtitle="Picking a type (or refining) lands on the same result grid with active-filter chips. Refine is a thumb-reachable bottom sheet — type, pillar, sort — drag-to-dismiss, with a live ‘show N offerings’ apply.">
+        <DCArtboard id="fn-filtered" label="Filtered · the result grid" width={404} height={858}><FindShell mode="filtered" /></DCArtboard>
+        <DCArtboard id="fn-filtered-scrolled" label="Filtered · scrolled grid" width={404} height={858}><FindShell scroll={640} mode="filtered" /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="features" title="Interleaved feature heroes" subtitle="Full-width feature heroes break the rail rhythm and do trust work personalization can't: a member-voice testimonial (quoted) and a standout cohort journey given an editorial moment (the arc visualized as week markers). They sit between the shelves in default browse — scroll to see them in context.">
+        <DCArtboard id="fn-feat-quote" label="Member-voice feature (quoted)" width={404} height={858}><FindShell scroll={560} mode="browse" /></DCArtboard>
+        <DCArtboard id="fn-feat-cohort" label="Cohort journey feature (the arc)" width={404} height={858}><FindShell scroll={1640} mode="browse" /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="coldstart" title="Cold start — no history yet" subtitle="A new arrival has no season to personalize against, so Find leans on editorial + social proof instead: the title becomes ‘A place to start’, the rails lead with ‘where most people begin’ and ‘loved across Heelar’, and the member-voice + practitioner-spotlight do the trust work. Never empty, never a dead end.">
+        <DCArtboard id="fn-cold" label="Cold start · top" width={404} height={858}><FindShell mode="browse" coldStart={true} /></DCArtboard>
+        <DCArtboard id="fn-cold-scrolled" label="Cold start · scrolled (proof)" width={404} height={858}><FindShell scroll={620} mode="browse" coldStart={true} /></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

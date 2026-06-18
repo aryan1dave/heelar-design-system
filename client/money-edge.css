@@ -1,0 +1,269 @@
+/* ════════════════════════════════════════════════════════════
+   HEELAR — V2 money edge states. Sand surfaces, warm-ink shadows,
+   solid amber for warnings (never red), royale-green reassurance.
+   Refund cards follow the house rule: hairline + green check, no disc.
+   ════════════════════════════════════════════════════════════ */
+.me-host { font-family: 'Poppins', system-ui, sans-serif; color: var(--ink-800); -webkit-font-smoothing: antialiased; }
+.me-host *, .me-host *::before, .me-host *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.me-host button { font-family: inherit; cursor: pointer; color: inherit; background: none; border: none; }
+.me-frame { width: 100%; min-height: 100%; background: var(--sand-100); display: flex; align-items: center; justify-content: center; padding: 36px; }
+.me-frame.is-mobile { padding: 18px; align-items: flex-start; }
+
+.me-card { background: #fff; border-radius: 22px; box-shadow: var(--shadow-card); padding: 20px 22px; width: 100%; max-width: 440px; }
+.me-card.studio { background: var(--sand-50); }
+
+.me-hair { height: 1px; background: var(--sand-200); margin: 16px 0; }
+.me-fineprint { font-size: 11.5px; line-height: 1.55; color: var(--ink-700); margin-top: 14px; }
+
+/* receipt head shared */
+.me-receipt-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.me-r-kind { font-size: 10.5px; font-weight: 600; letter-spacing: .04em; color: var(--royale-green); }
+.me-r-title { font-size: 16.5px; font-weight: 600; color: var(--ink-900); letter-spacing: -.01em; margin-top: 4px; }
+.me-r-sub { font-size: 12.5px; color: var(--ink-700); margin-top: 3px; }
+.me-r-amt { font-size: 20px; font-weight: 600; color: var(--ink-900); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.me-room-head { margin-bottom: 16px; }
+.me-pill { font-size: 11px; font-weight: 600; padding: 5px 11px; border-radius: 100px; background: var(--green-50); color: var(--royale-green); white-space: nowrap; }
+
+/* the house reassurance line (hairline + green check + plain text) */
+.me-reassure { display: flex; align-items: flex-start; gap: 11px; font-size: 14px; line-height: 1.5; color: var(--ink-900); font-weight: 500; }
+.me-green-check { width: 22px; height: 22px; flex-shrink: 0; color: var(--royale-green); display: grid; place-items: center; margin-top: 1px; }
+.me-green-check svg { width: 18px; height: 18px; }
+
+/* 1 · refund timeline */
+.me-reftime { margin-top: 16px; display: flex; flex-direction: column; gap: 0; }
+.me-reftime-step { display: flex; gap: 13px; align-items: flex-start; position: relative; padding-bottom: 16px; }
+.me-reftime-step:last-child { padding-bottom: 0; }
+.me-reftime-node { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: var(--sand-200); color: var(--sand-500); position: relative; z-index: 1; margin-top: 1px; }
+.me-reftime-step.done .me-reftime-node { background: var(--royale-green); color: #fff; }
+.me-reftime-node svg { width: 12px; height: 12px; }
+.me-reftime-step:not(:last-child) .me-reftime-node::after { content: ""; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 2px; height: 18px; background: var(--sand-200); }
+.me-reftime-step.done:not(:last-child) .me-reftime-node::after { background: color-mix(in oklab, var(--royale-green) 40%, var(--sand-200)); }
+.me-reftime-t { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink-900); }
+.me-reftime-s { display: block; font-size: 12px; color: var(--ink-700); margin-top: 1px; }
+
+/* 2 · pro-rated math */
+.me-promath-bar { height: 7px; border-radius: 4px; background: var(--sand-200); overflow: hidden; margin-bottom: 12px; }
+.me-promath-bar span { display: block; height: 100%; border-radius: 4px; background: var(--accent-course); }
+.me-promath-lead { font-size: 13.5px; color: var(--ink-800); margin-bottom: 12px; }
+.me-promath-lead strong, .me-mrow.total span, .me-you { font-weight: 600; color: var(--ink-900); }
+.me-mrow { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--ink-700); padding: 6px 0; font-variant-numeric: tabular-nums; }
+.me-mrow.total { border-top: 1px solid var(--sand-200); margin-top: 4px; padding-top: 10px; font-size: 14.5px; }
+.me-mrow.total span:last-child { color: var(--royale-green); }
+.me-you { color: var(--royale-green) !important; }
+
+/* 3 · clawback (Studio) */
+.me-claw { display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: var(--error-soft); border: 1px solid #F3D9B6; margin-bottom: 14px; }
+.me-claw-ico { width: 20px; height: 20px; flex-shrink: 0; color: var(--amber); margin-top: 1px; }
+.me-claw-ico svg { width: 20px; height: 20px; }
+.me-claw-t { font-size: 13.5px; font-weight: 600; color: var(--ink-900); margin-bottom: 3px; }
+.me-claw-s { font-size: 12.5px; line-height: 1.55; color: var(--ink-700); }
+.me-claw-s strong { color: var(--ink-900); font-weight: 600; }
+.me-claw-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; background: #fff; box-shadow: var(--shadow-card); }
+.me-claw-row-l { font-size: 13px; color: var(--ink-800); }
+.me-claw-row-amt { font-size: 14px; font-weight: 600; color: var(--amber); font-variant-numeric: tabular-nums; }
+
+/* 4 · split row (Studio) */
+.me-split-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: start; padding: 4px 2px; }
+.me-split-mid { flex: 1; min-width: 0; }
+.me-split-t { display: block; font-size: 14.5px; font-weight: 600; color: var(--ink-900); }
+.me-split-s { display: block; font-size: 12px; color: var(--ink-700); margin-top: 2px; }
+.me-split-net { font-size: 15px; font-weight: 600; color: var(--royale-green); font-variant-numeric: tabular-nums; }
+.me-split-chev { width: 22px; height: 22px; display: grid; place-items: center; color: var(--sand-500); transition: transform .2s; }
+.me-split-chev.up { transform: rotate(180deg); }
+.me-split-chev svg { width: 15px; height: 15px; }
+.me-split-open { margin-top: 12px; padding: 14px; border-radius: 14px; background: #fff; box-shadow: var(--shadow-card); }
+.me-split-note { font-size: 11.5px; line-height: 1.5; color: var(--ink-700); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--sand-200); }
+
+/* 5 · installments */
+.me-inst-next { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--ink-800); padding: 11px 14px; border-radius: 12px; background: var(--sand-100); margin-bottom: 14px; }
+.me-inst-next svg { width: 15px; height: 15px; color: var(--royale-green); flex-shrink: 0; }
+.me-inst-next strong { font-weight: 600; color: var(--ink-900); }
+.me-inst-list { display: flex; flex-direction: column; gap: 0; }
+.me-inst { display: flex; align-items: center; gap: 12px; padding: 9px 0; position: relative; }
+.me-inst-node { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: var(--sand-200); color: var(--sand-500); }
+.me-inst.done .me-inst-node { background: var(--royale-green); color: #fff; }
+.me-inst.next .me-inst-node { background: var(--green-50); color: var(--royale-green); box-shadow: 0 0 0 3px var(--green-50); }
+.me-inst-node svg { width: 11px; height: 11px; }
+.me-inst-t { font-size: 13.5px; font-weight: 500; color: var(--ink-900); flex: 1; }
+.me-inst.done .me-inst-t { color: var(--ink-700); font-weight: 400; }
+.me-inst-s { font-size: 12px; color: var(--ink-700); font-variant-numeric: tabular-nums; }
+.me-inst-receipt { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: var(--sand-500); }
+.me-inst-receipt:hover { background: var(--sand-100); color: var(--royale-green); }
+.me-inst-receipt svg { width: 14px; height: 14px; }
+.me-textlink { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--accent-circle); margin-top: 12px; padding: 4px 0; }
+.me-textlink svg { width: 15px; height: 15px; }
+
+/* 6 · receipts room */
+.me-receipts { display: flex; flex-direction: column; }
+.me-receipt { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-top: 1px solid var(--sand-200); }
+.me-receipt:first-child { border-top: none; }
+.me-receipt-ico { width: 38px; height: 38px; border-radius: 11px; background: var(--sand-100); color: var(--ink-700); display: grid; place-items: center; flex-shrink: 0; }
+.me-receipt-ico svg { width: 17px; height: 17px; }
+.me-receipt-mid { flex: 1; min-width: 0; }
+.me-receipt-t { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink-900); }
+.me-receipt-s { display: block; font-size: 12px; color: var(--ink-700); margin-top: 2px; }
+.me-receipt-vat { display: block; font-size: 11px; color: var(--sand-500); margin-top: 2px; }
+.me-receipt-amt { font-size: 14px; font-weight: 600; color: var(--ink-900); font-variant-numeric: tabular-nums; }
+.me-receipt-dl { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: var(--sand-500); flex-shrink: 0; }
+.me-receipt-dl:hover { background: var(--sand-100); color: var(--royale-green); }
+.me-receipt-dl svg { width: 16px; height: 16px; }
+
+/* 7 · problem with purchase */
+.me-problem { display: flex; align-items: center; gap: 10px; width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--sand-300); font-size: 13.5px; font-weight: 500; color: var(--ink-800); transition: border-color .2s, color .2s; }
+.me-problem:hover { border-color: var(--royale-green); color: var(--royale-green); }
+.me-problem svg { width: 16px; height: 16px; color: var(--royale-green); }
+.me-ctx { padding: 12px 14px; border-radius: 12px; background: var(--sand-100); margin-bottom: 14px; }
+.me-ctx-l { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; color: var(--sand-500); margin-bottom: 4px; }
+.me-ctx-t { display: block; font-size: 13px; font-weight: 500; color: var(--ink-900); }
+.me-thread { display: flex; flex-direction: column; gap: 10px; }
+.me-bubble { max-width: 84%; padding: 11px 14px; border-radius: 16px; font-size: 13px; line-height: 1.5; }
+.me-bubble-sys { align-self: flex-start; background: var(--sand-100); color: var(--ink-800); border-bottom-left-radius: 5px; }
+.me-bubble-you { align-self: flex-end; background: var(--royale-green); color: #fff; border-bottom-right-radius: 5px; }
+.me-thread-foot { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-700); margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--sand-200); }
+.me-thread-foot svg { width: 14px; height: 14px; color: var(--royale-green); }
+
+/* 8 · year-end statement (Studio) */
+.me-yearend { display: flex; gap: 13px; margin-bottom: 16px; }
+.me-yearend-star { width: 40px; height: 40px; border-radius: 12px; background: var(--green-50); color: var(--royale-green); display: grid; place-items: center; flex-shrink: 0; }
+.me-yearend-star svg { width: 22px; height: 22px; }
+.me-yearend-t { font-size: 16px; font-weight: 600; color: var(--ink-900); margin-bottom: 4px; }
+.me-yearend-s { font-size: 12.5px; line-height: 1.55; color: var(--ink-700); }
+.me-yearend-stats { display: flex; gap: 10px; margin-bottom: 16px; }
+.me-yearend-stats > div { flex: 1; background: #fff; border-radius: 14px; padding: 13px; text-align: center; box-shadow: var(--shadow-card); }
+.me-ye-n { font-size: 19px; font-weight: 600; color: var(--ink-900); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.me-ye-l { font-size: 10.5px; color: var(--ink-700); margin-top: 3px; }
+.me-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 100%; padding: 14px; border-radius: 100px; background: var(--royale-green); color: #fff; font-size: 14px; font-weight: 600; transition: background .2s, transform .2s; }
+.me-btn:hover { background: var(--green-800); transform: translateY(-1px); }
+.me-btn svg { width: 16px; height: 16px; }
+.me-btn.ghost { background: transparent; color: var(--ink-800); border: 1px solid var(--sand-300); }
+.me-btn.ghost:hover { background: var(--sand-100); border-color: var(--sand-400); }
+
+/* ════════════════════════════════════════════════════════════
+   A1 / A2 · THE PRO-RATED MATH BLOCK (AD3d — never black-box).
+   Inserted between the refund header and the timeline; absent on
+   a flat full refund. The math line is the card's visual anchor.
+   Logical properties throughout.
+   ════════════════════════════════════════════════════════════ */
+.me-refmath { margin-block: 16px 0; }
+.me-refmath-eye { font-size: 10.5px; font-weight: 600; letter-spacing: .04em; color: var(--sand-500); margin-block-end: 9px; }
+.me-refmath-consume { font-size: 13.5px; line-height: 1.5; color: var(--ink-800); margin-block-end: 11px; }
+.me-refmath-consume strong { font-weight: 600; color: var(--ink-900); }
+.me-refmath-line { display: flex; align-items: baseline; gap: 8px; margin-block-end: 13px; }
+.me-refmath-amt { font-size: 27px; font-weight: 600; color: var(--royale-green); font-variant-numeric: tabular-nums; letter-spacing: -.015em; }
+.me-refmath-of { font-size: 14.5px; color: var(--ink-700); }
+.me-refmath-basis { font-size: 11.5px; line-height: 1.5; color: var(--ink-700); padding-block-start: 12px; border-block-start: 1px solid var(--sand-200); }
+.me-refmath-policy { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; color: var(--royale-green); margin-block-start: 11px; padding: 2px 0; text-align: start; }
+.me-refmath-policy:hover { text-decoration: underline; }
+.me-refmath-policy svg { width: 13px; height: 13px; }
+[dir="rtl"] .me-refmath-policy svg, [dir="rtl"] .me-btn svg, [dir="rtl"] .me-textlink svg { transform: scaleX(-1); }
+
+/* A2 · the earnings consequence (practitioner — both shares shrink together) */
+.me-refconseq { display: flex; flex-direction: column; gap: 7px; padding: 13px 15px; border-radius: 14px; background: #fff; box-shadow: var(--shadow-card); margin-block-end: 13px; }
+.me-refconseq-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-700); font-variant-numeric: tabular-nums; }
+.me-refconseq-row strong { font-weight: 600; color: var(--ink-900); }
+.me-refconseq-row.muted { color: var(--ink-700); }
+.me-refconseq-row.muted span:last-child { color: var(--ink-700); }
+.me-refconseq-offset { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-700); margin-block-start: 4px; padding-block-start: 10px; border-block-start: 1px solid var(--sand-200); }
+.me-refconseq-offset svg { width: 14px; height: 14px; color: var(--royale-green); flex-shrink: 0; }
+.me-refmath.is-pending .me-refmath-line, .me-refmath.is-pending .me-refconseq { opacity: .42; }
+.me-processing { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 600; color: var(--ink-700); padding: 5px 11px; border-radius: 100px; background: var(--sand-100); margin-block-end: 11px; }
+.me-processing .me-processing-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sand-400); }
+
+/* ════════════════════════════════════════════════════════════
+   B1 · FIRST-PAYOUT SEASONING BANNER (calm, never amber — this is
+   protection, framed as protection. The word "hold" never appears.)
+   ════════════════════════════════════════════════════════════ */
+.me-season { display: flex; gap: 13px; padding: 16px 17px; border-radius: 16px; background: var(--green-mist); border: 1px solid var(--green-100); }
+.me-season-ico { width: 22px; height: 22px; flex-shrink: 0; color: var(--royale-green); margin-block-start: 1px; }
+.me-season-ico svg { width: 22px; height: 22px; }
+.me-season-t { font-size: 14.5px; font-weight: 600; color: var(--ink-900); margin-block-end: 4px; }
+.me-season-s { font-size: 12.5px; line-height: 1.55; color: var(--ink-700); }
+.me-season-chip { display: inline-flex; align-items: center; gap: 7px; margin-block-start: 11px; padding: 6px 12px; border-radius: 100px; background: #fff; box-shadow: var(--shadow-card); font-size: 12px; font-weight: 600; color: var(--royale-green); }
+.me-season-chip svg { width: 13px; height: 13px; }
+.me-season-chip.muted { color: var(--ink-700); background: var(--sand-50); box-shadow: none; }
+/* the released state — the first-payout row's one-time badge */
+.me-payrow { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: #fff; box-shadow: var(--shadow-card); }
+.me-payrow-mid { flex: 1; min-width: 0; }
+.me-payrow-t { font-size: 14px; font-weight: 600; color: var(--ink-900); }
+.me-payrow-s { font-size: 12px; color: var(--ink-700); margin-block-start: 2px; }
+.me-payrow-amt { font-size: 15px; font-weight: 600; color: var(--royale-green); font-variant-numeric: tabular-nums; }
+.me-firstchip { display: inline-flex; align-items: center; gap: 6px; margin-block-start: 8px; padding: 4px 10px; border-radius: 100px; background: var(--green-50); color: var(--royale-green); font-size: 11px; font-weight: 600; }
+.me-firstchip svg { width: 12px; height: 12px; }
+
+/* ════════════════════════════════════════════════════════════
+   B2 · PAYOUT-METHOD-CHANGE TRIO (2FA → confirm-with-consequences
+   → the 7-day notice → the conditional 48h hold chip).
+   ════════════════════════════════════════════════════════════ */
+.me-sheet-eye { font-size: 10.5px; font-weight: 600; letter-spacing: .04em; color: var(--sand-500); margin-block-end: 9px; }
+.me-sheet-h { font-size: 18px; font-weight: 600; color: var(--ink-900); letter-spacing: -.01em; margin-block-end: 8px; }
+.me-sheet-sub { font-size: 13px; line-height: 1.55; color: var(--ink-700); margin-block-end: 18px; }
+.me-sheet-sub strong { color: var(--ink-900); font-weight: 600; }
+.me-otp { display: flex; gap: 9px; margin-block-end: 18px; }
+.me-otp-box { flex: 1; min-width: 0; aspect-ratio: 1 / 1.15; text-align: center; font-size: 22px; font-weight: 500; color: var(--ink-900); background: var(--sand-50); border: 1px solid var(--sand-300); border-radius: 12px; outline: 0; font-family: inherit; }
+.me-otp-box.filled { border-color: var(--royale-green); }
+.me-otp.is-error .me-otp-box { border-color: var(--amber); }
+.me-2fa-disc { width: 44px; height: 44px; border-radius: 13px; background: var(--green-50); color: var(--royale-green); display: grid; place-items: center; margin-block-end: 16px; }
+.me-2fa-disc svg { width: 22px; height: 22px; }
+.me-conseq-list { display: flex; flex-direction: column; gap: 0; margin-block-end: 18px; }
+.me-conseq-item { display: flex; gap: 12px; align-items: flex-start; padding: 13px 0; border-block-start: 1px solid var(--sand-200); font-size: 13px; line-height: 1.5; color: var(--ink-800); }
+.me-conseq-item:first-child { border-block-start: none; }
+.me-conseq-item .me-conseq-ic { width: 18px; height: 18px; flex-shrink: 0; color: var(--royale-green); margin-block-start: 1px; }
+.me-conseq-item .me-conseq-ic svg { width: 18px; height: 18px; }
+.me-conseq-item strong { font-weight: 600; color: var(--ink-900); }
+.me-lock { display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: var(--error-soft); border: 1px solid #F3D9B6; margin-block-end: 16px; }
+.me-lock-ico { width: 20px; height: 20px; flex-shrink: 0; color: var(--amber); margin-block-start: 1px; } .me-lock-ico svg { width: 20px; height: 20px; }
+.me-lock-t { font-size: 13.5px; font-weight: 600; color: var(--ink-900); margin-block-end: 3px; }
+.me-lock-s { font-size: 12.5px; line-height: 1.55; color: var(--ink-700); }
+.me-securelink { display: inline-flex; align-items: center; gap: 6px; margin-block-start: 8px; font-size: 12.5px; font-weight: 600; color: var(--amber); }
+.me-securelink svg { width: 13px; height: 13px; }
+.me-method-old, .me-method-new { display: flex; align-items: center; gap: 11px; padding: 13px 15px; border-radius: 13px; font-size: 13px; }
+.me-method-old { background: var(--sand-100); color: var(--ink-700); margin-block-end: 8px; text-decoration: line-through; text-decoration-color: var(--sand-400); }
+.me-method-new { background: var(--green-50); color: var(--ink-900); font-weight: 500; margin-block-end: 18px; }
+.me-method-new svg, .me-method-old svg { width: 17px; height: 17px; flex-shrink: 0; }
+.me-method-new svg { color: var(--royale-green); }
+/* the 7-day old-contact notice line */
+.me-notice7 { display: flex; gap: 12px; padding: 14px 15px; border-radius: 14px; background: var(--sand-100); border: 1px solid var(--sand-200); }
+.me-notice7-ico { width: 19px; height: 19px; flex-shrink: 0; color: var(--ink-700); margin-block-start: 1px; } .me-notice7-ico svg { width: 19px; height: 19px; }
+.me-notice7-t { font-size: 13px; line-height: 1.55; color: var(--ink-800); } .me-notice7-t strong { font-weight: 600; color: var(--ink-900); }
+.me-notice7-act { display: inline-flex; align-items: center; gap: 6px; margin-block-start: 9px; padding: 8px 14px; border-radius: 100px; background: #fff; box-shadow: var(--shadow-card); font-size: 12.5px; font-weight: 600; color: var(--amber); }
+.me-notice7-act svg { width: 13px; height: 13px; }
+/* the conditional 48h hold chip on a payout row */
+.me-holdchip { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 13px; background: var(--green-mist); border: 1px solid var(--green-100); font-size: 12.5px; line-height: 1.5; color: var(--ink-800); }
+.me-holdchip svg { width: 16px; height: 16px; color: var(--royale-green); flex-shrink: 0; margin-block-start: 1px; }
+.me-holdchip strong { font-weight: 600; color: var(--ink-900); }
+
+/* ════════════════════════════════════════════════════════════
+   REVIEW AFFORDANCE — the discreet "Sample" pill (bottom-left).
+   ════════════════════════════════════════════════════════════ */
+.me-frame { position: relative; }
+.me-sample { position: absolute; inset-block-end: 14px; inset-inline-start: 14px; z-index: 40;
+  display: inline-flex; align-items: center; gap: 6px; padding-block: 4px; padding-inline: 10px 11px;
+  border-radius: 100px; background: color-mix(in oklab, var(--sand-500) 14%, transparent);
+  color: var(--ink-700); font-size: 10.5px; font-weight: 600; letter-spacing: .02em;
+  pointer-events: none; backdrop-filter: blur(4px); }
+.me-sample-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--royale-green); flex-shrink: 0; }
+
+/* ════════════════════════════════════════════════════════════
+   DARK MODE — the DS .dark block remaps green/amber/shadow; these
+   add the sand + ink scales the cards ride on, and lift the
+   hardcoded #fff surfaces onto a warm-dark step.
+   ════════════════════════════════════════════════════════════ */
+.me-frame.dark {
+  --sand-50:#232017; --sand-100:#1c1a14; --sand-200:#2b2820; --sand-300:#38332a;
+  --sand-400:#4a4537; --sand-500:#a59c89; --ink-900:#f3efe7; --ink-800:#e7e1d5; --ink-700:#c4bcab;
+  --error-soft:#2f2114;
+  background: #14130d;
+}
+.me-frame.dark .me-card { background: #232017; }
+.me-frame.dark .me-card.studio { background: #1f1c15; }
+.me-frame.dark .me-claw-row,
+.me-frame.dark .me-split-open,
+.me-frame.dark .me-refconseq,
+.me-frame.dark .me-payrow,
+.me-frame.dark .me-season-chip,
+.me-frame.dark .me-yearend-stats > div,
+.me-frame.dark .me-inst-receipt:hover,
+.me-frame.dark .me-receipt-dl:hover,
+.me-frame.dark .me-notice7-act { background: #2b2820; }
+.me-frame.dark .me-bubble-sys, .me-frame.dark .me-ctx, .me-frame.dark .me-inst-next { background: #2b2820; }
+.me-frame.dark .me-claw, .me-frame.dark .me-lock { border-color: #5a4326; }

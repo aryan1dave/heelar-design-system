@@ -1,0 +1,22 @@
+/* ════════════════════════════════════════════════════════════
+   Heelar — offering detail-page gap states (sold-out + paused).
+   One shared paused pattern; per-type sold-out CTA in the type's
+   accent (--ac / --soft set inline). No dead ends.
+   ════════════════════════════════════════════════════════════ */
+.os-card { font-family:var(--font-body); background:#fff; border:1px solid var(--sand-200); border-radius:var(--radius-3xl,20px); box-shadow:var(--shadow-card); padding:28px 30px; max-width:520px; }
+.os-card { border-top:2px solid var(--ac); }
+.os-type { display:inline-flex; align-items:center; gap:7px; font-size:10.5px; font-weight:600; letter-spacing:.1em; color:var(--ac); margin-bottom:16px; }
+.os-type-dot { width:7px; height:7px; border-radius:50%; background:var(--ac); }
+.os-eye { font-size:11px; font-weight:600; letter-spacing:.04em; color:var(--sand-500); margin-bottom:9px; }
+.os-title { font-family:var(--font-body); font-weight:300; font-size:24px; letter-spacing:-.02em; color:var(--ink-900); line-height:1.12; margin-bottom:12px; }
+.os-body { font-size:14.5px; line-height:1.6; color:var(--ink-700); margin-bottom:22px; text-wrap:pretty; }
+.os-actions { display:flex; flex-direction:column; gap:11px; align-items:stretch; }
+.os-card .os-primary { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:15px 26px; border-radius:100px; background:var(--ac); color:#fff; font-size:14.5px; font-weight:600; border:0; cursor:pointer; transition:transform .25s var(--ease,ease), filter .2s; } .os-card .os-primary:hover { transform:translateY(-2px); filter:brightness(.95); } .os-card .os-primary svg { width:16px; height:16px; }
+.os-card .os-secondary { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 22px; border-radius:100px; background:transparent; border:1px solid var(--sand-300); color:var(--ink-700); font-size:13.5px; font-weight:500; cursor:pointer; transition:border-color .2s, color .2s; } .os-card .os-secondary:hover { border-color:var(--ac); color:var(--ac); } .os-card .os-secondary svg { width:15px; height:15px; }
+
+/* paused — one shared pattern */
+.os-paused-head { display:flex; align-items:center; gap:15px; margin-bottom:16px; }
+.os-paused-av { position:relative; width:54px; height:54px; flex-shrink:0; }
+.os-paused-av img { width:100%; height:100%; border-radius:50%; object-fit:cover; filter:saturate(.7) brightness(.94); }
+.os-paused-moon { position:absolute; right:-3px; bottom:-3px; width:24px; height:24px; border-radius:50%; background:var(--soft); color:var(--ac); display:grid; place-items:center; border:2px solid #fff; } .os-paused-moon svg { width:13px; height:13px; }
+.os-paused .os-paused-head .os-title { margin-bottom:0; font-size:21px; }

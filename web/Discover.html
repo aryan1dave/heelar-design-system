@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Discover (the practitioner feed)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/discover.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .disc-artboard { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/discover-data.jsx"></script>
+<script type="text/babel" src="../client/discover-page.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, DiscoverPage } = window;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Discover · the practitioner feed"
+      subtitle={<>
+        A masonry of <strong>practitioner posts</strong> — photos, writing, clips, quotes, teasers for their paid work — woven with Heelar's own
+        mindful interstitials (breathe · community · a somatic poem). Every tile is authored by a person. <strong>Tap any tile</strong> and it opens
+        an immersive vertical story feed. The filters are live; the story overlay works in the grid artboards and is shown standalone too.
+      </>}
+      defaultZoom={0.4}
+    >
+
+      {/* ─── 1 · THE FEED ─── */}
+      <DCSection
+        id="feed"
+        title="The masonry · tap any tile to open the story feed"
+        subtitle="Pinterest-meets-Instagram, tuned to Heelar: warm, editorial, breathing. Mixed tile types and shapes in one flow — photo, quote (light + rare dark), video, audio, writing, offering teaser, practitioner spotlight, and the mindful interstitials. Reveal-on-scroll, save-on-hover, live filters."
+      >
+        <DCArtboard id="disc-desktop" label="Desktop · 5-column masonry · click a tile" width={1440} height={2400}>
+          <div className="disc-artboard"><DiscoverPage viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="disc-mobile" label="Mobile · 2-column masonry" width={390} height={2680}>
+          <div className="disc-artboard"><DiscoverPage viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 2 · STORY FEED ─── */}
+      <DCSection
+        id="story"
+        title="The story feed · the immersive moment"
+        subtitle="Tap a tile and it morphs into a full-bleed vertical swipe feed — progress bars at top, author + follow, save / like / share, and a CTA into the paid work when it's an offering. Mindful 'breathe' cards punctuate the scroll. This is the depth most discover surfaces never reach."
+      >
+        <DCArtboard id="disc-story-1" label="Story · a practitioner's photo post" width={390} height={844}>
+          <div className="disc-artboard"><DiscoverPage storyOnly={true} overlayStart={0} /></div>
+        </DCArtboard>
+        <DCArtboard id="disc-story-2" label="Story · an offering teaser (→ Find)" width={390} height={844}>
+          <div className="disc-artboard"><DiscoverPage storyOnly={true} overlayStart={1} /></div>
+        </DCArtboard>
+        <DCArtboard id="disc-story-3" label="Story · a quote card" width={390} height={844}>
+          <div className="disc-artboard"><DiscoverPage storyOnly={true} overlayStart={2} /></div>
+        </DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

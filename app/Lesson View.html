@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Lesson view · the LMS leaf (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-lesson.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150,#f4f0e9); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/lesson-view-data.jsx"></script>
+<script type="text/babel" src="../client/app-lesson.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, LessonView } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Lesson view · the LMS leaf (native translation)"
+      subtitle={<>A faithful phone translation of <strong>client/lesson-view.jsx</strong> — the screen the course home and journey map point <em>into</em>. You stay <strong>inside the course</strong>: a persistent header, a <strong>type-aware centre stage</strong> that swaps content (video · audio · reading · practice · live circle · complete) without leaving, and a thumb-zone progression (Mark&nbsp;done · Up&nbsp;next). The desktop side-rail can't be a permanent phone sidebar, so it becomes a native <strong>“Contents” bottom-sheet drawer</strong>. Media plays inline in the stage; <strong>expand hands off to the immersive player</strong> (spec&nbsp;18) — this leaf never rebuilds it. Advancing is calm; complete surfaces a <em>credential, not a grade</em>. <em>Tip: tap Contents on any phone to open the rail; tap the expand icon on a video/audio stage to see the handoff.</em></>}
+      defaultZoom={0.5}>
+
+      <DCSection id="stage" title="The leaf — a type-aware centre stage" subtitle="One frame, six centres. The header and thumb-zone progression are constant; only the stage swaps by lesson type — video fills, audio calms to a breathing orb, reading narrows to a column, practice gives steps + a short audio, a live circle shows the scheduled hour (not playback), and the final lesson surfaces the credential. The first board is LIVE — play inline, or tap Contents.">
+        <DCArtboard id="lv-video" label="Video lesson (inline · expand → player)" width={404} height={858}><Phone><LessonView type="video" /></Phone></DCArtboard>
+        <DCArtboard id="lv-audio" label="Audio lesson (inline · expand → player)" width={404} height={858}><Phone><LessonView type="audio" /></Phone></DCArtboard>
+        <DCArtboard id="lv-text" label="Reading lesson (native reading)" width={404} height={858}><Phone><LessonView type="text" /></Phone></DCArtboard>
+        <DCArtboard id="lv-practice" label="Practice lesson (steps + guidance audio)" width={404} height={858}><Phone><LessonView type="practice" /></Phone></DCArtboard>
+        <DCArtboard id="lv-live" label="Live circle (scheduled hour, not playback)" width={404} height={858}><Phone><LessonView type="live" /></Phone></DCArtboard>
+        <DCArtboard id="lv-complete" label="Complete — the credential, not a grade" width={404} height={858}><Phone><LessonView last={true} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="rail" title="Stay in the course — the rail as a native drawer + the progression" subtitle="The hard phone problem: no permanent sidebar. The rail becomes a Contents bottom-sheet, reachable with a thumb, showing module → lesson with every state (done · current · ahead · live-ahead · locked) — tap any unlocked lesson to swap the centre. Marking done is calm — no streaks, no scores. Expand on a media stage hands off to the immersive player and keeps your place.">
+        <DCArtboard id="lv-drawer" label="Contents drawer — jump to any unlocked lesson" width={404} height={858}><Phone><LessonView type="video" drawer={true} /></Phone></DCArtboard>
+        <DCArtboard id="lv-done" label="Marked done → up next (calm advance)" width={404} height={858}><Phone><LessonView type="practice" done={true} /></Phone></DCArtboard>
+        <DCArtboard id="lv-immersive" label="Expand → handoff to the immersive player" width={404} height={858}><Phone><LessonView type="video" immersive={true} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="edges" title="Rail states & edges — gentle gates, warm states" subtitle="The sequential gate is gentle, never punitive: a future live circle shows when it unlocks, not a wall. Offline plays downloaded lessons. If a practitioner withdraws a course mid-way, the leaf says so plainly and the refund for the unfinished part is already honoured. Loading shows a skeleton in the leaf's own shape.">
+        <DCArtboard id="lv-locked" label="Locked lesson — opens with its date (gentle)" width={404} height={858}><Phone><LessonView type="locked" /></Phone></DCArtboard>
+        <DCArtboard id="lv-offline" label="Offline — downloaded lesson plays" width={404} height={858}><Phone><LessonView type="video" offline={true} /></Phone></DCArtboard>
+        <DCArtboard id="lv-withdrawn" label="Course withdrawn — plain, money-honest" width={404} height={858}><Phone><LessonView type="video" withdrawn={true} /></Phone></DCArtboard>
+        <DCArtboard id="lv-loading" label="Loading — skeleton in the leaf's shape" width={404} height={858}><Phone><LessonView loading={true} /></Phone></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

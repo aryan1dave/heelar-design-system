@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner application · book your interview</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .frame { background:var(--sand-50,#fdfcfa); overflow:hidden; position:relative; height:100%; }
+
+  /* ── the token page (pre-signed-in, reached from the email) ── */
+  .iv { height:100%; overflow-y:auto; font-family:'Poppins',sans-serif; color:var(--fg-1,#1a1710); background:var(--sand-50,#fdfcfa); }
+  .iv::-webkit-scrollbar { display:none; } .iv { scrollbar-width:none; }
+  .iv * { box-sizing:border-box; }
+  .iv-chrome { display:flex; align-items:center; justify-content:space-between; padding:22px 40px; }
+  .iv.m .iv-chrome { padding:18px 22px; }
+  .iv-word { display:flex; align-items:center; gap:9px; font-weight:600; font-size:17px; color:var(--green-800,#0a3a1e); }
+  .iv-word svg { width:20px; height:20px; }
+  .iv-chrome-r { font-size:12px; color:var(--fg-4,rgba(26,23,16,.45)); }
+  .iv-wrap { max-width:1080px; margin:0 auto; padding:26px 40px 80px; display:grid; grid-template-columns: minmax(0,1fr) 420px; gap:56px; align-items:start; }
+  .iv.m .iv-wrap { grid-template-columns:1fr; padding:8px 22px 70px; gap:26px; }
+
+  /* stepper */
+  .iv-steps { display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:26px; }
+  .iv-step { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:500; color:var(--fg-4,rgba(26,23,16,.45)); }
+  .iv-step .d { width:7px; height:7px; border-radius:50%; background:var(--sand-300,#e7e0d3); }
+  .iv-step.done { color:var(--royale-green,#0F4E29); } .iv-step.done .d { background:var(--royale-green,#0F4E29); }
+  .iv-step.now { color:var(--fg-1,#1a1710); font-weight:600; } .iv-step.now .d { background:var(--royale-green,#0F4E29); box-shadow:0 0 0 4px var(--green-50,#eef4ef); animation:ivBreathe 10s ease-in-out infinite; }
+  .iv-step .sep { width:14px; height:1px; background:var(--sand-300,#e7e0d3); }
+  @keyframes ivBreathe { 0%,100%{ box-shadow:0 0 0 4px var(--green-50,#eef4ef);} 50%{ box-shadow:0 0 0 6px var(--green-50,#eef4ef);} }
+
+  .iv-eye { font-size:11.5px; font-weight:600; letter-spacing:.04em; color:var(--royale-green,#0F4E29); display:flex; align-items:center; gap:8px; }
+  .iv-eye svg { width:13px; height:13px; }
+  .iv-h { font-family:'Poppins',sans-serif; font-weight:300; font-size:38px; line-height:1.12; letter-spacing:-.02em; margin:14px 0 0; }
+  .iv.m .iv-h { font-size:29px; }
+  .iv-h em { font-family:'Poppins',sans-serif; font-style:italic; font-weight:400; }
+  .iv-sub { font-size:15px; line-height:1.7; color:var(--fg-2,rgba(26,23,16,.72)); margin:16px 0 0; max-width:52ch; }
+  .iv-niki { display:flex; align-items:center; gap:13px; margin-top:24px; padding:14px 16px; background:var(--bg-surface,#fff); border-radius:16px; box-shadow:0 1px 3px rgba(26,23,16,.05),0 6px 20px rgba(26,23,16,.05); max-width:420px; }
+  .iv-niki img { width:52px; height:52px; border-radius:50%; object-fit:cover; }
+  .iv-niki-n { font-size:14px; font-weight:600; } .iv-niki-s { font-size:12px; color:var(--fg-3,rgba(26,23,16,.58)); margin-top:2px; line-height:1.45; }
+  .iv-expect { margin-top:26px; }
+  .iv-expect-h { font-size:12px; font-weight:600; letter-spacing:.04em; color:var(--fg-4,rgba(26,23,16,.45)); margin-bottom:10px; }
+  .iv-li { display:flex; gap:11px; padding:8px 0; font-size:13.5px; line-height:1.55; color:var(--fg-2,rgba(26,23,16,.72)); max-width:50ch; }
+  .iv-li svg { width:15px; height:15px; color:var(--royale-green,#0F4E29); flex-shrink:0; margin-top:2px; }
+  .iv-quote { font-family:'Poppins',sans-serif; font-style:italic; font-size:16px; line-height:1.6; color:var(--fg-2,rgba(26,23,16,.72)); border-left:2px solid var(--green-200,#cfe0d4); padding-left:18px; margin-top:26px; max-width:44ch; }
+
+  /* the picker card */
+  .iv-card { background:var(--bg-surface,#fff); border-radius:24px; box-shadow:0 2px 6px rgba(26,23,16,.05),0 18px 50px -18px rgba(26,23,16,.14); padding:26px 26px 24px; position:sticky; top:24px; }
+  .iv.m .iv-card { position:static; }
+  .iv-card-h { font-size:16px; font-weight:600; }
+  .iv-tz { display:flex; align-items:center; gap:7px; font-size:11.5px; color:var(--fg-4,rgba(26,23,16,.45)); margin-top:5px; }
+  .iv-tz svg { width:12px; height:12px; }
+  .iv-days { display:flex; gap:7px; margin:18px 0 14px; flex-wrap:wrap; }
+  .iv-day { padding:9px 14px; border-radius:100px; border:1px solid var(--sand-300,#e7e0d3); background:transparent; font-family:inherit; font-size:12.5px; font-weight:500; color:var(--fg-2,rgba(26,23,16,.72)); cursor:pointer; }
+  .iv-day.on { background:var(--royale-green,#0F4E29); border-color:var(--royale-green,#0F4E29); color:#fff; font-weight:600; }
+  .iv-slot-h { font-size:11px; font-weight:600; letter-spacing:.05em; color:var(--fg-4,rgba(26,23,16,.45)); margin:14px 0 8px; }
+  .iv-slots { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .iv-slot { padding:11px 6px; border-radius:12px; border:1px solid var(--sand-300,#e7e0d3); background:transparent; font-family:inherit; font-size:13px; font-weight:500; color:var(--fg-1,#1a1710); cursor:pointer; text-align:center; transition:all .2s ease; }
+  .iv-slot:hover { border-color:var(--royale-green,#0F4E29); }
+  .iv-slot.on { background:var(--green-50,#eef4ef); border-color:var(--royale-green,#0F4E29); color:var(--royale-green,#0F4E29); font-weight:600; }
+  .iv-slot.gone { opacity:.32; text-decoration:line-through; cursor:default; }
+  .iv-cta { width:100%; margin-top:18px; padding:15px; border-radius:100px; border:0; background:var(--royale-green,#0F4E29); color:#fff; font-family:inherit; font-size:14.5px; font-weight:600; cursor:pointer; transition:background .25s, opacity .25s; }
+  .iv-cta:disabled { opacity:.45; cursor:default; }
+  .iv-cta:not(:disabled):hover { background:var(--green-800,#0a3a1e); }
+  .iv-card-foot { font-size:11.5px; line-height:1.55; color:var(--fg-4,rgba(26,23,16,.45)); margin-top:13px; text-align:center; }
+
+  /* confirmed / empty / expired */
+  .iv-done-ico { width:54px; height:54px; border-radius:50%; background:var(--green-50,#eef4ef); color:var(--royale-green,#0F4E29); display:grid; place-items:center; margin:6px auto 0; }
+  .iv-done-ico svg { width:24px; height:24px; }
+  .iv-done-t { font-size:18px; font-weight:600; text-align:center; margin-top:14px; }
+  .iv-done-when { font-size:15px; font-weight:600; text-align:center; color:var(--fg-1,#1a1710); margin-top:6px; font-variant-numeric:tabular-nums; }
+  .iv-done-rows { margin-top:18px; border-top:1px solid var(--sand-200,#f0ece5); }
+  .iv-done-row { display:flex; gap:11px; padding:11px 2px; border-bottom:1px solid var(--sand-200,#f0ece5); font-size:12.5px; line-height:1.5; color:var(--fg-2,rgba(26,23,16,.72)); }
+  .iv-done-row svg { width:15px; height:15px; color:var(--royale-green,#0F4E29); flex-shrink:0; margin-top:1px; }
+  .iv-ghost { width:100%; margin-top:14px; padding:12px; border-radius:100px; border:1.5px solid var(--sand-300,#e7e0d3); background:transparent; font-family:inherit; font-size:13px; font-weight:600; color:var(--fg-2,rgba(26,23,16,.72)); cursor:pointer; }
+  .iv-reschednote { display:flex; gap:9px; align-items:flex-start; background:var(--sand-100,#f7f4ee); border-radius:12px; padding:11px 13px; font-size:12px; line-height:1.5; color:var(--fg-3,rgba(26,23,16,.58)); margin-top:14px; }
+  .iv-reschednote svg { width:14px; height:14px; flex-shrink:0; margin-top:1px; color:var(--fg-4,rgba(26,23,16,.45)); }
+  .iv-banner { display:flex; gap:10px; align-items:flex-start; background:var(--sand-100,#f7f4ee); border:1px solid var(--sand-300,#e7e0d3); border-radius:14px; padding:13px 15px; font-size:12.5px; line-height:1.5; color:var(--fg-2,rgba(26,23,16,.72)); margin-bottom:16px; }
+  .iv-banner .d { width:8px; height:8px; border-radius:50%; background:var(--amber,#B45309); flex-shrink:0; margin-top:5px; }
+
+  .iv-sample { position:absolute; left:12px; bottom:12px; z-index:60; font-size:10px; font-weight:500; letter-spacing:.04em; padding:4px 11px; border-radius:999px; background:rgba(26,23,16,.78); color:#f3efe7; pointer-events:none; }
+
+  /* ── the email that brings them here ── */
+  .em { height:100%; background:#efece5; padding:28px 0; overflow:hidden; font-family:'Poppins',sans-serif; position:relative; }
+  .em-meta { max-width:560px; margin:0 auto 12px; padding:0 8px; font-size:11.5px; color:rgba(26,23,16,.5); }
+  .em-meta b { color:rgba(26,23,16,.75); font-weight:600; }
+  .em-card { max-width:560px; margin:0 auto; background:#fffdf9; border-radius:18px; padding:34px 36px 28px; box-shadow:0 2px 6px rgba(26,23,16,.06),0 18px 50px -20px rgba(26,23,16,.18); color:#1a1710; }
+  .em-brand { display:flex; align-items:center; gap:8px; font-weight:600; font-size:15px; color:var(--green-800,#0a3a1e); margin-bottom:22px; }
+  .em-brand svg { width:17px; height:17px; }
+  .em-h { font-weight:300; font-size:24px; line-height:1.25; letter-spacing:-.015em; margin:0 0 14px; }
+  .em-h em { font-family:'Poppins',sans-serif; font-style:italic; font-weight:400; }
+  .em-p { font-size:13.5px; line-height:1.7; color:rgba(26,23,16,.75); margin:0 0 14px; }
+  .em-facts { background:#f7f4ee; border-radius:12px; padding:14px 16px; margin:18px 0; }
+  .em-fact { display:flex; gap:10px; font-size:12.5px; line-height:1.55; color:rgba(26,23,16,.75); padding:4px 0; }
+  .em-fact svg { width:14px; height:14px; color:var(--royale-green,#0F4E29); flex-shrink:0; margin-top:2px; }
+  .em-cta { display:block; width:100%; box-sizing:border-box; text-align:center; padding:15px; border-radius:100px; background:var(--royale-green,#0F4E29); color:#fff; font-size:14px; font-weight:600; text-decoration:none; margin:20px 0 8px; }
+  .em-sub { font-size:11.5px; color:rgba(26,23,16,.5); text-align:center; line-height:1.55; }
+  .em-sig { font-size:13px; color:rgba(26,23,16,.75); margin-top:20px; line-height:1.6; }
+  .em-sig .lora { font-family:'Poppins',sans-serif; font-style:italic; }
+  .em-foot { max-width:560px; margin:14px auto 0; text-align:center; font-size:10.5px; color:rgba(26,23,16,.4); line-height:1.6; padding:0 20px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { useState } = React;
+const { DesignCanvas, DCSection, DCArtboard } = window;
+
+const Star = (p={}) => <svg viewBox="0 0 1024 1024" fill="currentColor" {...p}><path d="M512.544 0C512.544 0 526.976 123.282 577.803 235.746C601.374 287.9 663.51 359.07 701.284 393.96C803.783 488.634 1024 505.18 1024 505.18C1024 505.18 841.894 551.407 730.907 611.252C667.978 653.332 633.289 709.039 610.526 752.886C556.123 857.678 512.277 1024 512.277 1024C512.277 1024 496.665 860.718 425.828 751.767C392.382 700.327 352.853 644.903 298.785 611.809C167.551 531.482 0 504.95 0 504.95C0 504.95 200.95 488.691 297.598 415.867C360.722 368.302 387.94 344.925 427.103 275.683C480.425 181.409 512.544 0 512.544 0Z"/></svg>;
+const Ic = {
+  check:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M5 13l4 4L19 7"/></svg>,
+  cam:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="2" y="6" width="13" height="12" rx="2.5"/><path d="M15 10l7-4v12l-7-4z"/></svg>,
+  clock:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" {...p}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>,
+  globe:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" {...p}><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>,
+  mail:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>,
+  cal:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>,
+  heart:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M12 20s-7.5-4.8-9.5-9.2C1 7.5 3.3 4.5 6.4 4.5c2 0 3.6 1.2 5.6 3.4 2-2.2 3.6-3.4 5.6-3.4 3.1 0 5.4 3 3.9 6.3C19.5 15.2 12 20 12 20z"/></svg>,
+};
+
+const NIKI = { name:'Niketa', role:'Co-founder · holds every practitioner interview', av:'https://i.pravatar.cc/120?img=44' };
+const STEPS = ['Personal info','Modalities','Qualification','Insurance','Interview','Healing session','Join'];
+const DAYS = [
+  { d:'Thu 13 Jun', slots:{ Morning:['09:00','09:45','10:30'], Afternoon:['14:00','14:45','16:00'] }, gone:['09:45'] },
+  { d:'Fri 14 Jun', slots:{ Morning:['09:00','10:30'], Afternoon:['15:00','16:30'] }, gone:[] },
+  { d:'Mon 17 Jun', slots:{ Morning:['08:30','09:15','11:00'], Afternoon:['14:30'] }, gone:['08:30'] },
+  { d:'Tue 18 Jun', slots:{ Morning:['10:00'], Afternoon:['13:30','15:00','16:30'] }, gone:[] },
+];
+
+function Stepper(){
+  return (
+    <div className="iv-steps">
+      {STEPS.map((s,i)=>(
+        <React.Fragment key={s}>
+          {i>0 && <span className="iv-step"><span className="sep" /></span>}
+          <span className={"iv-step"+(i<4?' done':i===4?' now':'')}>
+            <span className="d" />{s}{i<4 && <Ic.check style={{width:11,height:11}} />}
+          </span>
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+
+function Left(){
+  return (
+    <div>
+      <Stepper />
+      <div className="iv-eye"><Star />Your application · the interview</div>
+      <h1 className="iv-h">Amara — your application <em>passed screening.</em></h1>
+      <p className="iv-sub">The next step is a conversation, not an exam: twenty-five minutes with Niketa about your practice, your training, and how Heelar holds its practitioners. Pick a time that suits you — they're shown in your timezone.</p>
+      <div className="iv-niki">
+        <img src={NIKI.av} alt="" />
+        <div><div className="iv-niki-n">{NIKI.name}</div><div className="iv-niki-s">{NIKI.role}</div></div>
+      </div>
+      <div className="iv-expect">
+        <div className="iv-expect-h">What to expect</div>
+        <div className="iv-li"><Ic.cam /><span>A 25-minute video call — camera on, somewhere quiet. The link arrives with your confirmation.</span></div>
+        <div className="iv-li"><Ic.heart /><span>We'll talk about your lineage and training, how you keep clients safe, and what you want your practice to feel like here.</span></div>
+        <div className="iv-li"><Ic.check /><span>Nothing to prepare or perform. Your application already told us the facts — this is about meeting you.</span></div>
+      </div>
+      <div className="iv-quote">"We interview every single practitioner ourselves. It's slower. It's also why people trust what they find here."</div>
+    </div>
+  );
+}
+
+function Picker({ state='pick', mobile=false }){
+  const [day,setDay]=useState(0);
+  const [slot,setSlot]=useState(null);
+  const [phase,setPhase]=useState(state); // pick | confirmed | reschedule
+  const [booked,setBooked]=useState(null); // { d, t } — what was actually chosen
+  const D = DAYS[day];
+  if (phase==='confirmed') {
+    const when = booked ? `${booked.d.replace('Thu','Thursday').replace('Fri','Friday').replace('Mon','Monday').replace('Tue','Tuesday')}e · ${booked.t}` : 'Thursday 13 June · 14:00';
+    return (
+    <div className="iv-card">
+      <div className="iv-done-ico"><Ic.check /></div>
+      <div className="iv-done-t">You're booked with Niketa</div>
+      <div className="iv-done-when">{when} — your time (Lisbon)</div>
+      <div className="iv-done-rows">
+        <div className="iv-done-row"><Ic.mail /><span>Confirmation and the video link are on their way to <b>amara@okonkwo.studio</b> — with a calendar invite.</span></div>
+        <div className="iv-done-row"><Ic.cam /><span>Join from somewhere quiet, camera on. The room opens five minutes early.</span></div>
+        <div className="iv-done-row"><Ic.heart /><span>Nothing to prepare. After the interview, the next step is your healing session — we'll guide you there.</span></div>
+      </div>
+      <button className="iv-ghost" onClick={()=>setPhase('reschedule')}>Need another time? Reschedule</button>
+      <div className="iv-card-foot">You can move this up to 12 hours before — life happens.</div>
+    </div>
+    );
+  }
+  if (state==='full') return (
+    <div className="iv-card">
+      <div className="iv-card-h">Niketa's calendar is full right now</div>
+      <div className="iv-tz"><Ic.globe />Times shown in your timezone · Lisbon (WEST)</div>
+      <div className="iv-reschednote" style={{marginTop:18}}><Ic.clock /><span>Every interview is held personally, so times open in small batches. New ones usually appear within a few days.</span></div>
+      <button className="iv-cta" style={{marginTop:16}}>Email me when new times open</button>
+      <div className="iv-card-foot">Your application keeps its place in the queue — nothing is lost by waiting.</div>
+    </div>
+  );
+  if (state==='expired') return (
+    <div className="iv-card">
+      <div className="iv-card-h">This link has expired</div>
+      <div className="iv-reschednote" style={{marginTop:16}}><Ic.clock /><span>Booking links live for 14 days to keep your application secure. Your place in the queue is safe.</span></div>
+      <button className="iv-cta" style={{marginTop:16}}>Send me a fresh link</button>
+      <div className="iv-card-foot">It arrives at amara@okonkwo.studio within a minute.</div>
+    </div>
+  );
+  return (
+    <div className="iv-card">
+      {phase==='reschedule' && <div className="iv-banner"><span className="d" /><span>You're moving <b>Thursday 13 June · 14:00</b>. Pick the new time — the old one is released when you confirm.</span></div>}
+      <div className="iv-card-h">Pick a time with Niketa</div>
+      <div className="iv-tz"><Ic.globe />Times shown in your timezone · Lisbon (WEST)</div>
+      <div className="iv-days">{DAYS.map((x,i)=><button key={x.d} className={"iv-day"+(i===day?' on':'')} onClick={()=>{setDay(i);setSlot(null);}}>{x.d}</button>)}</div>
+      {Object.entries(D.slots).map(([part,times])=>(
+        <div key={part}>
+          <div className="iv-slot-h">{part}</div>
+          <div className="iv-slots">
+            {times.map((t)=>{
+              const gone=D.gone.includes(t);
+              return <button key={t} className={"iv-slot"+(slot===t?' on':'')+(gone?' gone':'')} disabled={gone} onClick={()=>setSlot(t)}>{t}</button>;
+            })}
+          </div>
+        </div>
+      ))}
+      <button className="iv-cta" disabled={!slot} onClick={()=>{ setBooked({ d:D.d, t:slot }); setPhase('confirmed'); }}>{slot?`Book ${D.d} · ${slot} with Niketa`:'Choose a time above'}</button>
+      <div className="iv-card-foot">25 minutes · video · reschedule freely up to 12 hours before.</div>
+    </div>
+  );
+}
+
+function Page({ state='pick', mobile=false }){
+  return (
+    <div className={"iv"+(mobile?' m':'')}>
+      <div className="iv-chrome">
+        <span className="iv-word"><Star />Heelar</span>
+        <span className="iv-chrome-r">Practitioner application · secure link</span>
+      </div>
+      <div className="iv-wrap">
+        <Left />
+        <Picker state={state} mobile={mobile} />
+      </div>
+      <span className="iv-sample">Sample</span>
+    </div>
+  );
+}
+
+function Frame({ w, h, children }){ return <div className="frame" style={{width:w, height:h}}>{children}</div>; }
+
+function Email(){
+  return (
+    <div className="em">
+      <div className="em-meta"><b>From</b> Heelar · hello@heelar.com &nbsp;·&nbsp; <b>Subject</b> Your application passed screening — choose your interview time</div>
+      <div className="em-card">
+        <div className="em-brand"><Star />Heelar</div>
+        <h1 className="em-h">Amara — your application <em>passed screening.</em></h1>
+        <p className="em-p">We've read everything you shared — your training, your insurance, your years of practice — and we'd love to meet you. The next step is a conversation with Niketa, one of Heelar's founders, who holds every practitioner interview personally.</p>
+        <div className="em-facts">
+          <div className="em-fact"><Ic.clock /><span>25 minutes, on video — a meeting, not an exam.</span></div>
+          <div className="em-fact"><Ic.globe /><span>Times are shown in your timezone when you pick.</span></div>
+          <div className="em-fact"><Ic.heart /><span>Nothing to prepare — your application already told us the facts.</span></div>
+        </div>
+        <a className="em-cta" href="#" onClick={(e)=>e.preventDefault()}>Choose your time with Niketa</a>
+        <div className="em-sub">This secure link is yours alone and lives for 14 days.</div>
+        <div className="em-sig">With care,<br/><span className="lora">Niketa</span> · co-founder, Heelar</div>
+      </div>
+      <div className="em-foot">You're receiving this because you applied to practice on Heelar. If this wasn't you, simply ignore it — the link expires on its own.</div>
+      <span className="iv-sample">Sample</span>
+    </div>
+  );
+}
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Practitioner application · book your interview"
+      subtitle={<>The applicant side of the vetting interview — the missing seam between the admin's interview pipeline and the person applying. A <strong>pre-signed-in token page</strong> reached from the "you passed screening" email (the application flow pre-launch's practitioner door feeds: step 5 of 7). The applicant picks from Niketa's open slots in <strong>their own timezone</strong>; the admin side already shows the result ("Priya picked Thursday 14:00 with Niki"). <em>The first board is live — pick a day and time, book, then reschedule.</em></>}
+      defaultZoom={0.45}>
+      <DCSection id="desk" title="Desktop · the token page" subtitle="No app chrome, no sign-in — the wordmark, the application stepper with Interview lit, the warm 'passed screening' moment, Niketa as a person (every interview held personally), what to expect, and the picker: day chips → morning/afternoon slots (taken times struck through) → one green confirm. Confirmed swaps the card: when in their timezone, the email + calendar + video link facts, and a free reschedule with a 12-hour rule stated kindly.">
+        <DCArtboard id="d-pick" label="Pick a time (live)" width={1280} height={920}><Frame w={1280} h={920}><Page state="pick" /></Frame></DCArtboard>
+        <DCArtboard id="d-done" label="Confirmed" width={1280} height={920}><Frame w={1280} h={920}><Page state="confirmed" /></Frame></DCArtboard>
+      </DCSection>
+      <DCSection id="states" title="States" subtitle="Calendar full (interviews are held personally, times open in small batches — email-me + the queue reassurance), expired link (14-day security with a fresh-link path), and the reschedule banner releasing the old slot only on confirm.">
+        <DCArtboard id="d-full" label="No slots — calendar full" width={1280} height={860}><Frame w={1280} h={860}><Page state="full" /></Frame></DCArtboard>
+        <DCArtboard id="d-expired" label="Expired link" width={1280} height={860}><Frame w={1280} h={860}><Page state="expired" /></Frame></DCArtboard>
+      </DCSection>
+      <DCSection id="email" title="The email that brings them here" subtitle="This page is the destination, not the message — the system sends this email the moment screening passes (the notification engine's practitioner category), and its one green CTA opens the secure token page. Poppins for the facts, the Heart Voice only for the emotional beat and Niketa's signature; sentence case; no urgency.">
+        <DCArtboard id="e-mail" label="Email · 'passed screening'" width={640} height={780}><Frame w={640} h={780}><Email /></Frame></DCArtboard>
+      </DCSection>
+      <DCSection id="mobile" title="Mobile web · 390" subtitle="The same token page responsive — the email is most often opened on a phone. Single column: the moment first, the picker card after.">
+        <DCArtboard id="m-pick" label="Mobile · pick" width={390} height={1480}><Frame w={390} h={1480}><Page state="pick" mobile /></Frame></DCArtboard>
+        <DCArtboard id="m-done" label="Mobile · confirmed" width={390} height={1300}><Frame w={390} h={1300}><Page state="confirmed" mobile /></Frame></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

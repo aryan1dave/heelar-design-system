@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Discover · the calm scroll</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/discover-reel.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:44px; overflow:hidden; background:#091a12; box-shadow:0 30px 80px -28px rgba(0,0,0,.6); border:1px solid rgba(0,0,0,.3); }
+  .desk { width:1100px; height:760px; border-radius:18px; overflow:hidden; background:#091a12; box-shadow:0 30px 80px -28px rgba(0,0,0,.6); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/discover-data.jsx"></script>
+<script type="text/babel" src="../client/discover-reel.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, DiscoverReel, REEL_SET } = window;
+const SPARSE = REEL_SET.slice(0, 2);
+function Phone({ children }){ return <div className="phone">{children}</div>; }
+function App(){
+  return (
+    <DesignCanvas
+      title="Discover · the calm scroll"
+      subtitle={<>The reel you enter from a Discover tile. Keep the gesture, remove the machine: <strong>finite · self-paced · even · settling · ends on purpose</strong>. Content breathes as the hero; the caption + practitioner sit <strong>below</strong>, never overlaid. The practitioner is the bridge to the human. Scroll each phone to feel the pace; it has a real bottom.</>}
+      defaultZoom={0.62}
+    >
+      <DCSection id="core" title="The reel — one flexible frame" subtitle="Photo glimpse, a quote where the line is the hero, a self-paced video (no autoplay-to-next). Same frame, reshaped to the post. Caption zone below each hero; the avatar/name taps through to the practitioner.">
+        <DCArtboard id="reel-photo" label="Mobile · photo glimpse (entry)" width={390} height={844}><Phone><DiscoverReel viewport="mobile" startIndex={0} /></Phone></DCArtboard>
+        <DCArtboard id="reel-quote" label="Mobile · quote (line as hero)" width={390} height={844}><Phone><DiscoverReel viewport="mobile" startIndex={1} /></Phone></DCArtboard>
+        <DCArtboard id="reel-video" label="Mobile · video (self-paced)" width={390} height={844}><Phone><DiscoverReel viewport="mobile" startIndex={2} /></Phone></DCArtboard>
+        <DCArtboard id="reel-follow" label="Mobile · already following" width={390} height={844}><Phone><DiscoverReel viewport="mobile" startIndex={3} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="ratios" title="Any ratio, whole on the dark ground" subtitle="Practitioners upload mixed media. Each item is shown WHOLE at its native ratio, centred, floating on the deep evening ground — never cropped, never white-letterboxed. Tall fills more height; landscape sits with calm dark space above/below; square sits centred. The dark surround is held space, not a gap.">
+        <DCArtboard id="ratio-tall" label="Tall 9:16 — fills height" width={390} height={844}><Phone><DiscoverReel viewport="mobile" startIndex={0} /></Phone></DCArtboard>
+        <DCArtboard id="ratio-land" label="Landscape 16:9 — dark above/below" width={390} height={844}><Phone><DiscoverReel viewport="mobile" startIndex={2} /></Phone></DCArtboard>
+        <DCArtboard id="ratio-square" label="Square 1:1 — centred" width={390} height={844}><Phone><DiscoverReel viewport="mobile" startIndex={3} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="end" title="The end is a feature" subtitle="A dignified stop — 'that’s enough for now' — pointing toward a practitioner or a practice. Never infinite scroll, never auto-refresh. Scroll any reel to the bottom to reach it; shown here pre-scrolled.">
+        <DCArtboard id="reel-end" label="Mobile · end of reel" width={390} height={844}><Phone><DiscoverReel viewport="mobile" startIndex={6} /></Phone></DCArtboard>
+        <DCArtboard id="reel-sparse" label="Mobile · sparse launch (2 items)" width={390} height={844}><Phone><DiscoverReel viewport="mobile" set={SPARSE} startIndex={0} /></Phone></DCArtboard>
+        <DCArtboard id="reel-loading" label="Mobile · loading (dark, no white flash)" width={390} height={844}><Phone><DiscoverReel viewport="mobile" loading={true} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="desktop" title="Desktop — a centred calm column" subtitle="Not edge-to-edge machinery: the content breathes in a centred column, caption below, the same finite self-paced scroll.">
+        <DCArtboard id="reel-desk" label="Desktop · the reel" width={1100} height={760}><div className="desk"><DiscoverReel viewport="desktop" startIndex={0} /></div></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

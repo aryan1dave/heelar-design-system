@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner Libraries (D4) · live</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-library.css" />
+<style>
+  html,body{ margin:0; background:#2a2520; font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .wrap{ min-height:100vh; display:flex; flex-direction:column; align-items:center; gap:14px; padding:20px 16px 60px; }
+  .picker{ display:flex; flex-wrap:wrap; gap:7px; justify-content:center; max-width:1080px; position:sticky; top:8px; z-index:50;
+    background:rgba(20,18,15,.72); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); padding:10px 12px; border-radius:16px; }
+  .picker .lbl{ width:100%; text-align:center; font-size:11.5px; letter-spacing:.05em; color:#bdb5a8; font-weight:500; margin-bottom:1px; }
+  .picker button{ font-family:inherit; font-size:12px; font-weight:500; color:#d8d2c8; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
+    padding:6px 12px; border-radius:100px; cursor:pointer; transition:all .18s; }
+  .picker button:hover{ background:rgba(255,255,255,.14); }
+  .picker button.on{ background:#1b7a47; border-color:#1b7a47; color:#fff; }
+  .picker .sep{ width:1px; align-self:stretch; background:rgba(255,255,255,.14); margin:2px 4px; }
+  .stage{ width:100%; display:flex; justify-content:center; }
+  .frame{ background:var(--bg-ground,#fdfcfa); border-radius:18px; overflow:hidden; position:relative; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.06); }
+  .frame.desk{ width:1240px; height:900px; }
+  .frame.phone{ width:390px; height:844px; border-radius:42px; }
+  .frame .scroll{ position:absolute; inset:0; overflow-y:auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="picker" id="picker"></div>
+  <div class="stage"><div class="frame desk" id="frame"><div class="scroll" id="mount"></div></div></div>
+</div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-library-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-library.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { PracLibrary } = window;
+const root = ReactDOM.createRoot(document.getElementById('mount'));
+let kind = 'offerings';
+let viewport = 'web';
+let dark = false;
+let state = 'ready';
+
+const STATES = ['ready','loading','error','empty','noresults','archived','drafts'];
+
+function render(){
+  const frame = document.getElementById('frame');
+  frame.className = 'frame ' + (viewport==='mobile' ? 'phone' : 'desk');
+  const m = document.getElementById('mount'); m.className = 'scroll' + (dark?' dark':'');
+  root.render(<PracLibrary key={kind+viewport+state+dark} kind={kind} viewport={viewport==='mobile'?'mobile':'web'} state={state} dark={dark} />);
+  document.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on', b.dataset.k===kind));
+  document.querySelectorAll('[data-vp]').forEach(b=>b.classList.toggle('on', b.dataset.vp===viewport));
+  document.querySelectorAll('[data-dk]').forEach(b=>b.classList.toggle('on', (b.dataset.dk==='1')===dark));
+  document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on', b.dataset.st===state));
+}
+
+const picker = document.getElementById('picker');
+picker.innerHTML = '<span class="lbl">Tap a card to open management · tap Create to choose a type · search, tabs, the ••• menu all work.</span>';
+[['offerings','Offerings'],['content','Content']].forEach(([k,l])=>{ const b=document.createElement('button'); b.textContent=l; b.dataset.k=k; b.onclick=()=>{kind=k;render();}; picker.appendChild(b); });
+const s0=document.createElement('span'); s0.className='sep'; picker.appendChild(s0);
+[['web','Desktop'],['mobile','Mobile']].forEach(([v,l])=>{ const b=document.createElement('button'); b.textContent=l; b.dataset.vp=v; b.onclick=()=>{viewport=v;render();}; picker.appendChild(b); });
+const s1=document.createElement('span'); s1.className='sep'; picker.appendChild(s1);
+[['1','Dark'],['0','Light']].forEach(([d,l])=>{ const b=document.createElement('button'); b.textContent=l; b.dataset.dk=d; b.onclick=()=>{dark=(d==='1');render();}; picker.appendChild(b); });
+const s2=document.createElement('span'); s2.className='sep'; picker.appendChild(s2);
+STATES.forEach(st=>{ const b=document.createElement('button'); b.textContent=st; b.dataset.st=st; b.onclick=()=>{state=st;render();}; picker.appendChild(b); });
+render();
+</script>
+</body>
+</html>

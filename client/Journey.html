@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Journey detail page (client)</title>
+
+<link rel="stylesheet" href="heelar-tokens.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="journey.css">
+<link rel="stylesheet" href="offering-states.css">
+
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .j-artboard { width: 100%; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="journey-data.jsx"></script>
+<script type="text/babel" src="journey-page-a.jsx"></script>
+<script type="text/babel" src="journey-page-b.jsx"></script>
+<script type="text/babel" src="offering-states.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, JourneyPage } = window;
+function App() {
+  return (
+    <DesignCanvas
+      title="Journey · two surfaces"
+      subtitle={<>A 12-week guided journey with Mara Okeke, Toronto. Hybrid surface — public decision page + private post-enrol map. Accent <span style={{color:'#A8553F'}}>warm clay</span>.</>}
+      defaultZoom={0.50}
+    >
+      <DCSection
+        id="rest"
+        title="Decision page — at rest"
+        subtitle="Cold visitor. Hero with scope (12 weeks · 4 chapters · 12 letters · 3 1:1s) + payment-plan price."
+      >
+        <DCArtboard id="rest-desktop" label="Desktop · at rest" width={1280} height={9200}>
+          <div className="j-artboard"><JourneyPage state="rest" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="rest-mobile" label="Mobile · at rest" width={390} height={12800}>
+          <div className="j-artboard"><JourneyPage state="rest" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="enrolling"
+        title="Enrol modal — once or 3 monthly"
+        subtitle="Two payment plans. 3-monthly preselected to show the selected state."
+      >
+        <DCArtboard id="enrol-desktop" label="Desktop · enrol modal" width={1280} height={9200}>
+          <div className="j-artboard"><JourneyPage state="enrolling" viewport="desktop" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection
+        id="enrolled"
+        title="Private post-enrol map — week 5 of 12"
+        subtitle="The second surface. After Mara accepted Helen's enrolment. Where you are · this week's letter + practice · reflection input + thread · next 1:1 + what arrives Sunday."
+      >
+        <DCArtboard id="member-desktop" label="Desktop · post-enrol, week 5" width={1280} height={5400}>
+          <div className="j-artboard"><JourneyPage state="enrolled" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="member-mobile" label="Mobile · post-enrol, week 5" width={390} height={7600}>
+          <div className="j-artboard"><JourneyPage state="enrolled" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="soldout" title="Between cohorts — join the next list" subtitle="Mara walks this with a small group at a time, and the current group has set out. The hero, sticky, and commit CTAs become a 'join the next cohort's list' path — distinct from a withdrawn journey, never a dead 'Begin'.">
+        <DCArtboard id="jsold-desktop" label="Desktop · between cohorts → next list" width={1280} height={9200}>
+          <div className="j-artboard"><JourneyPage state="rest" avail="soldout" viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="jsold-mobile" label="Mobile · between cohorts → next list" width={390} height={12800}>
+          <div className="j-artboard"><JourneyPage state="rest" avail="soldout" viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="paused" title="Practitioner paused — the shared pattern" subtitle="Mara has paused new bookings — the one cross-type pattern, in the journey page's terracotta language: a gentle reason + notify me / explore similar. Not bookable, never a dead end.">
+        <DCArtboard id="jpaused-desktop" label="Desktop · Mara paused" width={1280} height={9200}>
+          <div className="j-artboard"><JourneyPage state="rest" avail="paused" viewport="desktop" /></div>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

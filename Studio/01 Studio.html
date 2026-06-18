@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Heelar Studio — Shell, Dashboard, Session editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="studio.css" />
+<link rel="stylesheet" href="journey.css" />
+<link rel="stylesheet" href="workshop.css" />
+<link rel="stylesheet" href="circle.css" />
+<link rel="stylesheet" href="audio.css" />
+<link rel="stylesheet" href="video.css" />
+<link rel="stylesheet" href="blog.css" />
+<link rel="stylesheet" href="mobile.css" />
+<style>
+  html, body { height: 100%; margin: 0; background: var(--sand-100); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="icons.jsx"></script>
+<script type="text/babel" src="shell.jsx"></script>
+<script type="text/babel" src="dashboard.jsx"></script>
+<script type="text/babel" src="session-phases.jsx"></script>
+<script type="text/babel" src="session-editor.jsx"></script>
+<script type="text/babel" src="course-phases.jsx"></script>
+<script type="text/babel" src="course-phases-rest.jsx"></script>
+<script type="text/babel" src="course-editor.jsx"></script>
+<script type="text/babel" src="journey-phases.jsx"></script>
+<script type="text/babel" src="journey-editor.jsx"></script>
+<script type="text/babel" src="workshop-phases.jsx"></script>
+<script type="text/babel" src="workshop-editor.jsx"></script>
+<script type="text/babel" src="circle-phases.jsx"></script>
+<script type="text/babel" src="circle-editor.jsx"></script>
+<script type="text/babel" src="audio-phases.jsx"></script>
+<script type="text/babel" src="audio-editor.jsx"></script>
+<script type="text/babel" src="video-phases.jsx"></script>
+<script type="text/babel" src="video-editor.jsx"></script>
+<script type="text/babel" src="blog-phases.jsx"></script>
+<script type="text/babel" src="blog-editor.jsx"></script>
+<script type="text/babel" src="type-modal.jsx"></script>
+
+<script type="text/babel">
+const { useState } = React;
+const { StudioLayout, DashboardPage, SessionEditorPage, CourseEditorPage, JourneyEditorPage, WorkshopEditorPage, CircleEditorPage, AudioEditorPage, VideoEditorPage, BlogEditorPage, TypeSelectionModal } = window;
+
+// Page-context labels for the topbar
+const CONTEXT = {
+  dashboard: "Dashboard",
+  services:  "Services",
+  content:   "Content",
+  profile:   "Profile",
+  calendar:  "Calendar",
+  clients:   "Clients",
+  messages:  "Messages",
+  reviews:   "Reviews",
+  earnings:  "Earnings",
+  credentials: "Credentials",
+  settings:  "Settings",
+  create:    "Creating · new session",
+};
+
+const TYPE_LABEL = {
+  session: "Session", course: "Course", workshop: "Workshop", circle: "Circle",
+  video: "Video", audio: "Audio", blog: "Blog", journey: "Learning Journey",
+};
+
+const Stub = ({ name }) => (
+  <div style={{
+    padding: "120px 0",
+    textAlign: "center",
+    fontFamily: "var(--font-body)",
+    color: "var(--sand-500)",
+  }}>
+    <div style={{ fontSize: 13, letterSpacing: "0.12em", textTransform: "lowercase", color: "var(--royale-green)", marginBottom: 12 }}>
+      next round
+    </div>
+    <div style={{ fontFamily: "var(--font-body)", fontWeight: 300, fontSize: 28, color: "var(--ink-900)", marginBottom: 12, letterSpacing: "-0.014em" }}>
+      <em style={{ fontStyle: "italic", color: "var(--royale-green)" }}>{name}</em> arrives soon
+    </div>
+    <div style={{ fontSize: 14, lineHeight: 1.6, maxWidth: 400, margin: "0 auto" }}>
+      This surface lands in a later round. Round 01a covers the shell, the Dashboard, and the
+      canonical Session editor (phase 01).
+    </div>
+  </div>
+);
+
+const App = () => {
+  const [active, setActive] = useState("dashboard");
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const navigate = (id) => setActive(id);
+  const create = () => setModalOpen(true);
+
+  const selectType = (typeId) => {
+    setModalOpen(false);
+    if (typeId === "session") {
+      setActive("create");
+    } else {
+      setActive("create-" + typeId);
+    }
+  };
+
+  let page;
+  let context = CONTEXT[active] || "";
+  if (active === "dashboard")      page = <DashboardPage />;
+  else if (active === "create")    page = <SessionEditorPage />;
+  else if (active === "create-course") {
+    page = <CourseEditorPage />;
+    context = "Creating · new course";
+  }
+  else if (active === "create-journey") {
+    page = <JourneyEditorPage />;
+    context = "Creating · new learning journey";
+  }
+  else if (active === "create-workshop") {
+    page = <WorkshopEditorPage />;
+    context = "Creating · new workshop";
+  }
+  else if (active === "create-circle") {
+    page = <CircleEditorPage />;
+    context = "Creating · new circle";
+  }
+  else if (active === "create-audio") {
+    page = <AudioEditorPage />;
+    context = "Creating · new audio";
+  }
+  else if (active === "create-video") {
+    page = <VideoEditorPage />;
+    context = "Creating · new video";
+  }
+  else if (active === "create-blog") {
+    page = <BlogEditorPage />;
+    context = "Creating · new blog";
+  }
+  else if (active.startsWith("create-")) {
+    const typeId = active.slice(7);
+    page = <Stub name={`${TYPE_LABEL[typeId]} creator`} />;
+    context = `Creating · new ${TYPE_LABEL[typeId].toLowerCase()}`;
+  } else {
+    page = <Stub name={CONTEXT[active] || "This surface"} />;
+  }
+
+  // When in create mode, the sidebar's "active" doesn't match a nav item —
+  // keep Dashboard highlighted as the parent context.
+  const sidebarActive = active.startsWith("create") ? null : active;
+
+  return (
+    <>
+      <StudioLayout
+        active={sidebarActive}
+        onNavigate={navigate}
+        context={context}
+        onCreate={create}
+      >
+        {page}
+      </StudioLayout>
+      {modalOpen && (
+        <TypeSelectionModal
+          onClose={() => setModalOpen(false)}
+          onSelect={selectType}
+        />
+      )}
+    </>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

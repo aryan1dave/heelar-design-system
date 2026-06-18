@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Manage a session offering (per-type management + booking action layer)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-shell.css" />
+<link rel="stylesheet" href="../../client/prac-calendar.css" />
+<link rel="stylesheet" href="../../client/app-session.css" />
+<link rel="stylesheet" href="../../client/app-content-detail.css" />
+<link rel="stylesheet" href="../../client/session.css" />
+<link rel="stylesheet" href="../../client/prac-manage-audio.css" />
+<link rel="stylesheet" href="../../client/prac-manage-session.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .phone-tall { width:390px; height:100%; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-tall .phone-screen { height:100%; } .phone-tall .ma.mobile { height:auto; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/app-session.jsx"></script>
+<script type="text/babel" src="../../client/session-page-a.jsx"></script>
+<script type="text/babel" src="../../client/session-page-b.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-session-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-manage-session.jsx"></script>
+<script type="text/babel" src="../../client/prac-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracShell, PracShellWeb } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+function PhoneTall({ children }){ return <div className="phone-tall"><div className="phone-screen">{children}</div></div>; }
+const bConfirmed = () => window.SESS_BOOKINGS.upcoming[0];
+const bInperson = () => window.SESS_BOOKINGS.upcoming[2];
+const bResch = () => window.SESS_BOOKINGS.upcoming[3];
+const bPending = () => window.SESS_BOOKINGS.pending[0];
+const bCancelled = () => window.SESS_BOOKINGS.past[2];
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Manage a session (1:1) · the Offerings booking action layer"
+      subtitle={<>Offerings → tap a session. The standard frame plus a <strong>Bookings</strong> dimension — managing a session is managing its bookings and the people in them, with real actions: confirm · decline · join · reschedule · cancel (with the global refund policy + money-clarity) · mark complete / no-show · message · view client · review intake. Stats populated (bookings · repeat clients · rating · revenue · reflections). Preview = real native + web Session Detail. 1:1 only — no roster. Every state, both surfaces, dark.</>}
+      defaultZoom={0.38}>
+
+      <DCSection id="web-book" title="Desktop · Bookings (the daily work)" subtitle="Upcoming / Pending / Past. Each booking: client · time · online-or-location · status (amber pending · green confirmed · muted past, never red) · paid · intake indicator. Tap → the action panel.">
+        <DCArtboard id="web-upcoming" label="Bookings · Upcoming" width={1280} height={900}><Desk><PracShellWeb tab="manage-session" calProps={{tab:'bookings', bfilter:'upcoming'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-pending" label="Bookings · Pending (the action queue)" width={1280} height={760}><Desk><PracShellWeb tab="manage-session" calProps={{tab:'bookings', bfilter:'pending'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-past" label="Bookings · Past (completed / cancelled / no-show)" width={1280} height={820}><Desk><PracShellWeb tab="manage-session" calProps={{tab:'bookings', bfilter:'past'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-actions" title="Desktop · the booking action panel" subtitle="Tap a booking → the care-aware action panel: intake/consent review (preparing to hold space), the details, and context-right actions. Cancel surfaces the GLOBAL refund policy + the refund that applies (money-clarity).">
+        <DCArtboard id="web-act-live" label="Confirmed · live now → Join / Cancel" width={1280} height={900}><Desk><PracShellWeb tab="manage-session" calProps={{tab:'bookings', booking:bConfirmed()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-act-pending" label="Pending → Confirm / Decline" width={1280} height={900}><Desk><PracShellWeb tab="manage-session" calProps={{tab:'bookings', bfilter:'pending', booking:bPending()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-act-resch" label="Reschedule requested → Approve / Decline" width={1280} height={900}><Desk><PracShellWeb tab="manage-session" calProps={{tab:'bookings', booking:bResch()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-act-inperson" label="In person · tz mismatch → Reschedule / Cancel / Complete" width={1280} height={900}><Desk><PracShellWeb tab="manage-session" calProps={{tab:'bookings', booking:bInperson()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-act-cancelled" label="Past · cancelled — refund shown per policy" width={1280} height={820}><Desk><PracShellWeb tab="manage-session" calProps={{tab:'bookings', bfilter:'past', booking:bCancelled()}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-rest" title="Desktop · Stats · Preview · Edit + states" subtitle="Stats (bookings · repeat clients · rating · revenue · trend · reflections, sample-marked geography). Preview (real native + web Session Detail, App/Desktop toggle). Edit (authoring entry). Draft & dark.">
+        <DCArtboard id="web-stats" label="Stats" width={1280} height={1080}><Desk><PracShellWeb tab="manage-session" calProps={{tab:'stats'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-preview" label="Preview — real Session Detail" width={1280} height={1000}><Desk><PracShellWeb tab="manage-session" calProps={{tab:'preview'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-edit" label="Edit — authoring entry + offering actions" width={1280} height={900}><Desk><PracShellWeb tab="manage-session" calProps={{tab:'edit'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-draft" label="Draft — not live yet" width={1280} height={640}><Desk><PracShellWeb tab="manage-session" calProps={{tab:'bookings', state:'draft'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-dark" label="Bookings · dark" width={1280} height={900}><Desk><PracShellWeb tab="manage-session" dark calProps={{tab:'bookings'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob" title="Mobile · the management view" subtitle="Glass top bar + back; cover with glass Session + status pills; segmented Bookings / Stats / Preview / Edit; tap a booking → action sheet (drag-to-dismiss).">
+        <DCArtboard id="mob-bookings" label="Bookings · Upcoming" width={390} height={844}><Phone><PracShell tab="manage-session" calProps={{tab:'bookings'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-sheet" label="Booking action sheet (live → Join / Cancel)" width={390} height={844}><Phone><PracShell tab="manage-session" calProps={{tab:'bookings', booking:bConfirmed()}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-cancel" label="Cancel → global policy + refund clarity" width={390} height={844}><Phone><PracShell tab="manage-session" calProps={{tab:'bookings', booking:bInperson()}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-stats" label="Stats" width={390} height={844}><Phone><PracShell tab="manage-session" calProps={{tab:'stats'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-preview" label="Preview — Session Detail" width={390} height={844}><Phone><PracShell tab="manage-session" calProps={{tab:'preview'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-dark" label="Bookings · dark" width={390} height={844}><Phone><PracShell tab="manage-session" dark calProps={{tab:'bookings'}} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob-full" title="Mobile · full scrolled" subtitle="Bookings and Stats end-to-end.">
+        <DCArtboard id="mob-full-book" label="Bookings · full scroll" width={390} height={1180}><PhoneTall><PracShell tab="manage-session" calProps={{tab:'bookings'}} /></PhoneTall></DCArtboard>
+        <DCArtboard id="mob-full-stats" label="Stats · full scroll · dark" width={390} height={1560}><PhoneTall><PracShell tab="manage-session" dark calProps={{tab:'stats'}} /></PhoneTall></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Journey booking (Flow A · cohort)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/booking.css" />
+<link rel="stylesheet" href="../client/booking-workshop.css" />
+<link rel="stylesheet" href="../client/booking-course.css" />
+<link rel="stylesheet" href="../client/booking-circle.css" />
+<link rel="stylesheet" href="../client/booking-journey.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .bk-artboard { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/booking-data.jsx"></script>
+<script type="text/babel" src="../client/booking-journey.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, JourneyBooking } = window;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Flow A · Journey (cohort)"
+      subtitle={<>
+        The richest flow — a guided 12-week <strong>cohort</strong> that combines Workshop's <strong>application gate</strong> with Course's <strong>payment plan</strong>.
+        Pre-acceptance: <strong>the arc</strong> (cohort start, places left, phased journey) → <strong>apply</strong> → <strong>sent</strong> (pending review, no payment).
+        Post-acceptance: <strong>pay</strong> (Mara accepted → choose a plan) → <strong>enrolled</strong>. Lands in Practice.
+      </>}
+      defaultZoom={0.4}
+    >
+      <DCSection id="apply" title="Applying · before acceptance" subtitle="A small cohort, application-gated. No payment until Mara says yes — places held while she reviews.">
+        <DCArtboard id="j-overview" label="1 · The arc (cohort + phases + includes)" width={1180} height={1000}><div className="bk-artboard"><JourneyBooking viewport="desktop" mode="apply" step="overview" /></div></DCArtboard>
+        <DCArtboard id="j-apply" label="2 · Application" width={1180} height={900}><div className="bk-artboard"><JourneyBooking viewport="desktop" mode="apply" step="apply" /></div></DCArtboard>
+        <DCArtboard id="j-sent" label="3 · Application sent (pending)" width={1180} height={820}><div className="bk-artboard"><JourneyBooking viewport="desktop" mode="apply" step="sent" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="accepted" title="Accepted · choose a plan & confirm" subtitle="Mara accepted. Now the place converts to payment — pay in full or spread across 3 months — then enrolled.">
+        <DCArtboard id="j-pay" label="Mara accepted → payment + plan" width={1180} height={980}><div className="bk-artboard"><JourneyBooking viewport="desktop" mode="accepted" step="pay" /></div></DCArtboard>
+        <DCArtboard id="j-done" label="Place held · cohort begins Jun 17" width={1180} height={860}><div className="bk-artboard"><JourneyBooking viewport="desktop" mode="accepted" step="done" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mobile" title="Mobile · bottom sheet">
+        <DCArtboard id="j-overview-m" label="Mobile · the arc" width={390} height={940}><div className="bk-artboard"><JourneyBooking viewport="mobile" mode="apply" step="overview" /></div></DCArtboard>
+        <DCArtboard id="j-sent-m" label="Mobile · sent" width={390} height={820}><div className="bk-artboard"><JourneyBooking viewport="mobile" mode="apply" step="sent" /></div></DCArtboard>
+        <DCArtboard id="j-pay-m" label="Mobile · accepted → pay" width={390} height={940}><div className="bk-artboard"><JourneyBooking viewport="mobile" mode="accepted" step="pay" /></div></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

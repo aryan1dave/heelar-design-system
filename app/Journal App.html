@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Journal (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/glass-shell.css" />
+<link rel="stylesheet" href="../client/journal.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/heelar-mark.jsx"></script>
+<script type="text/babel" src="../client/glass-shell.jsx"></script>
+<script type="text/babel" src="../client/journal-data.jsx"></script>
+<script type="text/babel" src="../client/journal-page.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, GlassShell, JournalPage } = window;
+function Phone({ children, scroll }){
+  const ref = React.useRef(null);
+  React.useEffect(()=>{ if(scroll==null||!ref.current) return; const sc=ref.current.querySelector('.jr-host, .j-page, .j-list, .j-editor, .j-reader'); if(sc){ const t=setTimeout(()=>{ sc.scrollTop=scroll; }, 600); return ()=>clearTimeout(t); } });
+  return <div className="phone"><div className="phone-screen" ref={ref}>{children}</div></div>;
+}
+// The shelf is the tab-level surface — it consumes the shared GlassShell (You tab).
+// Reader / editor stay pushed surfaces and Release stays immersive (their own chrome).
+function ShelfShell({ scroll=0, immersive=false, ...props }){
+  return <div className="phone"><div className="phone-screen"><GlassShell tab="you" scroll={scroll} immersive={immersive}><JournalPage viewport="mobile" inShell {...props} /></GlassShell></div></div>;
+}
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Journal (native translation)"
+      subtitle={<>The reflection surface — reached from the player’s afterglow, the Today check-in, and the You nav. Three views + one ritual: <strong>bookshelf → reader → editor</strong> (a Notion-style <strong>block composer</strong>, not a plain text field), plus the <strong>Release ritual</strong> — write to let go, <strong>hold to burn</strong>, breathe, leave only ash. Private by default; shared-with-practitioner clearly marked. <strong>No red, no streaks, no journaling-pressure</strong> — reflection is invited, never demanded. Faithful native translation of client/journal-page.jsx — UX is final.</>}
+      defaultZoom={0.5}>
+      <DCSection id="shelf" title="Bookshelf — your inner record" subtitle="Native shelf of your journals (private by default; practitioner-shared ones clearly marked with a ‘Shared’ vs ‘Private’ tag). A thumb-zone Write CTA, a ‘create new journal’ tile, and — quiet at the foot — the entry point to the Release ritual. The empty state is a warm invitation, never a streak or a nudge.">
+        <DCArtboard id="j-shelf" label="Bookshelf · journals (private + shared)" width={404} height={858}><ShelfShell screen="shelf" /></DCArtboard>
+        <DCArtboard id="j-shelf-low" label="Bookshelf · scrolled (release entry)" width={404} height={858}><ShelfShell scroll={620} screen="shelf" /></DCArtboard>
+        <DCArtboard id="j-empty" label="Empty · warm invitation (no pressure)" width={404} height={858}><ShelfShell screen="shelf" empty={true} /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="reader" title="Reader — read a past entry" subtitle="Tap a journal → its entries (mood face + preview, grouped by date, an ‘ash marker’ where a note was released). Tap an entry → it pushes open (native handoff): the full reflection, its privacy state (private / written-to-you-by-Luna), the mood line, and — if linked — the session bridge (‘tap to revisit the session’).">
+        <DCArtboard id="j-list" label="Reader · the entries list" width={404} height={858}><Phone><JournalPage viewport="mobile" screen="reader" /></Phone></DCArtboard>
+        <DCArtboard id="j-entry" label="Reader · an entry (session-linked)" width={404} height={858}><Phone><JournalPage viewport="mobile" screen="reader" mobileEntryOpen={true} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="editor" title="Editor — the block composer (Notion-style)" subtitle="Free text PLUS a ‘+ add a block’ menu (a bottom sheet) that inserts inline blocks — the seven types: how I feel (mood faces) · body scan · link a session · a quote · a prompt · a breath · photo. Blocks render inline, each removable, coexisting with text. Mood row at the top, autosave, gentle. A real compositional editor.">
+        <DCArtboard id="j-editor" label="Editor · new entry (mood + write)" width={404} height={858}><Phone><JournalPage viewport="mobile" screen="editor" editorDraft="new" /></Phone></DCArtboard>
+        <DCArtboard id="j-compose" label="Editor · with inline blocks" width={404} height={858}><Phone scroll={300}><JournalPage viewport="mobile" screen="editor" editorDraft="compose" /></Phone></DCArtboard>
+        <DCArtboard id="j-blockmenu" label="+ block menu · the 7 block types" width={404} height={858}><Phone><JournalPage viewport="mobile" screen="editor" editorDraft="new" editorMenu={true} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="release" title="The Release ritual — write to let go, hold to burn, leave only ash" subtitle="The distinctive heart. A focused, immersive moment (the app quiets): write what you need to put down — it’s NEVER saved — then PRESS AND HOLD to release. The words burn (direct-manipulation, felt), then ash, then a held breath: ‘it’s gone — nothing was kept, even to us.’ A ceremony, not a delete. Reduced-motion falls to a calm instant.">
+        <DCArtboard id="j-release" label="Release · write what to put down" width={404} height={858}><Phone><JournalPage viewport="mobile" screen="release" burnStage="idle" /></Phone></DCArtboard>
+        <DCArtboard id="j-burning" label="Release · the burn (held)" width={404} height={858}><Phone><JournalPage viewport="mobile" screen="release" burnStage="burning" frozen={true} /></Phone></DCArtboard>
+        <DCArtboard id="j-ash" label="Release · ash, the held breath" width={404} height={858}><Phone><JournalPage viewport="mobile" screen="release" burnStage="after" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="confirm" title="Releasing a saved entry — the session stays, only the words go" subtitle="Burning a SAVED entry (vs the never-saved Release scratch) gets a deliberate hold-to-confirm. If the entry is linked to a session, the reassurance is explicit: ‘the session stays; only your written reflection is released.’ Dignified, no red — a hold, not a tap.">
+        <DCArtboard id="j-confirm" label="Confirm release · session preserved" width={404} height={858}><Phone><JournalPage viewport="mobile" screen="reader" mobileEntryOpen={true} modal="confirm" /></Phone></DCArtboard>
+        <DCArtboard id="j-create" label="Create a new journal · cover + name" width={404} height={858}><ShelfShell immersive screen="shelf" modal="create" /></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

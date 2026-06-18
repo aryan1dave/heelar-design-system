@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Today · the calm map (app)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/glass-shell.css" />
+<link rel="stylesheet" href="../client/app-talk.css" />
+<link rel="stylesheet" href="../client/app-cards.css" />
+<link rel="stylesheet" href="../client/today-app.css" />
+<style>
+  html, body { margin:0; padding:0; background:#1c1916; }
+  body { font-family:'Poppins',system-ui,sans-serif; }
+  .stage { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px; box-sizing:border-box; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; flex-shrink:0;
+    box-shadow:0 40px 100px -30px rgba(0,0,0,.8); border:1px solid rgba(255,255,255,.08); }
+  /* transform → the Heelar Talk overlay (position:fixed) is confined to the phone */
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative;
+    background:var(--sand-100); transform:translateZ(0); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/tweaks-panel.jsx"></script>
+<script type="text/babel" src="../client/heelar-mark.jsx"></script>
+<script type="text/babel" src="../client/glass-shell.jsx"></script>
+<script type="text/babel" src="../client/today2-data.jsx"></script>
+<script type="text/babel" src="../client/app-cards.jsx"></script>
+<script type="text/babel" src="../client/talk-data.jsx"></script>
+<script type="text/babel" src="../client/app-talk.jsx"></script>
+<script type="text/babel" src="../client/today-app.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { useState } = React;
+const { useTweaks, TweaksPanel, TweakSection, TweakRadio, TweakToggle } = window;
+const { GlassShell, TodayHome, HeelarTalk } = window;
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "time": "morning",
+  "firstOpen": false,
+  "audience": "learned",
+  "distress": false,
+  "loading": false,
+  "offline": false,
+  "dark": true,
+  "reducedMotion": false
+}/*EDITMODE-END*/;
+
+function App(){
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const [talk, setTalk] = useState(null); // null | 'speak' | 'write' — the immersive space
+  const [shaped, setShaped] = useState(false); // Today reshapes after you return from Talk
+  return (
+    <div className="stage">
+      <div className="phone"><div className="phone-screen">
+        <GlassShell tab="today" hero dark={t.dark} immersive={!!talk}>
+          <TodayHome
+            key={t.time + t.audience + t.loading + t.offline}
+            time={t.time}
+            firstOpen={t.firstOpen}
+            learned={t.audience === 'learned'}
+            loading={t.loading}
+            offline={t.offline}
+            rmotion={t.reducedMotion}
+            shaped={shaped}
+            onResetShape={()=> setShaped(false)}
+            onArrive={()=> setTalk('write')}
+          />
+        </GlassShell>
+        {talk && (
+          <div className="th-talkover">
+            <HeelarTalk mode={talk} time={t.time} live={true} scenario={t.distress ? 'care' : null}
+              onClose={()=>{ setTalk(null); if(!t.distress) setShaped(true); }} />
+          </div>
+        )}
+      </div></div>
+
+      <TweaksPanel title="Tweaks">
+        <TweakSection label="Time of day" />
+        <TweakRadio label="When" value={t.time} options={['morning','midday','evening']} onChange={(v)=>setTweak('time', v)} />
+        <TweakToggle label="First open of day" value={t.firstOpen} onChange={(v)=>setTweak('firstOpen', v)} />
+        <TweakSection label="Who's arriving" />
+        <TweakRadio label="History" value={t.audience} options={['learned','cold-start']} onChange={(v)=>setTweak('audience', v==='cold-start'?'cold-start':v)} />
+        <TweakToggle label="Arrive in distress → care path" value={t.distress} onChange={(v)=>setTweak('distress', v)} />
+        <TweakSection label="States" />
+        <TweakToggle label="Loading" value={t.loading} onChange={(v)=>setTweak('loading', v)} />
+        <TweakToggle label="Offline" value={t.offline} onChange={(v)=>setTweak('offline', v)} />
+        <TweakToggle label="Dark mode" value={t.dark} onChange={(v)=>setTweak('dark', v)} />
+        <TweakToggle label="Reduced motion" value={t.reducedMotion} onChange={(v)=>setTweak('reducedMotion', v)} />
+      </TweaksPanel>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Permission primers (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-permission.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); position:relative; }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/app-permission.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, DCPostIt, PrimerSheet, Recovery, AllDenied } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Permission primers (primed, never sprung)"
+      subtitle={<>App-only. The gentle in-app “here’s why” moment that precedes <strong>every</strong> system permission prompt. ~70% of people deny a cold system request, and a denied iOS permission is hard to recover — so Heelar <strong>never fires a raw prompt cold</strong>. Every permission gets a calm primer first, <strong>at the moment of genuine need</strong>: what (plain), why (honest, value-framed), and two gentle choices — a warm <strong>“Yes, allow”</strong> that fires the system prompt, and an easy <strong>“Not now”</strong> that dismisses with no penalty. One consistent shape, applied to mic (before Heelar Talk), camera/photos (Journal &amp; profile), and notifications (after the first booking). <strong>“Not now” is penalty-free and recoverable; the app stays fully usable with every permission denied.</strong> No dark patterns, Heelar’s voice, honest about what &amp; why.</>}
+      defaultZoom={0.5}>
+
+      <DCSection id="pattern" title="One pattern — what · why · allow · not now" subtitle="The same calm sheet every time, rising over the surface where the permission is actually needed. Plain ‘what’, honest value-framed ‘why’, an explicit line about what’s accessed, then two choices — never blocking, never guilt, never a pre-selected default.">
+        <DCArtboard id="pm-mic" label="Microphone — before Heelar Talk" width={404} height={858}><Phone><PrimerSheet permission="mic" /></Phone></DCArtboard>
+        <DCArtboard id="pm-mic-sys" label="…then, only on ‘yes’, the system prompt" width={404} height={858}><Phone><PrimerSheet permission="mic" stage="system" /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-66}>Soft-ask lifts opt-in 30–50% AND protects the relationship: a cold system deny is often permanent; an in-app “not now” is fully recoverable.</DCPostIt>
+      </DCSection>
+
+      <DCSection id="moments" title="Each permission, primed at its point of need" subtitle="Never at onboarding, never batched — each primer appears exactly when its value is obvious. Mic when you reach Heelar Talk, camera at a journal entry, photos at your profile, notifications after the first booking. Same shape, honest copy tuned to the moment.">
+        <DCArtboard id="pm-camera" label="Camera — at a journal entry" width={404} height={858}><Phone><PrimerSheet permission="camera" /></Phone></DCArtboard>
+        <DCArtboard id="pm-photos" label="Photos — at your profile" width={404} height={858}><Phone><PrimerSheet permission="photos" /></Phone></DCArtboard>
+        <DCArtboard id="pm-notif" label="Notifications — after the first booking" width={404} height={858}><Phone><PrimerSheet permission="notifications" /></Phone></DCArtboard>
+        <DCArtboard id="pm-notif-sys" label="Notifications — system prompt on ‘yes’" width={404} height={858}><Phone><PrimerSheet permission="notifications" stage="system" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="recovery" title="Recovery & resilience — ‘not now’ never costs anything" subtitle="If a permission was declined and is later genuinely needed, a calm explainer offers a path to Settings — shown once, never nagged. And the whole app stays fully usable with every permission denied: mic falls back to writing, notifications to Today, camera/photos to text and initials.">
+        <DCArtboard id="pm-recover" label="Declined + later needed → calm Settings path" width={404} height={858}><Phone><Recovery permission="mic" /></Phone></DCArtboard>
+        <DCArtboard id="pm-alldenied" label="Everything denied → the app still works fully" width={404} height={858}><Phone><AllDenied /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-58}>The app must never break or punish a denial. Engineering: gate raw system prompts behind the primer; handle the denied → Settings recovery path.</DCPostIt>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

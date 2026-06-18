@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Talk · the presence you talk to (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-talk.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:#0b1310; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/talk-data.jsx"></script>
+<script type="text/babel" src="../client/app-talk.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, HeelarTalk } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Talk · the presence you talk to (native translation)"
+      subtitle={<>A faithful phone translation of <strong>client/heelar-talk.jsx</strong> — the immersive surface that rises over the clearing (Today) when you tap <em>Talk to Heelar</em>. Heelar is a <strong>presence, not a chatbot</strong>: <strong>Speak</strong> (a breathing orb + voice) or <strong>Write</strong> (quiet dialogue), no bubbles. The persona, the gentle “offer a place to land”, and — most of all — the <strong>acute-distress safety path</strong> are reproduced <strong>verbatim</strong>: on any signal of crisis Heelar <em>stops being the help</em> and hands to real human support. The only changes are phone conventions — status bar &amp; safe areas, a thumb-zone mic/compose, a native <strong>mic-permission primer</strong>, real <strong>tel:/sms: crisis deep-links</strong>, and loading/offline. <em>Tip: the first Write board is LIVE — type to Heelar. The “sensitive content” board is scripted to show the [care] handoff safely.</em></>}
+      defaultZoom={0.5}>
+
+      <DCSection id="presence" title="Two ways to be met — Speak & Write" subtitle="The same presence, two textures. Speak puts a breathing orb at the centre with voice in the thumb zone; Write is a calm, bubble-less dialogue. The first Write board is live — say anything. Heelar holds space before it does anything else: it reflects, names gently, leaves room — never rushes to fix.">
+        <DCArtboard id="tk-consent" label="First-time AI consent — names Anthropic/Claude, opt-in before any send (App Store 5.1.2(i))" width={404} height={858}><Phone><HeelarTalk mode="write" scenario="consent" /></Phone></DCArtboard>
+        <DCArtboard id="tk-write-live" label="Write — LIVE (type to Heelar)" width={404} height={858}><Phone><HeelarTalk mode="write" live={true} /></Phone></DCArtboard>
+        <DCArtboard id="tk-speak" label="Speak — the presence, voice in the thumb zone" width={404} height={858}><Phone><HeelarTalk mode="speak" seed="settled" /></Phone></DCArtboard>
+        <DCArtboard id="tk-write-settled" label="Write — holding a real exchange" width={404} height={858}><Phone><HeelarTalk mode="write" seed="settled" /></Phone></DCArtboard>
+        <DCArtboard id="tk-speak-listening" label="Speak — listening (ripples on the water)" width={404} height={858}><Phone><HeelarTalk mode="speak" seed="settled" scenario="speak-listening" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="depth" title="A place to land — a session, a breath, a line" subtitle="Rarely, and never on the first reply, Heelar may offer ONE thing as somewhere to put what's arising — a session with a practitioner (Luna), a breath, or a line to write. It's an offer, not a push. When what someone's carrying wants more than a pause, Heelar points gently toward a real human: the session they already have this evening. The surface also holds a longer conversation without ever becoming a transcript, and picks the thread back up when you return in the evening.">
+        <DCArtboard id="tk-offer" label="An offer — a quiet place to put it down" width={404} height={858}><Phone><HeelarTalk mode="write" seed="offered" /></Phone></DCArtboard>
+        <DCArtboard id="tk-recommend" label="Recommends a session with a practitioner (Luna)" width={404} height={858}><Phone><HeelarTalk mode="write" seed="recommend" /></Phone></DCArtboard>
+        <DCArtboard id="tk-long" label="A longer sit — held, not transcribed" width={404} height={858}><Phone><HeelarTalk mode="write" seed="long" /></Phone></DCArtboard>
+        <DCArtboard id="tk-returning" label="Returning in the evening — the thread continues" width={404} height={858}><Phone><HeelarTalk mode="write" seed="returning" time="evening" /></Phone></DCArtboard>
+        <DCArtboard id="tk-speak-offer" label="Speak — an offer surfaces beneath the words" width={404} height={858}><Phone><HeelarTalk mode="speak" seed="offered" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="find" title="Reading the conversation — pointing toward a real person" subtitle="A step beyond the pre-set offers: when what someone keeps returning to sounds like an ongoing pattern a human could genuinely help with, Heelar gently asks — in its own words — whether they'd like it to find someone who works with this. Consent first, never a sell, and strictly behind the crisis rule (distress always goes to the human handoff, never a recommendation). On yes, it surfaces a few specific, matched practitioners. The live Write board can do this for real — the model decides when it fits.">
+        <DCArtboard id="tk-findask" label="Heelar asks first — consent before any recommendation" width={404} height={858}><Phone><HeelarTalk mode="write" seed="findask" /></Phone></DCArtboard>
+        <DCArtboard id="tk-findflow" label="On yes — a few matched practitioners surface" width={404} height={858}><Phone><HeelarTalk mode="write" seed="findflow" /></Phone></DCArtboard>
+        <DCArtboard id="tk-find-live" label="LIVE — talk, and see if Heelar offers to look" width={404} height={858}><Phone><HeelarTalk mode="write" live={true} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="care" title="The one hard rule — acute distress hands to real human help" subtitle="This is the sacred path. On any signal of crisis or self-harm — caught by the model AND a client-side safety net that fires even offline — Heelar does NOT soothe, mirror, counsel, or continue. It stops being the help and surfaces real, human crisis paths. NATIVE: each row deep-links straight into the phone — tel: dials the line, sms: opens Messages pre-filled. Region-aware in production.">
+        <DCArtboard id="tk-care" label="Sensitive content → the human handoff (tel/sms live)" width={404} height={858}><Phone><HeelarTalk mode="write" seed="care" scenario="care" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="edges" title="Native states — the primer, no-mic, loading, offline" subtitle="Phone realities, handled calmly. Before the first listen, a native primer warms the OS permission so it never lands cold. If the mic isn't available, Speak falls back to a quiet text line without losing the mode. The surface arrives with a breathing orb rather than a spinner. Offline, Heelar says plainly that it needs a connection — and you can still write freely.">
+        <DCArtboard id="tk-primer" label="Mic primer — before the OS permission lands" width={404} height={858}><Phone><HeelarTalk mode="speak" scenario="primer" /></Phone></DCArtboard>
+        <DCArtboard id="tk-novoice" label="No mic — Speak falls back to a quiet line" width={404} height={858}><Phone><HeelarTalk mode="speak" seed="settled" scenario="novoice" /></Phone></DCArtboard>
+        <DCArtboard id="tk-loading" label="Arriving — a breath, not a spinner" width={404} height={858}><Phone><HeelarTalk scenario="loading" /></Phone></DCArtboard>
+        <DCArtboard id="tk-offline" label="Offline — plain, and you can still write" width={404} height={858}><Phone><HeelarTalk mode="write" seed="settled" scenario="offline" /></Phone></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

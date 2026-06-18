@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Manage an audio offering (per-type management view)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-shell.css" />
+<link rel="stylesheet" href="../../client/prac-calendar.css" />
+<link rel="stylesheet" href="../../client/app-session.css" />
+<link rel="stylesheet" href="../../client/app-content-detail.css" />
+<link rel="stylesheet" href="../../client/audio.css" />
+<link rel="stylesheet" href="../../client/prac-manage-audio.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .phone-tall { width:390px; height:100%; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-tall .phone-screen { height:100%; } .phone-tall .ma.mobile { height:auto; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/app-content-audio.jsx"></script>
+<script type="text/babel" src="../../client/audio-page.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-manage-audio.jsx"></script>
+<script type="text/babel" src="../../client/prac-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracShell, PracShellWeb } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+function PhoneTall({ children }){ return <div className="phone-tall"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Manage an audio (the per-type management pattern)"
+      subtitle={<>Reached from Content → tap an audio. The shared frame later types reuse: <strong>Header · Stats · Preview · Edit · Actions</strong>. Stats are calm "how it's going" (plays real; completion + saves <strong>flagged, not faked</strong>). Preview shows the <strong>real client Content Detail / Practice Player</strong>. Edit reuses the authoring canvas, pre-filled. Actions are calm + leaving-dignified (amber, never red). Every state, both surfaces, dark.</>}
+      defaultZoom={0.4}>
+
+      <DCSection id="web" title="Desktop · the three sections" subtitle="Header band (cover · type · glass status · duration · price · Edit + ⋯ + Preview-as-client), then Stats / Preview / Edit. Stats: Plays (real) + Saves/Completion flagged as needing wiring (shown as '—', never a fake number), a calm plays trend, a money-clarity line, and the quiet meta strip.">
+        <DCArtboard id="web-stats" label="Stats — plays real · saves/completion flagged · trend · meta" width={1280} height={1000}><Desk><PracShellWeb tab="manage-audio" calProps={{tab:'stats'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-preview" label="Preview — the real client Practice Player" width={1280} height={1000}><Desk><PracShellWeb tab="manage-audio" calProps={{tab:'preview'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-edit" label="Edit — reuses the authoring canvas (About/Bells/Recording/Publish)" width={1280} height={1000}><Desk><PracShellWeb tab="manage-audio" calProps={{tab:'edit'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-menu" label="⋯ actions — Edit / Duplicate / Preview / Pause / Archive" width={1280} height={1000}><Desk><PracShellWeb tab="manage-audio" calProps={{tab:'stats', menu:true}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-states" title="Desktop · states" subtitle="Draft (no fake metrics — Edit + Publish), Live with zero plays (calm, not a failure tone), paused/archived (restore in the menu), loading skeletons (no pulsing), error.">
+        <DCArtboard id="web-draft" label="Draft — not published yet" width={1280} height={760}><Desk><PracShellWeb tab="manage-audio" calProps={{state:'draft'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-zero" label="Live · zero plays — newly shared" width={1280} height={820}><Desk><PracShellWeb tab="manage-audio" calProps={{state:'zero'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-paused" label="Paused — restore via ⋯" width={1280} height={900}><Desk><PracShellWeb tab="manage-audio" calProps={{state:'paused', menu:true}} /></Desk></DCArtboard>
+        <DCArtboard id="web-loading" label="Loading — skeletons" width={1280} height={620}><Desk><PracShellWeb tab="manage-audio" calProps={{state:'loading'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-dark" label="Stats · dark" width={1280} height={1000}><Desk><PracShellWeb tab="manage-audio" dark calProps={{tab:'stats'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob" title="Mobile · the management view" subtitle="Glass top bar with back; the cover full-width with glass status + type pills floating on it (the library card language continued), title + duration; a segmented Stats / Preview / Edit; a thumb-zone Edit + ⋯ actions sheet.">
+        <DCArtboard id="mob-stats" label="Stats" width={390} height={844}><Phone><PracShell tab="manage-audio" calProps={{tab:'stats'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-preview" label="Preview — full client player" width={390} height={844}><Phone><PracShell tab="manage-audio" calProps={{tab:'preview'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-edit" label="Edit — authoring phases" width={390} height={844}><Phone><PracShell tab="manage-audio" calProps={{tab:'edit'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-sheet" label="⋯ actions sheet" width={390} height={844}><Phone><PracShell tab="manage-audio" calProps={{tab:'stats', sheet:true}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-draft" label="Draft" width={390} height={844}><Phone><PracShell tab="manage-audio" calProps={{state:'draft'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-dark" label="Stats · dark" width={390} height={844}><Phone><PracShell tab="manage-audio" dark calProps={{tab:'stats'}} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob-full" title="Mobile · full scrolled views" subtitle="Stats and Edit end-to-end, exactly as they scroll.">
+        <DCArtboard id="mob-full-stats" label="Stats · full scroll" width={390} height={1500}><PhoneTall><PracShell tab="manage-audio" calProps={{tab:'stats'}} /></PhoneTall></DCArtboard>
+        <DCArtboard id="mob-full-edit-dark" label="Edit · full scroll · dark" width={390} height={1180}><PhoneTall><PracShell tab="manage-audio" dark calProps={{tab:'edit'}} /></PhoneTall></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

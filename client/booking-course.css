@@ -1,0 +1,41 @@
+/* ════════════════════════════════════════════════════════════
+ HEELAR — BOOKING · Course additions (Flow A)
+ Reuses .bk-host chrome. Adds: access/format strip, curriculum
+ preview, billing toggle (one-off vs payment plan), instant
+ "start learning" confirmation.
+ ════════════════════════════════════════════════════════════ */
+
+/* what you get strip */
+.bk-host .co-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--sand-200); border-radius: 16px; overflow: hidden; margin-bottom: 22px; }
+.bk-host .co-meta-cell { background: var(--sand-50); padding: 16px 12px; text-align: center; }
+.bk-host .co-meta-n { font-family: var(--font-body); font-weight: 300; font-size: 24px; color: var(--ink-900); line-height: 1; }
+.bk-host .co-meta-l { font-size: 11px; color: var(--sand-500); margin-top: 6px; letter-spacing: 0.02em; }
+.bk-host .co-access { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--royale-green); font-weight: 500; margin-bottom: 22px; }
+.bk-host .co-access svg { width: 14px; height: 14px; }
+
+/* curriculum preview */
+.bk-host .co-curric-head { font-size: 13px; font-weight: 500; color: var(--ink-900); margin-bottom: 12px; }
+.bk-host .co-curric { border: 1px solid var(--sand-200); border-radius: 16px; overflow: hidden; margin-bottom: 8px; }
+.bk-host .co-week { display: flex; align-items: center; gap: 13px; padding: 13px 16px; }
+.bk-host .co-week + .co-week { border-top: 1px solid var(--sand-200); }
+.bk-host .co-week-n { width: 26px; height: 26px; border-radius: 8px; background: var(--sand-150); display: grid; place-items: center; font-size: 11px; font-weight: 600; color: var(--ink-700); flex-shrink: 0; }
+.bk-host .co-week-info { flex: 1; min-width: 0; }
+.bk-host .co-week-title { font-size: 13.5px; font-weight: 500; color: var(--ink-900); letter-spacing: -0.006em; }
+.bk-host .co-week-meta { font-size: 11.5px; color: var(--sand-500); margin-top: 1px; }
+.bk-host .co-week-lock { color: var(--sand-400); }
+.bk-host .co-week-lock svg { width: 14px; height: 14px; }
+.bk-host .co-more { font-size: 12px; color: var(--sand-500); text-align: center; padding: 4px; }
+
+/* billing toggle */
+.bk-host .co-billing { display: flex; flex-direction: column; gap: 10px; margin-bottom: 4px; }
+.bk-host .co-bill { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 16px; border: 1.5px solid var(--sand-300); background: #fff; cursor: pointer; transition: all .2s var(--ease); }
+.bk-host .co-bill:hover { border-color: var(--sand-400); }
+.bk-host .co-bill.on { border-color: var(--royale-green); box-shadow: 0 0 0 3px color-mix(in oklab, var(--royale-green) 12%, transparent); }
+.bk-host .co-bill-radio { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--sand-400); flex-shrink: 0; display: grid; place-items: center; transition: all .2s var(--ease); }
+.bk-host .co-bill.on .co-bill-radio { border-color: var(--royale-green); }
+.bk-host .co-bill.on .co-bill-radio::after { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--royale-green); }
+.bk-host .co-bill-info { flex: 1; }
+.bk-host .co-bill-title { font-size: 14px; font-weight: 500; color: var(--ink-900); }
+.bk-host .co-bill-sub { font-size: 12px; color: var(--ink-700); margin-top: 2px; }
+.bk-host .co-bill-amt { font-family: var(--font-body); font-weight: 600; font-size: 17px; color: var(--ink-900); }
+.bk-host .co-bill-save { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.04em; text-transform: none; color: var(--royale-green); background: color-mix(in oklab, var(--royale-green) 12%, #fff); padding: 2px 7px; border-radius: 100px; margin-left: 8px; }

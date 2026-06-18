@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner Calendar (web + mobile)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-shell.css" />
+<link rel="stylesheet" href="../../client/prac-calendar.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .phone-tall { width:390px; height:100%; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-tall .phone-screen { height:100%; }
+  .phone-tall .pc.mobile { height:auto; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-calendar-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-calendar.jsx"></script>
+<script type="text/babel" src="../../client/prac-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracShell, PracShellWeb } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+function PhoneTall({ children }){ return <div className="phone-tall"><div className="phone-screen">{children}</div></div>; }
+const evW1 = () => window.CAL_EVENTS.find(e=>e.id==='booking:w1');     // session · intake in · consent signed
+const evPending = () => window.CAL_EVENTS.find(e=>e.id==='booking:w3'); // pending · intake draft
+const evTz = () => window.CAL_EVENTS.find(e=>e.id==='booking:th2');     // tz-mismatch · intake submitted
+const evInPerson = () => window.CAL_EVENTS.find(e=>e.id==='booking:w2');// in-person · no intake
+const evCancelled = () => window.CAL_EVENTS.find(e=>e.id==='booking:canc');
+const evResch = () => window.CAL_EVENTS.find(e=>e.id==='booking:resch');
+const evFull = () => window.CAL_EVENTS.find(e=>e.id==='booking:full');
+const evEnded = () => window.CAL_EVENTS.find(e=>e.id==='booking:done');
+const evSoon = () => window.CAL_EVENTS.find(e=>e.id==='booking:soon');
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Practitioner Calendar (web + mobile, full fidelity)"
+      subtitle={<>The wired calendar, re-presented native on the client-app polish bar. <strong>Desktop</strong>: month / week / day / agenda + availability + bookings, in the Studio shell, with an event detail that surfaces <strong>intake + consent review</strong> and Join. <strong>Mobile</strong>: agenda / today-first with a month secondary, session detail + availability + block as sheets. Reuses the real logic (tz-aware rules, block-time, intake/consent links). Royale-green + per-type accents, no mint; all states; dark mode.</>}
+      defaultZoom={0.34}>
+
+      <DCSection id="web-views" title="Desktop · the four views (in the Studio shell)" subtitle="A calm view-switcher. Week/Day = the working grid (events as shadow-lifted, accent-keyed cards; pending = dashed + amber dot; online vs in-person). Month = dots at a glance. Agenda = the linear list. Week KPIs are a calm glance, never a scoreboard.">
+        <DCArtboard id="web-week" label="Week — the working grid" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{view:'week'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-month" label="Month — dots at a glance" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{view:'month'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-day" label="Day — today" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{view:'day'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-agenda" label="Agenda — the linear list" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{view:'agenda'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-detail" title="Desktop · event detail — the readiness moment (intake + consent + join)" subtitle="The healing-platform heart: before joining, the practitioner sees whether the client's intake is in and consent is signed — calm green check / amber awaiting (hairline rows, not tinted panels). Online → Join session room; in-person → venue; pending → confirm; a client in another timezone is shown clearly.">
+        <DCArtboard id="web-det-ready" label="Session · intake in, consent signed — ready" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{detail:evW1()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-det-pending" label="Pending · awaiting your confirm (intake draft)" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{detail:evPending()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-det-tz" label="Timezone mismatch · client in New York" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{detail:evTz()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-det-inperson" label="In person · venue, no intake attached" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{detail:evInPerson()}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-avail" title="Desktop · availability, block time, bookings" subtitle="Recurring weekly hours (tz-aware, tap a slot to remove), the active/paused toggle, the across-timezones preview; block-time as a calm modal; bookings as cards, not an Inter table.">
+        <DCArtboard id="web-availability" label="Availability — weekly hours + tz preview" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{tab:'availability'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-block" label="Block time — calm modal" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{sheet:'block'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-bookings" label="Bookings — cards" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{tab:'bookings'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-states-dark" title="Desktop · states + dark" subtitle="Empty (calm, never pushy), loading skeletons (no pulsing), error (amber, reassuring), and the whole surface in dark — warm evening ground, cards lifted above it.">
+        <DCArtboard id="web-empty" label="A clear week — empty" width={1280} height={760}><Desk><PracShellWeb tab="calendar" calProps={{mode:'empty'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-loading" label="Loading — skeletons" width={1280} height={760}><Desk><PracShellWeb tab="calendar" calProps={{mode:'loading'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-error" label="Error — calm amber" width={1280} height={760}><Desk><PracShellWeb tab="calendar" calProps={{mode:'error'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-week-dark" label="Week · dark" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" dark calProps={{view:'week'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-det-dark" label="Event detail · dark" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" dark calProps={{detail:evW1()}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob" title="Mobile · agenda-first (in the practitioner shell)" subtitle="Phone-native: today-first agenda of shadow-lifted session cards (time · type accent · client · status · intake glyph), a month secondary view, glass nav with Calendar active. Not a squeezed grid.">
+        <DCArtboard id="mob-agenda" label="Agenda — today-first (default)" width={404} height={844}><Phone><PracShell tab="calendar" /></Phone></DCArtboard>
+        <DCArtboard id="mob-month" label="Month — calm secondary" width={404} height={844}><Phone><PracShell tab="calendar" calProps={{}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-avail" label="Availability — weekly hours" width={404} height={844}><Phone><PracShell tab="calendar" calProps={{tab:'availability'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-dark" label="Agenda · dark" width={404} height={844}><Phone><PracShell tab="calendar" dark /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob-sheets" title="Mobile · session detail + block (sheets)" subtitle="Tap a session → a drag-dismiss detail sheet with the same readiness review (intake + consent) and Join. Block-time as a thumb-friendly sheet.">
+        <DCArtboard id="mob-det-ready" label="Session detail · ready (intake + consent)" width={404} height={844}><Phone><PracShell tab="calendar" calProps={{detail:evW1()}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-det-pending" label="Pending · confirm (intake draft)" width={404} height={844}><Phone><PracShell tab="calendar" calProps={{detail:evPending()}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-block" label="Block time · sheet" width={404} height={844}><Phone><PracShell tab="calendar" calProps={{sheet:'block'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-empty" label="A clear week · empty" width={404} height={844}><Phone><PracShell tab="calendar" calProps={{mode:'empty'}} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob-full" title="Mobile · full scrolled views (every surface, unrolled)" subtitle="The complete mobile calendar surfaces end-to-end — agenda, availability, and month — exactly as they scroll, so nothing is hidden below the fold.">
+        <DCArtboard id="mob-full-agenda" label="Agenda · full scroll" width={404} height={1640}><PhoneTall><PracShell tab="calendar" /></PhoneTall></DCArtboard>
+        <DCArtboard id="mob-full-agenda-dark" label="Agenda · full scroll · dark" width={404} height={1640}><PhoneTall><PracShell tab="calendar" dark /></PhoneTall></DCArtboard>
+        <DCArtboard id="mob-full-avail" label="Availability · full scroll" width={404} height={1520}><PhoneTall><PracShell tab="calendar" calProps={{tab:'availability'}} /></PhoneTall></DCArtboard>
+        <DCArtboard id="mob-full-bookings" label="Bookings · full scroll" width={404} height={1100}><PhoneTall><PracShell tab="calendar" calProps={{tab:'bookings'}} /></PhoneTall></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-edge" title="Desktop · edge states (the ones a practitioner actually hits)" subtitle="Overlapping sessions sit side-by-side on the grid; a now-line tracks the current time; a cancelled booking carries its refund line; a reschedule request needs your yes/no; a full workshop shows its waitlist; an ended session offers a reflection; the join button knows its window. Plus first-run availability for a brand-new practitioner.">
+        <DCArtboard id="web-overlap" label="Overlapping + now-line (week, today)" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{view:'day'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-det-cancel" label="Cancelled · refund on its way" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{detail:evCancelled()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-det-resch" label="Reschedule requested · approve / decline" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{detail:evResch()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-det-full" label="Workshop at capacity · waitlist" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{detail:evFull()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-det-ended" label="Ended · leave a reflection" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{detail:evEnded()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-det-soon" label="Join window · ‘Join in 10m’" width={1280} height={1040}><Desk><PracShellWeb tab="calendar" calProps={{detail:evSoon()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-avail-firstrun" label="Availability · first-run (no hours yet)" width={1280} height={900}><Desk><PracShellWeb tab="calendar" calProps={{tab:'availability', availFirstRun:true}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob-edge" title="Mobile · edge states" subtitle="The same edges, phone-native: cancelled with its refund line, a reschedule request, a full workshop, and the join window — all as drag-dismiss sheets; first-run availability.">
+        <DCArtboard id="mob-det-cancel" label="Cancelled · refund" width={404} height={844}><Phone><PracShell tab="calendar" calProps={{detail:evCancelled()}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-det-resch" label="Reschedule requested" width={404} height={844}><Phone><PracShell tab="calendar" calProps={{detail:evResch()}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-det-full" label="Workshop · full + waitlist" width={404} height={844}><Phone><PracShell tab="calendar" calProps={{detail:evFull()}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-avail-firstrun" label="Availability · first-run" width={404} height={844}><Phone><PracShell tab="calendar" calProps={{tab:'availability', availFirstRun:true}} /></Phone></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

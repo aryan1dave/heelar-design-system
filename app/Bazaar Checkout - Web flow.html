@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Bazaar checkout (web) · live flow</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/bazaar.css" />
+<link rel="stylesheet" href="../client/checkout.css" />
+<style>
+  html,body{ margin:0; background:#2a2520; font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .wrap{ min-height:100vh; display:flex; flex-direction:column; align-items:center; gap:16px; padding:20px 16px 60px; }
+  .picker{ display:flex; flex-wrap:wrap; gap:7px; justify-content:center; max-width:1000px; position:sticky; top:8px; z-index:50;
+    background:rgba(20,18,15,.72); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); padding:10px 12px; border-radius:16px; }
+  .picker .lbl{ width:100%; text-align:center; font-size:11.5px; letter-spacing:.05em; color:#bdb5a8; font-weight:500; margin-bottom:1px; }
+  .picker button{ font-family:inherit; font-size:12.5px; font-weight:500; color:#d8d2c8; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
+    padding:7px 13px; border-radius:100px; cursor:pointer; transition:all .18s; }
+  .picker button:hover{ background:rgba(255,255,255,.14); }
+  .picker button.on{ background:#1b7a47; border-color:#1b7a47; color:#fff; }
+  .picker .sep{ width:1px; align-self:stretch; background:rgba(255,255,255,.14); margin:2px 4px; }
+  .stage{ width:100%; display:flex; justify-content:center; }
+  .frame{ background:var(--warm-white,#fdfcfa); border-radius:18px; overflow:hidden; position:relative; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.06); }
+  .frame.desk{ width:1240px; height:880px; }
+  .frame.phone{ width:390px; height:844px; border-radius:42px; }
+  .frame > .scroll{ position:absolute; inset:0; overflow-y:auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="picker" id="picker"></div>
+  <div class="stage"><div class="frame desk" id="frame"><div class="scroll" id="mount"></div></div></div>
+</div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/checkout-data.jsx"></script>
+<script type="text/babel" src="../client/checkout.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { CheckoutApp } = window;
+const root = ReactDOM.createRoot(document.getElementById('mount'));
+let viewport = 'desktop';
+let scenario = null;
+
+const SCENARIOS = [
+  ['happy', null], ['oos','oos'], ['pricechange','pricechange'], ['discount','discount'],
+  ['gift','gift'], ['auth','auth'], ['newaddress','newaddress'], ['region','region'],
+  ['offline','offline'], ['expired','expired'], ['declined','declined'],
+  ['in-flight','inflight'], ['empty','empty'],
+];
+
+function render(){
+  const frame = document.getElementById('frame');
+  frame.className = 'frame ' + (viewport==='mobile' ? 'phone' : 'desk');
+  root.render(<CheckoutApp key={viewport+':'+scenario} viewport={viewport} scenario={scenario} start="cart" />);
+  // mark active buttons
+  document.querySelectorAll('[data-vp]').forEach(b=>b.classList.toggle('on', b.dataset.vp===viewport));
+  document.querySelectorAll('[data-sc]').forEach(b=>b.classList.toggle('on', (b.dataset.sc||'')=== (scenario||'')));
+}
+
+const picker = document.getElementById('picker');
+picker.innerHTML = '<span class="lbl">Viewport · scenario — pick any to jump in and click through</span>';
+[['desktop','Desktop'],['mobile','Mobile']].forEach(([v,l])=>{
+  const b=document.createElement('button'); b.textContent=l; b.dataset.vp=v;
+  b.onclick=()=>{ viewport=v; render(); }; picker.appendChild(b);
+});
+const sep=document.createElement('span'); sep.className='sep'; picker.appendChild(sep);
+SCENARIOS.forEach(([label,sc])=>{
+  const b=document.createElement('button'); b.textContent=label; b.dataset.sc=sc||'';
+  b.onclick=()=>{ scenario=sc; render(); }; picker.appendChild(b);
+});
+render();
+</script>
+</body>
+</html>

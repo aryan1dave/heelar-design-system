@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Discover + the reel (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/discover.css" />
+<link rel="stylesheet" href="../client/discover-reel.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/discover-data.jsx"></script>
+<script type="text/babel" src="../client/discover-page.jsx"></script>
+<script type="text/babel" src="../client/discover-reel.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, DiscoverPage, DiscoverReel } = window;
+function Phone({ children, scroll, dark }){
+  const ref = React.useRef(null);
+  React.useEffect(()=>{ if(scroll==null||!ref.current) return; const sc=ref.current.querySelector('.disc-host, .rl-feed'); if(sc){ const t=setTimeout(()=>{ sc.scrollTop=scroll; }, 600); return ()=>clearTimeout(t); } });
+  return <div className="phone"><div className="phone-screen" ref={ref} style={dark?{background:'#091a12'}:null}>{children}</div></div>;
+}
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Discover + the reel (native translation)"
+      subtitle={<>Discover = <strong>pure wander</strong> — no goal, no catalogue, no filters to a result (the opposite intent to Find/Search). A <strong>masonry of practitioner posts woven with mindful interstitials</strong> (breath, somatic lines, community); tap any tile → an <strong>immersive vertical reel</strong>. The reel manifesto, reproduced: <strong>keep the gesture, remove the machine</strong> — finite · self-paced · even · settling · <strong>ends on purpose</strong> (a dignified close pointing to a human, never infinite). Content breathes as hero; caption + practitioner sit BELOW, never overlaid; the practitioner is the bridge — one tap from any wander to the human. This is the anti-doomscroll. Native translation of client/discover-page.jsx + discover-reel.jsx — UX is final.</>}
+      defaultZoom={0.5}>
+      <DCSection id="masonry" title="The wander — masonry of posts + mindful interstitials" subtitle="Native momentum scroll: practitioner photos, videos, audio, writing, quotes, offerings — woven with calm interstitials (a ‘take a moment’ breath, somatic lines, ‘1,247 breathed together this week’). Tiles float and reveal as you scroll. No filters-to-a-result, no goal — pure serendipity. Tap any tile → the reel.">
+        <DCArtboard id="dc-top" label="Wander · top" width={404} height={858}><Phone><DiscoverPage viewport="mobile" /></Phone></DCArtboard>
+        <DCArtboard id="dc-mid" label="Wander · scrolled (interstitials woven)" width={404} height={858}><Phone scroll={760}><DiscoverPage viewport="mobile" /></Phone></DCArtboard>
+        <DCArtboard id="dc-low" label="Wander · further down" width={404} height={858}><Phone scroll={1560}><DiscoverPage viewport="mobile" /></Phone></DCArtboard>
+        <DCArtboard id="dc-end" label="Wander · the dignified daily close" width={404} height={858}><Phone scroll={2600}><DiscoverPage viewport="mobile" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="reel" title="The reel — the calm scroll (keep the gesture, remove the machine)" subtitle="Tap a tile → an immersive dark vertical feed. Finite, self-paced (a video plays only on your tap, never autoplays into the next), even, settling. Content fits WHOLE at native ratio on the dark ground — never cropped, never white-gapped. Caption + practitioner sit BELOW the hero, never overlaid; the avatar/name is the bridge → the human. A quiet finite tick-tracker, never a filling dopamine bar.">
+        <DCArtboard id="rl-photo" label="Reel · a photo glimpse + bridge" width={404} height={858}><Phone dark><DiscoverReel viewport="mobile" startIndex={0} /></Phone></DCArtboard>
+        <DCArtboard id="rl-quote" label="Reel · a quote (line as hero)" width={404} height={858}><Phone dark><DiscoverReel viewport="mobile" startIndex={1} /></Phone></DCArtboard>
+        <DCArtboard id="rl-video" label="Reel · video (self-paced, fit-whole)" width={404} height={858}><Phone dark><DiscoverReel viewport="mobile" startIndex={2} /></Phone></DCArtboard>
+        <DCArtboard id="rl-square" label="Reel · square ratio, held whole" width={404} height={858}><Phone dark><DiscoverReel viewport="mobile" startIndex={3} /></Phone></DCArtboard>
+        <DCArtboard id="rl-end" label="Reel · the dignified end → a human" width={404} height={858}><Phone dark scroll={5400}><DiscoverReel viewport="mobile" startIndex={5} /></Phone></DCArtboard>
+        <DCArtboard id="rl-loading" label="Reel · loading (skeleton frame)" width={404} height={858}><Phone dark><DiscoverReel viewport="mobile" loading={true} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="edges" title="Edge states" subtitle="Sparse (launch reality — few posts, still calm and whole, never barren), offline (cached glimpses, clearly limited, calm not red), and the tap → reel handoff. Reduced-motion disables auto-advance; mixed aspect ratios always fit-whole on the dark ground.">
+        <DCArtboard id="dc-sparse" label="Sparse · few posts, still whole" width={404} height={858}><Phone><DiscoverPage viewport="mobile" state="sparse" /></Phone></DCArtboard>
+        <DCArtboard id="dc-offline" label="Offline · cached, clearly limited" width={404} height={858}><Phone><DiscoverPage viewport="mobile" state="offline" /></Phone></DCArtboard>
+        <DCArtboard id="dc-story" label="Tap tile → reel opens at that item" width={404} height={858}><Phone dark><DiscoverReel viewport="mobile" startIndex={3} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="offerings" title="Tapping an offering glimpse → the bridge to the real thing" subtitle="A session / workshop / circle that a practitioner posts is a glimpse first. Tapping it opens its immersive story card — practitioner, the offering, what it is, and a single clear CTA (‘View session · £85’). That CTA is the bridge to the REAL detail page already built (Session / Workshop / Circle detail), where you actually book. Discover stays the wander; the offering page is where commitment happens.">
+        <DCArtboard id="off-session" label="Session glimpse → ‘View session · £85’" width={404} height={858}><Phone dark><DiscoverPage viewport="mobile" storyOnly={true} overlayStart={1} /></Phone></DCArtboard>
+        <DCArtboard id="off-workshop" label="Workshop glimpse → ‘View workshop · £38’" width={404} height={858}><Phone dark><DiscoverPage viewport="mobile" storyOnly={true} overlayStart={8} /></Phone></DCArtboard>
+        <DCArtboard id="off-circle" label="Circle glimpse → ‘View circle · £22/mo’" width={404} height={858}><Phone dark><DiscoverPage viewport="mobile" storyOnly={true} overlayStart={12} /></Phone></DCArtboard>
+      </DCSection>
+      <DCSection id="protect" title="States that protect the wander (net-new — the anti-doomscroll edges)" subtitle="What makes a discovery surface safe for the nervous system, not just pretty. Sensitive content is veiled — you opt IN when ready (the philosophical opposite of a feed that shoves it at you). A paused practitioner is held gently, never a dead tile. And your space is quietly governed — see-less / report, dignified not punitive, with a calm confirmation. These are flagged for safeguarding / ops.">
+        <DCArtboard id="rl-sensitive" label="Sensitive content · opt in when ready" width={404} height={858}><Phone dark scroll={2580}><DiscoverReel viewport="mobile" startIndex={3} /></Phone></DCArtboard>
+        <DCArtboard id="rl-paused" label="Practitioner paused · gentle, not a dead tile" width={404} height={858}><Phone dark scroll={4300}><DiscoverReel viewport="mobile" startIndex={5} /></Phone></DCArtboard>
+        <DCArtboard id="rl-menu" label="Your space · see-less / report sheet" width={404} height={858}><Phone dark><DiscoverReel viewport="mobile" startIndex={0} demoMenu={true} /></Phone></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

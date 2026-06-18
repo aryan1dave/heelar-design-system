@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner Intake & Consent forms</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-shell.css" />
+<link rel="stylesheet" href="../../client/prac-calendar.css" />
+<link rel="stylesheet" href="../../client/prac-manage-audio.css" />
+<link rel="stylesheet" href="../../client/prac-forms.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .phone-tall { width:390px; height:100%; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-tall .phone-screen { height:100%; } .phone-tall .fm.mobile { height:auto; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-forms-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-forms.jsx"></script>
+<script type="text/babel" src="../../client/prac-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracShell, PracShellWeb } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+function PhoneTall({ children }){ return <div className="phone-tall"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Intake & consent · the questions you ask, the agreements you hold"
+      subtitle={<>Cross-cutting surface #4 — reusable form templates. <strong>Intake</strong> = a caring way to meet someone (a builder with 10 question types, section headers, a client-fill preview) — warm, never a clinical questionnaire. <strong>Consent</strong> = an honest agreement (rich-text editor, default/active, a client-sign preview) with the <strong>immutable-signature</strong> principle made visible: editing creates a new version, past signatures are preserved exactly as signed. Versioning surfaced as integrity. No dark patterns. Both surfaces, all states, dark.</>}
+      defaultZoom={0.42}>
+
+      <DCSection id="web-intake" title="Desktop · Intake (the caring builder)" subtitle="Template cards (name · #questions · where used · version). The builder: a question with each of the 10 types, section headers to group warmly, required toggles, drag-to-reorder, and a live client-fill preview. Version honesty surfaced when a form's in use.">
+        <DCArtboard id="web-intake-list" label="Intake templates" width={1080} height={620}><Desk><PracShellWeb tab="forms" calProps={{tab:'intake'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-intake-build" label="Form builder + client-fill preview + version note" width={1080} height={1100}><Desk><PracShellWeb tab="forms" calProps={{tab:'intake', build:'in1'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-intake-empty-build" label="Empty builder — add-question palette (10 types)" width={1080} height={760}><Desk><PracShellWeb tab="forms" calProps={{tab:'intake', build:'in3'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-consent" title="Desktop · Consent (the honest agreement)" subtitle="Template cards (title · default · active · version · signatures). The editor: rich-text agreement, default/active toggles, a client-sign preview (free-will checkbox + typed-name signature), and the legal clarity — past signatures immutable, editing makes a new version.">
+        <DCArtboard id="web-consent-list" label="Consent templates" width={1080} height={620}><Desk><PracShellWeb tab="forms" calProps={{tab:'consent'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-consent-ed" label="Agreement editor + sign preview + immutable-signature note" width={1080} height={1000}><Desk><PracShellWeb tab="forms" calProps={{tab:'consent', build:'co1'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-states" title="Desktop · states" subtitle="No forms yet (caring invitation), and dark.">
+        <DCArtboard id="web-empty-in" label="No intake forms yet" width={1080} height={560}><Desk><PracShellWeb tab="forms" calProps={{tab:'intake', state:'empty'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-empty-co" label="No consent forms yet" width={1080} height={560}><Desk><PracShellWeb tab="forms" calProps={{tab:'consent', state:'empty'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-dark" label="Intake · dark" width={1080} height={620}><Desk><PracShellWeb tab="forms" dark calProps={{tab:'intake'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob" title="Mobile · build on the go" subtitle="Glass top bar; segmented Intake · Consent; template cards; the builder (preview + add-question palette) and consent editor (rich-text + sign preview) stacked. Glass nav.">
+        <DCArtboard id="mob-intake" label="Intake templates" width={390} height={844}><Phone><PracShell tab="forms" calProps={{tab:'intake'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-build" label="Form builder" width={390} height={844}><Phone><PracShell tab="forms" calProps={{tab:'intake', build:'in1'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-consent" label="Consent templates" width={390} height={844}><Phone><PracShell tab="forms" calProps={{tab:'consent'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-consent-ed" label="Agreement editor" width={390} height={844}><Phone><PracShell tab="forms" calProps={{tab:'consent', build:'co1'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-dark" label="Intake · dark" width={390} height={844}><Phone><PracShell tab="forms" dark calProps={{tab:'intake'}} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob-full" title="Mobile · full scrolled" subtitle="The builder end-to-end — preview then the question list + palette.">
+        <DCArtboard id="mob-full-build" label="Builder · full scroll" width={390} height={1700}><PhoneTall><PracShell tab="forms" calProps={{tab:'intake', build:'in1'}} /></PhoneTall></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

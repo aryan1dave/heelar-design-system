@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heelar · Client Detail Pages</title>
+  <link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="detail.css" />
+  <style>
+    /* Canvas chrome — keep neutral so detail pages dominate */
+    html, body { background: #ece8e1; }
+    /* Each artboard is a fixed-width detail page — no scaling, no scroll
+       trickery. Designed at 1280 wide so tablet-and-up patterns read true. */
+    .dc-detail-page { width: 1280px; }
+    /* The DesignCanvas wraps each artboard in a transformed parent that
+       creates a containing block — kill sticky headers within so they sit
+       at the artboard top, not the viewport. */
+    .dc-detail-page .dpNav { position: relative; }
+    .dc-detail-page .dpRail { position: relative; top: auto; }
+    /* Each artboard is a fixed 1280-wide desktop design — disable any
+       responsive CSS that would otherwise activate based on the iframe
+       viewport (which can be narrower than 1024 in the side panel). */
+    .dc-detail-page .dpMBar { display: none !important; }
+    .dc-detail-page .dpBody { grid-template-columns: minmax(0,1fr) 340px !important; gap: 72px !important; }
+    .dc-detail-page .dpHi { grid-template-columns: repeat(4, 1fr) !important; }
+    .dc-detail-page .dpFlow { grid-template-columns: minmax(0,1fr) 320px !important; }
+    /* Tweaks panel positioned bottom-right */
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="atoms.jsx"></script>
+  <script type="text/babel" src="session.jsx"></script>
+  <script type="text/babel" src="course.jsx"></script>
+  <script type="text/babel" src="workshop.jsx"></script>
+  <script type="text/babel" src="blog.jsx"></script>
+
+  <script type="text/babel">
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "sessionHero": "editorial",
+      "showCanvasNotes": true
+    }/*EDITMODE-END*/;
+
+    const App = () => {
+      const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+      // The canvas height for a long-scrolling detail page is approximate
+      // — overflow is allowed; we just give it a roomy frame.
+      const PAGE_W = 1280;
+      const PAGE_H = 4400;
+
+      return (
+        <>
+          <DesignCanvas
+            initialZoom={0.42}
+            title="HEELAR — Client Detail Pages"
+            subtitle="Three high-fidelity detail screens for booking sessions, courses, and workshops. Editorial pacing; royale-green accents over sand."
+          >
+            <DCSection
+              id="session"
+              title="Session detail · 1:1"
+              subtitle="The most-trafficked detail page on Heelar — try the hero variants in Tweaks."
+            >
+              <DCArtboard id="session-main" label={`Session · hero: ${t.sessionHero}`} width={PAGE_W} height={PAGE_H}>
+                <div className="dc-detail-page">
+                  <SessionDetail heroVariant={t.sessionHero} />
+                </div>
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection
+              id="course"
+              title="Course detail · self-paced"
+              subtitle="A six-week curriculum view. Module accordion, optional cohort, lifetime access."
+            >
+              <DCArtboard id="course-main" label="Course · 6 weeks" width={PAGE_W} height={PAGE_H + 400}>
+                <div className="dc-detail-page">
+                  <CourseDetail />
+                </div>
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection
+              id="workshop"
+              title="Workshop detail · single date"
+              subtitle="Live, in-person, capped at twelve. Agenda-led; no calendar — one fixed date."
+            >
+              <DCArtboard id="workshop-main" label="Workshop · Sat Oct 26" width={PAGE_W} height={PAGE_H}>
+                <div className="dc-detail-page">
+                  <WorkshopDetail />
+                </div>
+              </DCArtboard>
+            </DCSection>
+
+            <DCSection
+              id="blog"
+              title="Article · long-form reading"
+              subtitle="A piece written in the studio. Single column, generous measure, slow Sunday rhythm."
+            >
+              <DCArtboard id="blog-main" label="Article · 7 min read" width={PAGE_W} height={3600}>
+                <div className="dc-detail-page">
+                  <BlogDetail />
+                </div>
+              </DCArtboard>
+            </DCSection>
+          </DesignCanvas>
+
+          <TweaksPanel title="Tweaks">
+            <TweakSection title="Session · hero variant">
+              <TweakRadio
+                value={t.sessionHero}
+                onChange={(v) => setTweak('sessionHero', v)}
+                options={[
+                  { value: 'editorial', label: 'Editorial' },
+                  { value: 'split', label: 'Split' },
+                  { value: 'imageFirst', label: 'Image-first' },
+                ]}
+              />
+              <p style={{fontSize:12, color:'rgba(0,0,0,0.55)', marginTop:8, lineHeight:1.5}}>
+                Editorial leads with type and a wide plate beneath. Split sets a portrait beside the title. Image-first uses a full-bleed hero with overlay copy.
+              </p>
+            </TweakSection>
+          </TweaksPanel>
+        </>
+      );
+    };
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

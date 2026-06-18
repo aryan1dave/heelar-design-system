@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- SUPERSEDED — the live shell is "Shell - Liquid Glass.html" (five equal tabs Today · Discover · Find · Practice · You, NO centre arrival star).
+     This Phase-1 demo intentionally still shows the old raised-star arrival model; kept as a reference ONLY. Awaiting archive/delete decision. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — the app shell (Phase 1 · SUPERSEDED)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="app-shell.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px;
+           box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-100); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="app-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, AppShell } = window;
+const TRACK = { title:'The long exhale', by:'with Marcus Chen', cover:'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=160&h=160&fit=crop', pct:38 };
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function App(){
+  return (
+    <DesignCanvas
+      title="Heelar — the app shell (Phase 1 · SUPERSEDED — see Shell - Liquid Glass)"
+      subtitle={<>The persistent frame every screen snaps into. A thumb-zone bottom bar — <strong>Today · Discover · ✦ · Practice · You</strong> — with the centre <strong>arrival star</strong> opening the immersive full-screen check-in (the app’s repeated ritual). A recessive header (brand + avatar, never hot actions). A <strong>docking mini-player</strong> that survives navigation. Content runs edge-to-edge under the chrome. The first phone is interactive — tap the tabs and the star.</>}
+      defaultZoom={0.52}
+    >
+      <DCSection id="live" title="The shell — interactive" subtitle="Tap the four tabs, tap the centre star to arrive (speak or write → one reflection → back to Today). The header fades in on scroll.">
+        <DCArtboard id="ash-live" label="Live · tap the tabs + the star" width={404} height={858}><Phone><AppShell tab="today" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="states" title="Tab bar states" subtitle="Each tab active; the star always raised and centred. You is reachable as a tab and via the header avatar.">
+        <DCArtboard id="ash-today" label="Today active" width={404} height={858}><Phone><AppShell tab="today" /></Phone></DCArtboard>
+        <DCArtboard id="ash-discover" label="Discover active" width={404} height={858}><Phone><AppShell tab="discover" /></Phone></DCArtboard>
+        <DCArtboard id="ash-practice" label="Practice active" width={404} height={858}><Phone><AppShell tab="practice" /></Phone></DCArtboard>
+        <DCArtboard id="ash-you" label="You active" width={404} height={858}><Phone><AppShell tab="you" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="arrival" title="The centre arrival star — the soul" subtitle="Tapping ✦ from anywhere drops the app away and opens the immersive clearing: ‘what’s present for you right now?’ — speak or write, Heelar reflects once and routes back. The distress path carries here (reachable from anywhere).">
+        <DCArtboard id="ash-arrival" label="Arrival · the app falls away" width={404} height={858}><Phone><AppShell tab="today" arrival={true} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mini" title="The docking mini-player" subtitle="A practice that’s playing floats above the tab bar and survives navigation — one tap to return to the full player. The bar lifts to make room.">
+        <DCArtboard id="ash-mini" label="Mini-player docked over the bar" width={404} height={858}><Phone><AppShell tab="discover" mini={TRACK} /></Phone></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

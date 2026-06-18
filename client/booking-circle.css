@@ -1,0 +1,42 @@
+/* ════════════════════════════════════════════════════════════
+ HEELAR — BOOKING · Circle additions (Flow A · membership)
+ Reuses .bk-host chrome. Adds: membership summary, member
+ stack, includes list, recurring-billing card, cancel-anytime.
+ ════════════════════════════════════════════════════════════ */
+
+.bk-host .ci-meets { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 16px; background: var(--sand-150); margin-bottom: 20px; }
+.bk-host .ci-meets-ico { width: 44px; height: 44px; border-radius: 12px; background: #fff; display: grid; place-items: center; color: var(--accent-circle); flex-shrink: 0; box-shadow: var(--shadow-card); }
+.bk-host .ci-meets-ico svg { width: 20px; height: 20px; }
+.bk-host .ci-meets-when { font-size: 14.5px; font-weight: 600; color: var(--ink-900); letter-spacing: -0.008em; }
+.bk-host .ci-meets-next { font-size: 12.5px; color: var(--accent-circle); margin-top: 2px; font-weight: 500; }
+
+/* member stack */
+.bk-host .ci-members { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.bk-host .ci-avs { display: inline-flex; }
+.bk-host .ci-avs img { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--sand-50); margin-left: -9px; object-fit: cover; }
+.bk-host .ci-avs img:first-child { margin-left: 0; }
+.bk-host .ci-members-text { font-size: 12.5px; color: var(--ink-700); }
+.bk-host .ci-members-text strong { color: var(--ink-900); font-weight: 600; }
+
+/* includes */
+.bk-host .ci-includes-head { font-size: 13px; font-weight: 500; color: var(--ink-900); margin-bottom: 12px; }
+.bk-host .ci-includes { display: flex; flex-direction: column; gap: 11px; }
+.bk-host .ci-inc { display: flex; align-items: flex-start; gap: 11px; font-size: 13.5px; line-height: 1.45; color: var(--ink-800); }
+.bk-host .ci-inc-tick { width: 20px; height: 20px; border-radius: 50%; background: color-mix(in oklab, var(--accent-circle) 14%, #fff); display: grid; place-items: center; color: var(--accent-circle); flex-shrink: 0; margin-top: 1px; }
+.bk-host .ci-inc-tick svg { width: 11px; height: 11px; }
+
+/* recurring billing card */
+.bk-host .ci-bill { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; border-radius: 16px; background: var(--sand-150); margin-bottom: 14px; }
+.bk-host .ci-bill-label { font-size: 13px; color: var(--ink-800); }
+.bk-host .ci-bill-label .cbl-sub { font-size: 11.5px; color: var(--ink-700); margin-top: 2px; }
+.bk-host .ci-bill-amt { font-family: var(--font-body); font-weight: 600; font-size: 24px; color: var(--ink-900); }
+.bk-host .ci-bill-amt .cba-cad { font-size: 13px; color: var(--sand-500); font-weight: 400; }
+.bk-host .ci-cancel { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-700); padding: 11px 14px; border-radius: 12px; background: var(--sand-100); margin-bottom: 18px; }
+.bk-host .ci-cancel svg { width: 14px; height: 14px; color: var(--royale-green); flex-shrink: 0; }
+.bk-host .ci-cancel strong { color: var(--ink-900); font-weight: 500; }
+
+/* welcome confirmation extras */
+.bk-host .ci-welcome-meet { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: color-mix(in oklab, var(--accent-circle) 9%, #fff); border: 1px solid color-mix(in oklab, var(--accent-circle) 22%, transparent); margin-bottom: 18px; text-align: left; }
+.bk-host .ci-welcome-meet svg { width: 18px; height: 18px; color: var(--accent-circle); flex-shrink: 0; }
+.bk-host .ci-welcome-meet .cwm-label { font-size: 11px; color: var(--accent-circle); font-weight: 600; letter-spacing: 0.04em; text-transform: none; }
+.bk-host .ci-welcome-meet .cwm-val { font-size: 14px; font-weight: 600; color: var(--ink-900); margin-top: 1px; }

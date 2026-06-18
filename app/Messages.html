@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Messages (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-messages.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-100); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/messages-app-data.jsx"></script>
+<script type="text/babel" src="../client/app-messages.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, DCPostIt, MessagesApp } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Messages (native translation)"
+      subtitle={<>A faithful phone translation of <strong>client/messages.jsx</strong> — a <strong>calm correspondence</strong>, client ↔ practitioner only, never a pinging chat app. Every thread bridges to a real human and the work shared (a journey, sessions). The key phone change is <strong>stacked nav</strong>: the LIST is the screen; tap a thread → it <strong>pushes</strong> to the THREAD (edge-swipe — drag from the left — goes back). Composer in the thumb zone; <strong>mic primer</strong> before the first voice note; the <strong>safeguarding line</strong> is a calm persistent in-thread banner; report/block via the overflow → a calm bottom sheet. <strong>Heelar Support</strong> is pinned above practitioners — the platform, not a person (the star, not a face). Glass on the nav layer only; skeletons, offline, safe areas, reduced-motion. <em>The first board is live — tap a conversation to push in, then drag from the left edge to go back.</em></>}
+      defaultZoom={0.5}>
+
+      <DCSection id="inbox" title="The inbox — the list is the screen" subtitle="Stacked nav, not desktop’s side-by-side. Heelar Support pinned at the top (the platform, the star); practitioners below, each a face set in Lora, a context tag (journey / general / past), a preview, a time, and a gentle unread. Tap any row → it pushes to the thread.">
+        <DCArtboard id="mg-list" label="Conversation list (live — tap a thread to push)" width={404} height={858}><Phone><MessagesApp start="list" /></Phone></DCArtboard>
+        <DCArtboard id="mg-empty" label="Empty inbox — the launch default, a warm beginning" width={404} height={858}><Phone><MessagesApp state="empty" /></Phone></DCArtboard>
+        <DCArtboard id="mg-loading" label="Loading — skeleton list (breathing shimmer)" width={404} height={858}><Phone><MessagesApp state="loading" /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-64}>The phone translation: the desktop’s list+thread split becomes a push stack. The list owns the screen; the thread is a deeper surface with the tab bar replaced by a thumb-zone composer.</DCPostIt>
+      </DCSection>
+
+      <DCSection id="thread" title="The thread — the held exchange, pushed in" subtitle="Practitioner messages vs the client’s own, distinct. An attachment (the week’s journey letter), a voice note, read receipts only where they help. The safeguarding line sits as a calm, persistent banner — never a dismissable toast. Header is back + practitioner; composer carries attach + voice in the thumb zone.">
+        <DCArtboard id="mg-thread" label="Open thread · Mara (journey) — bubbles, letter, voice" width={404} height={858}><Phone><MessagesApp start="thread" view="practitioner" /></Phone></DCArtboard>
+        <DCArtboard id="mg-attach" label="Composer · attach menu (photo · document · voice)" width={404} height={858}><Phone><MessagesApp start="thread" view="practitioner" attach={true} /></Phone></DCArtboard>
+        <DCArtboard id="mg-primer" label="Voice note · mic primer first (primed, never sprung)" width={404} height={858}><Phone><MessagesApp start="thread" view="practitioner" primer={true} /></Phone></DCArtboard>
+        <DCArtboard id="mg-offline" label="Offline · cached thread, can’t send (clear)" width={404} height={858}><Phone><MessagesApp start="thread" view="practitioner" offline={true} /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-64}>Read receipts appear only on the client’s own messages where they genuinely help — not a surveillance grid. The voice note and letter render as their own bubble shapes, not generic files.</DCPostIt>
+      </DCSection>
+
+      <DCSection id="safeguard" title="The quiet safeguards — calm, confidential, never punitive" subtitle="Keeping contact and payment on-platform is a persistent calm banner, not an alarm. The report/block path lives in the thread overflow → a calm bottom sheet. Amber frames the warning (eyebrow, border); nothing shouts. A report closes its loop back in the Heelar Support thread.">
+        <DCArtboard id="mg-menu" label="Thread overflow — the quiet report / block path" width={404} height={858}><Phone><MessagesApp start="thread" view="practitioner" menu={true} /></Phone></DCArtboard>
+        <DCArtboard id="mg-report" label="Report a concern — confidential bottom sheet" width={404} height={858}><Phone><MessagesApp start="thread" view="practitioner" sheet="report" /></Phone></DCArtboard>
+        <DCArtboard id="mg-block" label="Block — dignified, reversible, no red" width={404} height={858}><Phone><MessagesApp start="thread" view="practitioner" sheet="block" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="support" title="Heelar Support — the platform, not a person" subtitle="Pinned above the practitioners and clearly distinct: the Heelar star (no face), a ‘care team · usually replies within a day’ line, and quick-start topics to begin. This is where a report is answered — the safeguarding loop closes here. Calm, human, on-platform.">
+        <DCArtboard id="mg-support" label="Heelar Support thread — star, care-team line, topics" width={404} height={858}><Phone><MessagesApp start="thread" view="support" /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-58}>The star (never a face) and the green system avatar mark this as the platform, not a practitioner. GBP-aware, on-platform reassurance: a refund query is met plainly — no charge, nothing owed.</DCPostIt>
+      </DCSection>
+
+      <DCSection id="trust-v6" title="The lived moments — V6 trust edge states" subtitle={<>The leakage UX as a calm system, both sides. The <strong>masking moment</strong> is symmetric honesty — the sender keeps their line, the receiver sees a quiet masked span, and <em>both</em> get the same why. After it, one <strong>nudge card</strong> (value-first, dismissible, never stacks). An off-platform payment ask meets the <strong>intercept</strong> — an invitation wearing the brand’s voice, with the offering picker inline. <strong>Block</strong> lists its consequences plainly; the blocked side gets <em>silence over salt</em> — no “you’ve been blocked”, no delivery theatre. The <strong>support resources</strong> link sits in settings — present, never triggered.</>}>
+        <DCArtboard id="mg-mask-send" label="Masking · sender — your own line stays intact" width={404} height={858}><Phone><MessagesApp start="thread" view="practitioner" maskView="sender" /></Phone></DCArtboard>
+        <DCArtboard id="mg-mask-recv" label="Masking · receiver — the masked span, same why" width={404} height={858}><Phone><MessagesApp start="thread" view="practitioner" maskView="receiver" /></Phone></DCArtboard>
+        <DCArtboard id="mg-intercept" label="Payment intercept — book it properly (picker inline)" width={404} height={858}><Phone><MessagesApp start="thread" view="practitioner" intercept={true} /></Phone></DCArtboard>
+        <DCArtboard id="mg-block-conf" label="Block — consequences, plainly · reversible" width={404} height={858}><Phone><MessagesApp start="thread" view="practitioner" sheet="block" /></Phone></DCArtboard>
+        <DCArtboard id="mg-blocked" label="Blocked side — quiet non-attribution (silence over salt)" width={404} height={858}><Phone><MessagesApp start="thread" view="practitioner" blocked={true} /></Phone></DCArtboard>
+        <DCArtboard id="mg-settings" label="Message settings — support resources, never triggered" width={404} height={858}><Phone><MessagesApp start="thread" view="practitioner" settings={true} /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-64}>No crisis detection — the classifier reads leakage and conduct only. The support-resources link is static, present, never watching. Value first, accusation never.</DCPostIt>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

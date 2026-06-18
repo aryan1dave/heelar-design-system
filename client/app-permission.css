@@ -1,0 +1,96 @@
+/* ════════════════════════════════════════════════════════════
+ HEELAR — Permission primers (app-only). Always prime, never spring.
+ ONE consistent shape — a calm sheet at the moment of need: what (plain),
+ why (honest, value-framed), two gentle choices (Yes, allow → fires the
+ system prompt · Not now → dismisses, no penalty). Applied to mic (before
+ Heelar Talk), camera/photos (Journal/profile), notifications (after first
+ booking). Plus recovery (declined → calm Settings path, no nag) and the
+ rule that the app stays fully usable with every permission denied.
+ Voice: warm, spare, honest about what & why, no emoji, no dark patterns.
+ ════════════════════════════════════════════════════════════ */
+.pm { position:relative; width:100%; height:100%; overflow:hidden; font-family:var(--font-body,'Poppins',system-ui,sans-serif); }
+.pm *,.pm *::before,.pm *::after { box-sizing:border-box; margin:0; padding:0; }
+:where(.pm) button { font-family:inherit; cursor:pointer; color:inherit; background:none; border:none; }
+.pm em { font-style:italic; }
+
+/* the context the primer appears over (dimmed) */
+.pm-ctx { position:absolute; inset:0; overflow:hidden; }
+.pm-ctx img { width:100%; height:100%; object-fit:cover; }
+.pm-ctx.deep { background:#0b1310; }
+.pm-ctx.sand { background:var(--sand-100,#f9f7f4); }
+.pm-ctx-status { position:absolute; top:0; left:0; right:0; z-index:2; height:50px; display:flex; align-items:flex-end; justify-content:space-between; padding:0 22px 6px; }
+.pm-ctx-status .t { font-size:14px; font-weight:600; } .pm-ctx-status .r { display:flex; align-items:center; gap:6px; } .pm-ctx-status .r svg { height:11px; }
+/* faint context label so you know where the primer fired */
+.pm-ctx-where { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; padding:0 40px; z-index:1; }
+.pm-ctx-where .star { width:54px; height:54px; margin:0 auto 16px; opacity:.5; } .pm-ctx-where .star svg { width:100%; height:100%; }
+.pm-ctx-where .lbl { font-family:var(--font-heart,'Poppins',sans-serif); font-style:italic; font-size:16px; }
+
+.pm-scrim { position:absolute; inset:0; z-index:3; background:rgba(26,23,16,.5); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); }
+@keyframes pm-fade { from{ opacity:0; } to{ opacity:1; } }
+
+/* ── the primer sheet (one consistent shape) ── */
+.pm-sheet { position:absolute; left:0; right:0; bottom:0; z-index:4; background:var(--sand-50,#fdfcfa);
+ border-radius:var(--radius-3xl,20px) var(--radius-3xl,20px) 0 0; padding:10px 24px calc(26px + env(safe-area-inset-bottom,0px));
+ box-shadow:0 -18px 50px rgba(26,23,16,.28); }
+@keyframes pm-up { from{ transform:translateY(100%); } to{ transform:translateY(0); } }
+.pm-grip { width:38px; height:4px; border-radius:4px; background:var(--sand-300,#e0d9ce); margin:0 auto 22px; }
+.pm-icon { width:60px; height:60px; border-radius:50%; display:grid; place-items:center; margin-bottom:18px;
+ background:var(--green-50,#e8f7ee); color:var(--royale-green); }
+.pm-icon svg { width:27px; height:27px; }
+.pm-what { font-weight:200; font-size:25px; line-height:1.18; letter-spacing:-.02em; color:var(--ink-900,#1a1710); margin-bottom:11px; text-wrap:balance; }
+.pm-what em { font-style:italic; }
+.pm-why { font-size:14.5px; line-height:1.6; color:var(--ink-700,#3d3929); margin-bottom:18px; text-wrap:pretty; }
+.pm-why b { font-weight:600; color:var(--ink-900); }
+/* honest "what's accessed" line */
+.pm-honest { display:flex; align-items:flex-start; gap:10px; padding:13px 14px; border-radius:var(--radius-lg,12px); background:var(--sand-100,#f9f7f4); margin-bottom:20px; }
+.pm-honest svg { width:16px; height:16px; flex-shrink:0; color:var(--royale-green); margin-top:1px; }
+.pm-honest span { font-size:12.5px; line-height:1.5; color:var(--ink-700); text-wrap:pretty; }
+.pm-actions { display:flex; flex-direction:column; gap:10px; }
+.pm-allow { width:100%; height:50px; border-radius:var(--radius-full,999px); display:inline-flex; align-items:center; justify-content:center; gap:8px;
+ background:var(--royale-green); color:#fff; font-size:14.5px; font-weight:600; transition:background var(--dur-base) var(--ease-default,ease); }
+.pm-allow:active { background:var(--green-800,#005A2A); } .pm-allow svg { width:16px; height:16px; }
+.pm-not { width:100%; padding:13px; font-size:14px; font-weight:500; color:var(--ink-700); text-align:center; }
+.pm-not:active { color:var(--ink-900); }
+.pm-foot { font-size:11.5px; line-height:1.45; color:var(--sand-500,#9c917e); text-align:center; margin-top:14px; padding:0 10px; }
+
+/* deep (Heelar Talk) variant — the sheet stays warm; only the context is deep */
+
+/* ── the iOS system prompt (fires only after "Yes, allow") ── */
+.pm-sys { position:absolute; inset:0; z-index:6; display:grid; place-items:center; background:rgba(18,16,12,.42); backdrop-filter:blur(3px); padding:40px; }
+.pm-sys-box { width:272px; border-radius:14px; overflow:hidden; background:rgba(250,249,247,.97); backdrop-filter:blur(20px); text-align:center; box-shadow:0 24px 60px -12px rgba(0,0,0,.5); }
+.pm-sys-body { padding:21px 18px 16px; } .pm-sys-body b { font-size:16px; color:#1a1710; display:block; margin-bottom:6px; line-height:1.3; } .pm-sys-body span { font-size:12.5px; line-height:1.45; color:#33302a; }
+.pm-sys-actions { display:flex; border-top:1px solid rgba(0,0,0,.12); } .pm-sys-actions button { flex:1; padding:12px; font-size:15px; color:#0a7aff; } .pm-sys-actions button:first-child { border-right:1px solid rgba(0,0,0,.12); } .pm-sys-actions button.bold { font-weight:600; }
+
+/* ── recovery: declined + later genuinely needed → calm Settings path ── */
+.pm-recover { position:absolute; left:0; right:0; bottom:0; z-index:4; background:var(--sand-50,#fdfcfa); border-radius:var(--radius-3xl,20px) var(--radius-3xl,20px) 0 0; padding:10px 24px calc(26px + env(safe-area-inset-bottom,0px)); box-shadow:0 -18px 50px rgba(26,23,16,.28); }
+.pm-recover .pm-icon { background:var(--sand-100,#f9f7f4); color:var(--sand-500); }
+.pm-steps { display:flex; flex-direction:column; gap:0; margin:4px 0 20px; border:1px solid var(--sand-200,#f0ece5); border-radius:var(--radius-lg,12px); overflow:hidden; background:#fff; }
+.pm-step { display:flex; align-items:center; gap:12px; padding:13px 14px; font-size:13.5px; color:var(--ink-800,#2a2618); }
+.pm-step:not(:last-child) { border-bottom:1px solid var(--sand-200); }
+.pm-step .n { width:22px; height:22px; flex-shrink:0; border-radius:50%; background:var(--green-50,#e8f7ee); color:var(--royale-green); display:grid; place-items:center; font-size:11px; font-weight:600; }
+.pm-step b { font-weight:600; color:var(--ink-900); }
+.pm-step .chev { margin-left:auto; color:var(--sand-400); } .pm-step .chev svg { width:15px; height:15px; }
+
+/* ── all-denied-still-works panel ── */
+.pm-panel { position:absolute; inset:0; display:flex; flex-direction:column; background:var(--sand-100,#f9f7f4); }
+.pm-panel-status { flex-shrink:0; height:50px; display:flex; align-items:flex-end; justify-content:space-between; padding:0 22px 6px; color:var(--ink-900,#1a1710); }
+.pm-panel-status .t { font-size:14px; font-weight:600; } .pm-panel-status .r { display:flex; align-items:center; gap:6px; } .pm-panel-status .r svg { height:11px; }
+.pm-panel-scroll { flex:1; min-height:0; overflow-y:auto; padding:8px 22px 22px; }
+.pm-panel-scroll::-webkit-scrollbar { display:none; } .pm-panel-scroll { scrollbar-width:none; }
+.pm-panel-eye { font-size:11px; font-weight:600; letter-spacing:.04em; color:var(--royale-green); margin-bottom:8px; }
+.pm-panel-h { font-weight:200; font-size:25px; letter-spacing:-.02em; color:var(--ink-900); margin-bottom:10px; }
+.pm-panel-p { font-size:14px; line-height:1.6; color:var(--ink-700); margin-bottom:20px; text-wrap:pretty; }
+.pm-deny-rows { display:flex; flex-direction:column; gap:11px; }
+.pm-deny { display:flex; align-items:center; gap:13px; padding:15px; border-radius:var(--radius-xl,16px); background:var(--sand-50,#fdfcfa); border:1px solid var(--sand-200); }
+.pm-deny-ico { width:40px; height:40px; flex-shrink:0; border-radius:50%; background:var(--sand-100,#f9f7f4); color:var(--sand-500); display:grid; place-items:center; } .pm-deny-ico svg { width:19px; height:19px; }
+.pm-deny-t { flex:1; min-width:0; } .pm-deny-t b { display:block; font-size:14px; font-weight:500; color:var(--ink-900); } .pm-deny-t span { display:block; font-size:12.5px; color:var(--ink-700); margin-top:2px; line-height:1.45; }
+.pm-deny-fallback { font-size:11px; font-weight:600; color:var(--royale-green); margin-top:6px; display:inline-flex; align-items:center; gap:5px; } .pm-deny-fallback svg { width:12px; height:12px; }
+.pm-panel-foot { display:flex; align-items:flex-start; gap:11px; margin-top:20px; padding:16px; border-radius:var(--radius-xl,16px); background:var(--royale-green); color:#fff; }
+.pm-panel-foot svg { width:20px; height:20px; flex-shrink:0; color:rgba(255,255,255,.9); }
+.pm-panel-foot .t b { display:block; font-size:14px; margin-bottom:4px; } .pm-panel-foot .t span { font-size:12.5px; line-height:1.5; color:rgba(255,255,255,.84); }
+
+/* anatomy callouts (the consistent-shape study) */
+.pm-anat-note { position:absolute; z-index:7; display:flex; align-items:center; gap:7px; font-size:11px; font-weight:600; color:var(--royale-green); }
+.pm-anat-note .dot { width:7px; height:7px; border-radius:50%; background:var(--royale-green); }
+
+@media (prefers-reduced-motion:reduce){ .pm *{ animation:none!important; transition:none!important; } }

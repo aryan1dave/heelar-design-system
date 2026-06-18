@@ -1,0 +1,352 @@
+/* ════════════════════════════════════════════════════════════════════
+   HEELAR — TODAY · the calm map (app re-architecture, Phase 6)
+   A faithful mobile translation of Today · Home (today2 clearing map):
+   a salutation hero → the embedded Heelar Talk check-in (one object, three
+   depths) → a progressive reveal that uncovers the app as you scroll.
+   Content layer ONLY — sits under the glass chrome; never glassy itself.
+   Warm sand ground · white cards · per-type accents · soft warm-ink shadows.
+   ════════════════════════════════════════════════════════════════════ */
+.th { position:relative; min-height:100%; background:var(--bg-subtle); --lift:0 4px 16px rgba(26,23,16,.10),0 1px 4px rgba(26,23,16,.06); --lift-hi:0 12px 34px rgba(26,23,16,.16),0 2px 8px rgba(26,23,16,.07); --font-heart:'Poppins',system-ui,sans-serif; --td-lift:var(--lift); }
+.th * { box-sizing:border-box; }
+.th button { font-family:inherit; cursor:pointer; }
+.th em { font-style:italic; }
+
+/* ── 0 · the salutation hero — photographic, full-bleed; the header is clear over it ── */
+.th-hero { position:relative; min-height:368px; padding:96px 22px 56px; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; }
+.th-hero-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.th-hero-scrim { position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,28,20,.36) 0%, rgba(20,28,20,.06) 30%, rgba(20,28,20,.2) 58%, rgba(26,24,16,.5) 82%, var(--bg-ground) 100%); }
+.th[data-time="evening"] .th-hero-scrim { background:linear-gradient(180deg, rgba(18,18,30,.44) 0%, rgba(18,18,32,.12) 32%, rgba(16,16,28,.34) 62%, rgba(16,14,20,.6) 84%, var(--bg-ground) 100%); }
+.th-hero-slim { min-height:300px; padding-top:96px; padding-bottom:44px; }
+.th-hero-body { position:relative; z-index:2; }
+.th-dateline { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; letter-spacing:.03em; color:rgba(255,255,255,.92); margin-bottom:12px; text-shadow:0 1px 12px rgba(0,0,0,.32); }
+.th-dateline-dot { width:7px; height:7px; border-radius:50%; background:#8fd3b3; box-shadow:0 0 10px #8fd3b3; /* ambient pulse removed — stillness */ }
+.th-greet { font-family:var(--font-body); font-weight:300; font-size:36px; line-height:1.05; letter-spacing:-.026em; color:#fff; margin:0 0 12px; text-wrap:balance; text-shadow:0 2px 26px rgba(0,0,0,.34); }
+.th-greet em { font-weight:500; }
+.th-open { font-size:15px; line-height:1.5; color:rgba(255,255,255,.92); margin:0; max-width:30ch; text-wrap:pretty; text-shadow:0 1px 16px rgba(0,0,0,.36); }
+@keyframes th-breathe { 0%,100%{opacity:.5;transform:scale(.85);} 50%{opacity:1;transform:scale(1);} }
+
+/* ════════════ THE HEART — the check-in PENDANT (compact, cool) ════════════
+   The hero stays the hero. A small, breathing affordance — NOT a big card.
+   Depth 0 pendant → Depth 1 reflect-once (a contained moment) → Depth 2 full
+   Talk only on an explicit, quiet opt-in. One object, three depths. ── */
+.th-checkin { position:relative; margin:-26px 16px 6px; z-index:5; }
+
+/* THE DOORWAY — a single slim, discreet invitation to CROSS into immersive
+   Heelar Talk. No orb, no buttons, no form: a breathing star (presence), the
+   time-aware prompt in Lora italic (the Heart Voice), and one quiet arrive cue.
+   Speak vs. write is chosen inside the immersive space, never here. */
+.thc-door { display:flex; align-items:center; gap:13px; width:100%; text-align:left; padding:13px 17px 13px 19px;
+  border-radius:var(--radius-full); border:1px solid rgba(255,252,246,.6); cursor:pointer;
+  background:linear-gradient(168deg, rgba(250,247,241,.82) 0%, rgba(242,246,239,.86) 60%, rgba(231,240,233,.9) 100%);
+  -webkit-backdrop-filter:blur(22px) saturate(1.4); backdrop-filter:blur(22px) saturate(1.4);
+  box-shadow:0 18px 42px -24px rgba(26,23,16,.44), 0 2px 8px -4px rgba(26,23,16,.08), inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .35s var(--ease,ease), box-shadow .35s var(--ease,ease); }
+.thc-door:hover { box-shadow:0 24px 50px -24px rgba(26,23,16,.48), 0 2px 8px -4px rgba(26,23,16,.08), inset 0 1px 0 rgba(255,255,255,.9); }
+.thc-door:active { transform:scale(.99); }
+.thc-door-star { width:15px; height:15px; flex-shrink:0; color:var(--royale-green);
+  animation:thc-star-breathe 10s var(--ease-breath,ease-in-out) infinite; }
+.thc-door-star svg { width:100%; height:100%; display:block; }
+@keyframes thc-star-breathe { 0%,100%{opacity:.55;transform:scale(.86);} 50%{opacity:1;transform:scale(1);} }
+.thc-door-text { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.thc-door-prompt { font-family:var(--font-body); font-style:italic; font-weight:400; font-size:14.5px; line-height:1.3; letter-spacing:.002em;
+  color:var(--fg-2); margin:0; text-wrap:pretty; }
+.thc-door-go { width:26px; height:26px; flex-shrink:0; display:grid; place-items:center; color:var(--fg-4);
+  transition:transform .35s var(--ease,ease), color .3s var(--ease,ease); }
+.thc-door:hover .thc-door-go { color:var(--royale-green); transform:translateX(3px); }
+.thc-door-go svg { width:17px; height:17px; }
+
+/* slim — later opens recede to one even quieter line */
+.th-checkin.slim .thc-quiet { display:flex; align-items:center; gap:11px; width:100%; padding:10px 11px 10px 16px; text-align:left; cursor:pointer;
+  border-radius:var(--radius-full); border:1px solid rgba(255,252,246,.55);
+  background:linear-gradient(168deg, rgba(250,247,241,.84), rgba(236,242,235,.88));
+  -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:0 10px 26px -18px rgba(26,23,16,.42), inset 0 1px 0 rgba(255,255,255,.65);
+  transition:box-shadow .3s var(--ease,ease); }
+.th-checkin.slim .thc-quiet:active { transform:scale(.99); }
+.thc-quiet-star { width:14px; height:14px; flex-shrink:0; color:var(--royale-green); animation:thc-star-breathe 10s var(--ease-breath,ease-in-out) infinite; }
+.thc-quiet-star svg { width:100%; height:100%; display:block; }
+.thc-quiet-text { flex:1; min-width:0; font-family:var(--font-body); font-style:italic; font-weight:400; font-size:13.5px; color:var(--fg-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.thc-quiet-go { width:24px; height:24px; flex-shrink:0; display:grid; place-items:center; color:var(--fg-4); }
+.thc-quiet-go svg { width:15px; height:15px; }
+
+/* Depth 1 — a CONTAINED reflect moment (a small card, never a takeover) */
+.thc-focus { border-radius:26px; border:1px solid var(--border-soft); overflow:hidden;
+  background:linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-surface) 70%);
+  box-shadow:0 20px 46px -18px rgba(26,23,16,.42), inset 0 1px 0 rgba(255,255,255,.85);
+  padding:22px 20px 18px; display:flex; flex-direction:column; align-items:center; text-align:center;
+  animation:thc-grow-in .5s var(--ease,ease); }
+@keyframes thc-grow-in { from{opacity:0;transform:translateY(-8px) scale(.96);} to{opacity:1;transform:none;} }
+.thc-orb { position:relative; width:78px; height:78px; border-radius:50%; border:0; display:grid; place-items:center; color:#fff;
+  background:radial-gradient(circle at 40% 32%,#fff 0%,#5fb49a 44%,#2f7d68 78%,#1f5446 100%);
+  box-shadow:0 0 44px -8px rgba(95,180,154,.6), inset -6px -8px 20px rgba(15,60,42,.5), inset 4px 4px 16px rgba(255,255,255,.42);
+  animation:thc-orbpulse 9s var(--ease-breath,ease-in-out) infinite; margin-bottom:10px; }
+.thc-orb svg { width:26px; height:26px; }
+.thc-orb.live::before, .thc-orb.live::after { content:''; position:absolute; inset:0; border-radius:50%; border:1.5px solid rgba(150,210,190,.5); animation:thc-ripple 3.2s ease-out infinite; }
+.thc-orb.live::after { animation-delay:1.6s; }
+@keyframes thc-orbpulse { 0%,100%{transform:scale(.97);} 50%{transform:scale(1.05);} }
+@keyframes thc-ripple { 0%{transform:scale(1);opacity:.6;} 100%{transform:scale(2);opacity:0;} }
+.thc-state { font-size:11.5px; font-weight:600; letter-spacing:.12em; color:var(--fg-4); margin-bottom:14px; min-height:14px; }
+.thc-said { font-size:13.5px; font-style:italic; color:var(--fg-4); margin:0 0 7px; max-width:26ch; }
+.thc-mirror { font-family:var(--font-heart); font-style:italic; font-weight:500; font-size:20px; line-height:1.4; color:var(--fg-1); margin:0 auto 2px; max-width:20ch; text-wrap:pretty; }
+.thc-write-field { display:flex; align-items:center; gap:8px; width:100%; max-width:320px; margin:4px auto 0; padding:6px 6px 6px 18px;
+  border-radius:var(--radius-full); background:var(--bg-surface); border:1px solid var(--border-medium); }
+.thc-write-field input { flex:1; border:0; outline:0; background:0; font-family:inherit; font-size:15px; color:var(--fg-1); }
+.thc-write-field input::placeholder { color:var(--fg-4); font-style:italic; }
+.thc-write-send { width:38px; height:38px; border-radius:50%; flex-shrink:0; border:0; background:var(--royale-green); color:#fff; display:grid; place-items:center; }
+.thc-write-send svg { width:16px; height:16px; }
+
+/* the after-reflect tray — calm "stay in Today" primary; "keep talking" a quiet opt-in */
+.thc-after { display:flex; flex-direction:column; align-items:center; gap:11px; margin-top:16px; }
+.thc-settle { display:inline-flex; align-items:center; gap:7px; padding:11px 22px; border-radius:var(--radius-full); border:0;
+  background:var(--royale-green); color:#fff; font-size:13.5px; font-weight:600; box-shadow:0 7px 18px -8px rgba(15,78,41,.6); }
+.thc-settle svg { width:14px; height:14px; }
+.thc-deeper { background:0; border:0; font-family:inherit; font-size:12.5px; font-weight:500; color:var(--fg-4); display:inline-flex; align-items:center; gap:6px; }
+.thc-deeper u { color:var(--royale-green); text-underline-offset:2px; }
+.thc-stop { background:0; border:0; font-family:inherit; font-size:12.5px; color:var(--fg-4); margin-top:2px; }
+
+/* ── 2 · Today's gentle angle — a calm, correctable reflection (hairline, not a panel) ── */
+.th-angle { margin:16px 16px 4px; padding:14px 2px 0; border-top:1px solid var(--border-soft); }
+.th-angle-eye { font-size:11px; font-weight:600; letter-spacing:.04em; color:var(--fg-4); margin-bottom:6px; }
+.th-angle-t { font-size:14px; line-height:1.5; color:var(--fg-2); margin:0 0 9px; text-wrap:pretty; }
+.th-angle-t em { font-style:italic; color:var(--royale-green); font-weight:500; }
+.th-angle-correct { background:0; border:0; font-family:inherit; font-size:12.5px; font-weight:500; color:var(--royale-green); padding:0; text-decoration:underline; text-underline-offset:2px; text-decoration-color:rgba(15,78,41,.3); }
+
+/* ════════════ progressive reveal — sections ════════════ */
+.th-sec { margin-top:30px; }
+.th-sec-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; padding:0 22px; margin-bottom:13px; }
+.th-eye { display:flex; align-items:center; gap:7px; font-size:11.5px; font-weight:600; letter-spacing:.04em; color:var(--fg-4); margin-bottom:4px; }
+.th-eye-dot { width:6px; height:6px; border-radius:50%; background:var(--green-400); }
+.th-title { font-family:var(--font-body); font-weight:500; font-size:18px; letter-spacing:-.015em; color:var(--fg-1); margin:0; }
+.th-title em { font-style:italic; font-weight:500; }
+.th-link { display:inline-flex; align-items:center; gap:5px; flex-shrink:0; background:0; border:0; font-family:inherit; font-size:12.5px; font-weight:500; color:var(--royale-green); padding:0 0 2px; }
+.th-link svg { width:13px; height:13px; }
+.th-rail { display:flex; gap:13px; overflow-x:auto; padding:2px 22px 6px; scroll-snap-type:x mandatory; }
+.th-rail::-webkit-scrollbar { display:none; } .th-rail { scrollbar-width:none; }
+.th-rail > * { scroll-snap-align:start; }
+
+/* ── 3 · Continue + next session — highest utility, photographic ── */
+.th-upnext { padding:0 16px; display:flex; flex-direction:column; gap:13px; }
+.th-session { position:relative; border-radius:var(--radius-3xl); overflow:hidden; min-height:252px; box-shadow:var(--lift);
+  display:flex; flex-direction:column; justify-content:flex-end; padding:18px; }
+.th-session > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.th-session-veil { position:absolute; inset:0; background:linear-gradient(180deg,rgba(13,32,20,.15) 0%,rgba(13,32,20,.55) 70%,rgba(13,32,20,.78) 100%); }
+.th-session-when { position:absolute; top:16px; left:16px; display:inline-flex; align-items:center; gap:7px; padding:7px 13px; border-radius:var(--radius-full);
+  background:rgba(253,250,242,.92); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); font-size:11.5px; font-weight:600; color:var(--royale-green); }
+.th-session-when .th-when-dot { width:6px; height:6px; border-radius:50%; background:var(--green-500); /* ambient pulse removed — stillness */ }
+.th-session-body { position:relative; }
+.th-session-eye { font-size:11px; font-weight:600; letter-spacing:.04em; color:rgba(255,255,255,.86); margin-bottom:9px; }
+.th-session-t { font-family:var(--font-body); font-weight:300; font-size:25px; letter-spacing:-.02em; color:#fff; margin:0 0 9px; }
+.th-session-t em { font-style:italic; font-weight:500; }
+.th-session-by { display:flex; align-items:center; gap:9px; margin-bottom:14px; }
+.th-session-by img { width:32px; height:32px; border-radius:50%; object-fit:cover; border:1.5px solid rgba(255,255,255,.6); }
+.th-session-by span { display:flex; flex-direction:column; }
+.th-session-name { font-size:13px; font-weight:500; color:#fff; }
+.th-session-mod { font-size:11.5px; color:rgba(255,255,255,.7); }
+.th-session-actions { display:flex; gap:9px; }
+.th-btn-light { padding:11px 20px; border-radius:var(--radius-full); border:0; background:var(--white); color:var(--royale-green); font-size:13.5px; font-weight:600; white-space:nowrap; }
+.th-btn-glass { padding:11px 18px; border-radius:var(--radius-full); border:1px solid rgba(255,255,255,.4); background:rgba(255,255,255,.14); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#fff; font-size:13.5px; font-weight:500; white-space:nowrap; }
+.th-btn-join { background:var(--royale-green); color:#fff; }
+
+/* continue — resume card (canonical shell: white, soft shadow, no border, no bar) */
+.th-continue { position:relative; display:flex; gap:14px; align-items:center; padding:13px; border-radius:var(--radius-3xl);
+  background:var(--bg-surface); box-shadow:var(--lift); overflow:hidden; }
+.th-continue-cover { position:relative; width:78px; height:78px; border-radius:var(--radius-xl); overflow:hidden; flex-shrink:0; }
+.th-continue-cover img { width:100%; height:100%; object-fit:cover; }
+.th-continue-play { position:absolute; inset:0; margin:auto; width:36px; height:36px; border-radius:50%; background:rgba(253,250,242,.92); color:var(--royale-green); display:grid; place-items:center; }
+.th-continue-play svg { width:15px; height:15px; margin-left:2px; }
+.th-continue-b { flex:1; min-width:0; }
+.th-continue-eye { font-size:10.5px; font-weight:600; letter-spacing:.04em; color:var(--royale-green); margin-bottom:3px; }
+.th-continue-t { font-size:15px; font-weight:500; color:var(--fg-1); margin-bottom:3px; }
+.th-continue-s { font-size:12.5px; color:var(--fg-4); margin-bottom:9px; }
+.th-continue-bar { height:4px; border-radius:4px; background:var(--bg-mute); overflow:hidden; }
+.th-continue-bar span { display:block; height:100%; background:var(--royale-green); border-radius:4px; }
+
+/* ── 4 · One practice for right now — a single suggestion ── */
+.th-one { margin:0 16px; position:relative; display:flex; gap:14px; align-items:center; padding:14px; border-radius:var(--radius-3xl);
+  background:var(--bg-surface); box-shadow:var(--lift); }
+.th-one-cover { position:relative; width:84px; height:84px; border-radius:var(--radius-xl); overflow:hidden; flex-shrink:0; }
+.th-one-cover img { width:100%; height:100%; object-fit:cover; }
+.th-one-dur { position:absolute; bottom:6px; left:6px; padding:3px 8px; border-radius:var(--radius-full); background:rgba(13,32,20,.6); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:#fff; font-size:10px; font-weight:600; }
+.th-one-b { flex:1; min-width:0; }
+.th-one-eye { font-size:10.5px; font-weight:600; letter-spacing:.04em; color:var(--royale-green); margin-bottom:4px; }
+.th-one-t { font-size:15.5px; font-weight:500; line-height:1.25; color:var(--fg-1); margin-bottom:4px; text-wrap:pretty; }
+.th-one-by { font-size:12.5px; color:var(--fg-4); }
+.th-one-go { width:40px; height:40px; border-radius:50%; flex-shrink:0; border:0; background:var(--green-50); color:var(--royale-green); display:grid; place-items:center; }
+.th-one-go svg { width:17px; height:17px; margin-left:2px; }
+
+/* ── 5 · From your people — practitioners you follow, full portrait ── */
+/* practitioner card — canonical app .fn-prac: 200px cover, name/loc overlaid, foot below */
+.th-prac { flex:0 0 158px; scroll-snap-align:start; border:0; padding:0; background:0; text-align:left; text-decoration:none; display:block; }
+.th-prac-cov { position:relative; display:block; height:200px; border-radius:16px; overflow:hidden; box-shadow:var(--lift); }
+.th-prac-cov img { width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease,ease); }
+.th-prac:hover .th-prac-cov img { transform:scale(1.04); }
+.th-prac-scrim { position:absolute; inset:0; background:linear-gradient(180deg,transparent 45%,rgba(15,30,20,.7)); }
+.th-prac-name { position:absolute; left:12px; bottom:24px; right:12px; color:#fff; font-size:15px; font-weight:600; text-shadow:0 1px 8px rgba(0,0,0,.4); }
+.th-prac-loc { position:absolute; left:12px; bottom:11px; color:rgba(255,255,255,.85); font-size:11.5px; }
+.th-prac-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:9px; }
+.th-prac-mod { font-size:11.5px; color:var(--fg-4); }
+.th-prac-from { font-size:12px; font-weight:600; color:var(--royale-green); }
+
+/* Find — canonical app HCard at rail size + uniform square cover (matches Find app) */
+.th-sec .th-rail .hc-rail { width:178px; }
+.th-sec .th-rail .hc-cover { aspect-ratio:1/1 !important; }
+
+/* ── 6 · A taste of Discover ── */
+.th-disc { flex:0 0 256px; scroll-snap-align:start; position:relative; height:300px; border-radius:var(--radius-3xl); overflow:hidden; box-shadow:var(--lift); }
+.th-disc img { width:100%; height:100%; object-fit:cover; }
+.th-disc-veil { position:absolute; inset:0; background:linear-gradient(180deg,transparent 38%,rgba(13,28,18,.82) 100%); }
+.th-disc-foot { position:absolute; left:0; right:0; bottom:0; padding:15px; }
+.th-disc-by { display:flex; align-items:center; gap:9px; margin-bottom:9px; }
+.th-disc-by img { width:30px; height:30px; border-radius:50%; object-fit:cover; border:1.5px solid rgba(255,255,255,.5); }
+.th-disc-name { font-size:12.5px; font-weight:600; color:#fff; } .th-disc-mod { font-size:11px; color:rgba(255,255,255,.7); }
+.th-disc-cap { font-size:13px; line-height:1.45; color:rgba(255,255,255,.94); margin:0; text-wrap:pretty; }
+.th-quote { flex:0 0 230px; scroll-snap-align:start; display:flex; flex-direction:column; justify-content:center; padding:20px 18px; border-radius:var(--radius-3xl); background:var(--green-mist); }
+.th-quote-mark { width:22px; height:22px; color:var(--green-500); margin-bottom:10px; }
+.th-quote-text { font-family:var(--font-heart); font-style:italic; font-size:16px; line-height:1.5; color:var(--fg-1); margin:0 0 12px; text-wrap:pretty; }
+.th-quote-by { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--fg-4); }
+.th-quote-by img { width:24px; height:24px; border-radius:50%; }
+
+/* ── 7 · A taste of Find — practitioner profiles + circles gathering ── */
+.th-fcard { flex:0 0 186px; scroll-snap-align:start; background:var(--bg-surface); border-radius:var(--radius-2xl); overflow:hidden; box-shadow:var(--lift); text-align:left; border:0; padding:0; transition:transform .35s var(--ease,ease), box-shadow .35s var(--ease,ease); }
+.th-fcard { text-decoration:none; color:inherit; display:flex; flex-direction:column; }
+.th-fcard:active { transform:scale(.97); box-shadow:var(--lift-hi); }
+.th-fcard-top { position:relative; display:block; height:150px; } .th-fcard-top img { width:100%; height:100%; object-fit:cover; }
+.th-fcard-badge { position:absolute; top:10px; left:10px; padding:5px 10px; border-radius:var(--radius-full); font-size:10px; font-weight:600; color:#fff;
+  background:rgba(15,40,24,.6); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.th-fcard-badge.new { background:var(--royale-green); }
+.th-fcard-badge.area { background:rgba(15,78,41,.72); }
+.th-fcard-badge.circ { background:var(--teal-600); }
+.th-fcard-b { padding:11px 13px 13px; display:flex; flex-direction:column; }
+.th-fcard-name { font-size:14.5px; font-weight:600; color:var(--fg-1); letter-spacing:-.01em; }
+.th-fcard-mod { font-size:11.5px; color:var(--fg-4); margin-top:2px; line-height:1.35; }
+.th-fcard-rate { display:inline-flex; align-items:center; gap:4px; margin-top:8px; font-size:11.5px; font-weight:600; color:var(--fg-2); }
+.th-fcard-rate svg { width:13px; height:13px; color:var(--gold,#b8893a); }
+.th-fcard-dim { color:var(--fg-4); font-weight:400; }
+.th-fcard-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:11px; padding-top:11px; border-top:1px solid var(--bg-ground); }
+.th-fcard-price { font-size:12.5px; font-weight:600; color:var(--royale-green); }
+.th-fcard-view { display:inline-flex; align-items:center; gap:3px; font-size:12px; font-weight:600; color:var(--royale-green); }
+.th-fcard-view svg { width:12px; height:12px; }
+/* circle variant — group image with overlay title + members */
+.th-fcard.circle .th-fcard-top { height:124px; }
+.th-fcard-veil { position:absolute; inset:0; background:linear-gradient(180deg,transparent 38%,rgba(8,40,44,.74)); }
+.th-fcard-over { position:absolute; left:12px; right:12px; bottom:11px; }
+.th-fcard-over-t { display:block; font-size:14px; font-weight:600; color:#fff; line-height:1.2; letter-spacing:-.01em; }
+.th-fcard-over-m { display:block; font-size:11px; color:rgba(255,255,255,.85); margin-top:2px; }
+.th-fcard-avs { display:flex; align-items:center; }
+.th-fcard-avs img { width:24px; height:24px; border-radius:50%; object-fit:cover; border:2px solid #fff; margin-left:-7px; } .th-fcard-avs img:first-child { margin-left:0; }
+.th-fcard-avs span { margin-left:9px; font-size:11px; color:var(--fg-4); }
+
+/* ── 8 · A taste of Practice — felt-state entry preview ── */
+.th-states { display:grid; grid-template-columns:1fr 1fr; gap:11px; padding:0 22px; }
+.th-state { position:relative; overflow:hidden; border:0; border-radius:var(--radius-2xl); padding:16px 15px; min-height:74px; text-align:left;
+  background:var(--bg-page); box-shadow:var(--lift); }
+.th-state::before { content:''; position:absolute; inset:0; background:var(--c); opacity:.1; }
+.th-state-label { position:relative; display:block; font-size:14.5px; font-weight:600; color:var(--c); margin-bottom:2px; }
+.th-state-sub { position:relative; display:block; font-size:11.5px; color:var(--fg-4); }
+
+/* ── 9 · Community — circles (named, not anonymous) ── */
+.th-circle { margin:0 16px; position:relative; border-radius:var(--radius-3xl); overflow:hidden; box-shadow:var(--lift); min-height:158px;
+  display:flex; flex-direction:column; justify-content:flex-end; padding:18px; }
+.th-circle img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.th-circle-veil { position:absolute; inset:0; background:linear-gradient(180deg,rgba(8,40,44,.2),rgba(8,40,44,.72) 100%); }
+.th-circle-b { position:relative; }
+.th-circle-when { display:inline-flex; align-items:center; gap:7px; margin-bottom:8px; font-size:11px; font-weight:600; letter-spacing:.03em; color:#fff; }
+.th-circle-when .th-when-dot { width:6px; height:6px; border-radius:50%; background:var(--teal-400); box-shadow:0 0 8px var(--teal-400); }
+.th-circle-t { font-family:var(--font-body); font-weight:400; font-size:20px; letter-spacing:-.01em; color:#fff; margin:0 0 4px; }
+.th-circle-t em { font-style:italic; }
+.th-circle-s { font-size:12.5px; color:rgba(255,255,255,.82); margin:0 0 13px; }
+.th-circle-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.th-circle-avs { display:flex; align-items:center; }
+.th-circle-avs img { width:30px; height:30px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,.85); margin-left:-9px; }
+.th-circle-avs img:first-child { margin-left:0; }
+.th-circle-more { margin-left:9px; font-size:11.5px; color:rgba(255,255,255,.82); }
+.th-circle-go { padding:10px 18px; border-radius:var(--radius-full); border:0; background:var(--white); color:var(--teal-700); font-size:13px; font-weight:600; }
+
+/* ── 8b · Heelar Bazaar — canonical app .bp product cards (shop by feeling) ── */
+.th-shop { flex:0 0 152px; scroll-snap-align:start; position:relative; cursor:pointer; text-align:left; display:flex; flex-direction:column; text-decoration:none; }
+.th-shop-art { position:relative; border-radius:16px; overflow:hidden; aspect-ratio:1/1; background:var(--bg-mute); box-shadow:var(--lift); }
+.th-shop-art img { width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease,ease); }
+.th-shop:hover .th-shop-art img { transform:scale(1.04); }
+.th-shop:active .th-shop-art { transform:scale(.99); }
+.th-shop-tag { position:absolute; top:11px; left:11px; z-index:3; padding:5px 10px; border-radius:var(--radius-full); font-size:10px; font-weight:600; letter-spacing:.04em; background:rgba(15,78,41,.95); color:#fff; }
+.th-shop-tag.is-new { background:rgba(169,97,39,.95); }
+.th-shop-add { position:absolute; left:11px; right:11px; bottom:11px; z-index:3; display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px; border-radius:var(--radius-full); background:rgba(253,252,250,.96); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:var(--ink-900); font-size:12px; font-weight:600; box-shadow:0 4px 14px -4px rgba(26,23,16,.3); }
+.th-shop-add svg { width:13px; height:13px; }
+.th-shop-body { padding:11px 2px 0; }
+.th-shop-name { display:block; font-weight:500; font-size:14.5px; color:var(--fg-1); letter-spacing:-.008em; line-height:1.2; }
+.th-shop-energy { display:block; font-style:italic; font-weight:500; font-size:12px; color:var(--purple-900); margin-top:3px; }
+.th-shop-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:7px; }
+.th-shop-price { font-weight:500; font-size:13.5px; color:var(--fg-1); }
+.th-shop-rating { display:inline-flex; align-items:center; gap:3px; font-size:11px; color:var(--fg-3); }
+.th-shop-rating svg { width:11px; height:11px; color:var(--orange-600); }
+.th-shop-rating .rev { color:var(--fg-4); }
+
+/* enrolled circle — canonical HCard hero, inset like other section cards */
+.th-circlewrap { padding:0 16px; }
+
+/* immersive Heelar Talk (app-talk) rises over Today when you arrive */
+.th-talkover { position:absolute; inset:0; z-index:60; }
+
+/* ── 3b · Journal — a present moment to reflect (a warm ruled-paper card) ── */
+.th-journal { margin:0 16px; padding:18px 18px 15px; border-radius:var(--radius-3xl);
+  background-color:var(--bg-surface);
+  background-image:repeating-linear-gradient(180deg, transparent 0, transparent 33px, rgba(26,23,16,.045) 33px, rgba(26,23,16,.045) 34px);
+  border:1px solid var(--border-soft); box-shadow:var(--lift); }
+.th-journal-prompt { font-family:var(--font-body); font-style:italic; font-weight:400; font-size:18px; line-height:1.35; color:var(--fg-1); margin:0 0 14px; text-wrap:pretty; }
+.th-journal-field { display:flex; align-items:center; gap:9px; padding:5px 5px 5px 16px; border-radius:var(--radius-full); border:1px solid var(--border-medium); background:var(--bg-surface); }
+.th-journal-field input { flex:1; border:0; outline:0; background:0; font-family:inherit; font-size:14px; color:var(--fg-1); }
+.th-journal-field input::placeholder { color:var(--fg-4); }
+.th-journal-keep { display:inline-flex; align-items:center; gap:6px; padding:9px 15px; border-radius:var(--radius-full); border:0; background:var(--royale-green); color:#fff; font-family:inherit; font-size:13px; font-weight:600; }
+.th-journal-keep svg { width:13px; height:13px; }
+.th-journal-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; }
+.th-journal-note { font-size:11.5px; color:var(--fg-4); }
+.th-journal-open { display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:600; color:var(--royale-green); text-decoration:none; }
+.th-journal-open svg { width:13px; height:13px; }
+.th-close { text-align:center; font-family:var(--font-body); font-style:italic; font-size:13.5px; color:var(--fg-4); padding:34px 34px 18px; text-wrap:pretty; }
+
+/* ── skeletons (curated shape, no spinner) + offline ── */
+.th-sk { border-radius:var(--radius-3xl); background:linear-gradient(100deg,var(--bg-mute) 30%,var(--bg-subtle) 50%,var(--bg-mute) 70%); background-size:200% 100%; animation:th-shim 10s linear infinite; }
+@keyframes th-shim { 0%{background-position:200% 0;} 100%{background-position:-200% 0;} }
+.th-offline { display:flex; align-items:center; gap:10px; margin:0 16px; padding:12px 15px; border-radius:var(--radius-xl); background:var(--bg-page); border:1px solid var(--orange-300); }
+.th-offline svg { width:18px; height:18px; color:var(--amber); flex-shrink:0; }
+.th-offline span { font-size:12.5px; color:var(--fg-3); } .th-offline b { font-weight:600; color:var(--fg-1); }
+
+/* ════════════ dark mode (the evening palette) ════════════ */
+.gs.dark .th { background:#15140f; }
+.gs.dark .th-greet { color:#fff; }
+.gs.dark .th-continue, .gs.dark .th-one, .gs.dark .th-fcard, .gs.dark .th-state { background:#211f18; border-color:rgba(255,255,255,.08); }
+.gs.dark .th-journal { background-color:#211f18; background-image:repeating-linear-gradient(180deg, transparent 0, transparent 33px, rgba(255,255,255,.05) 33px, rgba(255,255,255,.05) 34px); border-color:rgba(255,255,255,.08); }
+.gs.dark .thc-door { background:linear-gradient(180deg,rgba(38,36,28,.7),rgba(25,24,18,.82)); border-color:rgba(255,255,255,.1); box-shadow:0 22px 50px -26px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06); }
+.gs.dark .thc-door-prompt, .gs.dark .thc-quiet-text { color:#f3efe7; }
+.gs.dark .thc-door-go, .gs.dark .thc-quiet-go { background:#2a2820; border-color:rgba(255,255,255,.14); color:var(--green-200); }
+.gs.dark .thc-door:hover .thc-door-go { color:var(--green-200); }
+.gs.dark .thc-quiet { background:linear-gradient(180deg,#26241c,#1e1c15); border-color:rgba(255,255,255,.1); }
+.gs.dark .thc-focus { background:linear-gradient(180deg,#221f18,#191810); border-color:rgba(255,255,255,.08); }
+.gs.dark .thc-mirror, .gs.dark .th-title, .gs.dark .th-continue-t, .gs.dark .th-one-t, .gs.dark .th-fcard-name, .gs.dark .th-journal-prompt { color:#f3efe7; }
+.gs.dark .th-write, .gs.dark .th-journal-field, .gs.dark .thc-write-field { background:#2a2820; border-color:rgba(255,255,255,.12); color:#ece7dd; }
+.gs.dark .th-fcard-foot { border-color:rgba(255,255,255,.08); }
+.gs.dark .th-angle { border-color:rgba(255,255,255,.1); }
+.gs.dark .th-quote { background:rgba(54,175,116,.1); }
+.gs.dark .th-quote-text { color:#f3efe7; }
+.gs.dark .th-continue-bar { background:rgba(255,255,255,.12); }
+.gs.dark .th-one-go { background:rgba(54,175,116,.16); color:var(--green-200); }
+
+/* ════════════ reduced motion — handoff instant, no morph ════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .th-dateline-dot, .thc-orb, .thc-orb.live::before, .thc-orb.live::after, .th-when-dot, .th-session-when .th-when-dot, .th-sk, .thc-door-star, .thc-quiet-star { animation:none !important; }
+  .thc-grow, .th-checkin { animation:none !important; transition:none !important; }
+}
+.th.rmotion .thc-grow { animation:none !important; }
+.th.rmotion .thc-orb { animation:none !important; }
+
+/* mobile polish for the reused Heelar Talk surface at phone width */
+.hl-close { white-space:nowrap !important; font-size:12px !important; gap:5px !important; }
+.hl-top { padding-left:14px !important; padding-right:14px !important; }
+
+/* ════════════ tactile press — production feel ════════════ */
+.th-one, .th-session, .th-continue, .th-circle, .th-disc,
+.th-state, .th-one-go, .th-btn-light, .th-btn-glass, .th-circle-go, .th-journal-keep, .th-angle-correct {
+  transition:transform .3s var(--ease,ease), box-shadow .3s var(--ease,ease); }
+.th-one:active, .th-session:active, .th-continue:active, .th-circle:active, .th-disc:active { transform:scale(.985); }
+.th-state:active, .th-one-go:active, .th-btn-light:active, .th-btn-glass:active, .th-circle-go:active, .th-journal-keep:active { transform:scale(.95); }
+.th-prac:active, .th-fcard:active { box-shadow:var(--lift-hi); }

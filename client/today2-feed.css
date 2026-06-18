@@ -1,0 +1,53 @@
+/* ════════════════════════════════════════════════════════════
+   Today · the living feed. Reuses Discover's .disc-host tile
+   styles, but neutralises Discover's page chrome so the masonry
+   lives inside the Today page (.cd-day, on warm sand).
+   ════════════════════════════════════════════════════════════ */
+.cd-day .disc-host.tf {
+  background:transparent; overflow:visible; min-height:0; width:100%;
+  max-width:1500px; margin:0 auto; padding:0 40px; font-size:14px;
+  --cols:5; --gutter:0px; --page-w:100%;
+}
+.cd-day .disc-host.tf > * { position:relative; z-index:1; }
+
+/* intro */
+.tf-intro { padding:6px 0 4px; }
+.cd-day .tf .d-eyebrow { font-size:11px; font-weight:600; letter-spacing: .04em; text-transform: none; color:var(--royale-green); display:inline-flex; align-items:center; gap:10px; margin-bottom:12px; }
+.cd-day .tf .d-eyebrow .d-dot { width:7px; height:7px; border-radius:50%; background:currentColor; /* ambient pulse removed — stillness */ }
+.tf-title { font-family:var(--font-body); font-weight:200; font-size:clamp(28px,3vw,40px); line-height:1.04; letter-spacing:-.022em; color:var(--ink-900); }
+.tf-title em { font-style:italic; font-weight:300; color:var(--royale-green); }
+.tf-sub { font-family:var(--font-body); font-style:italic; font-weight:300; font-size:15px; color:var(--sand-500); margin-top:12px; max-width:560px; line-height:1.55; text-wrap:pretty; }
+
+/* mood chips — Practice's felt-states as the feed's living filter */
+.tf-moods { display:flex; flex-wrap:wrap; gap:8px; padding:24px 0 22px; }
+.tf-mood { font-family:var(--font-body); font-size:13px; font-weight:500; letter-spacing:-.002em; padding:9px 18px; border-radius:100px; color:var(--ink-700); border:1px solid var(--sand-300); background:rgba(255,255,255,.5); cursor:pointer; transition:all .25s var(--ease,ease); }
+.tf-mood:hover { border-color:var(--sand-400); color:var(--ink-900); transform:translateY(-1px); }
+.tf-mood.on { background:var(--royale-green); color:#fff; border-color:var(--royale-green); }
+
+/* masonry — a touch larger column count on the wide Today canvas */
+.cd-day .tf .d-masonry.tf-masonry { max-width:none; margin:0; padding:0 0 8px; column-gap:16px; }
+.cd-day .tf .d-masonry.tf-masonry .d-tile { margin-bottom:16px; }
+
+/* Bazaar product tile (the new kind) */
+.disc-host .d-tile-product { background:var(--sand-50); }
+.disc-host .d-tile-product .d-img-wrap { position:relative; overflow:hidden; }
+.disc-host .d-tile-product .d-prod-body { padding:14px 16px 16px; }
+.disc-host .d-prod-energy { display:inline-flex; align-items:center; gap:7px; font-size:10px; font-weight:600; letter-spacing: .04em; text-transform: none; color:var(--c); margin-bottom:8px; }
+.disc-host .d-prod-dot { width:6px; height:6px; border-radius:50%; background:var(--c); }
+.disc-host .d-prod-name { font-family:var(--font-body); font-weight:500; font-size:16px; color:var(--ink-900); letter-spacing:-.01em; }
+.disc-host .d-prod-foot { display:flex; align-items:center; justify-content:space-between; margin-top:12px; }
+.disc-host .d-prod-price { font-size:15px; font-weight:600; color:var(--ink-900); }
+.disc-host .d-prod-add { padding:7px 16px; border-radius:100px; background:var(--green-50); color:var(--royale-green); font-size:12px; font-weight:600; transition:all .2s var(--ease,ease); }
+.disc-host .d-tile-product:hover .d-prod-add { background:var(--royale-green); color:#fff; }
+
+/* daily close */
+.tf-end { text-align:center; padding:30px 0 8px; }
+.tf-end-line { font-family:var(--font-body); font-weight:300; font-size:22px; letter-spacing:-.01em; color:var(--ink-900); }
+.tf-end-sub { font-family:var(--font-body); font-style:italic; font-weight:300; font-size:15px; color:var(--sand-500); margin-top:8px; }
+
+@container (max-width:1080px){
+  .cd-day .disc-host.tf { --cols:3; }
+}
+@media (max-width:560px){
+  .cd-day .disc-host.tf { --cols:2; padding:0 18px; }
+}

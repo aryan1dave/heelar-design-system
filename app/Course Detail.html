@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Course detail + booking (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-session.css" />
+<link rel="stylesheet" href="../client/app-course.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/app-report.jsx"></script>
+<script type="text/babel" src="../client/app-session.jsx"></script>
+<script type="text/babel" src="../client/app-course.jsx"></script>
+<script type="text/babel" src="../client/app-course-book.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, CourseDetail } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Course detail + booking (native translation)"
+      subtitle={<>The web course UX, translated to phone ergonomics on the proven session pattern. A course is <strong>self-paced</strong> (no time-slot). Its heart is the <strong>free-lesson preview</strong> — tap a free lesson → an immersive player that bridges into enrolment — and a tappable <strong>curriculum</strong> (modules → lessons, free ones playable, the rest gently locked). Booking is a bottom sheet: overview → plan (pay once / 3× / 6×) → pay → <em>it’s yours</em>, landing in course home. Course accent = purple. <em>Tip: the first board is live — tap a free lesson, or “Enrol.”</em></>}
+      defaultZoom={0.5}>
+      <DCSection id="detail" title="The detail surface" subtitle="Full-bleed hero, a ‘two lessons free to try’ bridge, the Letter, the curriculum (tap a module to open its lessons; free lessons play, the rest show a lock), reactions, and ‘what you receive’ (lifetime access, live calls, credential, cadence). Enrolment-closed & paused covered.">
+        <DCArtboard id="co-live" label="Detail · live (tap a free lesson)" width={404} height={858}><Phone><CourseDetail avail="open" /></Phone></DCArtboard>
+        <DCArtboard id="co-closed" label="Enrolment closed → notify me" width={404} height={858}><Phone><CourseDetail avail="closed" /></Phone></DCArtboard>
+        <DCArtboard id="co-paused" label="Practitioner paused" width={404} height={858}><Phone><CourseDetail avail="paused" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="preview" title="The free-lesson preview — the bridge" subtitle="The thing that makes a course convert: feel the pace and Eira’s voice before deciding. Tapping a free lesson opens an immersive player (video play / audio waveform) with a calm ‘two free lessons, eighteen more inside · Enrol’ bar that hands straight into the booking sheet — no account needed to preview.">
+        <DCArtboard id="co-prev-video" label="Preview · video (Lesson 1.1)" width={404} height={858}><Phone><CourseDetail avail="open" initScroll=".co-preview-cta" /></Phone></DCArtboard>
+        <DCArtboard id="co-curric" label="The curriculum (free + locked)" width={404} height={858}><Phone><CourseDetail avail="open" initScroll=".co-curric" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="free-detail" title="Free preview on the detail — the cases" subtitle="The detail page no longer assumes the first free lesson is a video. It adapts to whatever the practitioner marked free: an audio lesson gets a listen/waveform frame; a text/practice/live lesson gets a proper free-lesson card with the right verb (Read / Try / Look inside); and the count flexes — one free lesson, or none (a graceful ‘no free lesson yet, here’s everything inside’).">
+        <DCArtboard id="fd-audio" label="Free · audio first" width={404} height={858}><Phone><CourseDetail avail="open" freeMode="audio" initScroll=".co-preview-cta" /></Phone></DCArtboard>
+        <DCArtboard id="fd-text" label="Free · text + practice" width={404} height={858}><Phone><CourseDetail avail="open" freeMode="text" initScroll=".co-preview-cta" /></Phone></DCArtboard>
+        <DCArtboard id="fd-live" label="Free · live + video" width={404} height={858}><Phone><CourseDetail avail="open" freeMode="live" initScroll=".co-preview-cta" /></Phone></DCArtboard>
+        <DCArtboard id="fd-one" label="Free · only one lesson" width={404} height={858}><Phone><CourseDetail avail="open" freeMode="one" initScroll=".co-preview-cta" /></Phone></DCArtboard>
+        <DCArtboard id="fd-none" label="Free · none (graceful)" width={404} height={858}><Phone><CourseDetail avail="open" freeMode="none" initScroll=".co-preview-cta" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="credential" title="Credential — a creator toggle" subtitle="A course can carry a verifiable credential, or not. When the practitioner turns it off, the ‘what you keep’ section simply omits it — no empty certificate promise.">
+        <DCArtboard id="cv-cred-on" label="Credential on (default)" width={404} height={858}><Phone><CourseDetail avail="open" initScroll=".sd-frame" /></Phone></DCArtboard>
+        <DCArtboard id="cv-cred-off" label="Credential off" width={404} height={858}><Phone><CourseDetail avail="open" credential={false} initScroll=".sd-frame" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="preview-types" title="The free preview — across content types" subtitle="A free lesson can be any content type, so the preview adapts: a video plays, audio shows a waveform, a text reading shows an excerpt that fades into a gentle lock, a practice shows a taste of the prompt (full guided version on enrol), and a live call isn’t ‘played’ — it’s framed (‘a welcome circle you join in real time · recorded if you can’t make it’). Plus the dignified end-of-preview moment.">
+        <DCArtboard id="pv-video" label="Preview · video" width={404} height={858}><Phone><CourseDetail avail="open" demoPreview="video" /></Phone></DCArtboard>
+        <DCArtboard id="pv-audio" label="Preview · audio (waveform)" width={404} height={858}><Phone><CourseDetail avail="open" demoPreview="audio" /></Phone></DCArtboard>
+        <DCArtboard id="pv-text" label="Preview · text (excerpt → lock)" width={404} height={858}><Phone><CourseDetail avail="open" demoPreview="text" /></Phone></DCArtboard>
+        <DCArtboard id="pv-practice" label="Preview · practice (a taste)" width={404} height={858}><Phone><CourseDetail avail="open" demoPreview="practice" /></Phone></DCArtboard>
+        <DCArtboard id="pv-live" label="Preview · live (framed, not played)" width={404} height={858}><Phone><CourseDetail avail="open" demoPreview="live" /></Phone></DCArtboard>
+        <DCArtboard id="pv-ended" label="Preview ended → enrol" width={404} height={858}><Phone><CourseDetail avail="open" demoPreview="ended" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="scrolled" title="The detail, section by section" subtitle="Every screen as scrolled — the Letter (accordion themes), curriculum, reactions, and what-you-receive.">
+        <DCArtboard id="co-title" label="Title · facts" width={404} height={858}><Phone><CourseDetail avail="open" initScroll=".sd-head" /></Phone></DCArtboard>
+        <DCArtboard id="co-letter" label="The Letter" width={404} height={858}><Phone><CourseDetail avail="open" initScroll=".sd-letter" /></Phone></DCArtboard>
+        <DCArtboard id="co-rx" label="Reactions" width={404} height={858}><Phone><CourseDetail avail="open" initScroll=".sd-rx" /></Phone></DCArtboard>
+        <DCArtboard id="co-receive" label="What you receive" width={404} height={858}><Phone><CourseDetail avail="open" initScroll=".sd-frame" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="flow" title="The booking sheet — the self-paced flow" subtitle="Overview (weeks, lessons, the path) → choose a plan (pay once / 3× / 6× — money clear, no pressure) → pay → ‘it’s yours / start learning’, landing in course home (Practice + Today).">
+        <DCArtboard id="b-overview" label="1 · Overview" width={404} height={858}><Phone><CourseDetail avail="open" booking="overview" /></Phone></DCArtboard>
+        <DCArtboard id="b-billing" label="2 · Choose a plan" width={404} height={858}><Phone><CourseDetail avail="open" booking="billing" /></Phone></DCArtboard>
+        <DCArtboard id="b-pay" label="3 · Pay" width={404} height={858}><Phone><CourseDetail avail="open" booking="pay" /></Phone></DCArtboard>
+        <DCArtboard id="b-done" label="4 · It’s yours → course home" width={404} height={858}><Phone><CourseDetail avail="open" booking="done" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="states" title="Shared states" subtitle="Reproduced in the native sheet: enrolment-closed → notify me (distinct from withdrawn), the processing beat, card declined, returning saved card, soft auth before pay, offline, and the loading skeleton.">
+        <DCArtboard id="s-closed" label="Enrolment closed · notify me" width={404} height={858}><Phone><CourseDetail avail="open" booking="closed" /></Phone></DCArtboard>
+        <DCArtboard id="s-processing" label="Processing beat" width={404} height={858}><Phone><CourseDetail avail="open" booking="processing" /></Phone></DCArtboard>
+        <DCArtboard id="s-declined" label="Card declined" width={404} height={858}><Phone><CourseDetail avail="open" booking="declined" /></Phone></DCArtboard>
+        <DCArtboard id="s-saved" label="Returning · saved card" width={404} height={858}><Phone><CourseDetail avail="open" booking="saved" /></Phone></DCArtboard>
+        <DCArtboard id="s-auth" label="Soft auth before pay" width={404} height={858}><Phone><CourseDetail avail="open" booking="auth" /></Phone></DCArtboard>
+        <DCArtboard id="s-offline" label="Offline · place safe" width={404} height={858}><Phone><CourseDetail avail="open" booking="offline" /></Phone></DCArtboard>
+        <DCArtboard id="s-loading" label="Loading · skeleton" width={404} height={858}><Phone><CourseDetail avail="loading" /></Phone></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner Reviews (what people say)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-shell.css" />
+<link rel="stylesheet" href="../../client/prac-calendar.css" />
+<link rel="stylesheet" href="../../client/prac-reviews.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .phone-tall { width:390px; height:100%; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-tall .phone-screen { height:100%; } .phone-tall .rv2.mobile { height:auto; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-reviews-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-reviews.jsx"></script>
+<script type="text/babel" src="../../client/prac-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracShell, PracShellWeb } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+function PhoneTall({ children }){ return <div className="phone-tall"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Reviews · what people say (read · reply · moderate)"
+      subtitle={<>Cross-cutting surface #2 — the practitioner side of the client review flow. <strong>Authentic reflections</strong>, never seeded or incentivised. A calm aggregate (overall + knowledge/empathy/punctuality — honest, not a vanity scoreboard), reviews across every offering type, a warm <strong>one reply each</strong>, and moderation (flag/hide) that’s <strong>only for genuinely inappropriate content — never for burying honest criticism</strong>, with a gentle reminder of that. The fair-critical card encourages a graceful reply, not hiding. Royale-green + per-type accents. Both surfaces, all states, dark.</>}
+      defaultZoom={0.42}>
+
+      <DCSection id="web" title="Desktop · the reviews feed" subtitle="A calm aggregate band (overall + the three aspect averages as gentle bars), filters (All / Needs reply / Flagged / Hidden), and shadow-lifted review cards — client, rating, what it's about (type accent), title + body, aspect chips, inline reply beneath.">
+        <DCArtboard id="web-all" label="All reviews + aggregate" width={1080} height={1200}><Desk><PracShellWeb tab="reviews" calProps={{tab:'all'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-needs" label="Needs reply (the gentle action queue)" width={1080} height={900}><Desk><PracShellWeb tab="reviews" calProps={{tab:'needsreply'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-mod" title="Desktop · replying & moderation (the brand stance)" subtitle="Reply is one warm message (gratitude/care, never spin). A fair critical review carries a gentle note — reply gracefully, don't hide. Flagged routes to Heelar; Hidden is only for content that breaks the guidelines, with a quiet reminder that honest criticism isn't for hiding.">
+        <DCArtboard id="web-flagged" label="Flagged (privacy breach → Heelar)" width={1080} height={620}><Desk><PracShellWeb tab="reviews" calProps={{tab:'flagged'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-hidden" label="Hidden (abuse, reversible)" width={1080} height={560}><Desk><PracShellWeb tab="reviews" calProps={{tab:'hidden'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-states" title="Desktop · states" subtitle="No reviews (calm, never a nudge to solicit), loading skeletons, dark.">
+        <DCArtboard id="web-empty" label="No reviews yet" width={1080} height={560}><Desk><PracShellWeb tab="reviews" calProps={{state:'empty'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-loading" label="Loading · skeletons" width={1080} height={620}><Desk><PracShellWeb tab="reviews" calProps={{state:'loading'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-dark" label="All · dark" width={1080} height={1200}><Desk><PracShellWeb tab="reviews" dark calProps={{tab:'all'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob" title="Mobile · what people say" subtitle="Glass top bar; aggregate summary; filter chips; review cards stacked; reply inline; flag/hide with the gentle reminder. Glass nav.">
+        <DCArtboard id="mob-all" label="All reviews" width={390} height={844}><Phone><PracShell tab="reviews" calProps={{tab:'all'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-needs" label="Needs reply" width={390} height={844}><Phone><PracShell tab="reviews" calProps={{tab:'needsreply'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-flagged" label="Flagged + hidden" width={390} height={844}><Phone><PracShell tab="reviews" calProps={{tab:'flagged'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-dark" label="All · dark" width={390} height={844}><Phone><PracShell tab="reviews" dark calProps={{tab:'all'}} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob-full" title="Mobile · full scrolled" subtitle="The feed end-to-end — aggregate, the fair-critical card, replies.">
+        <DCArtboard id="mob-full" label="All reviews · full scroll" width={390} height={1860}><PhoneTall><PracShell tab="reviews" calProps={{tab:'all'}} /></PhoneTall></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

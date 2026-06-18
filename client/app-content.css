@@ -1,0 +1,29 @@
+/* Heelar — Content detail · deltas over app-session.css (.sd).
+   Audio page uses the session layout; these add only the audio-specific
+   bits: the hero play button, waveform, the practitioner bridge, the
+   playing bar. Load AFTER app-session.css. */
+.sd .ac-eye-type { display:inline-flex; align-items:center; gap:6px; font-weight:600; color:var(--royale-green); }
+.sd .ac-hero-play { position:absolute; top:46%; left:50%; transform:translate(-50%,-50%); z-index:2; width:78px; height:78px; border-radius:50%; border:0; background:rgba(253,250,242,.95); color:var(--royale-green); display:grid; place-items:center; box-shadow:0 12px 36px -8px rgba(0,0,0,.45); transition:transform var(--dur-base) var(--ease,ease); }
+.sd .ac-hero-play:active { transform:translate(-50%,-50%) scale(.94); } .sd .ac-hero-play svg { width:32px; height:32px; }
+.sd .ac-wave { position:absolute; z-index:2; left:24px; right:24px; bottom:56px; display:flex; align-items:center; gap:3px; height:32px; } .sd .ac-wave span { flex:1; min-width:2px; border-radius:100px; background:var(--bg-surface); }
+.sd .ac-fail { position:absolute; z-index:2; top:46%; left:50%; transform:translate(-50%,-50%); text-align:center; color:#fff; }
+.sd .ac-fail-ic { width:48px; height:48px; margin:0 auto; border-radius:50%; background:rgba(180,83,9,.92); display:grid; place-items:center; } .sd .ac-fail-ic svg { width:22px; height:22px; }
+.sd .ac-fail-t { font-size:15px; font-weight:600; margin-top:12px; }
+.sd .ac-fail-retry { display:inline-flex; align-items:center; gap:6px; margin-top:12px; padding:9px 18px; border-radius:100px; border:0; background:rgba(253,250,242,.95); color:var(--royale-green); font-size:13px; font-weight:600; }
+
+/* practitioner bridge — a real card (it's an object) */
+.sd .ac-bridge { display:flex; align-items:center; gap:13px; width:calc(100% - 44px); margin:20px 22px 0; padding:14px 16px; border:0; text-align:left; background:var(--bg-page); border-radius:16px; box-shadow:var(--td-lift,0 1px 3px rgba(26,23,16,.05),0 8px 22px rgba(26,23,16,.06)); }
+.sd .ac-bridge:active { transform:scale(.99); }
+.sd .ac-bridge > img { width:52px; height:52px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+.sd .ac-bridge-mid { flex:1; min-width:0; display:flex; flex-direction:column; }
+.sd .ac-bridge-eye { font-size:11px; font-weight:600; color:var(--royale-green); }
+.sd .ac-bridge-t { font-size:15px; font-weight:600; color:var(--fg-1); margin-top:1px; }
+.sd .ac-bridge-s { font-size:12px; color:var(--fg-4); margin-top:2px; }
+.sd .ac-bridge-arr { flex-shrink:0; color:var(--royale-green); } .sd .ac-bridge-arr svg { width:18px; height:18px; }
+
+/* playing bar (replaces the book bar while playing) */
+.sd .ac-playing-bar { gap:12px; }
+.sd .ac-bar-orb { width:44px; height:44px; border-radius:12px; overflow:hidden; flex-shrink:0; } .sd .ac-bar-orb img { width:100%; height:100%; object-fit:cover; }
+.sd .ac-bar-mid { flex:1; min-width:0; } .sd .ac-bar-t { display:block; font-size:13.5px; font-weight:600; color:var(--fg-1); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sd .ac-bar-prog { display:block; height:3px; border-radius:100px; background:var(--bg-mute); margin-top:6px; } .sd .ac-bar-prog span { display:block; height:100%; border-radius:100px; background:var(--royale-green); }
+.sd .ac-bar-btn { width:48px; height:48px; flex-shrink:0; border-radius:50%; border:0; background:var(--royale-green); color:#fff; display:grid; place-items:center; } .sd .ac-bar-btn svg { width:19px; height:19px; }

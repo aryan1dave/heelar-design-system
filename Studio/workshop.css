@@ -1,0 +1,456 @@
+/* ═══════════════════════════════════════════════════════════
+   HEELAR STUDIO — WORKSHOP EDITOR
+   Orange accent. The Event + Care + Review-gate are the novel surfaces.
+   Scoped under .cr-orange where possible.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── PHASE 3: THE EVENT — when (date / time / duration grid) ─── */
+
+.wk-when {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+@media (max-width: 720px) { .wk-when { grid-template-columns: 1fr; } }
+
+.wk-when-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wk-when-label {
+  font-family: var(--font-system);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--sand-500);
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+}
+.wk-when-input {
+  font-family: var(--font-system);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ink-900);
+  background: var(--sand-50);
+  border: 1px solid var(--sand-200);
+  border-radius: 10px;
+  padding: 12px 14px;
+  outline: none;
+  font-variant-numeric: tabular-nums;
+  transition: all 0.15s;
+  width: 100%;
+}
+.wk-when-input:focus {
+  border-color: var(--royale-green);
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--input-ring);
+}
+
+/* ─── IN-PERSON REVIEW BANNER (within Phase 3) ─── */
+.wk-review-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 22px;
+  background: var(--gold-leaf-soft);
+  border: 1px solid rgba(184, 144, 88, 0.28);
+  border-radius: 14px;
+  margin-bottom: 28px;
+}
+.wk-review-banner-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: rgba(184, 144, 88, 0.18);
+  color: var(--ink-ochre);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.wk-review-banner-icon svg { width: 18px; height: 18px; stroke-width: 1.6; }
+.wk-review-banner-body { flex: 1; min-width: 0; }
+.wk-review-banner-title {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink-ochre);
+  letter-spacing: -0.003em;
+  margin-bottom: 4px;
+}
+.wk-review-banner-sub {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--ink-ochre);
+  line-height: 1.55;
+  opacity: 0.85;
+}
+
+/* ─── AGENDA EDITOR ─── */
+
+.wk-agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wk-agenda-row {
+  display: grid;
+  grid-template-columns: 78px 1fr 88px 26px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px 12px 14px;
+  background: #fff;
+  border: 1px solid var(--sand-200);
+  border-radius: 12px;
+  transition: border-color 0.15s;
+}
+.wk-agenda-row:focus-within { border-color: var(--royale-green); }
+.wk-agenda-row:hover { border-color: var(--sand-300); }
+
+.wk-agenda-time {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-right: 8px;
+  border-right: 1px solid var(--sand-200);
+}
+.wk-agenda-time-clock {
+  font-family: var(--font-system);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink-900);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+}
+.wk-agenda-time-rel {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 10.5px;
+  color: var(--sand-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.wk-agenda-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.wk-agenda-title {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink-900);
+  letter-spacing: -0.003em;
+  width: 100%;
+  padding: 2px 0;
+}
+.wk-agenda-title::placeholder { color: var(--sand-400); font-style: italic; font-weight: 400; }
+.wk-agenda-notes {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--sand-500);
+  width: 100%;
+  padding: 1px 0;
+}
+.wk-agenda-notes::placeholder { color: var(--sand-400); }
+
+.wk-agenda-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--sand-50);
+  border: 1px solid var(--sand-200);
+  border-radius: 8px;
+  padding: 6px 10px;
+  transition: border-color 0.15s;
+}
+.wk-agenda-duration:focus-within {
+  border-color: var(--royale-green);
+  background: #fff;
+}
+.wk-agenda-duration input {
+  width: 38px;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-system);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--ink-900);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.wk-agenda-duration span {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 11.5px;
+  color: var(--sand-500);
+}
+
+.wk-agenda-remove {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sand-400);
+  border-radius: 6px;
+  opacity: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.wk-agenda-row:hover .wk-agenda-remove { opacity: 1; }
+.wk-agenda-remove:hover { color: var(--error); background: var(--sand-100); }
+.wk-agenda-remove svg { width: 12px; height: 12px; stroke-width: 1.8; }
+
+.wk-agenda-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin-top: 4px;
+  border: 1px dashed var(--sand-300);
+  border-radius: 10px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--sand-500);
+  cursor: pointer;
+  align-self: flex-start;
+  transition: all 0.15s;
+}
+.wk-agenda-add:hover {
+  color: var(--royale-green);
+  border-color: var(--royale-green);
+  border-style: solid;
+  background: var(--green-50);
+}
+.wk-agenda-add svg { width: 12px; height: 12px; stroke-width: 1.8; }
+
+.wk-agenda-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: var(--sand-50);
+  border: 1px solid var(--sand-200);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+.wk-agenda-foot-label {
+  font-family: var(--font-system);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--sand-500);
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+}
+.wk-agenda-foot-value {
+  font-family: var(--font-system);
+  font-weight: 500;
+  color: var(--ink-900);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.003em;
+}
+.wk-agenda-foot-value em {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--sand-500);
+  font-size: 12px;
+  font-variant-numeric: normal;
+  letter-spacing: 0;
+  margin-left: 6px;
+}
+.wk-agenda-foot.over .wk-agenda-foot-value em { color: var(--error); }
+.wk-agenda-foot.under .wk-agenda-foot-value em { color: var(--royale-green); }
+
+/* ─── PHASE 4: TEMPLATE CONFIG (sits below an active toggle) ─── */
+.wk-template-config {
+  margin-top: 10px;
+  margin-left: 0;
+  animation: hs-fade-up 0.25s var(--ease-default);
+}
+
+/* ─── PHASE 5: ENROLLMENT MODES (3 cards, same vocab as journey enrollment) ─── */
+.wk-enroll-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 4px;
+}
+@media (max-width: 720px) { .wk-enroll-modes { grid-template-columns: 1fr; } }
+
+.wk-enroll-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 22px 20px;
+  background: #fff;
+  border: 1px solid var(--sand-200);
+  border-radius: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-default);
+  position: relative;
+  min-height: 180px;
+}
+.wk-enroll-mode:hover {
+  border-color: var(--sand-400);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+.wk-enroll-mode.active {
+  border-color: var(--royale-green);
+  background: var(--green-50);
+}
+.wk-enroll-mode.active::after {
+  content: '';
+  position: absolute; top: 18px; right: 18px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--royale-green);
+  background-image:
+    linear-gradient(45deg, transparent 38%, #fff 38%, #fff 42%, transparent 42%),
+    linear-gradient(-45deg, transparent 50%, #fff 50%, #fff 58%, transparent 58%);
+  background-size: 100% 100%;
+  background-position: 50% 56%, 53% 50%;
+  background-repeat: no-repeat;
+}
+.wk-enroll-mode-viz {
+  width: 80px; height: 56px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--sand-400);
+  margin-bottom: 4px;
+}
+.wk-enroll-mode.active .wk-enroll-mode-viz { color: var(--royale-green); }
+.wk-enroll-mode-viz svg { width: 100%; height: 100%; }
+.wk-enroll-mode-name {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ink-900);
+  letter-spacing: -0.005em;
+}
+.wk-enroll-mode-desc {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--sand-500);
+  line-height: 1.5;
+}
+
+/* ─── PHASE 7: HEELAR REVIEW GATE (shown when in-person/hybrid) ─── */
+.wk-review-gate {
+  margin-top: 32px;
+  padding: 32px 36px;
+  background: var(--gold-leaf-soft);
+  border: 1px solid rgba(184, 144, 88, 0.3);
+  border-radius: 18px;
+}
+
+.wk-review-gate-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.wk-review-gate-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-leaf);
+  animation: hs-breathe-soft 2.4s ease-in-out infinite;
+}
+.wk-review-gate-eyebrow {
+  font-family: var(--font-system);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-ochre);
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+}
+
+.wk-review-gate-title {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.014em;
+  color: var(--ink-900);
+  margin: 0 0 12px;
+  max-width: 28ch;
+}
+.wk-review-gate-title em {
+  font-family: var(--font-body);
+  font-style: italic;
+  color: var(--ink-ochre);
+  font-weight: 300;
+}
+.wk-review-gate-body {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-700);
+  margin: 0 0 24px;
+  max-width: 60ch;
+}
+
+.wk-review-gate-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(184, 144, 88, 0.22);
+}
+@media (max-width: 720px) { .wk-review-gate-items { grid-template-columns: 1fr; } }
+
+.wk-review-gate-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 4px 0;
+}
+.wk-review-gate-item-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-leaf);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+.wk-review-gate-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wk-review-gate-item strong {
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--ink-900);
+  letter-spacing: -0.003em;
+}
+.wk-review-gate-item span {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--sand-500);
+}

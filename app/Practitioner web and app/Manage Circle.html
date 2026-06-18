@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Manage a circle offering (ongoing membership community)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-shell.css" />
+<link rel="stylesheet" href="../../client/prac-calendar.css" />
+<link rel="stylesheet" href="../../client/circle.css" />
+<link rel="stylesheet" href="../../client/prac-manage-audio.css" />
+<link rel="stylesheet" href="../../client/prac-manage-session.css" />
+<link rel="stylesheet" href="../../client/prac-manage-workshop.css" />
+<link rel="stylesheet" href="../../client/prac-manage-circle.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .phone-tall { width:390px; height:100%; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-tall .phone-screen { height:100%; } .phone-tall .ma.mobile { height:auto; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/circle-page-a.jsx"></script>
+<script type="text/babel" src="../../client/circle-page-b.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-circle-data.jsx"></script>
+<script type="text/babel" src="../../client/former-member.jsx"></script>
+<script type="text/babel" src="../../client/prac-manage-circle.jsx"></script>
+<script type="text/babel" src="../../client/prac-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracShell, PracShellWeb } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+function PhoneTall({ children }){ return <div className="phone-tall"><div className="phone-screen">{children}</div></div>; }
+const mActive = () => window.CIRC_MEMBERS.active[2];
+const mQuiet = () => window.CIRC_MEMBERS.quiet[0];
+const mFailed = () => window.CIRC_MEMBERS.failed[0];
+const mLeft = () => window.CIRC_MEMBERS.left[0];
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Manage a circle · an ongoing membership community"
+      subtitle={<>Offerings → tap a circle. The unit is <strong>membership over time</strong> — recurring subscription revenue, a living <strong>Space</strong> you tend, and gatherings. Segmented <strong>Members · Space · Stats · Preview · Edit</strong>. Members shows tenure + presence (warm, not surveillance) + recurring revenue honestly; Space holds the rhythm, posts, and the gathering → roll-call; leaving-is-dignified (no churn dark-patterns). Circle teal. Every state, both surfaces, dark.</>}
+      defaultZoom={0.38}>
+
+      <DCSection id="web-members" title="Desktop · Members (the community)" subtitle="Recurring revenue shown calmly (£756 monthly · renewals/new/received), a failed-payment care note, the cohort overview, then Active / New / Quiet / Left — each member with tenure + presence. Continuity care-spirit, never a churn dashboard.">
+        <DCArtboard id="web-active" label="Members · Active (tenure + presence)" width={1280} height={1000}><Desk><PracShellWeb tab="manage-circle" calProps={{tab:'members', mfilter:'active'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-quiet" label="Members · Quiet + failed payment (care)" width={1280} height={900}><Desk><PracShellWeb tab="manage-circle" calProps={{tab:'members', mfilter:'quiet'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-membersheet" title="Desktop · the member panel (tenure, care, dignified leaving)" subtitle="Tap a member → their tenure + contribution, message / view client / reach-out, manage membership. Quiet → gentle care. Failed payment → 'let them know kindly' (care, not recovery). Leaving is one calm step.">
+        <DCArtboard id="web-m-tenured" label="Tenured member · 6 months" width={1280} height={1000}><Desk><PracShellWeb tab="manage-circle" calProps={{tab:'members', member:mActive()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-m-quiet" label="Quiet member · gentle care" width={1280} height={900}><Desk><PracShellWeb tab="manage-circle" calProps={{tab:'members', mfilter:'quiet', member:mQuiet()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-m-failed" label="Failed payment · let them know kindly" width={1280} height={900}><Desk><PracShellWeb tab="manage-circle" calProps={{tab:'members', mfilter:'quiet', member:mFailed()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-m-left" label="Left · dignified, door stays open" width={1280} height={820}><Desk><PracShellWeb tab="manage-circle" calProps={{tab:'members', mfilter:'left', member:mLeft()}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-space" title="Desktop · Space (tending the community — unique to circle)" subtitle="The next-gathering anchor (start → roll-call), the rhythm/rituals, post-to-the-circle (presence-and-prompt, 'quiet is welcome'), and recent posts. Tending a space, not running an engagement feed.">
+        <DCArtboard id="web-space-main" label="Space · rhythm + post + recent" width={1280} height={1100}><Desk><PracShellWeb tab="manage-circle" calProps={{tab:'space'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-gathering" label="Gathering · roll call (reuses workshop flow)" width={1280} height={1100}><Desk><PracShellWeb tab="manage-circle" calProps={{tab:'space', state:'gathering'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-schedule" label="Add a gathering · with the record-or-not consent" width={1280} height={1100}><Desk><PracShellWeb tab="manage-circle" calProps={{tab:'space', state:'schedule'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-rest" title="Desktop · Stats · Preview · Edit + states" subtitle="Stats (members · recurring monthly · the circle-over-time with departures shown with dignity · recurring 85/15 per charge · reflections). Preview two-perspective (Listing / Inside the circle, App/Desktop). Edit (authoring entry). No-members & dark.">
+        <DCArtboard id="web-stats" label="Stats · recurring revenue + over-time" width={1280} height={1080}><Desk><PracShellWeb tab="manage-circle" calProps={{tab:'stats'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-preview" label="Preview — Listing / Inside (real circle screens)" width={1280} height={1000}><Desk><PracShellWeb tab="manage-circle" calProps={{tab:'preview'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-edit" label="Edit — authoring entry (Rhythm/Rituals/Membership/Exchange)" width={1280} height={900}><Desk><PracShellWeb tab="manage-circle" calProps={{tab:'edit'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-zero" label="No members yet" width={1280} height={720}><Desk><PracShellWeb tab="manage-circle" calProps={{tab:'members', state:'zero'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-dark" label="Members · dark" width={1280} height={1000}><Desk><PracShellWeb tab="manage-circle" dark calProps={{tab:'members'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob" title="Mobile · the management view" subtitle="Glass top bar + back; cover with glass Circle + status pills; segmented Members · Space · Stats · Preview · Edit; member card → sheet; Space holds the gathering → roll-call.">
+        <DCArtboard id="mob-members" label="Members · recurring + active" width={390} height={844}><Phone><PracShell tab="manage-circle" calProps={{tab:'members'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-space" label="Space · rhythm + post" width={390} height={844}><Phone><PracShell tab="manage-circle" calProps={{tab:'space'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-gathering" label="Gathering · roll call" width={390} height={844}><Phone><PracShell tab="manage-circle" calProps={{tab:'space', state:'gathering'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-schedule" label="Add a gathering · record consent" width={390} height={844}><Phone><PracShell tab="manage-circle" calProps={{tab:'space', state:'schedule'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-sheet" label="Member sheet · tenure + care" width={390} height={844}><Phone><PracShell tab="manage-circle" calProps={{tab:'members', member:mActive()}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-stats" label="Stats" width={390} height={844}><Phone><PracShell tab="manage-circle" calProps={{tab:'stats'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-dark" label="Members · dark" width={390} height={844}><Phone><PracShell tab="manage-circle" dark calProps={{tab:'members'}} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob-full" title="Mobile · full scrolled" subtitle="Members and Space end-to-end.">
+        <DCArtboard id="mob-full-mem" label="Members · full scroll" width={390} height={1340}><PhoneTall><PracShell tab="manage-circle" calProps={{tab:'members'}} /></PhoneTall></DCArtboard>
+        <DCArtboard id="mob-full-space" label="Space · full scroll · dark" width={390} height={1480}><PhoneTall><PracShell tab="manage-circle" dark calProps={{tab:'space'}} /></PhoneTall></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

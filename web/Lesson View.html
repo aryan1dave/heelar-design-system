@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Lesson view</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/lesson-view.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; min-height:100vh; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .lv-artboard { width:100%; height:100%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/lesson-view-data.jsx"></script>
+<script type="text/babel" src="../client/lesson-view.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, LessonView } = window;
+function App() {
+  return (
+    <DesignCanvas
+      title="Lesson view · the LMS leaf"
+      subtitle={<>The room you study in — what 'Continue' launches into. A persistent header + lesson rail stay put; only the centre <strong>stage</strong> swaps by lesson type. <strong>Video fills</strong> wide, <strong>audio calms</strong> to a centred player, <strong>reading narrows</strong> to a real column, <strong>practice</strong> is light instruction, <strong>live</strong> shows date + join (never 'press play'). You stay inside the course; the centre changes. 'Up next' is present, never coercive; the credential belongs to course-complete, not each lesson.</>}
+      defaultZoom={0.34}
+    >
+      <DCSection id="types" title="One shell · a type-aware stage" subtitle="The rail + header hold steady; the centre transforms. Video wants width; audio wants calm; reading wants a narrow editorial column (the part a classic LMS gets wrong); practice is a light text+audio instruction.">
+        <DCArtboard id="lv-video" label="Video · stage fills wide" width={1280} height={840}><div className="lv-artboard"><LessonView viewport="desktop" type="video" /></div></DCArtboard>
+        <DCArtboard id="lv-audio" label="Audio · calm centred player" width={1280} height={840}><div className="lv-artboard"><LessonView viewport="desktop" type="audio" /></div></DCArtboard>
+        <DCArtboard id="lv-text" label="Reading · narrow editorial column" width={1280} height={840}><div className="lv-artboard"><LessonView viewport="desktop" type="text" /></div></DCArtboard>
+        <DCArtboard id="lv-practice" label="Practice · light instruction" width={1280} height={840}><div className="lv-artboard"><LessonView viewport="desktop" type="practice" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="live" title="Live · a scheduled circle, not playback" subtitle="A live circle inside the course doesn't 'play' in the stage — it shows its date/time and a join path when near, routing to the live experience. Reads as 'live, on this date', not 'press play'.">
+        <DCArtboard id="lv-live" label="Live circle · date + join" width={1280} height={840}><div className="lv-artboard"><LessonView viewport="desktop" type="live" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="complete" title="Last lesson → the credential moment" subtitle="Finishing the FINAL lesson earns the course credential (the verifiable 'record of work', consistent with Course home + You hub). A lesson done ≠ a certificate — only course-complete earns it.">
+        <DCArtboard id="lv-complete" label="Course complete · credential" width={1280} height={840}><div className="lv-artboard"><LessonView viewport="desktop" last /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mobile" title="Mobile · no rail, a compact bar + drawer" subtitle="Full-width lesson; nav collapses to a 'lesson 8 of 18 · up next' bar plus an expandable contents drawer. Same model, stacked.">
+        <DCArtboard id="lv-m-video" label="Mobile · video" width={390} height={760}><div className="lv-artboard"><LessonView viewport="mobile" type="video" /></div></DCArtboard>
+        <DCArtboard id="lv-m-text" label="Mobile · reading" width={390} height={900}><div className="lv-artboard"><LessonView viewport="mobile" type="text" /></div></DCArtboard>
+        <DCArtboard id="lv-m-drawer" label="Mobile · contents drawer" width={390} height={760}><div className="lv-artboard"><LessonView viewport="mobile" type="video" drawer /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="edge" title="Edge cases · done · locked · fresh start" subtitle="Completing a lesson surfaces the next gently (no yank). A gated lesson reads 'not yet', not broken. A fresh first lesson feels calm, not empty.">
+        <DCArtboard id="lv-done" label="Lesson done → continue (gentle)" width={1280} height={840}><div className="lv-artboard"><LessonView viewport="desktop" type="video" done /></div></DCArtboard>
+        <DCArtboard id="lv-locked" label="Locked-ahead lesson · not yet" width={1280} height={840}><div className="lv-artboard"><LessonView viewport="desktop" type="locked" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="withdrawn-mid" title="Withdrawn mid-lesson · told, not dumped" subtitle="If the practitioner withdraws the course while you're inside a lesson, you aren't thrown to a 404 — a calm banner tells you what's happening: finish what's here until a date, your progress stays yours, and a refund for the unfinished part is already moving. Full detail lives in My Learning.">
+        <DCArtboard id="lv-withdrawn" label="Desktop · withdrawn mid-lesson" width={1280} height={840}><div className="lv-artboard"><LessonView viewport="desktop" type="video" withdrawn /></div></DCArtboard>
+        <DCArtboard id="lv-withdrawn-m" label="Mobile · withdrawn mid-lesson" width={390} height={820}><div className="lv-artboard"><LessonView viewport="mobile" type="video" withdrawn /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="loading" title="Loading" subtitle="Skeleton for stage + rail, 10s breathing shimmer.">
+        <DCArtboard id="lv-load" label="Desktop · loading" width={1280} height={700}><div className="lv-artboard"><LessonView viewport="desktop" loading /></div></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

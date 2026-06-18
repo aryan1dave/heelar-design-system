@@ -1,0 +1,233 @@
+/* ════════════════════════════════════════════════════════════════════
+   HEELAR — GLASS SHELL  ·  the one law, settled
+   iOS 26 Liquid Glass for the NAVIGATION LAYER ONLY (header + tab bar).
+   Glass never touches content. Content stays warm-sand + white cards +
+   soft shadows + per-type accents — exactly as built.
+
+   Identical on every screen. Five fixed chrome states:
+     standard · hero-topped · immersive · modal · reduced-transparency
+   Five equal tabs · Find central · You right-anchored · NO raised star.
+   ════════════════════════════════════════════════════════════════════ */
+
+.gs {
+  --glass-tint:        rgba(252,250,246,0.58);   /* faint warm sand, never opaque */
+  --glass-tint-strong: rgba(251,249,244,0.80);   /* collapsed / scrolled header   */
+  --glass-blur:        saturate(1.7) blur(26px);
+  --glass-edge:        inset 0 1px 0 rgba(255,255,255,0.72), inset 0 0 0 0.5px rgba(255,255,255,0.30);
+  --glass-hair:        0 0 0 0.5px rgba(26,23,16,0.06);
+  --glass-float:       0 10px 30px -10px rgba(26,23,16,0.26), 0 2px 8px -2px rgba(26,23,16,0.10);
+  --glass-fg:          var(--ink-900);
+  --glass-fg-dim:      var(--sand-500);
+  --glass-active:      var(--royale-green);
+
+  position:relative; width:100%; height:100%; overflow:hidden;
+  background:var(--sand-100); font-family:var(--font-body); color:var(--ink-900);
+  isolation:isolate;
+}
+.gs *, .gs *::before, .gs *::after { box-sizing:border-box; }
+.gs button { font-family:inherit; cursor:pointer; }
+
+/* ── the scrolling content layer — runs UNDER the chrome (content over chrome) ── */
+.gs-scroll {
+  position:absolute; inset:0; overflow-y:auto; overflow-x:hidden;
+  -webkit-overflow-scrolling:touch; scroll-behavior:auto;
+  padding-bottom:128px;                /* clears the floating tab bar           */
+}
+.gs-scroll::-webkit-scrollbar { display:none; } .gs-scroll { scrollbar-width:none; }
+
+/* status bar — a quiet truthful iOS clock row, sits above the glass header */
+.gs-status { position:absolute; top:0; left:0; right:0; height:50px; z-index:42;
+  display:flex; align-items:flex-end; justify-content:space-between; padding:0 26px 6px;
+  font-size:14px; font-weight:600; letter-spacing:.01em; pointer-events:none;
+  color:var(--ink-900); transition:color .4s var(--ease,ease); }
+.gs-status-r { display:flex; align-items:center; gap:6px; }
+.gs-status-r svg { width:17px; height:17px; }
+.gs.on-hero .gs-status, .gs.immersive .gs-status, .gs.dark .gs-status { color:#fff; }
+.gs.scrolled .gs-status { color:var(--ink-900); }
+.gs.dark.scrolled .gs-status { color:#fff; }
+
+/* ════════════════ THE GLOBAL HEADER — minimal, content-aware glass ════════════════ */
+.gs-header {
+  position:absolute; top:0; left:0; right:0; z-index:40;
+  display:flex; align-items:center; justify-content:space-between;
+  height:96px; padding:50px 18px 0;
+  background:transparent; border-bottom:1px solid transparent;
+  transition:background .45s var(--ease,ease), backdrop-filter .45s var(--ease,ease),
+             border-color .45s var(--ease,ease), height .45s var(--ease,ease),
+             box-shadow .45s var(--ease,ease);
+}
+/* clear OVER a hero — no blur on the image, just a faint protection wash for the marks */
+.gs.on-hero .gs-header { background:linear-gradient(180deg, rgba(20,32,22,0.34), rgba(20,32,22,0) 100%); }
+
+/* scroll-edge glass ENGAGES once you pass the title (the AllTrails pattern) */
+.gs.scrolled .gs-header {
+  background:var(--glass-tint-strong);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+  border-bottom-color:rgba(26,23,16,0.07);
+  box-shadow:var(--glass-edge);
+}
+/* deep scroll → collapses to a compact glass bar */
+.gs.collapsed .gs-header { height:84px; padding-top:42px; box-shadow:var(--glass-edge), 0 6px 18px -12px rgba(26,23,16,0.30); }
+
+.gs-brand { display:inline-flex; align-items:center; padding-left:6px; }
+.gs-mark { height:19px; width:auto; display:block; transition:filter .45s var(--ease,ease); }
+.hm-text { fill:var(--green-900); transition:fill .45s var(--ease,ease); }
+.hm-star { fill:var(--green-800); transition:fill .45s var(--ease,ease); }
+.hm-cut  { fill:var(--sand-50);   transition:fill .45s var(--ease,ease); }
+/* clear OVER a hero — white mark; the star cutout shows the photo through */
+.gs.on-hero .hm-text, .gs.on-hero .hm-star { fill:#fff; }
+.gs.on-hero .hm-cut { fill:transparent; }
+.gs.on-hero .gs-mark { filter:drop-shadow(0 1px 12px rgba(0,0,0,.34)); }
+/* glass engaged / standard — full brand green */
+.gs.scrolled .hm-text { fill:var(--green-900); }
+.gs.scrolled .hm-star { fill:var(--green-800); }
+.gs.scrolled .hm-cut  { fill:var(--sand-50); }
+/* dark — light mark on the evening glass */
+.gs.dark .hm-text { fill:#f3efe7; } .gs.dark .hm-star { fill:var(--green-200); } .gs.dark .hm-cut { fill:#17160f; }
+.gs.dark.on-hero .hm-text, .gs.dark.on-hero .hm-star { fill:#fff; } .gs.dark.on-hero .hm-cut { fill:transparent; }
+
+.gs-avatar { width:36px; height:36px; border-radius:50%; overflow:hidden; padding:0; flex-shrink:0;
+  border:1.5px solid rgba(255,255,255,0.7); background:0;
+  transition:border-color .45s var(--ease,ease); }
+.gs-avatar img { width:100%; height:100%; object-fit:cover; }
+.gs.scrolled .gs-avatar { border-color:var(--sand-300); }
+.gs.on-hero .gs-avatar { border-color:rgba(255,255,255,0.85); }
+
+/* a collapsed-state contextual title that fades in on deep scroll */
+.gs-htitle { position:absolute; left:0; right:0; text-align:center; bottom:14px;
+  font-size:15px; font-weight:600; color:var(--ink-900); letter-spacing:-.01em;
+  opacity:0; transform:translateY(4px); transition:opacity .4s var(--ease,ease), transform .4s var(--ease,ease);
+  pointer-events:none; }
+.gs.collapsed .gs-htitle { opacity:1; transform:none; }
+.gs.dark .gs-htitle { color:#f3efe7; }
+
+/* ════════════════ THE BOTTOM TAB BAR — five equal tabs, floating glass ════════════════ */
+.gs-chrome { position:absolute; left:0; right:0; bottom:0; z-index:40; padding:0 12px 14px; pointer-events:none; }
+.gs-chrome > * { pointer-events:auto; }
+
+.gs-tabbar {
+  display:flex; align-items:stretch; gap:2px; padding:9px 8px;
+  border-radius:30px;
+  background:var(--glass-tint);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-edge), var(--glass-hair), var(--glass-float);
+}
+.gs-tab { position:relative; flex:1 1 0; min-width:0; min-height:50px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  background:0; border:0; padding:6px 2px; border-radius:20px; color:var(--glass-fg-dim);
+  transition:color .3s var(--ease,ease); }
+.gs-tab-ico { width:25px; height:25px; display:grid; place-items:center; transition:transform .3s var(--ease,ease); }
+.gs-tab-ico svg { width:24px; height:24px; }
+.gs-tab-lbl { font-size:10.5px; font-weight:500; letter-spacing:.005em; line-height:1; white-space:nowrap; }
+.gs-tab-av { width:25px; height:25px; border-radius:50%; object-fit:cover; border:1.5px solid currentColor; }
+.gs-tab:active .gs-tab-ico { transform:scale(.9); }
+
+/* ACTIVE — a distinct state, not colour alone: a soft glass capsule lifts behind it,
+   the icon fills, the label goes semibold. Shape + fill + weight + tint, four cues. */
+.gs-tab.on { color:var(--glass-active); }
+.gs-tab.on .gs-tab-lbl { font-weight:600; }
+.gs-tab.on::before { content:''; position:absolute; inset:2px 6px; border-radius:16px;
+  background:rgba(15,78,41,0.10); box-shadow:inset 0 0 0 1px rgba(15,78,41,0.12);
+  animation:gs-cap .4s var(--ease,ease); }
+@keyframes gs-cap { from { opacity:0; transform:scale(.82); } to { opacity:1; transform:none; } }
+.gs-tab.on .gs-tab-av { border-color:var(--glass-active); border-width:2px; }
+
+/* ── docking mini-player — its own glass accessory, floats just ABOVE the tab bar ── */
+.gs-mini { display:flex; align-items:center; gap:11px; margin:0 4px 8px; padding:8px 10px 9px;
+  border-radius:20px;
+  background:var(--glass-tint);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-edge), var(--glass-hair), var(--glass-float);
+  position:relative; overflow:hidden; animation:gs-mini-in .5s var(--ease,ease); }
+@keyframes gs-mini-in { from { transform:translateY(60px); opacity:0; } to { transform:none; opacity:1; } }
+.gs-mini-cover { width:44px; height:44px; border-radius:13px; overflow:hidden; flex-shrink:0; box-shadow:var(--shadow-card); }
+.gs-mini-cover img { width:100%; height:100%; object-fit:cover; }
+.gs-mini-mid { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.gs-mini-eye { font-size:9.5px; font-weight:600; letter-spacing:.04em; color:var(--royale-green); }
+.gs-mini-title { font-size:13.5px; font-weight:500; color:var(--ink-900); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gs-mini-btn { width:40px; height:40px; border-radius:50%; flex-shrink:0; border:0; display:grid; place-items:center;
+  background:var(--royale-green); color:#fff; } .gs-mini-btn svg { width:16px; height:16px; }
+.gs-mini-prog { position:absolute; left:14px; right:14px; bottom:3px; height:2px; border-radius:2px; background:rgba(26,23,16,0.10); }
+.gs-mini-prog span { display:block; height:100%; border-radius:2px; background:var(--royale-green); }
+
+/* ════════════════ DARK MODE — glass adapts (evening palette), no light flash ════════════════ */
+.gs.dark { background:#15140f; color:#ece7dd; }
+.gs.dark {
+  --glass-tint:        rgba(38,38,32,0.50);
+  --glass-tint-strong: rgba(30,30,25,0.74);
+  --glass-edge:        inset 0 1px 0 rgba(255,255,255,0.10), inset 0 0 0 0.5px rgba(255,255,255,0.07);
+  --glass-hair:        0 0 0 0.5px rgba(0,0,0,0.4);
+  --glass-fg-dim:      rgba(236,231,221,0.55);
+  --glass-active:      var(--green-200);
+}
+.gs.dark .gs-tab.on::before { background:rgba(143,213,179,0.16); box-shadow:inset 0 0 0 1px rgba(143,213,179,0.22); }
+.gs.dark .gs-mini-title { color:#f3efe7; } .gs.dark .gs-mini-eye { color:var(--green-200); }
+.gs.dark .gs-mini-prog { background:rgba(255,255,255,0.12); } .gs.dark .gs-mini-prog span { background:var(--green-200); }
+.gs.dark .gs-mini-btn { background:var(--green-300); color:#0c2a1b; }
+
+/* ════════════════ REDUCED TRANSPARENCY / INCREASED CONTRAST — solid, legible ════════════════
+   Glass falls back to a solid sand (light) / ink (dark) bar. Never breaks. */
+.gs.rt .gs-tabbar, .gs.rt.scrolled .gs-header, .gs.rt .gs-mini {
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  background:var(--sand-50) !important;
+  box-shadow:0 0 0 1px var(--sand-300), 0 8px 24px -12px rgba(26,23,16,0.30) !important;
+}
+.gs.rt .gs-tab.on::before { background:var(--green-50); box-shadow:inset 0 0 0 1.5px var(--royale-green); }
+.gs.rt.dark .gs-tabbar, .gs.rt.dark.scrolled .gs-header, .gs.rt.dark .gs-mini {
+  background:#1d1c16 !important; box-shadow:0 0 0 1px rgba(255,255,255,0.14), 0 8px 24px -12px rgba(0,0,0,0.6) !important; }
+.gs.rt.dark .gs-tab.on::before { background:rgba(143,213,179,0.18); box-shadow:inset 0 0 0 1.5px var(--green-200); }
+/* increased-contrast header even before scroll keeps the brand legible */
+.gs.rt.on-hero .gs-header { background:linear-gradient(180deg, rgba(15,30,20,0.55), rgba(15,30,20,0.12) 100%); }
+
+/* ════════════════ IMMERSIVE — both header & tab bar RECEDE; chrome falls away ════════════════ */
+.gs.immersive .gs-header { opacity:0; transform:translateY(-12px); pointer-events:none; }
+.gs.immersive .gs-chrome { opacity:0; transform:translateY(20px); pointer-events:none; }
+.gs-header, .gs-chrome { transition:opacity .55s var(--ease,ease), transform .55s var(--ease,ease),
+  background .45s var(--ease,ease), backdrop-filter .45s var(--ease,ease), height .45s var(--ease,ease); }
+
+/* ════════════════ MODAL / SHEET — its own glass layer; tab bar dims/defers beneath ════════════════ */
+.gs-scrim { position:absolute; inset:0; z-index:50; background:rgba(26,23,16,0.40); }
+.gs.has-sheet .gs-chrome { opacity:.4; filter:saturate(.7); transition:opacity .4s, filter .4s; }
+.gs-sheet { position:absolute; left:0; right:0; bottom:0; z-index:55;
+  border-radius:26px 26px 0 0; padding:10px 0 26px;
+  background:var(--glass-tint-strong);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-edge), 0 -14px 50px -10px rgba(26,23,16,0.34);
+  animation:gs-sheet-up .5s var(--ease,ease); }
+@keyframes gs-sheet-up { from { transform:translateY(60%); } to { transform:none; } }
+.gs-sheet-grip { width:38px; height:5px; border-radius:5px; background:rgba(26,23,16,0.18); margin:0 auto 14px; }
+.gs.dark .gs-sheet { color:#f3efe7; }
+.gs.rt .gs-sheet { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; background:var(--sand-50) !important; }
+.gs.rt.dark .gs-sheet { background:#1d1c16 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-header, .gs-chrome, .gs-mini, .gs-sheet, .gs-tab.on::before { animation:none !important; transition:opacity .15s linear !important; }
+}
+
+/* ════ OS DARK SYNC — DISABLED (see heelar-tokens.css). Dark is an explicit
+   per-instance .gs.dark toggle, not a global OS flip. Inert via the never-match
+   min-width clause; chrome dark still lives in the `.gs.dark` rules above. ════ */
+@media (prefers-color-scheme: dark) and (min-width: 100000px) {
+  .gs.on-hero .gs-status, .gs.immersive .gs-status, .gs:not(.light) .gs-status { color:#fff; }
+  .gs:not(.light).scrolled .gs-status { color:#fff; }
+  .gs:not(.light) .hm-text { fill:#f3efe7; }
+  .gs:not(.light) .hm-star { fill:var(--green-200); }
+  .gs:not(.light) .hm-cut { fill:#17160f; }
+  .gs:not(.light).on-hero .hm-text, .gs:not(.light).on-hero .hm-star { fill:#fff; }
+  .gs:not(.light).on-hero .hm-cut { fill:transparent; }
+  .gs:not(.light) .gs-htitle { color:#f3efe7; }
+  .gs:not(.light) { background:#15140f; color:#ece7dd; }
+  .gs:not(.light) { --glass-tint:        rgba(38,38,32,0.50);
+  --glass-tint-strong: rgba(30,30,25,0.74);
+  --glass-edge:        inset 0 1px 0 rgba(255,255,255,0.10), inset 0 0 0 0.5px rgba(255,255,255,0.07);
+  --glass-hair:        0 0 0 0.5px rgba(0,0,0,0.4);
+  --glass-fg-dim:      rgba(236,231,221,0.55);
+  --glass-active:      var(--green-200); }
+  .gs:not(.light) .gs-tab.on::before { background:rgba(143,213,179,0.16); box-shadow:inset 0 0 0 1px rgba(143,213,179,0.22); }
+  .gs:not(.light) .gs-mini-title { color:#f3efe7; }
+  .gs:not(.light) .gs-mini-eye { color:var(--green-200); }
+  .gs:not(.light) .gs-mini-prog { background:rgba(255,255,255,0.12); }
+  .gs:not(.light) .gs-mini-prog span { background:var(--green-200); }
+  .gs:not(.light) .gs-mini-btn { background:var(--green-300); color:#0c2a1b; }
+  .gs:not(.light) .gs-sheet { color:#f3efe7; }
+}

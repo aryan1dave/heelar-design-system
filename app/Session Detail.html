@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Session detail + booking (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-session.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/app-report.jsx"></script>
+<script type="text/babel" src="../client/app-session.jsx"></script>
+<script type="text/babel" src="../client/app-session-book.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, SessionDetail } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Session detail + booking (native translation)"
+      subtitle={<>The web session-detail + booking UX, translated to phone ergonomics — same steps, copy, logic; native container. Full-bleed hero, the Letter, the <strong>pace bar</strong> (the native replacement for the desktop scroll-clock — a proportional, tap-to-open ribbon of the hour), reactions, the frame, and a persistent thumb-zone book CTA. Booking is a <strong>drag-to-dismiss bottom sheet</strong> rising from the CTA. <em>Tip: scroll any phone; tap “Hold a time with Aaron” on the first to open the sheet live.</em></>}
+      defaultZoom={0.52}>
+      <DCSection id="detail" title="The detail surface" subtitle="A native momentum scroll: full-bleed hero (content over chrome), the practitioner-voiced Letter, the pace bar, reactions, and the frame. A collapsing mini-header appears on scroll; the book CTA stays low and reachable. The first board is LIVE — tap the CTA to open the booking sheet.">
+        <DCArtboard id="sd-live" label="Detail · live (tap to book)" width={404} height={858}><Phone><SessionDetail avail="open" /></Phone></DCArtboard>
+        <DCArtboard id="sd-paused" label="Practitioner paused" width={404} height={858}><Phone><SessionDetail avail="paused" /></Phone></DCArtboard>
+        <DCArtboard id="sd-soldout" label="Fully booked → waitlist" width={404} height={858}><Phone><SessionDetail avail="soldout" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="creator" title="Creator-configured variants" subtitle="Two cases a practitioner sets in the creator. Recording on (off by default for a healing platform): the ‘how we hold it’ frame discloses it honestly — ‘this hour is recorded · yours for 30 days · never shared’ — and the booking consent reflects it. First hour free (the practitioner’s offer): the strip and pay are now consistent — no payment step at all, a clear ‘no charge today, only pay if you return’ confirmation.">
+        <DCArtboard id="cv-rec-detail" label="Recording on · the frame" width={404} height={858}><Phone><SessionDetail avail="open" recording={true} initScroll=".sd-frame" /></Phone></DCArtboard>
+        <DCArtboard id="cv-rec-intake" label="Recording on · consent" width={404} height={858}><Phone><SessionDetail avail="open" recording={true} booking="intake" /></Phone></DCArtboard>
+        <DCArtboard id="cv-free-detail" label="First hour free · detail" width={404} height={858}><Phone><SessionDetail avail="open" firstFree={true} /></Phone></DCArtboard>
+        <DCArtboard id="cv-free-intake" label="First hour free · confirm (no pay)" width={404} height={858}><Phone><SessionDetail avail="open" firstFree={true} booking="intake" /></Phone></DCArtboard>
+        <DCArtboard id="cv-free-done" label="First hour free · booked, no charge" width={404} height={858}><Phone><SessionDetail avail="open" firstFree={true} booking="done" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="scrolled" title="The detail, section by section" subtitle="The page as it reads when scrolled — every screen of the surface. Long-form copy is lightened with native progressive disclosure: the Letter’s themes and the ‘before / nearby / after’ care notes are tap-to-expand accordions, so you see headings, not walls of text (every word is still there, one tap away).">
+        <DCArtboard id="sd-title" label="Title · byline · facts" width={404} height={858}><Phone><SessionDetail avail="open" initScroll=".sd-head" /></Phone></DCArtboard>
+        <DCArtboard id="sd-letter" label="The Letter (themes collapse)" width={404} height={858}><Phone><SessionDetail avail="open" initScroll=".sd-letter" /></Phone></DCArtboard>
+        <DCArtboard id="sd-pace" label="The pace bar — the hour" width={404} height={858}><Phone><SessionDetail avail="open" initScroll=".sd-pace" /></Phone></DCArtboard>
+        <DCArtboard id="sd-rx" label="Reactions" width={404} height={858}><Phone><SessionDetail avail="open" initScroll=".sd-rx" /></Phone></DCArtboard>
+        <DCArtboard id="sd-frame" label="The frame (care accordions)" width={404} height={858}><Phone><SessionDetail avail="open" initScroll=".sd-frame" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="flow" title="The booking sheet — the flow" subtitle="The solved web flow, unchanged: pick a time (tz-aware, Aaron’s local time shown) → intake & consent (never pre-checked) → pay (own card, Apple/Google Pay, money-clarity) → confirmation that lands in the hub. Only the container is native — a sheet you can drag to dismiss.">
+        <DCArtboard id="bk-time" label="1 · Pick a time" width={404} height={858}><Phone><SessionDetail avail="open" booking="time" /></Phone></DCArtboard>
+        <DCArtboard id="bk-intake" label="2 · Intake & consent" width={404} height={858}><Phone><SessionDetail avail="open" booking="intake" /></Phone></DCArtboard>
+        <DCArtboard id="bk-pay" label="3 · Pay" width={404} height={858}><Phone><SessionDetail avail="open" booking="pay" /></Phone></DCArtboard>
+        <DCArtboard id="bk-done" label="4 · Confirmed → lands in hub" width={404} height={858}><Phone><SessionDetail avail="open" booking="done" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="states" title="The booking sheet — every state" subtitle="Each designed state, reproduced in the native sheet: slot-taken-while-deciding (not charged + nearest openings), the processing beat (calm ‘holding your place’, double-submit protected), card declined (no charge, no progress lost), returning user (saved card one-tap), gift/discount applied with a clear breakdown, soft auth folded in before pay, and fully-booked → waitlist.">
+        <DCArtboard id="bk-taken" label="Slot taken while deciding" width={404} height={858}><Phone><SessionDetail avail="open" booking="taken" /></Phone></DCArtboard>
+        <DCArtboard id="bk-processing" label="Processing beat" width={404} height={858}><Phone><SessionDetail avail="open" booking="processing" /></Phone></DCArtboard>
+        <DCArtboard id="bk-declined" label="Card declined" width={404} height={858}><Phone><SessionDetail avail="open" booking="declined" /></Phone></DCArtboard>
+        <DCArtboard id="bk-saved" label="Returning · saved card" width={404} height={858}><Phone><SessionDetail avail="open" booking="saved" /></Phone></DCArtboard>
+        <DCArtboard id="bk-promo" label="Gift / discount applied" width={404} height={858}><Phone><SessionDetail avail="open" booking="promo" /></Phone></DCArtboard>
+        <DCArtboard id="bk-auth" label="Soft auth before pay" width={404} height={858}><Phone><SessionDetail avail="open" booking="auth" /></Phone></DCArtboard>
+        <DCArtboard id="bk-thin" label="Thin availability → request" width={404} height={858}><Phone><SessionDetail avail="open" booking="thin" /></Phone></DCArtboard>
+        <DCArtboard id="bk-offline" label="Offline → place held, not charged" width={404} height={858}><Phone><SessionDetail avail="open" booking="offline" /></Phone></DCArtboard>
+        <DCArtboard id="bk-waitlist" label="Fully booked · waitlist" width={404} height={858}><Phone><SessionDetail avail="open" booking="waitlist" /></Phone></DCArtboard>
+        <DCArtboard id="sd-loading" label="Loading · skeleton" width={404} height={858}><Phone><SessionDetail avail="loading" /></Phone></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

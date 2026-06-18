@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Today · the hero question</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/today2.css" />
+<link rel="stylesheet" href="../client/today2-gateways.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; min-height:100vh; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  /* let the immersive hero fill its artboard */
+  .imm-frame .cd.threshold .cd-hero { height:760px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/today2-data.jsx"></script>
+<script type="text/babel" src="../client/today2.jsx"></script>
+<script type="text/babel" src="../client/today2-gateways.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, ClearingDesktop } = window;
+function App(){
+  return (
+    <DesignCanvas
+      title="Today · the hero question"
+      subtitle={<>The one decision left: how do you <strong>arrive</strong>? <strong>Immersive</strong> — you stand inside the weather, the sky runs edge-to-edge and dissolves into the day. <strong>Card</strong> — the clearing is a framed window on warm sand, more coherent with the rest of the app. Everything below the hero (Up next · Practice · Discover · Find · Bazaar) is identical — only the hero changes.</>}
+      defaultZoom={0.4}
+    >
+      <DCSection id="hero-q" title="Immersive vs. Card — same day, two arrivals" subtitle="Scroll each artboard's parent in focus mode (click to open fullscreen) to feel the whole journey. The gateways below are the same in both.">
+        <DCArtboard id="immersive" label="Immersive — full-bleed, dissolves into the day" width={1280} height={2680}>
+          <div className="imm-frame" style={{width:'100%',height:'100%'}}><ClearingDesktop time="morning" variant="threshold" /></div>
+        </DCArtboard>
+        <DCArtboard id="card" label="Card — framed window on warm sand" width={1280} height={2680}>
+          <div style={{width:'100%',height:'100%'}}><ClearingDesktop time="morning" contained={true} /></div>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+/* ════════════════════════════════════════════════════════════
+   HEELAR — V3 delivery & attendance edge states.
+   Client room states: a dark, still stage (BBB lives inside).
+   Studio states: warm sand session cards. Amber for late/absent,
+   royale-green for protection + presence. Never red, never blaming.
+   ════════════════════════════════════════════════════════════ */
+.dlv-host { font-family: 'Poppins', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.dlv-host *, .dlv-host *::before, .dlv-host *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.dlv-host button { font-family: inherit; cursor: pointer; color: inherit; background: none; border: none; }
+.dlv-host img { display: block; max-width: 100%; }
+.dlv-host em { font-style: italic; }
+
+/* room frame (client) — dark still stage */
+.dlv-roomframe { width: 100%; min-height: 100%; display: flex; align-items: stretch; }
+/* card frame (Studio) — sand */
+.dlv-cardframe { width: 100%; min-height: 100%; background: var(--sand-100); display: flex; align-items: center; justify-content: center; padding: 32px; }
+.dlv-cardframe.is-mobile { padding: 16px; align-items: flex-start; }
+
+/* review affordance — the discreet "Sample" pill (bottom-left) */
+.dlv-roomframe, .dlv-cardframe { position: relative; }
+.dlv-sample { position: absolute; inset-block-end: 14px; inset-inline-start: 14px; z-index: 40;
+  display: inline-flex; align-items: center; gap: 6px; padding-block: 4px; padding-inline: 10px 11px;
+  border-radius: 100px; background: color-mix(in oklab, var(--sand-500) 16%, transparent);
+  color: var(--ink-700); font-size: 10.5px; font-weight: 600; letter-spacing: .02em;
+  pointer-events: none; backdrop-filter: blur(4px); }
+.dlv-sample.on-dark { background: rgba(255,255,255,.12); color: rgba(255,255,255,.86); }
+.dlv-sample-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--royale-green); flex-shrink: 0; }
+
+/* dark mode — the client room is already a dark stage; only the Studio
+   cards flip. The DS .dark block remaps green/amber/shadow; here we add
+   the sand + ink scales and lift the #fff card onto a warm-dark step. */
+.dlv-host.dark .dlv-cardframe {
+  --sand-50:#232017; --sand-100:#1c1a14; --sand-200:#2b2820; --sand-300:#38332a;
+  --sand-400:#4a4537; --sand-500:#a59c89; --ink-900:#f3efe7; --ink-800:#e7e1d5; --ink-700:#c4bcab;
+  --error-soft:#2f2114; background: #14130d;
+}
+.dlv-host.dark .dlv-scard { background: #232017; }
+
+/* ════ CLIENT ROOM (dark) ════ */
+.dlv-room { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 44px 32px; color: #fff;
+  background: linear-gradient(180deg, #14110c 0%, #1c2417 100%); min-height: 100%; }
+.dlv-room.is-reconnect { background: linear-gradient(180deg, #14110c 0%, #211a12 100%); }
+.dlv-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: rgba(255,255,255,0.62); margin-bottom: 28px; display: inline-flex; align-items: center; gap: 9px; }
+.dlv-eyebrow.amber { color: #f3c98a; }
+.dlv-eye-dot { width: 7px; height: 7px; border-radius: 50%; background: #5fce9b; box-shadow: 0 0 10px #5fce9b; animation: dlv-flicker 3s ease-in-out infinite; }
+.dlv-eyebrow.amber .dlv-eye-dot { background: #f3c98a; box-shadow: 0 0 10px #f3c98a; }
+@keyframes dlv-flicker { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+
+.dlv-orb { position: relative; width: 116px; height: 116px; margin-bottom: 24px; }
+.dlv-orb img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.18); }
+.dlv-orb.dim img { filter: saturate(.6) brightness(.72); }
+.dlv-room-name { font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 25px; letter-spacing: -.016em; margin-bottom: 12px; }
+.dlv-count { font-family: 'Poppins', sans-serif; font-weight: 200; font-size: 52px; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+.dlv-room-status { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.74); max-width: 38ch; margin-bottom: 26px; }
+
+.dlv-join { display: inline-flex; align-items: center; gap: 9px; padding: 15px 34px; border-radius: 100px; background: #fff; color: var(--royale-green); font-size: 14.5px; font-weight: 600; transition: transform .2s; }
+.dlv-join:hover { transform: translateY(-2px); }
+.dlv-join svg { width: 16px; height: 16px; }
+.dlv-controls { display: flex; gap: 12px; margin-top: 26px; }
+.dlv-ctl { width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.12); display: grid; place-items: center; color: #fff; transition: background .2s; }
+.dlv-ctl:hover { background: rgba(255,255,255,0.2); }
+.dlv-ctl svg { width: 20px; height: 20px; }
+
+/* protection line (T+3) */
+.dlv-protect { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 100px; background: rgba(95,206,155,0.14); color: #8fd3b3; font-size: 12.5px; font-weight: 500; }
+.dlv-protect svg { width: 16px; height: 16px; }
+/* breathe (holding) */
+.dlv-breathe { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; position: relative; }
+.dlv-breathe span { width: 14px; height: 14px; border-radius: 50%; background: #5fce9b; box-shadow: 0 0 0 0 rgba(95,206,155,0.5); animation: dlv-breath 10s ease-in-out infinite; }
+@keyframes dlv-breath { 0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(95,206,155,0.45); } 50% { transform: scale(1.5); box-shadow: 0 0 0 22px rgba(95,206,155,0); } }
+@media (prefers-reduced-motion: reduce) { .dlv-breathe span, .dlv-eye-dot { animation: none; } }
+
+/* reconnect */
+.dlv-reconnect-orb { width: 76px; height: 76px; border-radius: 50%; background: rgba(243,201,138,0.16); color: #f3c98a; display: grid; place-items: center; margin-bottom: 22px; }
+.dlv-reconnect-orb svg { width: 34px; height: 34px; }
+.dlv-reconnect-dots { display: flex; gap: 8px; margin-top: 22px; }
+.dlv-reconnect-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); animation: dlv-bounce 1.4s ease-in-out infinite; }
+.dlv-reconnect-dots span:nth-child(2) { animation-delay: .2s; }
+.dlv-reconnect-dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes dlv-bounce { 0%,100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
+
+/* back / live */
+.dlv-room.is-live { justify-content: center; position: relative; }
+.dlv-back { display: flex; flex-direction: column; align-items: center; }
+.dlv-back-mark { width: 60px; height: 60px; border-radius: 50%; background: var(--royale-green); color: #fff; display: grid; place-items: center; margin-bottom: 16px; }
+.dlv-back-mark svg { width: 28px; height: 28px; }
+.dlv-back-t { font-size: 22px; font-weight: 300; margin-bottom: 6px; }
+.dlv-back-s { font-size: 13.5px; color: rgba(255,255,255,0.66); }
+.dlv-live-strip { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; padding: 9px 18px; border-radius: 100px; background: rgba(255,255,255,0.08); font-size: 12px; color: rgba(255,255,255,0.8); }
+.dlv-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #5fce9b; box-shadow: 0 0 8px #5fce9b; }
+.dlv-rejoin-toast { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 100px; background: rgba(95,206,155,0.16); color: #8fd3b3; font-size: 12.5px; font-weight: 500; }
+.dlv-rejoin-toast svg { width: 14px; height: 14px; }
+
+/* consent / late-join */
+.dlv-consent-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 24px 22px; max-width: 380px; margin-bottom: 24px; }
+.dlv-consent-ico { width: 44px; height: 44px; border-radius: 50%; background: rgba(243,201,138,0.16); color: #f3c98a; display: grid; place-items: center; margin: 0 auto 16px; }
+.dlv-consent-ico svg { width: 22px; height: 22px; }
+.dlv-consent-t { font-size: 18px; font-weight: 400; margin-bottom: 10px; }
+.dlv-consent-s { font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,0.74); }
+.dlv-consent-s strong { color: #fff; font-weight: 600; }
+.dlv-consent-foot { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 16px; }
+
+/* ════ STUDIO SESSION CARDS (light) ════ */
+.dlv-scard { background: #fff; border-radius: 20px; box-shadow: var(--shadow-card); padding: 18px 20px; width: 100%; max-width: 420px; color: var(--ink-800); }
+.dlv-scard.wide { max-width: 460px; }
+.dlv-scard-head { display: flex; align-items: center; gap: 13px; }
+.dlv-scard-when { flex-shrink: 0; text-align: center; }
+.dlv-scard-time { display: block; font-size: 16px; font-weight: 600; color: var(--ink-900); letter-spacing: -.01em; }
+.dlv-scard-dur { display: block; font-size: 10.5px; color: var(--ink-700); margin-top: 1px; }
+.dlv-scard-info { flex: 1; min-width: 0; border-left: 1px solid var(--sand-200); padding-left: 13px; }
+.dlv-scard-t { font-size: 15px; font-weight: 600; color: var(--ink-900); letter-spacing: -.01em; }
+.dlv-scard-s { font-size: 12.5px; color: var(--ink-700); margin-top: 2px; }
+.dlv-scard-pill { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 600; padding: 5px 11px; border-radius: 100px; }
+.dlv-scard-pill.live { background: var(--green-50); color: var(--royale-green); }
+.dlv-scard-pill.live .dlv-live-dot { background: var(--royale-green); box-shadow: none; }
+.dlv-scard-pill.soon { background: var(--error-soft); color: var(--amber); }
+
+.dlv-scard-go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 100px; background: var(--royale-green); color: #fff; font-size: 13.5px; font-weight: 600; transition: background .2s, transform .2s; }
+.dlv-scard-go:hover { background: var(--green-800); transform: translateY(-1px); }
+.dlv-scard-go.full { width: 100%; margin-top: 14px; padding: 13px; }
+.dlv-scard-go svg { width: 14px; height: 14px; }
+
+/* 2 · running late */
+.dlv-late-actions { display: flex; gap: 9px; margin-top: 16px; align-items: center; }
+.dlv-late-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 14px; border-radius: 100px; border: 1px solid var(--sand-300); font-size: 13px; font-weight: 500; color: var(--ink-800); transition: border-color .2s, color .2s; }
+.dlv-late-btn:hover { border-color: var(--amber); color: var(--amber); }
+.dlv-late-btn svg { width: 15px; height: 15px; }
+.dlv-late-sent { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; padding: 13px 15px; border-radius: 14px; background: var(--green-50); font-size: 13px; line-height: 1.5; color: var(--ink-800); }
+.dlv-late-sent svg { width: 16px; height: 16px; color: var(--royale-green); flex-shrink: 0; margin-top: 1px; }
+.dlv-late-sent strong { color: var(--ink-900); font-weight: 600; }
+
+/* 5 · pre roster + post close-out */
+.dlv-pre-roster { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.dlv-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 100px; background: var(--sand-100); border: 1px solid var(--sand-200); font-size: 12.5px; color: var(--ink-700); }
+.dlv-chip.here { background: var(--green-50); border-color: transparent; color: var(--royale-green); font-weight: 500; }
+.dlv-chip svg { width: 13px; height: 13px; }
+.dlv-closeout-head { margin-bottom: 16px; }
+.dlv-section-l { font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--sand-500); margin: 16px 0 10px; }
+.dlv-roster { display: flex; flex-direction: column; }
+.dlv-roster-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--sand-200); }
+.dlv-roster-row:first-child { border-top: none; }
+.dlv-roster-name { font-size: 13.5px; font-weight: 500; color: var(--ink-900); }
+.dlv-att { font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+.dlv-att.present { color: var(--royale-green); font-weight: 500; }
+.dlv-att.present svg { width: 14px; height: 14px; }
+.dlv-att.absent { color: var(--amber); }
+.dlv-waive { color: var(--accent-circle); font-weight: 600; text-decoration: underline; margin-left: 4px; }
+.dlv-note-box { display: flex; gap: 10px; padding: 13px 15px; border-radius: 14px; background: var(--sand-100); font-size: 12.5px; line-height: 1.5; color: var(--ink-800); }
+.dlv-note-box svg { width: 15px; height: 15px; color: var(--ink-700); flex-shrink: 0; margin-top: 1px; }
+.dlv-processing { display: flex; align-items: center; gap: 9px; margin-top: 12px; font-size: 12px; color: var(--ink-700); }
+.dlv-processing svg { width: 15px; height: 15px; color: var(--accent-workshop); flex-shrink: 0; animation: dlv-spin 1.6s linear infinite; }
+@keyframes dlv-spin { to { transform: rotate(360deg); } }
+
+/* 6 · who came */
+.dlv-inperson-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--accent-workshop); margin-bottom: 8px; }
+.dlv-inperson-tag svg { width: 13px; height: 13px; }
+.dlv-whocame-note { font-size: 12.5px; line-height: 1.55; color: var(--ink-700); padding: 12px 14px; border-radius: 12px; background: var(--sand-100); margin-bottom: 14px; }
+.dlv-roster-row.toggle { cursor: pointer; }
+.dlv-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; color: var(--sand-500); }
+.dlv-toggle.on { color: var(--royale-green); }
+.dlv-toggle-knob { width: 38px; height: 22px; border-radius: 100px; background: var(--sand-300); position: relative; transition: background .2s; }
+.dlv-toggle-knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: var(--shadow-card); }
+.dlv-toggle.on .dlv-toggle-knob { background: var(--royale-green); }
+.dlv-toggle.on .dlv-toggle-knob::after { transform: translateX(16px); }
+.dlv-whocame-foot { font-size: 11.5px; line-height: 1.5; color: var(--ink-700); margin-top: 14px; }

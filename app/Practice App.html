@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practice (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/glass-shell.css" />
+<link rel="stylesheet" href="../client/practice.css" />
+<link rel="stylesheet" href="../client/app-player.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-100); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/heelar-mark.jsx"></script>
+<script type="text/babel" src="../client/glass-shell.jsx"></script>
+<script type="text/babel" src="../client/practice-data.jsx"></script>
+<script type="text/babel" src="../client/practice-page.jsx"></script>
+<script type="text/babel" src="../client/app-player.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, GlassShell, PracticePage, PracticePlayer } = window;
+function LandPhone({ children }){ return <div className="phone" style={{width:844,height:390}}><div className="phone-screen">{children}</div></div>; }
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+// Practice consumes the shared GlassShell (Practice tab active). The mini-player
+// docks as the shell's GMini accessory; full-screen player + search are immersive.
+function PracticeShell({ scroll=0, mini=false, immersive=false, ...props }){
+  let track=null;
+  if(mini && window.PR_byId){ const m=window.PR_byId(window.PR_NOW.id); const pp=window.PR_PEOPLE[m.by]; track={cover:m.cover, title:m.title, by:pp.name, pct:window.PR_NOW.progress}; }
+  return <Phone><GlassShell tab="practice" scroll={scroll} mini={track} immersive={immersive}><PracticePage viewport="mobile" inShell {...props} /></GlassShell></Phone>;
+}
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Practice tab (native translation)"
+      subtitle={<>The Practice tab — the free + Heelar+ media library, and our most direct head-to-head with Insight Timer. Their fatal flaw is choice-overload; we win by letting you <strong>enter by felt-state + time, not genre</strong> — two taps, thumb-first — so finding the right practice is effortless. A calm featured hero (tinted by your chosen state) + a few filtered shelves (never a wall), a Continue card, and Browse ↔ Library modes. Every practice is a doorway to a bookable human. Faithful native translation of client/practice-page.jsx; only phone conventions change.</>}
+      defaultZoom={0.5}>
+      <DCSection id="browse" title="Browse — enter by felt-state + time" subtitle="The signature entry. No state chosen = a calm default (featured hero + gentle shelves, never blank). Pick a feeling → the library narrows + the hero tints. Add a time budget → the two-tap narrow to the right few. State glyphs breathe; one hero, not a wall.">
+        <DCArtboard id="pr-default" label="No state · calm default" width={404} height={858}><PracticeShell mode="browse" player="none" /></DCArtboard>
+        <DCArtboard id="pr-state" label="State chosen · library narrows + hero tints" width={404} height={858}><PracticeShell mode="browse" player="none" initState="wind" /></DCArtboard>
+        <DCArtboard id="pr-state-time" label="State + time · the two-tap narrow" width={404} height={858}><PracticeShell mode="browse" player="none" initState="ground" initDur="5" /></DCArtboard>
+        <DCArtboard id="pr-hero-scrolled" label="Hero + Continue (scrolled)" width={404} height={858}><PracticeShell scroll={560} mode="browse" player="none" /></DCArtboard>
+        <DCArtboard id="pr-shelves-scrolled" label="Shelves (scrolled · few, not a wall)" width={404} height={858}><PracticeShell scroll={1180} mode="browse" player="none" /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="library" title="Library — your own" subtitle="Saved, downloaded, recently played, in-progress. Pinned playlists (liked / offline / routines) up top, then a saved + in-progress grid or list. A calm native toggle between Browse and Library.">
+        <DCArtboard id="pr-lib" label="Library · grid" width={404} height={858}><PracticeShell mode="library" player="none" /></DCArtboard>
+        <DCArtboard id="pr-lib-firstrun" label="Library · first run (no library yet → Browse)" width={404} height={858}><PracticeShell mode="library" player="none" libraryEmpty={true} /></DCArtboard>
+        <DCArtboard id="pr-lib-list" label="Library · list view" width={404} height={858}><PracticeShell mode="library" player="none" libraryList={true} /></DCArtboard>
+        <DCArtboard id="pr-lib-scrolled" label="Library · saved & in-progress (scrolled)" width={404} height={858}><PracticeShell scroll={420} mode="library" player="none" /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="player" title="The breathing player" subtitle="Tap a practice → it plays. The docking mini-player floats above the tab bar (the shell’s docking object), tapping it rises into the full-screen ambient now-playing — a breathing orb, the practitioner, a breath cue. Free vs Heelar+ marked gently on each card — soft invitation, never a hard lock.">
+        <DCArtboard id="pr-mini" label="Docked mini-player (browse)" width={404} height={858}><PracticeShell mini mode="browse" player="mini" /></DCArtboard>
+        <DCArtboard id="pr-full" label="Full-screen ambient now-playing (audio)" width={404} height={858}><PracticeShell immersive mode="browse" player="full" /></DCArtboard>
+        <DCArtboard id="pr-video" label="Video now-playing (portrait)" width={404} height={858}><PracticeShell immersive mode="browse" player="videofull" /></DCArtboard>
+        <DCArtboard id="pr-video-land" label="Video · landscape cinema (the main way)" width={858} height={404}><LandPhone><PracticePlayer medium="video" act="landscape" /></LandPhone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="search" title="Search — the library, by word" subtitle="The search affordance (top-right) opens a full search over the media library — recents + suggestions, then results as you type. A complement to the felt-state entry: when you know exactly what you want, type it; when you don’t, the state chooser guides you. A calm no-match points back to the felt-state chooser, never a dead end.">
+        <DCArtboard id="pr-search-open" label="Search · recents + suggestions" width={404} height={858}><PracticeShell immersive mode="browse" player="none" search="open" /></DCArtboard>
+        <DCArtboard id="pr-search-results" label="Search · results" width={404} height={858}><PracticeShell immersive mode="browse" player="none" search="results" /></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

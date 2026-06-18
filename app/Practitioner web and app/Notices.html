@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Heelar — Creator Studio · Notices (notice-and-remedy, practitioner side)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  .pnDesk { width:100%; height:100%; background:var(--sand-100,#f4f0e8); padding:40px; box-sizing:border-box; display:flex; flex-direction:column; gap:20px; overflow:hidden; font-family:'Poppins',sans-serif; }
+  .pnDesk .cols { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+  .pnPhone { width:100%; height:100%; background:var(--sand-100,#f4f0e8); padding:64px 16px 16px; box-sizing:border-box; overflow:hidden; font-family:'Poppins',sans-serif; }
+  .pnRow { display:flex; align-items:center; gap:12px; background:#fff; border-radius:18px; padding:14px; box-shadow:0 1px 3px rgba(26,23,16,.07); margin-top:14px; }
+  .pnRow .cv { width:52px; height:52px; border-radius:13px; background:var(--accent-circle-soft,#e3f0f2); color:var(--accent-circle,#0E7490); display:grid; place-items:center; font-weight:600; font-size:18px; }
+  .pnRow .nm { font-size:14px; font-weight:600; color:#1a1710; }
+  .pnRow .mt { font-size:11.5px; color:#8a8273; margin-top:2px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/prac-notices.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PnDashCard, PnThread, PnContentChip, PnStandingRow, PnCoFacCard } = window;
+const Desk = ({children}) => <div className="pnDesk">{children}</div>;
+const Phone = ({children}) => <div className="pnPhone">{children}</div>;
+
+function App(){
+  return (
+    <DesignCanvas title="Creator Studio — Notices (the practitioner side of notice-and-remedy)"
+      subtitle={<>The mirror of the Control Centre's Flags &amp; notices room. A notice reads like <strong>a careful colleague</strong>: what was flagged · the term · exactly what remedies it · a calm countdown. Content stays live; clients never see it. Every admin gate has a counterpart here: remedy → verify, respond → dispute review, more-time → extension approval.</>}
+      defaultZoom={0.5}>
+
+      <DCSection id="dash" title="The dashboard card — never buried" subtitle="Surfaces on the Studio home only while a case is active. Notice 3 adds plain consequence copy — firm, specific, never accusatory.">
+        <DCArtboard id="pn-card-web" label="Studio home · notices card (web)" width={760} height={620}><Desk><div style={{maxWidth:560}}><PnDashCard /></div></Desk></DCArtboard>
+        <DCArtboard id="pn-card-mob" label="Studio home · notices card (app)" width={404} height={760}><Phone><PnDashCard compact /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="thread" title="The notice thread — remedy · respond · more time" subtitle="The three doors, each with an honest confirmation. Respond pauses the clock; remedied routes to admin verify; more-time is one tap and a founder approves it.">
+        <DCArtboard id="pn-thread" label="Fresh notice · the three doors" width={560} height={700}><Desk><PnThread mode="fresh" /></Desk></DCArtboard>
+        <DCArtboard id="pn-respond" label="Respond — dispute, clock pauses" width={560} height={740}><Desk><PnThread mode="respond" /></Desk></DCArtboard>
+        <DCArtboard id="pn-remedied" label="‘I’ve remedied this’ — sent to verify" width={560} height={640}><Desk><PnThread mode="remedied" /></Desk></DCArtboard>
+        <DCArtboard id="pn-ext" label="More time — one tap" width={560} height={700}><Desk><PnThread mode="extension" /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="chip" title="The quiet chip + standing" subtitle="Their content card carries 'In notice · 5 days' — visible only to them. Their Account shows standing so the record is never a surprise.">
+        <DCArtboard id="pn-chip" label="Content card · in-notice chip (only they see it)" width={560} height={300}>
+          <Desk>
+            <div className="pnRow"><span className="cv">S</span><div style={{flex:1}}><div className="nm">Sunday stillness</div><div className="mt">Circle · weekly · 12 members</div></div><PnContentChip days="1 day" /></div>
+            <div className="pnRow"><span className="cv" style={{background:'var(--accent-session-soft,#e7efe9)',color:'var(--royale-green,#0F4E29)'}}>B</span><div style={{flex:1}}><div className="nm">Breath for busy minds</div><div className="mt">Session · 1:1 · 60 min</div></div><span style={{fontSize:11.5,color:'#8a8273'}}>Live</span></div>
+          </Desk>
+        </DCArtboard>
+        <DCArtboard id="pn-standing" label="Account · standing row" width={560} height={260}><Desk><PnStandingRow count={2} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="cofac" title="CD-28-R · the co-facilitation change notice" subtitle="Rides the same notice anatomy in a calm green register — not an accusation. The co-practitioner hears what changed, that their share routes per agreement, and what happens next. Never the last to know.">
+        <DCArtboard id="pn-cofac-web" label="Co-facilitator · a workshop changed (web)" width={760} height={620}><Desk><div style={{maxWidth:560}}><PnCoFacCard /></div></Desk></DCArtboard>
+        <DCArtboard id="pn-cofac-mob" label="Co-facilitator · a workshop changed (app)" width={404} height={760}><Phone><PnCoFacCard compact /></Phone></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

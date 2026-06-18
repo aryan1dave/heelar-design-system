@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — You · Account & settings</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/you-hub.css" />
+<link rel="stylesheet" href="../client/you-account.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; min-height:100vh; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .yh-artboard { width:100%; height:100%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/you-account-data.jsx"></script>
+<script type="text/babel" src="../client/you-account.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, DCPostIt, YouAccount } = window;
+function App() {
+  return (
+    <DesignCanvas
+      title="You · Account & settings"
+      subtitle={<>The most conventional surface — known things organised clearly in Heelar's calm voice. Six obvious groups (Profile · Notifications · Payment · Heelar+ · Privacy & data · Sign out), sensitive actions findable not buried. The user manages their own card details (the app never enters them); Heelar+ cancel/manage is honest, the upsell lives elsewhere; and the user can <strong>see and clear what Heelar remembers</strong> — the check-in/reflection mirror is theirs. All edge cases.</>}
+      defaultZoom={0.4}
+    >
+      <DCSection id="default" title="Default · Heelar+ active, reflections present" subtitle="All six groups: profile identity, per-type notification toggles (sensible defaults), the user's own card + the 'you enter your own details' rule, an active Heelar+ with renewal + honest Change/Cancel, privacy & data with 'What Heelar remembers' findable, download, dignified delete, and a plain sign out.">
+        <DCArtboard id="ac-default" label="Desktop · default" width={1020} height={2680}><div className="yh-artboard"><YouAccount viewport="desktop" mode="default" /></div></DCArtboard>
+        <DCArtboard id="ac-default-m" label="Mobile · default" width={390} height={3060}><div className="yh-artboard"><YouAccount viewport="mobile" mode="default" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="addons" title="Login & security · Region & preferences" subtitle="The two added groups. Login & security: change email/password (user-changed, never app-set), two-step toggle, connected logins, active sessions. Region: timezone treated as load-bearing (detected, easily corrected — a wrong tz breaks bookings & letter timing), language, currency (locked to GBP, stated plainly not a broken selector), and how-we-reach-you.">
+        <DCArtboard id="ac-addons" label="Desktop · security + region (scroll)" width={1020} height={2680}><div className="yh-artboard"><YouAccount viewport="desktop" mode="default" /></div></DCArtboard>
+        <DCArtboard id="ac-social" label="Desktop · social-login only (no password)" width={1020} height={2680}><div className="yh-artboard"><YouAccount viewport="desktop" mode="social" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="reflections" title="What Heelar remembers · see & clear" subtitle="The Heelar-specific privacy entry: the user sees what the mirror holds (count, since, an example) and can clear it — confirmed, calm, real. Plus the empty state (nothing remembered yet, the control still exists).">
+        <DCArtboard id="ac-reflect" label="Desktop · reflections (view & clear)" width={1020} height={2680}><div className="yh-artboard"><YouAccount viewport="desktop" mode="default" sheet="reflections" /></div></DCArtboard>
+        <DCArtboard id="ac-reflect-empty" label="Desktop · reflections empty" width={1020} height={1900}><div className="yh-artboard"><YouAccount viewport="desktop" mode="reflections-empty" sheet="reflections-empty" /></div></DCArtboard>
+        <DCArtboard id="ac-reflect-m" label="Mobile · reflections sheet" width={390} height={2160}><div className="yh-artboard"><YouAccount viewport="mobile" mode="default" sheet="reflections" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="plus" title="Heelar+ edge states" subtitle="Not subscribed (a quiet line linking to the paywall, no nag); cancelling (dignified — access until the renewal date stated plainly, resume offered, no guilt-trip). The upsell never lives in settings.">
+        <DCArtboard id="ac-plus-none" label="Desktop · not subscribed (+ empty payment)" width={1020} height={1860}><div className="yh-artboard"><YouAccount viewport="desktop" mode="plus-none" /></div></DCArtboard>
+        <DCArtboard id="ac-plus-cancel" label="Desktop · Heelar+ cancelling" width={1020} height={1920}><div className="yh-artboard"><YouAccount viewport="desktop" mode="plus-cancelling" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="editors" title="Settings editors · every row opens" subtitle="Tapping any row opens its editor as a sheet over the page — profile, change email/password (user-entered, confirmed), two-step setup, active sessions, add card (you enter it), privacy controls, download data, the sober delete-account flow, timezone/language/channel pickers, and the dignified Heelar+ cancel.">
+        <DCArtboard id="ed-profile" label="Edit profile" width={1020} height={1400}><div className="yh-artboard"><YouAccount viewport="desktop" mode="default" sheet="profile" /></div></DCArtboard>
+        <DCArtboard id="ed-password" label="Change password" width={1020} height={1400}><div className="yh-artboard"><YouAccount viewport="desktop" mode="default" sheet="password" /></div></DCArtboard>
+        <DCArtboard id="ed-2fa" label="Two-step setup" width={1020} height={1400}><div className="yh-artboard"><YouAccount viewport="desktop" mode="default" sheet="2fa" /></div></DCArtboard>
+        <DCArtboard id="ed-sessions" label="Active sessions" width={1020} height={1400}><div className="yh-artboard"><YouAccount viewport="desktop" mode="default" sheet="sessions" /></div></DCArtboard>
+        <DCArtboard id="ed-timezone" label="Timezone picker (load-bearing)" width={1020} height={1400}><div className="yh-artboard"><YouAccount viewport="desktop" mode="default" sheet="timezone" /></div></DCArtboard>
+        <DCArtboard id="ed-card" label="Add a card (you enter it)" width={1020} height={1400}><div className="yh-artboard"><YouAccount viewport="desktop" mode="default" sheet="card" /></div></DCArtboard>
+        <DCArtboard id="ed-delete" label="Delete account (sober)" width={1020} height={1400}><div className="yh-artboard"><YouAccount viewport="desktop" mode="default" sheet="delete" /></div></DCArtboard>
+        <DCArtboard id="ed-cancel" label="Cancel Heelar+ (dignified)" width={1020} height={1400}><div className="yh-artboard"><YouAccount viewport="desktop" mode="default" sheet="cancel" /></div></DCArtboard>
+        <DCArtboard id="ed-card-m" label="Mobile · add a card" width={390} height={900}><div className="yh-artboard"><YouAccount viewport="mobile" mode="default" sheet="card" /></div></DCArtboard>
+      </DCSection>
+
+      <DCSection id="loading" title="Loading" subtitle="Skeleton consistent with the hub.">
+        <DCArtboard id="ac-load" label="Desktop · loading" width={1020} height={760}><div className="yh-artboard"><YouAccount viewport="desktop" mode="loading" /></div></DCArtboard>
+      </DCSection>
+      <DCSection id="lifecycle-v7" title="Lifecycle & exit · V7" subtitle={<>The same dignified leaving on the web client. The <strong>deletion journey</strong>: what-this-means (every record's fate in human words — reviews stay but lose your name; certificates' proofs void, so download first) → the <strong>obligations check</strong> (resolve a session and a circle inline) → <strong>re-auth</strong> → the <strong>14-day cool-off</strong> → a warm <strong>goodbye</strong>. Plus <strong>data export</strong> as a request with a persistent chip, and <strong>email change</strong> where both addresses must answer.</>}>
+        <DCArtboard id="del-0" label="Delete · 1 what this means (the deletion map + cert download)" width={1020} height={1480}><div className="yh-artboard"><YouAccount viewport="desktop" sheet="delete" delStep={0} /></div></DCArtboard>
+        <DCArtboard id="del-1" label="Delete · 2 obligations gate (resolve inline)" width={1020} height={1320}><div className="yh-artboard"><YouAccount viewport="desktop" sheet="delete" delStep={1} /></div></DCArtboard>
+        <DCArtboard id="del-2" label="Delete · 3 re-auth confirm" width={1020} height={1240}><div className="yh-artboard"><YouAccount viewport="desktop" sheet="delete" delStep={2} /></div></DCArtboard>
+        <DCArtboard id="del-3" label="Delete · 4 the 14-day cool-off" width={1020} height={1240}><div className="yh-artboard"><YouAccount viewport="desktop" sheet="delete" delStep={3} /></div></DCArtboard>
+        <DCArtboard id="del-4" label="Delete · 5 goodbye — warm and final" width={1020} height={1240}><div className="yh-artboard"><YouAccount viewport="desktop" sheet="delete" delStep={4} /></div></DCArtboard>
+        <DCArtboard id="export-req" label="Download my data · requested (chip persists)" width={1020} height={1240}><div className="yh-artboard"><YouAccount viewport="desktop" mode="data-requested" sheet="download" /></div></DCArtboard>
+        <DCArtboard id="email-both" label="Change email · both addresses must answer" width={1020} height={1320}><div className="yh-artboard"><YouAccount viewport="desktop" sheet="email" /></div></DCArtboard>
+        <DCArtboard id="del-1-m" label="Mobile · the obligations gate" width={390} height={1700}><div className="yh-artboard"><YouAccount viewport="mobile" sheet="delete" delStep={1} /></div></DCArtboard>
+        <DCPostIt x={20} y={-64}>NAMED policies (not screens): death of an account holder → a support-handled close-with-care path (next-of-kin verified · commitments refunded · content unpublishes unless the estate arranges otherwise). Dormant accounts (2y+) → notice-then-anonymize, window = advisor's call. The 14-day cool-off sits inside GDPR's 30-day clock (counted from request).</DCPostIt>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+/* ════════════════════════════════════════════════════════════
+   HEELAR — CD25 · The Timezone Clarity System.
+   Client app + Studio. Sand surfaces, warm-ink shadows, royale-green
+   as the clarity anchor. Amber (#B45309) frames the DST warning only —
+   never red. The conversion is always personal; the anchor is always
+   named. Logical properties throughout (RTL-safe).
+   ════════════════════════════════════════════════════════════ */
+.tz-host { font-family: 'Poppins', system-ui, sans-serif; color: var(--ink-800); -webkit-font-smoothing: antialiased; }
+.tz-host *, .tz-host *::before, .tz-host *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.tz-host button { font-family: inherit; cursor: pointer; color: inherit; background: none; border: none; }
+
+.tz-frame { position: relative; width: 100%; min-height: 100%; background: var(--sand-100);
+  display: flex; align-items: center; justify-content: center; padding: 36px; }
+.tz-frame.is-mobile { padding: 18px; align-items: flex-start; }
+
+.tz-card { background: #fff; border-radius: 22px; box-shadow: var(--shadow-card); padding: 20px 22px; width: 100%; max-width: 440px; }
+.tz-card.studio { background: var(--sand-50); }
+.tz-card.flush { padding: 0; overflow: hidden; }
+
+.tz-hair { height: 1px; background: var(--sand-200); margin-block: 16px; border: 0; }
+
+/* card head — kind eyebrow + title (echoes the booking/receipt head) */
+.tz-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.tz-kind { display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; color: var(--royale-green); }
+.tz-kind svg { width: 13px; height: 13px; }
+.tz-kind.course   { color: var(--accent-course); }
+.tz-kind.workshop { color: var(--accent-workshop); }
+.tz-kind.circle   { color: var(--accent-circle); }
+.tz-title { font-size: 16.5px; font-weight: 600; color: var(--ink-900); letter-spacing: -.01em; margin-block-start: 4px; }
+.tz-sub { font-size: 12.5px; color: var(--ink-700); margin-block-start: 3px; line-height: 1.5; }
+.tz-pic { width: 44px; height: 44px; border-radius: 13px; object-fit: cover; flex-shrink: 0; }
+
+/* ── THE HERO TIME BLOCK — the star of the booking confirm card ──
+   The line everyone reads first. Big, named, with the personal
+   conversion sitting quietly beneath it. */
+.tz-when { margin-block: 18px 4px; }
+.tz-when-time { font-size: 27px; font-weight: 600; color: var(--ink-900); letter-spacing: -.02em; line-height: 1.1; }
+.tz-when-zone { font-size: 13px; font-weight: 500; color: var(--ink-700); margin-block-start: 5px; }
+.tz-when-zone b { color: var(--royale-green); font-weight: 600; }
+/* the quiet second clock (online: the practitioner's time) */
+.tz-2nd { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-700); margin-block-start: 12px;
+  padding-block-start: 12px; border-block-start: 1px solid var(--sand-200); width: 100%; line-height: 1.5; }
+.tz-2nd svg { width: 14px; height: 14px; color: var(--sand-500); flex-shrink: 0; }
+.tz-2nd b { color: var(--ink-900); font-weight: 600; }
+
+/* in-person: venue time leads, hard flag, viewer ≈ only if zones differ */
+.tz-when.venue .tz-flag { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .05em;
+  color: var(--accent-workshop); background: var(--orange-100); padding: 4px 9px; border-radius: 100px; margin-block-end: 10px; }
+.tz-when.venue .tz-flag svg { width: 12px; height: 12px; }
+.tz-when.venue .tz-when-zone b { color: var(--accent-workshop); }
+.tz-approx { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-700); margin-block-start: 12px;
+  padding-block-start: 12px; border-block-start: 1px solid var(--sand-200); width: 100%; }
+.tz-approx svg { width: 14px; height: 14px; color: var(--sand-500); flex-shrink: 0; }
+.tz-approx b { color: var(--ink-900); font-weight: 600; }
+
+/* recap rows (booking confirm anatomy) */
+.tz-recap { display: flex; flex-direction: column; }
+.tz-recap-row { display: flex; align-items: center; gap: 12px; padding-block: 11px; border-block-start: 1px solid var(--sand-200); }
+.tz-recap-row:first-child { border-block-start: none; }
+.tz-recap-ic { width: 34px; height: 34px; border-radius: 10px; background: var(--sand-100); color: var(--ink-700); display: grid; place-items: center; flex-shrink: 0; }
+.tz-recap-ic svg { width: 16px; height: 16px; }
+.tz-recap-ic img { width: 100%; height: 100%; border-radius: 10px; object-fit: cover; }
+.tz-recap-k { font-size: 11px; color: var(--sand-500); font-weight: 600; letter-spacing: .03em; }
+.tz-recap-v { font-size: 13.5px; color: var(--ink-900); font-weight: 500; margin-block-start: 1px; }
+
+/* ── ZONE CHIP — appears ONLY when ambiguity bites ── */
+.tz-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600; letter-spacing: .02em;
+  padding: 3px 9px; border-radius: 100px; background: var(--sand-100); color: var(--ink-700); border: 1px solid var(--sand-200); white-space: nowrap; }
+.tz-chip svg { width: 11px; height: 11px; }
+.tz-chip.venue { background: var(--orange-100); color: var(--accent-workshop); border-color: transparent; }
+
+/* ── THE EVENT CARD (Find/feed/library) ── */
+.tz-ev { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-block-start: 1px solid var(--sand-200); }
+.tz-ev:first-child { border-block-start: none; }
+.tz-ev-thumb { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+.tz-ev-mid { flex: 1; min-width: 0; }
+.tz-ev-kind { font-size: 10.5px; font-weight: 600; letter-spacing: .03em; }
+.tz-ev-t { font-size: 13.5px; font-weight: 600; color: var(--ink-900); margin-block-start: 1px; }
+.tz-ev-when { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-700); margin-block-start: 4px; flex-wrap: wrap; }
+.tz-ev-when b { color: var(--ink-900); font-weight: 600; }
+
+/* ── THE RHYTHM LINE (circle home + detail), anchored ── */
+.tz-rhythm { display: flex; gap: 13px; padding: 15px 16px; border-radius: 16px; background: var(--accent-circle-soft); border: 1px solid color-mix(in oklab, var(--accent-circle) 18%, transparent); }
+.tz-rhythm-ic { width: 22px; height: 22px; flex-shrink: 0; color: var(--accent-circle); margin-block-start: 1px; }
+.tz-rhythm-ic svg { width: 22px; height: 22px; }
+.tz-rhythm-cadence { font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--accent-circle); }
+.tz-rhythm-anchor { font-size: 15px; font-weight: 600; color: var(--ink-900); margin-block-start: 4px; letter-spacing: -.01em; }
+.tz-rhythm-you { font-size: 13px; color: var(--ink-800); margin-block-start: 5px; }
+.tz-rhythm-you b { color: var(--accent-circle); font-weight: 700; }
+
+/* ── SETTINGS SHEET (client + practitioner) — extends You·Account ── */
+.tz-sheet-eye { font-size: 10.5px; font-weight: 600; letter-spacing: .04em; color: var(--sand-500); margin-block-end: 4px; }
+.tz-sheet-h { font-size: 18px; font-weight: 600; color: var(--ink-900); letter-spacing: -.01em; }
+.tz-auto { display: flex; align-items: center; gap: 13px; padding: 14px 15px; border-radius: 14px; background: var(--sand-100); margin-block: 16px 6px; }
+.tz-auto-ic { width: 34px; height: 34px; border-radius: 10px; background: #fff; color: var(--royale-green); display: grid; place-items: center; flex-shrink: 0; box-shadow: var(--shadow-card); }
+.tz-auto-ic svg { width: 17px; height: 17px; }
+.tz-auto-mid { flex: 1; min-width: 0; }
+.tz-auto-t { font-size: 13.5px; font-weight: 600; color: var(--ink-900); }
+.tz-auto-s { font-size: 11.5px; color: var(--ink-700); margin-block-start: 2px; }
+.tz-auto-s b { color: var(--royale-green); font-weight: 600; }
+/* the toggle */
+.tz-toggle { width: 42px; height: 25px; border-radius: 100px; background: var(--sand-300); position: relative; flex-shrink: 0; transition: background .2s; }
+.tz-toggle::after { content: ""; position: absolute; inset-block-start: 3px; inset-inline-start: 3px; width: 19px; height: 19px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: inset-inline-start .2s; }
+.tz-toggle.on { background: var(--royale-green); }
+.tz-toggle.on::after { inset-inline-start: 20px; }
+.tz-opt-note { font-size: 11.5px; line-height: 1.5; color: var(--ink-700); padding-inline: 2px; }
+/* manual zone list */
+.tz-opt { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-block-start: 1px solid var(--sand-200); }
+.tz-opt:first-of-type { border-block-start: none; }
+.tz-opt-radio { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--sand-400); flex-shrink: 0; position: relative; }
+.tz-opt.on .tz-opt-radio { border-color: var(--royale-green); }
+.tz-opt.on .tz-opt-radio::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--royale-green); }
+.tz-opt-t { font-size: 13.5px; font-weight: 500; color: var(--ink-900); }
+.tz-opt-s { font-size: 11.5px; color: var(--ink-700); margin-block-start: 1px; }
+.tz-opt.on .tz-opt-t { color: var(--royale-green); }
+.tz-search { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--sand-300); background: var(--sand-50); font-size: 13px; font-family: inherit; color: var(--ink-800); outline: 0; margin-block-end: 4px; }
+.tz-search::placeholder { color: var(--sand-500); }
+
+/* ── THE TRAVEL TOAST (quiet, once, never nagging) ── */
+.tz-toaststage { position: relative; width: 100%; max-width: 360px; }
+.tz-toaststage .tz-dim { border-radius: 18px; overflow: hidden; filter: saturate(.85); opacity: .5; pointer-events: none; }
+.tz-toast { display: flex; align-items: flex-start; gap: 11px; padding: 13px 14px; border-radius: 16px; background: #fff;
+  box-shadow: var(--shadow-float); border: 1px solid var(--sand-200); }
+.tz-toast.float { position: absolute; inset-inline: 14px; inset-block-start: 16px; }
+.tz-toast-ic { width: 30px; height: 30px; border-radius: 9px; background: var(--green-mist); color: var(--royale-green); display: grid; place-items: center; flex-shrink: 0; }
+.tz-toast-ic svg { width: 16px; height: 16px; }
+.tz-toast-mid { flex: 1; min-width: 0; }
+.tz-toast-t { font-size: 13px; font-weight: 600; color: var(--ink-900); line-height: 1.45; }
+.tz-toast-t b { color: var(--royale-green); }
+.tz-toast-act { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink-700); margin-block-start: 8px; }
+.tz-toast-act:hover { color: var(--royale-green); }
+.tz-toast-x { width: 22px; height: 22px; border-radius: 7px; color: var(--sand-500); display: grid; place-items: center; flex-shrink: 0; }
+.tz-toast-x svg { width: 14px; height: 14px; }
+
+/* dimmed mini-app backdrop for the toast stage */
+.tz-mini { background: var(--sand-50); border-radius: 18px; padding: 16px; }
+.tz-mini-row { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-block-start: 1px solid var(--sand-200); }
+.tz-mini-row:first-child { border-block-start: none; }
+.tz-mini-dot { width: 30px; height: 30px; border-radius: 9px; background: var(--sand-200); flex-shrink: 0; }
+.tz-mini-l1 { height: 9px; width: 60%; border-radius: 5px; background: var(--sand-200); }
+.tz-mini-l2 { height: 8px; width: 38%; border-radius: 5px; background: var(--sand-200); margin-block-start: 6px; }
+
+/* ── DST-WEEK REMINDER — the sentence that prevents the panicked email ── */
+.tz-remind { display: flex; gap: 13px; align-items: flex-start; padding: 15px 16px; border-radius: 16px; background: var(--error-soft); border: 1px solid #F3D9B6; }
+.tz-remind-ic { width: 22px; height: 22px; flex-shrink: 0; color: var(--amber); margin-block-start: 1px; }
+.tz-remind-ic svg { width: 22px; height: 22px; }
+.tz-remind-eye { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; color: var(--amber); }
+.tz-remind-t { font-size: 14px; font-weight: 600; color: var(--ink-900); margin-block-start: 4px; }
+.tz-remind-when { font-size: 13px; color: var(--ink-800); margin-block-start: 3px; }
+.tz-remind-when b { color: var(--ink-900); font-weight: 600; }
+/* the extra clause — calm green check, the house reassurance treatment */
+.tz-clause { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; line-height: 1.5; color: var(--ink-900); font-weight: 500;
+  margin-block-start: 14px; padding-block-start: 13px; border-block-start: 1px solid #F3D9B6; }
+.tz-check { width: 20px; height: 20px; flex-shrink: 0; color: var(--royale-green); display: grid; place-items: center; margin-block-start: 1px; }
+.tz-check svg { width: 17px; height: 17px; }
+
+/* ── AVAILABILITY EDITOR (Studio) — permanent label + dual preview ── */
+.tz-availlabel { display: flex; align-items: center; gap: 9px; font-size: 12px; color: var(--ink-800); padding: 11px 13px; border-radius: 12px;
+  background: var(--green-mist); border: 1px solid var(--green-100); margin-block-end: 14px; line-height: 1.4; }
+.tz-availlabel svg { width: 15px; height: 15px; color: var(--royale-green); flex-shrink: 0; }
+.tz-availlabel b { color: var(--ink-900); font-weight: 600; }
+.tz-availlabel .tz-change { margin-inline-start: auto; color: var(--royale-green); font-weight: 600; flex-shrink: 0; }
+.tz-wk { display: flex; flex-direction: column; }
+.tz-wk-row { padding: 12px 2px; border-block-start: 1px solid var(--sand-200); }
+.tz-wk-row:first-child { border-block-start: none; }
+.tz-wk-top { display: flex; align-items: center; gap: 12px; }
+.tz-wk-day { font-size: 12.5px; font-weight: 600; color: var(--ink-900); width: 38px; flex-shrink: 0; }
+.tz-wk-day.off { color: var(--sand-500); font-weight: 500; }
+.tz-wk-slots { display: flex; gap: 7px; flex-wrap: wrap; flex: 1; }
+.tz-wk-slot { font-size: 13px; font-weight: 600; color: var(--ink-900); background: var(--sand-100); padding: 6px 11px; border-radius: 9px; font-variant-numeric: tabular-nums; }
+.tz-wk-slot.sel { background: var(--green-50); color: var(--royale-green); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--royale-green) 35%, transparent); }
+.tz-wk-off { font-size: 12px; color: var(--sand-500); }
+.tz-wk-add { width: 26px; height: 26px; border-radius: 8px; border: 1px dashed var(--sand-400); color: var(--sand-500); display: grid; place-items: center; }
+.tz-wk-add svg { width: 13px; height: 13px; }
+/* the dual-preview line revealed on a slot (what a London client sees) */
+.tz-wk-preview { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-700); margin-block-start: 9px; margin-inline-start: 50px;
+  padding: 6px 11px; border-radius: 100px; background: var(--sand-100); }
+.tz-wk-preview svg { width: 12px; height: 12px; color: var(--sand-500); flex-shrink: 0; }
+.tz-wk-preview b { color: var(--ink-900); font-weight: 600; }
+
+/* the travel-trigger question (the one question travel asks) */
+.tz-travelq-ic { width: 44px; height: 44px; border-radius: 13px; background: var(--green-mist); color: var(--royale-green); display: grid; place-items: center; margin-block-end: 14px; }
+.tz-travelq-ic svg { width: 23px; height: 23px; }
+.tz-travelq-h { font-size: 17px; font-weight: 600; color: var(--ink-900); letter-spacing: -.01em; line-height: 1.3; }
+.tz-travelq-p { font-size: 13px; line-height: 1.55; color: var(--ink-700); margin-block-start: 8px; }
+.tz-travelq-p b { color: var(--ink-900); font-weight: 600; }
+
+/* buttons */
+.tz-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 100%; padding: 13px; border-radius: 100px;
+  background: var(--royale-green); color: #fff; font-size: 13.5px; font-weight: 600; transition: background .2s, transform .2s; }
+.tz-btn:hover { background: var(--green-800); transform: translateY(-1px); }
+.tz-btn svg { width: 15px; height: 15px; }
+.tz-btn.ghost { background: transparent; color: var(--ink-800); border: 1px solid var(--sand-300); }
+.tz-btn.ghost:hover { background: var(--sand-100); border-color: var(--sand-400); }
+.tz-btn-row { display: flex; flex-direction: column; gap: 9px; margin-block-start: 18px; }
+
+/* ── MY BOOKINGS after travel — the one-time honest divider ── */
+.tz-divider { display: flex; align-items: center; gap: 10px; margin-block: 4px 14px; }
+.tz-divider span { font-size: 11px; color: var(--ink-700); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.tz-divider span svg { width: 13px; height: 13px; color: var(--royale-green); }
+.tz-divider span b { color: var(--ink-900); font-weight: 600; }
+.tz-divider::before, .tz-divider::after { content: ""; height: 1px; background: var(--sand-200); flex: 1; }
+.tz-bk { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-block-start: 1px solid var(--sand-200); }
+.tz-bk:first-of-type { border-block-start: none; }
+.tz-bk-thumb { width: 44px; height: 44px; border-radius: 11px; object-fit: cover; flex-shrink: 0; }
+.tz-bk-mid { flex: 1; min-width: 0; }
+.tz-bk-t { font-size: 13.5px; font-weight: 600; color: var(--ink-900); }
+.tz-bk-s { font-size: 11.5px; color: var(--ink-700); margin-block-start: 2px; }
+.tz-bk-when { text-align: end; flex-shrink: 0; }
+.tz-bk-time { font-size: 13.5px; font-weight: 600; color: var(--ink-900); font-variant-numeric: tabular-nums; }
+.tz-bk-zone { font-size: 10.5px; color: var(--ink-700); margin-block-start: 2px; }
+.tz-bk-past .tz-bk-thumb { filter: grayscale(.3); opacity: .85; }
+.tz-bk-past .tz-bk-t { color: var(--ink-700); }
+
+/* ── THE LEDGER LAW — every communicated time names its zone ── */
+.tz-law-eye { font-size: 10.5px; font-weight: 600; letter-spacing: .04em; color: var(--sand-500); }
+.tz-law-h { font-size: 16.5px; font-weight: 600; color: var(--ink-900); letter-spacing: -.01em; margin-block: 4px 16px; }
+.tz-comm { border: 1px solid var(--sand-200); border-radius: 14px; padding: 13px 14px; margin-block-end: 10px; }
+.tz-comm:last-of-type { margin-block-end: 0; }
+.tz-comm-head { display: flex; align-items: center; gap: 8px; margin-block-end: 9px; }
+.tz-comm-badge { width: 26px; height: 26px; border-radius: 8px; background: var(--sand-100); color: var(--ink-700); display: grid; place-items: center; flex-shrink: 0; }
+.tz-comm-badge svg { width: 14px; height: 14px; }
+.tz-comm-chan { font-size: 11px; font-weight: 600; letter-spacing: .03em; color: var(--ink-700); }
+.tz-comm-ok { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600; color: var(--royale-green); }
+.tz-comm-ok svg { width: 13px; height: 13px; }
+.tz-comm-body { font-size: 13px; line-height: 1.5; color: var(--ink-800); }
+/* the named time vs the naked time it replaces */
+.tz-named { font-weight: 700; color: var(--ink-900); background: var(--green-50); padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+.tz-naked { font-weight: 600; color: var(--ink-700); text-decoration: line-through; text-decoration-color: var(--amber); text-decoration-thickness: 1.5px; }
+.tz-comm-foot { font-size: 11px; color: var(--sand-500); margin-block-start: 9px; padding-block-start: 9px; border-block-start: 1px solid var(--sand-200); }
+.tz-comm-foot b { color: var(--ink-700); font-weight: 600; }
+.tz-mono { font-family: var(--font-system); font-size: 11px; }
+
+/* mobile tweaks */
+.tz-frame.is-mobile .tz-card { max-width: 100%; }
+.tz-frame.is-mobile .tz-toaststage { max-width: 100%; }
+
+/* ── REVIEW AFFORDANCE — the discreet "Sample" pill (bottom-left) ── */
+.tz-sample { position: absolute; inset-block-end: 14px; inset-inline-start: 14px; z-index: 40;
+  display: inline-flex; align-items: center; gap: 6px; padding-block: 4px; padding-inline: 10px 11px;
+  border-radius: 100px; background: color-mix(in oklab, var(--sand-500) 14%, transparent);
+  color: var(--ink-700); font-size: 10.5px; font-weight: 600; letter-spacing: .02em;
+  pointer-events: none; backdrop-filter: blur(4px); }
+.tz-sample-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--royale-green); flex-shrink: 0; }
+
+/* ════════════════════════════════════════════════════════════
+   DARK MODE — sand + ink scales the cards ride on, #fff surfaces
+   lifted onto a warm-dark step. Mirrors the money-edge dark block.
+   ════════════════════════════════════════════════════════════ */
+.tz-frame.dark {
+  --sand-50:#232017; --sand-100:#1c1a14; --sand-200:#2b2820; --sand-300:#38332a;
+  --sand-400:#4a4537; --sand-500:#a59c89; --ink-900:#f3efe7; --ink-800:#e7e1d5; --ink-700:#c4bcab;
+  --error-soft:#2f2114; --green-mist:#1b2a1f; --green-100:#2c4733; --green-50:#1f3326;
+  --orange-100:#33240f;
+  background: #14130d;
+}
+.tz-frame.dark .tz-card { background: #232017; }
+.tz-frame.dark .tz-card.studio { background: #1f1c15; }
+.tz-frame.dark .tz-auto-ic,
+.tz-frame.dark .tz-toast,
+.tz-frame.dark .tz-comm-ok,
+.tz-frame.dark .tz-season-chip { background: #2b2820; }
+.tz-frame.dark .tz-mini { background: #1f1c15; }
+.tz-frame.dark .tz-named { background: #1f3326; }
+.tz-frame.dark .tz-remind, .tz-frame.dark .tz-clause { border-color: #5a4326; }
+.tz-frame.dark .tz-availlabel { border-color: #2c4733; }
+.tz-frame.dark .tz-search { background: #1c1a14; }

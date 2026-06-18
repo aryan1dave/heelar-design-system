@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner Settings (grouped)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-shell.css" />
+<link rel="stylesheet" href="../../client/prac-calendar.css" />
+<link rel="stylesheet" href="../../client/prac-settings.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .phone-tall { width:390px; height:100%; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-tall .phone-screen { height:100%; } .phone-tall .st.mobile { height:auto; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-settings-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-settings.jsx"></script>
+<script type="text/babel" src="../../client/prac-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, DCPostIt, PracShell, PracShellWeb } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+function PhoneTall({ children }){ return <div className="phone-tall"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Settings · five calm sections, not a 13-tab kitchen sink"
+      subtitle={<>Restructured from 13 flat tabs into <strong>5 grouped sections</strong>: Account & you · <strong>Payouts & tax</strong> (the livelihood plumbing, handled with gravity) · Practice (the global cancellation/refund <strong>policy</strong> + booking rules + venues) · Forms & credentials (<strong>link cards</strong> to the full surfaces, not embedded) · Notifications. Availability lives in Calendar, drafts in the libraries — removed here. Payouts feels secure; policy is one, plain, honest. Both surfaces, all states, dark.</>}
+      defaultZoom={0.42}>
+
+      <DCSection id="web" title="Desktop · grouped (sub-nav + sections)" subtitle="A left sub-nav of the 5 sections within the content area — calm shadow-lifted cards, never 13 flat tabs.">
+        <DCArtboard id="web-account" label="Account & you (+ calm danger zone)" width={1080} height={900}><Desk><PracShellWeb tab="settings" calProps={{section:'account'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-payouts" label="Payouts & tax — Connect complete, secure" width={1080} height={900}><Desk><PracShellWeb tab="settings" calProps={{section:'payouts'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-practice" label="Practice — global policy + booking rules + venues" width={1080} height={980}><Desk><PracShellWeb tab="settings" calProps={{section:'practice'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web2" title="Desktop · forms links, notifications, payout states" subtitle="Forms & credentials are link cards (not embedded builders), with the issue-vs-own-credentials distinction. Notifications calm. Payout not-set-up and action-needed states stay encouraging, never alarmist.">
+        <DCArtboard id="web-forms" label="Forms & credentials — link directory" width={1080} height={720}><Desk><PracShellWeb tab="settings" calProps={{section:'forms'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-notifs" label="Notifications — per-event email/push" width={1080} height={760}><Desk><PracShellWeb tab="settings" calProps={{section:'notifications'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-payout-none" label="Payouts — not set up (encouraging)" width={1080} height={620}><Desk><PracShellWeb tab="settings" calProps={{section:'payouts', state:'payout-none'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-payout-action" label="Payouts — Stripe action needed (calm amber)" width={1080} height={620}><Desk><PracShellWeb tab="settings" calProps={{section:'payouts', state:'payout-action'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-dark" label="Payouts · dark" width={1080} height={900}><Desk><PracShellWeb tab="settings" dark calProps={{section:'payouts'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob" title="Mobile · grouped list → into a section" subtitle="The standard mobile settings pattern: 5 section rows → tap into each. Calm fields/toggles within; Payouts secure; Forms are link-rows.">
+        <DCArtboard id="mob-list" label="Settings — the 5 sections" width={390} height={844}><Phone><PracShell tab="settings" /></Phone></DCArtboard>
+        <DCArtboard id="mob-payouts" label="Payouts & tax" width={390} height={844}><Phone><PracShell tab="settings" calProps={{section:'payouts'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-practice" label="Practice — policy + booking + venues" width={390} height={844}><Phone><PracShell tab="settings" calProps={{section:'practice'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-forms" label="Forms & credentials" width={390} height={844}><Phone><PracShell tab="settings" calProps={{section:'forms'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-dark" label="Settings list · dark" width={390} height={844}><Phone><PracShell tab="settings" dark /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob-full" title="Mobile · full scrolled" subtitle="Account and Practice end-to-end.">
+        <DCArtboard id="mob-full-account" label="Account · full scroll" width={390} height={1100}><PhoneTall><PracShell tab="settings" calProps={{section:'account'}} /></PhoneTall></DCArtboard>
+        <DCArtboard id="mob-full-practice" label="Practice · full scroll · dark" width={390} height={1280}><PhoneTall><PracShell tab="settings" dark calProps={{section:'practice'}} /></PhoneTall></DCArtboard>
+      </DCSection>
+
+      <DCSection id="lifecycle-v7" title="Lifecycle & exit · V7" subtitle={<>How a practitioner leaves — with the door left open. <strong>Deactivate</strong> rests the practice (what stops, what carries on, earnings settle Friday as normal) and reactivation is one tap. <strong>Delete</strong> is the <strong>obligations gate</strong>: the live cohort → arc resolution, circle members → the close flow, a co-facilitated leg → handover — “deletion unlocks when these resolve”, the gate visibly opening as rows clear, then the final earnings statement and a warm goodbye. Plus <strong>data export</strong> as a request with a persistent chip, and <strong>email change</strong> where both addresses must answer.</>}>
+        <DCArtboard id="ex-choose" label="Leaving Heelar — deactivate or delete" width={1080} height={760}><Desk><PracShellWeb tab="settings" calProps={{section:'account', exit:'choose'}} /></Desk></DCArtboard>
+        <DCArtboard id="ex-deactivate" label="Deactivate — what stops, what carries on, door open" width={1080} height={820}><Desk><PracShellWeb tab="settings" calProps={{section:'account', exit:'deactivate'}} /></Desk></DCArtboard>
+        <DCArtboard id="ex-delete" label="Delete — the obligations gate (resolve to unlock)" width={1080} height={900}><Desk><PracShellWeb tab="settings" calProps={{section:'account', exit:'delete'}} /></Desk></DCArtboard>
+        <DCArtboard id="ex-email" label="Change email — both addresses must answer" width={1080} height={760}><Desk><PracShellWeb tab="settings" calProps={{section:'account', exit:'email'}} /></Desk></DCArtboard>
+        <DCArtboard id="ex-export" label="Export your data — requested (chip persists)" width={1080} height={760}><Desk><PracShellWeb tab="settings" calProps={{section:'account', dataRequested:true}} /></Desk></DCArtboard>
+        <DCArtboard id="ex-delete-m" label="Mobile · the obligations gate" width={390} height={900}><PhoneTall><PracShell tab="settings" calProps={{section:'account', exit:'delete'}} /></PhoneTall></DCArtboard>
+        <DCArtboard id="ex-deactivate-m" label="Mobile · deactivate" width={390} height={900}><PhoneTall><PracShell tab="settings" calProps={{section:'account', exit:'deactivate'}} /></PhoneTall></DCArtboard>
+        <DCPostIt x={20} y={-64}>NAMED (policies, not screens): death of an account holder → a support-handled close-with-care path (next-of-kin verified · commitments refunded · content unpublishes unless the estate arranges otherwise). Dormant accounts (2y+) → notice-then-anonymize; window is the advisor’s call. Email change fires the AD5b security notify on the old address.</DCPostIt>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

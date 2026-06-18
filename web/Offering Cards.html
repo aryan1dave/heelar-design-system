@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Offering Cards (redesign + v2 compare)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/offering-cards.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .oc-artboard { width: 100%; height: 100%; --font-display: var(--font-body); --font-text: var(--font-body); }
+  .oc-stage   { background: var(--sand-100); padding: 40px 36px; min-height: 100%; }
+  .oc-stage-soft { background: var(--sand-50); padding: 40px 36px; min-height: 100%; }
+  .oc-row-section h2 {
+    font-family: 'Poppins', sans-serif; font-weight: 300;
+    font-size: 22px; letter-spacing: -0.014em; color: var(--ink-900);
+    margin-bottom: 4px;
+  }
+  .oc-row-section h2 em {
+    font-family: 'Lora', serif; font-style: italic; font-weight: 500;
+    color: var(--royale-green);
+  }
+  .oc-row-section .sub {
+    font-size: 13px; color: var(--ink-700); margin-bottom: 22px;
+    line-height: 1.55; max-width: 60ch;
+  }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="heelar-cover.jsx"></script>
+<script type="text/babel" src="screens-listing-cards-v2.jsx"></script>
+<script type="text/babel" src="../client/offering-cards.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard } = window;
+const { OfferingCard, OC_DATA, OC_HERO, OC_FEED_SAMPLE,
+        HeroCinematic, HeroDated, HeroQuoted, HeroCohort, HERO_VARIANT_DATA } = window;
+const { FeedGrid: V2FeedGrid, DensityCompare: V2DensityCompare } = window.ListingCardsV2;
+
+// ─── helpers ──────────────────────────────────────────────────
+function HeroRow({ tag = "Featured this week", items }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div style={{
+        fontSize: 11, fontWeight: 600, letterSpacing: '0.18em',
+        textTransform: 'uppercase', color: 'var(--royale-green)',
+        display: 'inline-flex', alignItems: 'center', gap: 12,
+      }}>
+        <span style={{ width: 28, height: 1, background: 'currentColor', opacity: 0.55 }} />
+        {tag}
+      </div>
+      <div style={{ display: 'flex', gap: 18, overflow: 'hidden' }}>
+        {items.map((it, i) => (
+          <div key={i} style={{ width: 320, flexShrink: 0 }}>
+            <OfferingCard density="discovery" {...it} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CompactGrid({ items }) {
+  return (
+    <div style={{
+      display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '24px 18px',
+    }}>
+      {items.map((it, i) => (
+        <OfferingCard key={i} density="compact" {...it} />
+      ))}
+    </div>
+  );
+}
+
+// ─── App ─────────────────────────────────────────────────────
+function App() {
+  return (
+    <DesignCanvas
+      title="Offering cards · redesigned"
+      subtitle={<>
+        Five types · three densities · <strong>five hero variants</strong>. Photography over painted abstracts. Stronger practitioner presence.
+        Per-type structural micro-variations — workshops lead with date, circles lead with cadence, journeys with cohort start.
+        Athelas (Heart Voice) earns its place on practitioner names and title accents. <strong>Compare to v2 at the bottom.</strong>
+      </>}
+      defaultZoom={0.42}
+    >
+
+      {/* ─── 0 · HERO VARIANTS ─── */}
+      <DCSection
+        id="hero-variants"
+        title="Hero variants · five rhetorical moves"
+        subtitle={<>Each variant answers a different question. Signature is the default — most offerings fit here. The others earn their place when their move IS the pitch: cinematic when the photo carries, dated when WHEN matters most, quoted when social proof leads, cohort when STRUCTURE leads. Pick by the offering, not the slot.</>}
+      >
+        <DCArtboard id="hero-signature" label="1 · Signature — the default · balanced + photographic" width={1280} height={640}>
+          <div className="oc-artboard oc-host">
+            <div className="oc-stage">
+              <OfferingCard {...OC_HERO} />
+            </div>
+          </div>
+        </DCArtboard>
+
+        <DCArtboard id="hero-cinematic" label="2 · Cinematic — when the photograph IS the pitch" width={1280} height={620}>
+          <div className="oc-artboard oc-host">
+            <div className="oc-stage">
+              <HeroCinematic {...HERO_VARIANT_DATA.cinematic} />
+            </div>
+          </div>
+        </DCArtboard>
+
+        <DCArtboard id="hero-dated" label="3 · Dated — when WHEN is the lead (workshops)" width={1280} height={540}>
+          <div className="oc-artboard oc-host">
+            <div className="oc-stage">
+              <HeroDated {...HERO_VARIANT_DATA.dated} />
+            </div>
+          </div>
+        </DCArtboard>
+
+        <DCArtboard id="hero-quoted" label="4 · Quoted — when proof leads · member voice" width={1280} height={760}>
+          <div className="oc-artboard oc-host">
+            <div className="oc-stage">
+              <HeroQuoted {...HERO_VARIANT_DATA.quoted} />
+            </div>
+          </div>
+        </DCArtboard>
+
+        <DCArtboard id="hero-cohort" label="5 · Cohort arc — when STRUCTURE leads (journeys)" width={1280} height={700}>
+          <div className="oc-artboard oc-host">
+            <div className="oc-stage">
+              <HeroCohort {...HERO_VARIANT_DATA.cohort} />
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 1 · THE ATOM AT THREE DENSITIES ─── */}
+      <DCSection
+        id="density"
+        title="One offering · three densities"
+        subtitle="Same Circle, three placements. Compact = feed default. Discovery = featured rows + side rails. Hero = top-of-section editorial moment."
+      >
+        <DCArtboard id="density-stillness" label="Stillness Circle · Compact · Discovery · Hero" width={1280} height={620}>
+          <div className="oc-artboard oc-host">
+            <div className="oc-stage" style={{ display: 'grid', gridTemplateColumns: '260px 340px 1fr', gap: 28, alignItems: 'start' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <div style={{ fontSize: 10.5, color: 'var(--sand-500)', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase' }}>1 · Compact</div>
+                <OfferingCard density="compact" {...OC_DATA.circle} />
+                <div style={{ fontSize: 11.5, color: 'var(--ink-700)', lineHeight: 1.55 }}>Feed default. 4-across grid at scale. Type strip + cover + title + facts + price.</div>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <div style={{ fontSize: 10.5, color: 'var(--sand-500)', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase' }}>2 · Discovery</div>
+                <OfferingCard density="discovery" {...OC_DATA.circle} />
+                <div style={{ fontSize: 11.5, color: 'var(--ink-700)', lineHeight: 1.55 }}>Featured rows. Practitioner pinned to cover. Rating + price in foot.</div>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                <div style={{ fontSize: 10.5, color: 'var(--sand-500)', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase' }}>3 · Hero</div>
+                <OfferingCard {...OC_HERO} />
+                <div style={{ fontSize: 11.5, color: 'var(--ink-700)', lineHeight: 1.55 }}>Editorial moment. Split layout. Lora-italic tagline. CTA at foot.</div>
+              </div>
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 2 · ONE OF EACH TYPE ─── */}
+      <DCSection
+        id="types"
+        title="One of each type · five accents, five fact shapes"
+        subtitle="Workshops lead with the date. Circles lead with the cadence. Journeys lead with cohort start. Sessions and courses lead with the format. The structural variation lives in the facts region; the rest of the card is constant."
+      >
+        <DCArtboard id="types-discovery" label="Discovery density · Session · Course · Workshop · Circle · Journey" width={1640} height={560}>
+          <div className="oc-artboard oc-host">
+            <div className="oc-stage" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 18 }}>
+              <OfferingCard density="discovery" {...OC_DATA.session}  />
+              <OfferingCard density="discovery" {...OC_DATA.course}   />
+              <OfferingCard density="discovery" {...OC_DATA.workshop} />
+              <OfferingCard density="discovery" {...OC_DATA.circle}   />
+              <OfferingCard density="discovery" {...OC_DATA.journey}  />
+            </div>
+          </div>
+        </DCArtboard>
+        <DCArtboard id="types-compact" label="Compact density · same five at feed scale" width={1280} height={500}>
+          <div className="oc-artboard oc-host">
+            <div className="oc-stage" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 16 }}>
+              <OfferingCard density="compact" {...OC_DATA.session}  />
+              <OfferingCard density="compact" {...OC_DATA.course}   />
+              <OfferingCard density="compact" {...OC_DATA.workshop} />
+              <OfferingCard density="compact" {...OC_DATA.circle}   />
+              <OfferingCard density="compact" {...OC_DATA.journey}  />
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 3 · IN CONTEXT — featured row + grid ─── */}
+      <DCSection
+        id="context"
+        title="In context · how a Find page might compose them"
+        subtitle="Discovery cards in a featured horizontal rail (3 visible, scrollable). Compact cards in the all-results grid below. This is the shape — not the Find page itself, which we'll build separately."
+      >
+        <DCArtboard id="context-page" label="Featured rail + grid composition" width={1280} height={1480}>
+          <div className="oc-artboard oc-host">
+            <div className="oc-stage" style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
+              <div className="oc-row-section">
+                <h2>Find your <em>practice</em></h2>
+                <div className="sub">A glimpse of how the redesigned cards compose on a paid-offerings page. Featured rail at top, all-results grid below.</div>
+              </div>
+
+              <HeroRow tag="Featured this week" items={[
+                OC_DATA.workshop, OC_DATA.session, OC_DATA.journey,
+              ]} />
+
+              <HeroRow tag="Continuing your Mind season" items={[
+                OC_DATA.course, OC_DATA.circle, OC_FEED_SAMPLE[4],
+              ]} />
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                <div style={{
+                  fontSize: 11, fontWeight: 600, letterSpacing: '0.18em',
+                  textTransform: 'uppercase', color: 'var(--royale-green)',
+                  display: 'inline-flex', alignItems: 'center', gap: 12,
+                }}>
+                  <span style={{ width: 28, height: 1, background: 'currentColor', opacity: 0.55 }} />
+                  All offerings · 1,284
+                </div>
+                <CompactGrid items={OC_FEED_SAMPLE.slice(0, 8)} />
+              </div>
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 4 · SAVED / FILLING / NEW STATES ─── */}
+      <DCSection
+        id="states"
+        title="States · saved, new, filling fast"
+        subtitle="The status pill (top-left of cover) carries calm scarcity. The save heart (top-right) fills when saved. Nothing else lights up — restraint is the brand."
+      >
+        <DCArtboard id="states-row" label="Saved · New · Filling · Default" width={1280} height={520}>
+          <div className="oc-artboard oc-host">
+            <div className="oc-stage" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 18 }}>
+              <OfferingCard density="discovery" {...OC_DATA.session} saved={true} />
+              <OfferingCard density="discovery" {...OC_DATA.workshop} status="Filling fast" />
+              <OfferingCard density="discovery" {...OC_DATA.journey} status="Cohort opens Jun 17" />
+              <OfferingCard density="discovery" {...OC_DATA.circle} status="New this month" />
+            </div>
+          </div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 5 · COMPARE TO V2 ─── */}
+      <DCSection
+        id="compare-v2"
+        title="Compare · v2 (painted covers, identical structure)"
+        subtitle="The system we had. Same offerings, painted abstract covers, identical structure across types. Useful reference. Note the lack of practitioner presence and the absence of structural variation per type."
+      >
+        <DCArtboard id="v2-density" label="v2 · Density compare" width={1280} height={720}>
+          <div className="oc-artboard"><V2DensityCompare /></div>
+        </DCArtboard>
+        <DCArtboard id="v2-feed" label="v2 · For You feed at scale" width={1280} height={1080}>
+          <div className="oc-artboard"><V2FeedGrid /></div>
+        </DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

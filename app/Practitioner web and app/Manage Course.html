@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Manage a course offering (learners + lesson progress)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-dashboard.css" />
+<link rel="stylesheet" href="../../client/prac-shell.css" />
+<link rel="stylesheet" href="../../client/prac-calendar.css" />
+<link rel="stylesheet" href="../../client/app-session.css" />
+<link rel="stylesheet" href="../../client/app-you.css" />
+<link rel="stylesheet" href="../../client/app-course.css" />
+<link rel="stylesheet" href="../../client/app-course-home.css" />
+<link rel="stylesheet" href="../../client/app-lesson.css" />
+<link rel="stylesheet" href="../../client/course.css" />
+<link rel="stylesheet" href="../../client/prac-manage-audio.css" />
+<link rel="stylesheet" href="../../client/prac-manage-session.css" />
+<link rel="stylesheet" href="../../client/prac-manage-course.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:14px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .phone-tall { width:390px; height:100%; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-tall .phone-screen { height:100%; } .phone-tall .ma.mobile { height:auto; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/course-data.jsx"></script>
+<script type="text/babel" src="../../client/you-hub-data.jsx"></script>
+<script type="text/babel" src="../../client/course-home-data.jsx"></script>
+<script type="text/babel" src="../../client/lesson-view-data.jsx"></script>
+<script type="text/babel" src="../../client/app-session.jsx"></script>
+<script type="text/babel" src="../../client/app-you.jsx"></script>
+<script type="text/babel" src="../../client/app-course.jsx"></script>
+<script type="text/babel" src="../../client/app-course-book.jsx"></script>
+<script type="text/babel" src="../../client/app-course-home.jsx"></script>
+<script type="text/babel" src="../../client/app-lesson.jsx"></script>
+<script type="text/babel" src="../../client/course-page-a.jsx"></script>
+<script type="text/babel" src="../../client/course-page-b.jsx"></script>
+<script type="text/babel" src="../../client/prac-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-dashboard.jsx"></script>
+<script type="text/babel" src="../../client/prac-course-data.jsx"></script>
+<script type="text/babel" src="../../client/prac-manage-course.jsx"></script>
+<script type="text/babel" src="../../client/prac-shell.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracShell, PracShellWeb } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+function PhoneTall({ children }){ return <div className="phone-tall"><div className="phone-screen">{children}</div></div>; }
+const lMid = () => window.CRS_LEARNERS.active[0];
+const lStalled = () => window.CRS_LEARNERS.active[2];
+const lDone = () => window.CRS_LEARNERS.completed[0];
+const lEligible = () => window.CRS_LEARNERS.completed[1];
+const lNew = () => window.CRS_LEARNERS.notstarted[0];
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Manage a course · enrolled learners + lesson progress"
+      subtitle={<>Offerings → tap a course. A course is enrolled <strong>learners</strong> moving through a curriculum — not 1:1 bookings. Segmented <strong>Learners · Stats · Preview · Edit</strong>. Cohort overview + per-learner progress (“Lesson 4 of 8”), certificates on completion, the continuity care-spirit (a learner’s journey with you, warm not clinical), gentle encouragement for stalled learners (invitation, never a nag). Course purple accent. Every state, both surfaces, dark.</>}
+      defaultZoom={0.38}>
+
+      <DCSection id="web-learn" title="Desktop · Learners (the cohort)" subtitle="A cohort overview (enrolled · completing · certificates · 'where learners are' lesson-reach with the lesson-5 dip flagged as care, not a funnel) + Active/Completed/Not-started, each learner with a progress bar + status + certificate affordance.">
+        <DCArtboard id="web-active" label="Learners · Active (in progress)" width={1280} height={1040}><Desk><PracShellWeb tab="manage-course" calProps={{tab:'learners', lfilter:'active'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-completed" label="Learners · Completed (certificate issued / ready)" width={1280} height={920}><Desk><PracShellWeb tab="manage-course" calProps={{tab:'learners', lfilter:'completed'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-sheet" title="Desktop · the learner panel (continuity + certificate)" subtitle="Tap a learner → their journey with you: where they are, your private note, message/view-client/manage-enrollment. Completed → issue/view the on-chain certificate. Stalled → a gentle encourage (invitation, never guilt).">
+        <DCArtboard id="web-l-mid" label="In progress · lesson 6 of 8 + your note" width={1280} height={1040}><Desk><PracShellWeb tab="manage-course" calProps={{tab:'learners', learner:lMid()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-l-stalled" label="Stalled · gentle encourage" width={1280} height={1040}><Desk><PracShellWeb tab="manage-course" calProps={{tab:'learners', learner:lStalled()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-l-eligible" label="Completed · certificate ready to issue" width={1280} height={920}><Desk><PracShellWeb tab="manage-course" calProps={{tab:'learners', lfilter:'completed', learner:lEligible()}} /></Desk></DCArtboard>
+        <DCArtboard id="web-l-new" label="Enrolled · not started → welcome" width={1280} height={760}><Desk><PracShellWeb tab="manage-course" calProps={{tab:'learners', lfilter:'notstarted', learner:lNew()}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="web-rest" title="Desktop · Stats · Preview · Edit + states" subtitle="Stats (enrolled · completing · certificates · revenue · lesson-by-lesson · reflections, sample-marked). Preview (real native Course Home + web Course page). Edit (authoring entry + offering actions). Draft & dark.">
+        <DCArtboard id="web-stats" label="Stats" width={1280} height={1160}><Desk><PracShellWeb tab="manage-course" calProps={{tab:'stats'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-preview" label="Preview — real Course Home" width={1280} height={1000}><Desk><PracShellWeb tab="manage-course" calProps={{tab:'preview'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-edit" label="Edit — authoring entry (Curriculum/Cadence/Drip/Pricing/Cert)" width={1280} height={920}><Desk><PracShellWeb tab="manage-course" calProps={{tab:'edit'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-zero" label="No enrollments yet" width={1280} height={640}><Desk><PracShellWeb tab="manage-course" calProps={{tab:'learners', state:'zero'}} /></Desk></DCArtboard>
+        <DCArtboard id="web-dark" label="Learners · dark" width={1280} height={1040}><Desk><PracShellWeb tab="manage-course" dark calProps={{tab:'learners'}} /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob" title="Mobile · the management view" subtitle="Glass top bar + back; cover with glass Course + status pills; segmented Learners / Stats / Preview / Edit; learner card → sheet with progress + certificate + actions.">
+        <DCArtboard id="mob-learn" label="Learners · Active" width={390} height={844}><Phone><PracShell tab="manage-course" calProps={{tab:'learners'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-sheet" label="Learner sheet · in progress" width={390} height={844}><Phone><PracShell tab="manage-course" calProps={{tab:'learners', learner:lMid()}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-cert" label="Learner sheet · certificate ready" width={390} height={844}><Phone><PracShell tab="manage-course" calProps={{tab:'learners', lfilter:'completed', learner:lEligible()}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-stats" label="Stats" width={390} height={844}><Phone><PracShell tab="manage-course" calProps={{tab:'stats'}} /></Phone></DCArtboard>
+        <DCArtboard id="mob-dark" label="Learners · dark" width={390} height={844}><Phone><PracShell tab="manage-course" dark calProps={{tab:'learners'}} /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mob-full" title="Mobile · full scrolled" subtitle="Learners and Stats end-to-end.">
+        <DCArtboard id="mob-full-learn" label="Learners · full scroll" width={390} height={1340}><PhoneTall><PracShell tab="manage-course" calProps={{tab:'learners'}} /></PhoneTall></DCArtboard>
+        <DCArtboard id="mob-full-stats" label="Stats · full scroll · dark" width={390} height={1560}><PhoneTall><PracShell tab="manage-course" dark calProps={{tab:'stats'}} /></PhoneTall></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

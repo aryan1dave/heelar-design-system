@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Leave a review (client create path)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/review-flow.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+  .deskframe { width:100%; height:100%; border-radius:16px; overflow:hidden; position:relative; background:var(--bg-ground); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/review-flow.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, ReviewFlow } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function Desk({ children }){ return <div className="deskframe">{children}</div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Leave a review (the client create path)"
+      subtitle={<>The one real seam gap, closed. The practitioner already <strong>reads + replies</strong> to reviews — but the client had <strong>no way to leave one</strong>. This is the create path, both surfaces: an <strong>invitation to reflect</strong> (never a 5-star nag), framed as offering something back to the practitioner + helping others find them. Maps to <strong>creator.review</strong> (rating · body · author · target). Mobile = drag-dismiss sheet; desktop = centred modal. Dismissible-stays-dismissed; leaving-is-dignified (editable + withdrawable); no red, no dark patterns.</>}
+      defaultZoom={0.42}>
+
+      <DCSection id="m-flow" title="Mobile · the flow" subtitle="Reached from You · Bookings (a completed booking → ‘Share a reflection’). A calm bottom sheet over the dimmed bookings list. Invitation → write (rating · reflection · resonance tags) → submitting → a quiet thank-you that closes the loop honestly (‘Aaron will see this’). Thumb-zone submit, drag-grip to dismiss.">
+        <DCArtboard id="m-invite" label="1 · Invitation — gentle, dismissible (not a star-first nag)" width={404} height={844}><Phone><ReviewFlow surface="mobile" state="invitation" /></Phone></DCArtboard>
+        <DCArtboard id="m-write" label="2 · Writing — rating + reflection + resonance tags" width={404} height={844}><Phone><ReviewFlow surface="mobile" state="writing" /></Phone></DCArtboard>
+        <DCArtboard id="m-submitting" label="3 · Submitting — breathing star, calm" width={404} height={844}><Phone><ReviewFlow surface="mobile" state="submitting" /></Phone></DCArtboard>
+        <DCArtboard id="m-done" label="4 · Submitted — quiet thank-you, ‘with Aaron now’" width={404} height={844}><Phone><ReviewFlow surface="mobile" state="submitted" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="m-manage" title="Mobile · already reviewed, edit, withdraw, error" subtitle="Leaving is dignified — a shared reflection can be edited or withdrawn. The practitioner’s reply shows the loop is closed. Error stays calm (amber framing, never red) and reassures the words are safe.">
+        <DCArtboard id="m-reviewed" label="Already reviewed — your words + Aaron’s reply · edit/withdraw" width={404} height={844}><Phone><ReviewFlow surface="mobile" state="reviewed" /></Phone></DCArtboard>
+        <DCArtboard id="m-hidden" label="Hidden by the practitioner — still counted (your words stay yours)" width={404} height={844}><Phone><ReviewFlow surface="mobile" state="hidden" /></Phone></DCArtboard>
+        <DCArtboard id="m-withdraw" label="Withdraw — dignified confirm (no guilt)" width={404} height={844}><Phone><ReviewFlow surface="mobile" state="withdraw" /></Phone></DCArtboard>
+        <DCArtboard id="m-error" label="Error — calm, amber, words safe" width={404} height={844}><Phone><ReviewFlow surface="mobile" state="error" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="m-dark" title="Mobile · dark mode" subtitle="Same flow on the evening palette — flips via the semantic tokens (warm dark ground, lifted cards, session-green tuned for contrast). No light-pinned surfaces.">
+        <DCArtboard id="m-invite-d" label="Invitation · dark" width={404} height={844}><Phone><ReviewFlow surface="mobile" state="invitation" dark /></Phone></DCArtboard>
+        <DCArtboard id="m-write-d" label="Writing · dark" width={404} height={844}><Phone><ReviewFlow surface="mobile" state="writing" dark /></Phone></DCArtboard>
+        <DCArtboard id="m-reviewed-d" label="Already reviewed · dark" width={404} height={844}><Phone><ReviewFlow surface="mobile" state="reviewed" dark /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="d-flow" title="Desktop · the flow" subtitle="Same capability, desktop-native: a centred modal over the dimmed bookings history (mouse + keyboard, top-right close). Parity of content + voice + design system — only the container differs.">
+        <DCArtboard id="d-invite" label="1 · Invitation" width={1100} height={720}><Desk><ReviewFlow surface="desktop" state="invitation" /></Desk></DCArtboard>
+        <DCArtboard id="d-write" label="2 · Writing — rating · reflection · resonance tags" width={1100} height={820}><Desk><ReviewFlow surface="desktop" state="writing" /></Desk></DCArtboard>
+        <DCArtboard id="d-done" label="3 · Submitted — quiet thank-you" width={1100} height={720}><Desk><ReviewFlow surface="desktop" state="submitted" /></Desk></DCArtboard>
+        <DCArtboard id="d-reviewed" label="4 · Already reviewed — edit / withdraw + reply" width={1100} height={820}><Desk><ReviewFlow surface="desktop" state="reviewed" /></Desk></DCArtboard>
+      </DCSection>
+
+      <DCSection id="d-edge" title="Desktop · submitting, withdraw, error, dark" subtitle="The remaining states on the wider canvas, mirroring mobile exactly.">
+        <DCArtboard id="d-submitting" label="Submitting" width={1100} height={620}><Desk><ReviewFlow surface="desktop" state="submitting" /></Desk></DCArtboard>
+        <DCArtboard id="d-withdraw" label="Withdraw — dignified confirm" width={1100} height={680}><Desk><ReviewFlow surface="desktop" state="withdraw" /></Desk></DCArtboard>
+        <DCArtboard id="d-error" label="Error — calm amber" width={1100} height={680}><Desk><ReviewFlow surface="desktop" state="error" /></Desk></DCArtboard>
+        <DCArtboard id="d-write-dark" label="Writing · dark" width={1100} height={820}><Desk><ReviewFlow surface="desktop" state="writing" dark /></Desk></DCArtboard>
+        <DCArtboard id="d-hidden" label="Hidden by the practitioner — still counted" width={1100} height={820}><Desk><ReviewFlow surface="desktop" state="hidden" /></Desk></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

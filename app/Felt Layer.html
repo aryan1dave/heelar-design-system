@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — The felt layer (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-felt.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); position:relative; }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/app-felt.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, DCPostIt,
+  ArriveOrb, ReleaseRitual, HapticMap, CalmVsCasino,
+  WidgetHome, LockWidgets,
+  DynamicIsland, LiveActivityLock, EndsCleanly,
+  StateRestore, DarkModeToggle, DynamicType, Interruption } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — The felt layer (the part nobody names, everybody feels)"
+      subtitle={<>App-only · the OS-level details that make Heelar a <strong>premium 2026</strong> app rather than a competent one. Heelar's cut on all of it: <strong>calm, not gamified — soothe, don't stimulate.</strong> Four pieces — <strong>haptics</strong> that confirm real moments (never reward-buzz), <strong>widgets &amp; Live Activities</strong> that invite without nagging (no counts, badges, or streaks), a <strong>Dynamic Island</strong> that honestly mirrors the docking player and ends cleanly, and <strong>lifecycle fit</strong> — reopen exactly where you left, full dark mode with no light flash, Dynamic Type that flexes without clipping, interruptions that pause → resume → restore. Mostly an <strong>engineering + design</strong> collaboration — the WidgetKit / ActivityKit / haptics / state-restoration work is flagged on the boards. Completes the app-only layer; only the end-to-end stitch remains.</>}
+      defaultZoom={0.42}>
+
+      <DCSection id="haptics" title="1 · Calm haptics, not casino haptics" subtitle={<>Subtle haptics lift engagement — but Heelar's must <em>soothe</em>, not reward-buzz. Gentle, sparing, meaningful: only where they confirm or accompany a real moment. Never rapid, buzzy, streak, or achievement haptics; never one on every tap. Always respects the system haptic setting. The interactive boards let you feel the difference.</>}>
+        <DCArtboard id="hp-orb" label="The arrival orb — one soft confirm (tap it)" width={404} height={858}><Phone><ArriveOrb /></Phone></DCArtboard>
+        <DCArtboard id="hp-release" label="Release ritual — a felt build → release (hold)" width={404} height={858}><Phone><ReleaseRitual /></Phone></DCArtboard>
+        <DCArtboard id="hp-map" label="The calm map — every haptic moment" width={404} height={858}><Phone><HapticMap /></Phone></DCArtboard>
+        <DCArtboard id="hp-vs" label="Calm vs casino — the discipline" width={404} height={858}><Phone><CalmVsCasino /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-66}>Engineering: gate every haptic behind a single calm helper; respect the system setting (off → none). No haptic on every tap — sparse and intentional.</DCPostIt>
+      </DCSection>
+
+      <DCSection id="widgets" title="2 · Home & Lock Screen widgets (iOS 26 Liquid Glass)" subtitle="Calm, ambient, invitational — never nagging. Today's gentle invitation, the next session (with a quiet countdown when near), or a practice to continue. Glassy, warm-sand, mark-only — it sits on the home screen like a calm object, not a notification. No counts, no badges, no streaks. Sizes: small (one thing) / medium (next session + a practice); lock-screen: next session or a breath.">
+        <DCArtboard id="wg-small" label="Small widgets — invitation · continue" width={404} height={858}><Phone><WidgetHome which="small" /></Phone></DCArtboard>
+        <DCArtboard id="wg-medium" label="Medium — next session + a practice" width={404} height={858}><Phone><WidgetHome which="medium" /></Phone></DCArtboard>
+        <DCArtboard id="wg-empty" label="Nothing upcoming → a calm breath (never empty-nag)" width={404} height={858}><Phone><WidgetHome which="empty" /></Phone></DCArtboard>
+        <DCArtboard id="wg-lock" label="Lock screen — circular + inline, calm objects" width={404} height={858}><Phone><LockWidgets /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-58}>Ambient and invitational, <em>not</em> growth levers. No counts/badges/streaks anywhere. WidgetKit: small + medium home, circular + rectangular lock.</DCPostIt>
+      </DCSection>
+
+      <DCSection id="liveactivity" title="3 · Live Activities + Dynamic Island" subtitle="The system-level real-time presence — the docking mini-player and sessions, surfaced at OS level. A practice playing shows in the Island and on the Lock Screen (title, progress, pause); tap returns to the player. A session today counts down quietly, then offers ‘Join’ when the room opens. Calm styling, honest controls, and it ends cleanly — no lingering.">
+        <DCArtboard id="la-di-compact" label="Practice playing — Dynamic Island (compact)" width={404} height={858}><Phone><DynamicIsland variant="practice" /></Phone></DCArtboard>
+        <DCArtboard id="la-di-expand" label="Long-press — expanded (title, progress, pause)" width={404} height={858}><Phone><DynamicIsland variant="practice" expanded /></Phone></DCArtboard>
+        <DCArtboard id="la-lock-practice" label="Lock Screen Live Activity — the docking player" width={404} height={858}><Phone><LiveActivityLock variant="practice" /></Phone></DCArtboard>
+        <DCArtboard id="la-session-cd" label="Session nearing — countdown (Island)" width={404} height={858}><Phone><DynamicIsland variant="session" expanded /></Phone></DCArtboard>
+        <DCArtboard id="la-lock-join" label="Room opens → ‘Join’ on the Lock Screen" width={404} height={858}><Phone><LiveActivityLock variant="session" joinable /></Phone></DCArtboard>
+        <DCArtboard id="la-end" label="Ends cleanly — nothing lingers" width={404} height={858}><Phone><EndsCleanly /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-66}>ActivityKit + Dynamic Island. Ties to the docking mini-player (spec 18) — same honest controls, at OS level. Always ends cleanly; eng dependency.</DCPostIt>
+      </DCSection>
+
+      <DCSection id="lifecycle" title="4 · Lifecycle & system fit — says ‘built with care’" subtitle="Reopen exactly where they left — mid-practice resumes, a journal draft stays safe, scroll position holds. Never retrace. Full Dark Mode on every screen (the evening palette already fits — no light flash anywhere). Dynamic Type respected (layouts flex, nothing clips — reading surfaces especially). Background audio survives backgrounding & lock; a call pauses then resumes, and returning restores state.">
+        <DCArtboard id="lc-restore" label="State restoration — reopen exactly there" width={404} height={858}><Phone><StateRestore /></Phone></DCArtboard>
+        <DCArtboard id="lc-dark" label="Dark Mode — every screen, no light flash (toggle)" width={404} height={858}><Phone><DarkModeToggle /></Phone></DCArtboard>
+        <DCArtboard id="lc-type" label="Dynamic Type — flexes, never clips (drag)" width={404} height={858}><Phone><DynamicType /></Phone></DCArtboard>
+        <DCArtboard id="lc-interrupt" label="Interruption — pause → resume → state intact" width={404} height={858}><Phone><Interruption /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-66}>State restoration everywhere; background audio survives backgrounding/lock (spec 18); interruptions restore. Flag: state-restoration is engineering-led.</DCPostIt>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

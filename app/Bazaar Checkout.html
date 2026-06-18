@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Bazaar checkout (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-checkout.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-50,#fdfcfa); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/checkout-data.jsx"></script>
+<script type="text/babel" src="../client/app-checkout.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, CheckoutFlow } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Bazaar checkout (native translation)"
+      subtitle={<>The final screen of the app — a faithful phone translation of <strong>client/checkout.jsx</strong>: the physical-goods purchase flow. <strong>Cart → Address → Delivery → Payment → Confirmation</strong>, each a clean native step with a progress rail. The <strong>running total + primary CTA live in the thumb zone</strong>; tap the total to expand the full order summary — always knowable, <strong>shipping shown from the delivery step on, no surprise costs</strong> (the code’s no-dark-pattern stance, preserved). <strong>Wallet-first</strong> (Apple/Google Pay); card fields are <strong>surfaced for you to enter</strong> — never auto-filled or stored. Soft auth (no forced account), honest sold-out, dignified empty cart. The processing beat is calm and double-submit-guarded; confirmation lands toward <strong>You → Bazaar orders</strong>, closing the loop to the order tracking. GBP, VAT-inclusive, no emoji. <em>Tip: the first board is LIVE — walk Cart → Pay; tap the total to expand the summary.</em></>}
+      defaultZoom={0.5}>
+
+      <DCSection id="flow" title="The flow — Cart → Address → Delivery → Payment → Confirmation" subtitle="Each step is its own native screen with the rail and a thumb-zone total + CTA. The first board is live — walk the whole flow: edit the basket, continue through address and delivery (watch shipping appear — never a surprise), reach payment (wallet-first, you enter your own card), and tap Pay to see the calm processing beat resolve into the confirmation that points to You → Bazaar orders.">
+        <DCArtboard id="ck-live" label="Cart — LIVE (walk the whole flow to Pay)" width={404} height={858}><Phone><CheckoutFlow start="cart" /></Phone></DCArtboard>
+        <DCArtboard id="ck-address" label="Address — saved + autofill, gentle validation" width={404} height={858}><Phone><CheckoutFlow start="address" /></Phone></DCArtboard>
+        <DCArtboard id="ck-delivery" label="Delivery — cost shown, total updates" width={404} height={858}><Phone><CheckoutFlow start="delivery" /></Phone></DCArtboard>
+        <DCArtboard id="ck-payment" label="Payment — wallet-first, you enter your card" width={404} height={858}><Phone><CheckoutFlow start="payment" /></Phone></DCArtboard>
+        <DCArtboard id="ck-confirm" label="Confirmation — placed → You → Bazaar orders" width={404} height={858}><Phone><CheckoutFlow start="confirmation" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="summary" title="The total is always knowable — no surprises" subtitle="The thumb-zone bar shows the running total at every step; tapping it expands the full order summary (items, subtotal, shipping, discount, VAT). Before delivery, shipping reads ‘calculated at delivery’ — honest, never a hidden cost sprung at the end. With a discount or gift, the lines reflect it.">
+        <DCArtboard id="ck-summary-open" label="Summary expanded — every line visible" width={404} height={858}><Phone><CheckoutFlow start="payment" scenario="discount" /></Phone></DCArtboard>
+        <DCArtboard id="ck-gift" label="Gift — note in your hand, prices hidden on slip" width={404} height={858}><Phone><CheckoutFlow start="cart" scenario="gift" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="edges" title="Honest edges — no dark patterns" subtitle="A piece that sold out while it waited is flagged and must be resolved before pay (we won’t let you pay for what we can’t send). A changed price is disclosed before payment. Empty cart is a dignified, warm pointer — not a dead end. Soft auth offers an account without forcing one. A declined card loses nothing. Offline can’t check out — said plainly, basket preserved.">
+        <DCArtboard id="ck-oos" label="Out of stock in cart — resolve before pay" width={404} height={858}><Phone><CheckoutFlow start="cart" scenario="oos" /></Phone></DCArtboard>
+        <DCArtboard id="ck-empty" label="Empty cart — dignified, warm pointer" width={404} height={858}><Phone><CheckoutFlow start="cart" scenario="empty" /></Phone></DCArtboard>
+        <DCArtboard id="ck-auth" label="Soft auth before pay — account offered, not forced" width={404} height={858}><Phone><CheckoutFlow start="authgate" scenario="auth" /></Phone></DCArtboard>
+        <DCArtboard id="ck-declined" label="Card declined — no charge, nothing lost, retry" width={404} height={858}><Phone><CheckoutFlow start="payment" scenario="declined" /></Phone></DCArtboard>
+        <DCArtboard id="ck-region" label="Region not served — honest, points to digital" width={404} height={858}><Phone><CheckoutFlow start="address" scenario="region" /></Phone></DCArtboard>
+        <DCArtboard id="ck-offline" label="Offline — can’t check out, basket safe" width={404} height={858}><Phone><CheckoutFlow start="payment" scenario="offline" /></Phone></DCArtboard>
+        <DCArtboard id="ck-loading" label="Loading — skeleton" width={404} height={858}><Phone><CheckoutFlow start="cart" scenario="loading" /></Phone></DCArtboard>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

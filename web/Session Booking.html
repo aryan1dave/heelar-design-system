@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Session booking (Flow A)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/booking.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .bk-artboard { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/booking-data.jsx"></script>
+<script type="text/babel" src="../client/booking-session.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, SessionBooking, SessionLobby } = window;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Flow A · Session booking"
+      subtitle={<>
+        The commit-and-pay flow opens <strong>over the detail page</strong> (dimmed behind), so Luna and the offering never leave view.
+        Four steps — <strong>time → intake & consent → payment → confirmation</strong> — then the live <strong>lobby</strong>. Timezone-aware (your time + Luna's local time),
+        GBP one-off, consent + payment are explicit. Plus launch states: thin availability and fully-booked waitlist.
+      </>}
+      defaultZoom={0.42}
+    >
+      <DCSection id="flow" title="The four steps · desktop" subtitle="Opens over the dimmed detail page. Step bar shows progress; the offering + practitioner stay pinned in the sheet header.">
+        <DCArtboard id="s-time" label="1 · Pick a time (your tz + Luna's)" width={1180} height={820}>
+          <div className="bk-artboard"><SessionBooking viewport="desktop" step="time" /></div>
+        </DCArtboard>
+        <DCArtboard id="s-intake" label="2 · Intake & consent" width={1180} height={820}>
+          <div className="bk-artboard"><SessionBooking viewport="desktop" step="intake" /></div>
+        </DCArtboard>
+        <DCArtboard id="s-pay" label="3 · Payment (GBP, one-off)" width={1180} height={820}>
+          <div className="bk-artboard"><SessionBooking viewport="desktop" step="pay" /></div>
+        </DCArtboard>
+        <DCArtboard id="s-done" label="4 · Confirmation (where it lives)" width={1180} height={820}>
+          <div className="bk-artboard"><SessionBooking viewport="desktop" step="done" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="mobile" title="The flow · mobile" subtitle="The commit container is a bottom sheet over the detail page; steps are the same.">
+        <DCArtboard id="s-time-m" label="Mobile · time" width={390} height={780}>
+          <div className="bk-artboard"><SessionBooking viewport="mobile" step="time" /></div>
+        </DCArtboard>
+        <DCArtboard id="s-intake-m" label="Mobile · intake & consent" width={390} height={780}>
+          <div className="bk-artboard"><SessionBooking viewport="mobile" step="intake" /></div>
+        </DCArtboard>
+        <DCArtboard id="s-done-m" label="Mobile · confirmation" width={390} height={780}>
+          <div className="bk-artboard"><SessionBooking viewport="mobile" step="done" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="lobby" title="The live lobby · join shortly before" subtitle="Designed now; the room itself waits on the build-vs-integrate call. Camera/mic off until the user joins; Luna admits from the lobby. Never recorded.">
+        <DCArtboard id="s-lobby" label="Desktop · lobby" width={1180} height={760}>
+          <div className="bk-artboard"><SessionLobby viewport="desktop" /></div>
+        </DCArtboard>
+        <DCArtboard id="s-lobby-m" label="Mobile · lobby" width={390} height={760}>
+          <div className="bk-artboard"><SessionLobby viewport="mobile" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="noshow" title="Practitioner no-show · you waited, no one came" subtitle="The hardest cross-actor moment: the client joined, waited, and the practitioner never arrived. After a reasonable wait, a calm state that never blames the client, never leaves them sitting indefinitely — wait a little longer, rebook, or request a full refund, with the money stated plainly. Reassuring, because they showed up for help and no one came.">
+        <DCArtboard id="s-noshow" label="Desktop · no-show" width={1180} height={760}>
+          <div className="bk-artboard"><SessionLobby viewport="desktop" variant="noshow" /></div>
+        </DCArtboard>
+        <DCArtboard id="s-noshow-m" label="Mobile · no-show" width={390} height={800}>
+          <div className="bk-artboard"><SessionLobby viewport="mobile" variant="noshow" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="states" title="Launch states · intentional, not broken" subtitle="At launch volumes these are the common cases. Thin availability shows what exists + a request affordance; fully booked routes to a waitlist.">
+        <DCArtboard id="s-thin" label="Thin availability (one slot all week)" width={1180} height={820}>
+          <div className="bk-artboard"><SessionBooking viewport="desktop" step="time" thin={true} /></div>
+        </DCArtboard>
+        <DCArtboard id="s-waitlist" label="Fully booked · waitlist" width={1180} height={820}>
+          <div className="bk-artboard"><SessionBooking viewport="desktop" step="time" waitlist={true} /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="payment" title="Payment edge cases" subtitle="Returning user (saved card, one-tap), gift card / discount applied with a price breakdown, and a declined card that loses no progress and never charges.">
+        <DCArtboard id="s-saved" label="Returning · saved card (one-tap)" width={1180} height={820}>
+          <div className="bk-artboard"><SessionBooking viewport="desktop" step="pay" payVariant="saved" /></div>
+        </DCArtboard>
+        <DCArtboard id="s-promo" label="Gift card / discount applied" width={1180} height={860}>
+          <div className="bk-artboard"><SessionBooking viewport="desktop" step="pay" payVariant="promo" /></div>
+        </DCArtboard>
+        <DCArtboard id="s-declined" label="Card declined (no charge, no lost progress)" width={1180} height={900}>
+          <div className="bk-artboard"><SessionBooking viewport="desktop" step="pay" payVariant="declined" /></div>
+        </DCArtboard>
+        <DCArtboard id="s-saved-m" label="Mobile · saved card" width={390} height={820}>
+          <div className="bk-artboard"><SessionBooking viewport="mobile" step="pay" payVariant="saved" /></div>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Practitioner app · the Creator (middle tab)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../../client/prac-create.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--bg-ground); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../../client/prac-create-kit.jsx"></script>
+<script type="text/babel" src="../../client/prac-create-offerings.jsx"></script>
+<script type="text/babel" src="../../client/prac-create-content.jsx"></script>
+<script type="text/babel" src="../../client/prac-create.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, PracCreate } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+// Board = a phone artboard. MUST return a real <DCArtboard> element (DCSection
+// matches children by c.type === DCArtboard), so this is a thin element factory,
+// not a wrapper component.
+const Board = (id, label, node) => (
+  <DCArtboard id={id} label={label} width={390} height={844} key={id}><Phone>{node}</Phone></DCArtboard>
+);
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Practitioner app · the Creator"
+      subtitle={<>The middle <strong>Create</strong> tab, built out at last. Tapping it opens the type picker; choosing a type runs that type's phased authoring flow — the mobile companion to Studio's desktop editors. All eight types (session · course · workshop · circle · journey · audio · video · blog), each themed by its own content accent, sharing one calm chrome: glass top bar with live save, a tappable phase rail, thumb-zone footer, a final read-through, and a publish sheet. Poppins throughout, shadows not borders, amber never red, sentence case. Every field is live — type, toggle, step, pick.</>}
+      defaultZoom={0.42}>
+
+      <DCSection id="entry" title="The entry — the type picker" subtitle="What the middle tab opens to. Offerings (booked / enrolled / subscribed) sit above on-demand Content. Each row carries its type glyph and accent. This is the one screen that was missing the next step.">
+        {Board("picker","Type picker — light", <PracCreate picker sample="Tap any type →" />)}
+        {Board("picker-dark","Type picker — dark", <PracCreate picker dark sample="Evening" />)}
+      </DCSection>
+
+      <DCSection id="session" title="Session — the full seven-phase flow" subtitle="One-to-one or small group. The complete arc end to end: intent → description → shape → availability → exchange → care touches → review, then the publish sheet. Royale-green throughout.">
+        {Board("s1","01 · Intent", <PracCreate type="session" phase={0} sample="Live fields" />)}
+        {Board("s2","02 · Description", <PracCreate type="session" phase={1} />)}
+        {Board("s3","03 · Shape", <PracCreate type="session" phase={2} />)}
+        {Board("s4","04 · Availability", <PracCreate type="session" phase={3} />)}
+        {Board("s5","05 · Exchange", <PracCreate type="session" phase={4} />)}
+        {Board("s6","06 · Care touches", <PracCreate type="session" phase={5} />)}
+        {Board("s7","07 · Review", <PracCreate type="session" phase={6} />)}
+        {Board("s8","Publish sheet", <PracCreate type="session" phase={6} sheet />)}
+      </DCSection>
+
+      <DCSection id="course" title="Course — guided arc with a curriculum" subtitle="The deltas from a session: a draggable curriculum builder, a drip-release schedule (with the quiet 'Module 3 unlocks Thursday' line), and a welcome cadence. Course-purple.">
+        {Board("c1","01 · Intent", <PracCreate type="course" phase={0} />)}
+        {Board("c2","03 · Curriculum", <PracCreate type="course" phase={2} sample="Reorderable" />)}
+        {Board("c3","04 · Drip schedule", <PracCreate type="course" phase={3} />)}
+        {Board("c4","06 · Welcome cadence", <PracCreate type="course" phase={5} />)}
+        {Board("c5","07 · Review", <PracCreate type="course" phase={6} />)}
+      </DCSection>
+
+      <DCSection id="workshop" title="Workshop — one gathering, one time" subtitle="A single event: date, start, duration, venue, seats; a care-and-materials pass; enrollment with the cohort-window refund line. Workshop-orange.">
+        {Board("w1","01 · Intent", <PracCreate type="workshop" phase={0} />)}
+        {Board("w2","03 · The event", <PracCreate type="workshop" phase={2} sample="Date + venue" />)}
+        {Board("w3","04 · Care & materials", <PracCreate type="workshop" phase={3} />)}
+        {Board("w4","05 · Enrollment", <PracCreate type="workshop" phase={4} />)}
+        {Board("w5","Review", <PracCreate type="workshop" phase={6} />)}
+      </DCSection>
+
+      <DCSection id="circle" title="Circle — a room that returns" subtitle="Recurring by nature: a rhythm (cadence + day + time), membership (size + how people join), and the rituals that hold the container. Circle-teal.">
+        {Board("ci1","01 · Intent", <PracCreate type="circle" phase={0} />)}
+        {Board("ci2","03 · Rhythm", <PracCreate type="circle" phase={2} sample="Day + cadence" />)}
+        {Board("ci3","04 · Membership", <PracCreate type="circle" phase={3} />)}
+        {Board("ci4","05 · Rituals & container", <PracCreate type="circle" phase={4} />)}
+        {Board("ci5","Review", <PracCreate type="circle" phase={6} />)}
+      </DCSection>
+
+      <DCSection id="journey" title="Journey — a season-long arc" subtitle="The longest container: compose chapters across many weeks, enroll as a cohort, and design the close. Journey-terracotta.">
+        {Board("j1","01 · Intent", <PracCreate type="journey" phase={0} />)}
+        {Board("j2","03 · Compose", <PracCreate type="journey" phase={2} sample="Chapters" />)}
+        {Board("j3","04 · Enrollment", <PracCreate type="journey" phase={3} />)}
+        {Board("j4","06 · The close", <PracCreate type="journey" phase={5} />)}
+        {Board("j5","Review", <PracCreate type="journey" phase={6} />)}
+      </DCSection>
+
+      <DCSection id="content" title="Content — on-demand (audio · video · blog)" subtitle="Shorter, upload-led flows: about → the media → finishing touches → review. Audio carries bells & guidance; video carries captions & transcode; blog carries a template + a live word-count writer.">
+        {Board("au1","Audio · 02 · The recording", <PracCreate type="audio" phase={1} sample="Quality check" />)}
+        {Board("au2","Audio · 03 · Bells & guidance", <PracCreate type="audio" phase={2} />)}
+        {Board("au3","Audio · Review", <PracCreate type="audio" phase={3} />)}
+        {Board("vi1","Video · 02 · The recording", <PracCreate type="video" phase={1} sample="Transcode" />)}
+        {Board("vi2","Video · 03 · Captions", <PracCreate type="video" phase={2} />)}
+        {Board("bl1","Blog · 02 · Template", <PracCreate type="blog" phase={1} />)}
+        {Board("bl2","Blog · 03 · Write", <PracCreate type="blog" phase={2} sample="Live word count" />)}
+        {Board("bl3","Blog · Review", <PracCreate type="blog" phase={3} />)}
+      </DCSection>
+
+      <DCSection id="dark" title="Dark mode — the evening flip" subtitle="Every flow inherits the app's evening theme. The accents lift for legibility; the ground goes warm-dark.">
+        {Board("d1","Session · Shape · dark", <PracCreate type="session" phase={2} dark />)}
+        {Board("d2","Course · Curriculum · dark", <PracCreate type="course" phase={2} dark />)}
+        {Board("d3","Audio · Bells · dark", <PracCreate type="audio" phase={2} dark />)}
+        {Board("d4","Journey · Review · dark", <PracCreate type="journey" phase={5} dark />)}
+        {Board("d5","Publish sheet · dark", <PracCreate type="circle" phase={6} sheet dark />)}
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

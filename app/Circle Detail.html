@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Circle detail + join (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-session.css" />
+<link rel="stylesheet" href="../client/app-circle.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-150); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/app-report.jsx"></script>
+<script type="text/babel" src="../client/app-session.jsx"></script>
+<script type="text/babel" src="../client/app-circle.jsx"></script>
+<script type="text/babel" src="../client/app-circle-book.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, CircleDetail } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Circle detail + join (native translation)"
+      subtitle={<>The web circle UX, translated to phone ergonomics on the proven session pattern. A circle is a <strong>recurring membership</strong> — the only subscription. Its heart is <strong>the room</strong> (the same men returning) and <strong>the rhythm</strong> (monthly, eleven Sundays so far). Join is a bottom sheet: about → terms (<strong>renews monthly · cancel any time</strong>, dignified, no trap) → pay → welcome to the circle, landing in circle home. Accent = circle teal. <em>Tip: the first board is live — tap “Join the circle.”</em></>}
+      defaultZoom={0.5}>
+      <DCSection id="detail" title="The detail surface" subtitle="Full-bleed hero, a rhythm card (monthly cadence + next sitting + ‘3 seats open’), the Letter (Theo’s voice — ‘I hold the room, I don’t direct it’), THE ROOM (the actual men who return, not a count), THE RHYTHM (eleven months of gathering themes), membership includes, notes from the room, and the agreements. Full-season & paused covered.">
+        <DCArtboard id="ci-live" label="Detail · live (tap to join)" width={404} height={858}><Phone><CircleDetail avail="open" /></Phone></DCArtboard>
+        <DCArtboard id="ci-full" label="Full season → apply next" width={404} height={858}><Phone><CircleDetail avail="full" /></Phone></DCArtboard>
+        <DCArtboard id="ci-paused" label="Practitioner paused" width={404} height={858}><Phone><CircleDetail avail="paused" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="scrolled" title="The detail, section by section" subtitle="Every screen as scrolled — the rhythm card, the Letter, the room, the rhythm timeline, membership, and the agreements (accordions).">
+        <DCArtboard id="ci-title" label="Title · rhythm card · facts" width={404} height={858}><Phone><CircleDetail avail="open" initScroll=".sd-head" /></Phone></DCArtboard>
+        <DCArtboard id="ci-room" label="The room (who returns)" width={404} height={858}><Phone><CircleDetail avail="open" initScroll=".ci-room" /></Phone></DCArtboard>
+        <DCArtboard id="ci-rhythm" label="The rhythm (eleven Sundays)" width={404} height={858}><Phone><CircleDetail avail="open" initScroll=".ci-rhythm" /></Phone></DCArtboard>
+        <DCArtboard id="ci-agree" label="The agreements" width={404} height={858}><Phone><CircleDetail avail="open" initScroll=".sd-rx" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="flow" title="The join sheet — the recurring-membership flow" subtitle="About (the rhythm, who you’ll sit with, what membership includes) → terms (renews monthly, cancel any time, you keep your seat through the paid month — explicit and dignified, never a trap; consents not pre-checked) → pay → ‘welcome to the circle’, landing in circle home.">
+        <DCArtboard id="j-overview" label="1 · About the circle" width={404} height={858}><Phone><CircleDetail avail="open" booking="overview" /></Phone></DCArtboard>
+        <DCArtboard id="j-terms" label="2 · Membership terms" width={404} height={858}><Phone><CircleDetail avail="open" booking="terms" /></Phone></DCArtboard>
+        <DCArtboard id="j-pay" label="3 · Pay" width={404} height={858}><Phone><CircleDetail avail="open" booking="pay" /></Phone></DCArtboard>
+        <DCArtboard id="j-done" label="4 · Welcome → circle home" width={404} height={858}><Phone><CircleDetail avail="open" booking="done" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="states" title="Shared states" subtitle="Reproduced in the native sheet: full season → apply for next season (not a dead end), the processing beat, card declined, returning saved card, soft auth before pay, offline, and the loading skeleton.">
+        <DCArtboard id="s-full" label="Full · apply next season" width={404} height={858}><Phone><CircleDetail avail="open" booking="full" /></Phone></DCArtboard>
+        <DCArtboard id="s-processing" label="Processing beat" width={404} height={858}><Phone><CircleDetail avail="open" booking="processing" /></Phone></DCArtboard>
+        <DCArtboard id="s-declined" label="Card declined" width={404} height={858}><Phone><CircleDetail avail="open" booking="declined" /></Phone></DCArtboard>
+        <DCArtboard id="s-saved" label="Returning · saved card" width={404} height={858}><Phone><CircleDetail avail="open" booking="saved" /></Phone></DCArtboard>
+        <DCArtboard id="s-auth" label="Soft auth before pay" width={404} height={858}><Phone><CircleDetail avail="open" booking="auth" /></Phone></DCArtboard>
+        <DCArtboard id="s-offline" label="Offline · seat safe" width={404} height={858}><Phone><CircleDetail avail="open" booking="offline" /></Phone></DCArtboard>
+        <DCArtboard id="s-loading" label="Loading · skeleton" width={404} height={858}><Phone><CircleDetail avail="loading" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="creator" title="Creator-configured variants" subtitle="A circle isn’t one shape — the practitioner sets these in the creator. Application-gated (Theo reads each request, no charge until a seat is offered → request → pending); a commitment minimum (e.g. ‘3 months together, then cancel any time’ — honest, not a trap); pausing a seat (distinct from leaving — life pulls you away, the seat is held); and a non-monthly cadence (weekly / biweekly gatherings, billed monthly all the same).">
+        <DCArtboard id="cv-gated-detail" label="Gated · ‘Request a seat’" width={404} height={858}><Phone><CircleDetail avail="open" mode="gated" /></Phone></DCArtboard>
+        <DCArtboard id="cv-gated-apply" label="Gated · the application" width={404} height={858}><Phone><CircleDetail avail="open" mode="gated" booking="apply" /></Phone></DCArtboard>
+        <DCArtboard id="cv-gated-pending" label="Gated · request sent → pending" width={404} height={858}><Phone><CircleDetail avail="open" mode="gated" booking="done" /></Phone></DCArtboard>
+        <DCArtboard id="cv-commit-detail" label="Commitment · ‘3 months, then cancel’" width={404} height={858}><Phone><CircleDetail avail="open" commit="3 months" /></Phone></DCArtboard>
+        <DCArtboard id="cv-commit-terms" label="Commitment · the terms" width={404} height={858}><Phone><CircleDetail avail="open" commit="3 months" booking="terms" /></Phone></DCArtboard>
+        <DCArtboard id="cv-pause-terms" label="Pause · step away, seat held" width={404} height={858}><Phone><CircleDetail avail="open" booking="terms" /></Phone></DCArtboard>
+        <DCArtboard id="cv-weekly" label="Cadence · a weekly circle" width={404} height={858}><Phone><CircleDetail avail="open" cadence="weekly" initScroll=".sd-head" /></Phone></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

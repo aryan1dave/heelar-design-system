@@ -1,0 +1,169 @@
+/* ═══════════════════════════════════════════════════════════
+   HEELAR STUDIO — TOKENS
+   Extends neurodesign/tokens.css with Studio's additions.
+   Drop-in via @import or paste into the canonical token file.
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─── BRAND + SERVICE (locked from brief) ─── */
+  --royale-green: #0f4e29;
+  --tea-green: #ACD790;
+  --accent-green: #12B76A;
+  --green-900: #004520;
+  --green-800: #005a2a;
+  --green-700: #007038;
+  --green-600: #008548;
+  --green-500: #009B5C;
+  --green-400: #36AF74;
+  --green-300: #64C38E;
+  --green-200: #8FD5AC;
+  --green-100: #BCE7CC;
+  --green-50:  #E8F7EE;
+  --green-mist: #e8f0ec;
+
+  --purple-900: #462E8A;
+  --purple-100: #E6CFE4;
+  --purple-50:  #F7EDF5;
+
+  --orange-600: #a96127;
+  --orange-100: #FFF1E3;
+
+  --teal-600: #0e7490;
+  --teal-50:  #e6f7fa;
+
+  --accent-session: var(--royale-green);
+  --accent-course: var(--purple-900);
+  --accent-workshop: var(--orange-600);
+  --accent-circle: var(--teal-600);
+
+  /* ─── CONTENT + JOURNEY (proposed in Studio/00 Direction) ─── */
+  --ink-slate: #2a3a44;           /* video */
+  --ink-slate-soft: #f1f3f4;
+  --ink-dusk:  #7d6b8a;           /* audio */
+  --ink-dusk-soft: #f5f3f7;
+  --ink-ochre: #8b6940;           /* blog */
+  --ink-ochre-soft: #f6f1e9;
+  --gold-leaf: #b89058;           /* heelar+ */
+  --gold-leaf-soft: #f8f1e3;
+  --ink-night: #2c3a5e;           /* learning journey */
+  --ink-night-soft: #eef0f6;
+
+  --accent-video:   var(--ink-slate);
+  --accent-audio:   var(--ink-dusk);
+  --accent-blog:    var(--ink-ochre);
+  --accent-plus:    var(--gold-leaf);
+  --accent-journey: var(--ink-night);
+
+  /* ─── SAND + INK ─── */
+  --sand-50:  #fdfcfa;
+  --sand-100: #f9f7f4;
+  --sand-200: #f0ece5;
+  --sand-300: #e0d9ce;
+  --sand-400: #c4baa8;
+  --sand-500: #9c917e;
+  --ink-900: #1a1710;
+  --ink-800: #2a2618;
+  --ink-700: #3d3929;
+
+  /* ─── SEMANTIC (no red) ─── */
+  --error:   #B45309;
+  --warning: #F79009;
+  --success: #12B76A;
+  --info:    #2563eb;
+
+  /* ─── TYPE ─── */
+  --font-body:   'Poppins', system-ui, -apple-system, sans-serif;
+  --font-heart:  'Poppins', system-ui, -apple-system, sans-serif; /* italic, no serif */
+  --font-system: 'Inter',   system-ui, sans-serif;
+
+  /* Scale */
+  --text-xs: 10px;
+  --text-sm: 11px;
+  --text-base: 12px;
+  --text-md: 13px;
+  --text-lg: 14px;
+  --text-xl: 15px;
+  --text-2xl: 16px;
+  --text-3xl: 18px;
+  --text-4xl: 20px;
+  --text-5xl: 24px;
+  --text-6xl: 30px;
+  --text-7xl: 36px;
+  --text-8xl: 42px;
+  --text-9xl: 48px;
+
+  /* ─── RADIUS ─── */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-4xl: 24px;
+  --radius-full: 100px;
+
+  /* ─── SHADOWS ─── */
+  --shadow-card: 0 1px 3px rgba(26,23,16,0.06), 0 4px 16px rgba(26,23,16,0.04);
+  --shadow-hover: 0 8px 32px rgba(26,23,16,0.10), 0 2px 8px rgba(26,23,16,0.06);
+  --shadow-float: 0 20px 60px rgba(26,23,16,0.14), 0 4px 16px rgba(26,23,16,0.06);
+
+  /* ─── MOTION (0.1Hz breathing) ─── */
+  --ease-default: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration-press: 0.4s;
+  --duration-release: 0.65s;
+  --duration-hover: 0.35s;
+  --breath-cycle: 10s;
+
+  /* ─── SPACING ─── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* ─── INPUT ─── */
+  --input-border: #d8d4cd;
+  --input-border-hover: #b5ae9f;
+  --input-border-focus: var(--royale-green);
+  --input-ring: rgba(15, 78, 41, 0.12);
+
+  /* ─── STUDIO-SPECIFIC ─── */
+  --cs-topbar-h: 64px;
+  --cs-sidebar-w: 280px;
+  --cs-content-pad: 32px;
+  --cs-content-max: 1240px;
+}
+
+/* ─── BREATHING KEYFRAMES ─── */
+@keyframes hs-breathe {
+  0%, 100% { transform: scale(0.85); opacity: 0.55; }
+  50%      { transform: scale(1.1);  opacity: 0.95; }
+}
+@keyframes hs-breathe-soft {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 1;   }
+}
+@keyframes hs-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes hs-glow {
+  0%, 100% { opacity: 0.5; transform: scale(0.8); }
+  50%      { opacity: 1;   transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

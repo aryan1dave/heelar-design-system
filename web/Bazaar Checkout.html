@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Bazaar checkout</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/bazaar.css" />
+<link rel="stylesheet" href="../client/checkout.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  /* each artboard frames a self-contained .ck-host; give it room to breathe */
+  .ck-frame { width:100%; height:100%; overflow:hidden; background:var(--sand-100); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/checkout-data.jsx"></script>
+<script type="text/babel" src="../client/checkout.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, CheckoutFlow } = window;
+
+function D({ children, h=920 }){ return <div className="ck-frame" style={{height:h}}>{children}</div>; }
+
+function App(){
+  return (
+    <DesignCanvas
+      title="Bazaar checkout"
+      subtitle={<>Physical goods — its own flow (quantity, address, delivery cost), not the booking engine. <strong>Cart → Address → Delivery → Payment → Confirmation</strong>, with a persistent order summary so the total (incl. shipping) is always visible — no surprises late. Desktop = step flow + sticky summary; mobile = clean steps + summary bar. Card &amp; address are always user-entered, never stored.</>}
+      defaultZoom={0.42}
+    >
+      <DCSection id="happy-desktop" title="The flow — desktop" subtitle="Cart → Address (saved) → Delivery → Payment → Confirmation. The summary rail carries the running total; shipping appears from the delivery step on.">
+        <DCArtboard id="d-cart" label="1 · Cart" width={1280} height={1040}><D h={1040}><CheckoutFlow step="cart" viewport="desktop" /></D></DCArtboard>
+        <DCArtboard id="d-address" label="2 · Shipping address (saved)" width={1280} height={920}><D><CheckoutFlow step="address" viewport="desktop" /></D></DCArtboard>
+        <DCArtboard id="d-delivery" label="3 · Delivery method" width={1280} height={920}><D><CheckoutFlow step="delivery" viewport="desktop" /></D></DCArtboard>
+        <DCArtboard id="d-payment" label="4 · Payment" width={1280} height={1020}><D h={1020}><CheckoutFlow step="payment" viewport="desktop" /></D></DCArtboard>
+        <DCArtboard id="d-confirm" label="5 · Confirmation" width={1280} height={980}><D h={980}><CheckoutFlow step="confirmation" viewport="desktop" /></D></DCArtboard>
+      </DCSection>
+
+      <DCSection id="gift-flow" title="Send as a gift — the missing flow" subtitle="Healing goods are heavily gifted. A 'send as a gift' toggle in the cart opens a hand-written note, eco gift-wrapping, and a hidden-prices packing slip — then the confirmation reassures you that they’ll only see the piece and your words. Carries the recipient through delivery and Bazaar orders.">
+        <DCArtboard id="d-gift-cart" label="Cart · sending as a gift" width={1280} height={1140}><D h={1140}><CheckoutFlow step="cart" variant="gift" viewport="desktop" /></D></DCArtboard>
+        <DCArtboard id="d-gift-confirm" label="Confirmation · gift sent" width={1280} height={1060}><D h={1060}><CheckoutFlow step="confirmation" variant="gift" viewport="desktop" /></D></DCArtboard>
+        <DCArtboard id="m-gift-cart" label="Cart · gift (mobile)" width={402} height={980}><D h={980}><CheckoutFlow step="cart" variant="gift" viewport="mobile" /></D></DCArtboard>
+      </DCSection>
+
+      <DCSection id="cart-states" title="Cart — the states that protect the user" subtitle="Empty (warm, never blank), out-of-stock caught before charge (with restock-notify, not just delete), and a price change reconciled before payment.">
+        <DCArtboard id="d-empty" label="Cart · empty" width={1280} height={760}><D h={760}><CheckoutFlow step="cart" variant="empty" viewport="desktop" /></D></DCArtboard>
+        <DCArtboard id="d-oos" label="Cart · sold out while waiting" width={1280} height={1040}><D h={1040}><CheckoutFlow step="cart" variant="oos" viewport="desktop" /></D></DCArtboard>
+        <DCArtboard id="d-price" label="Cart · price changed" width={1280} height={1040}><D h={1040}><CheckoutFlow step="cart" variant="pricechange" viewport="desktop" /></D></DCArtboard>
+      </DCSection>
+
+      <DCSection id="addr-pay-states" title="Address & payment — the rest of the matrix" subtitle="New-address form, an unsupported region (kind, never a dead end), soft magic-link auth folded in, a discount applied with a clear breakdown, a declined card with nothing lost, and the processing beat.">
+        <DCArtboard id="d-addr-new" label="Address · new (user-entered)" width={1280} height={980}><D h={980}><CheckoutFlow step="address" variant="new" viewport="desktop" /></D></DCArtboard>
+        <DCArtboard id="d-region" label="Address · region not supported" width={1280} height={820}><D h={820}><CheckoutFlow step="address" variant="region" viewport="desktop" /></D></DCArtboard>
+        <DCArtboard id="d-auth" label="Soft auth · magic link (cart held)" width={1280} height={900}><D h={900}><CheckoutFlow step="payment" variant="auth" viewport="desktop" /></D></DCArtboard>
+        <DCArtboard id="d-discount" label="Payment · discount applied" width={1280} height={1020}><D h={1020}><CheckoutFlow step="payment" variant="discount" viewport="desktop" /></D></DCArtboard>
+        <DCArtboard id="d-declined" label="Payment · card declined" width={1280} height={1080}><D h={1080}><CheckoutFlow step="payment" variant="declined" viewport="desktop" /></D></DCArtboard>
+        <DCArtboard id="d-processing" label="Payment · processing (no double charge)" width={1280} height={1120}><D h={1120}><CheckoutFlow step="payment" variant="processing" viewport="desktop" /></D></DCArtboard>
+      </DCSection>
+
+      <DCSection id="global-states" title="Global states" subtitle="Offline and session-expired both recover without losing the cart or double-charging.">
+        <DCArtboard id="d-offline" label="Offline · cart safe" width={1280} height={940}><D h={940}><CheckoutFlow step="delivery" global="offline" viewport="desktop" /></D></DCArtboard>
+        <DCArtboard id="d-expired" label="Session paused · recovered" width={1280} height={1020}><D h={1020}><CheckoutFlow step="payment" global="expired" viewport="desktop" /></D></DCArtboard>
+      </DCSection>
+
+      <DCSection id="mobile" title="Mobile — clean step flow" subtitle="Same flow, stacked; the order summary collapses into a sticky bottom bar carrying the running total + the step’s action.">
+        <DCArtboard id="m-cart" label="Cart" width={402} height={874}><D><CheckoutFlow step="cart" viewport="mobile" /></D></DCArtboard>
+        <DCArtboard id="m-address" label="Address" width={402} height={874}><D><CheckoutFlow step="address" viewport="mobile" /></D></DCArtboard>
+        <DCArtboard id="m-delivery" label="Delivery" width={402} height={874}><D><CheckoutFlow step="delivery" viewport="mobile" /></D></DCArtboard>
+        <DCArtboard id="m-payment" label="Payment" width={402} height={874}><D><CheckoutFlow step="payment" viewport="mobile" /></D></DCArtboard>
+        <DCArtboard id="m-confirm" label="Confirmation" width={402} height={874}><D><CheckoutFlow step="confirmation" viewport="mobile" /></D></DCArtboard>
+        <DCArtboard id="m-oos" label="Cart · sold out" width={402} height={874}><D><CheckoutFlow step="cart" variant="oos" viewport="mobile" /></D></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

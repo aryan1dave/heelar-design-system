@@ -1,0 +1,101 @@
+/* ════════════════════════════════════════════════════════════
+   Heelar — Course home · NATIVE (course = purple). "Continue, then
+   the path." The navigation/progress layer — points into the player.
+   Cinematic Continue hero, thumb-zone resume, collapsible path.
+   Load after app-you.css.
+   ════════════════════════════════════════════════════════════ */
+.ch-host { position:absolute; inset:0; display:flex; flex-direction:column; background:var(--bg-ground); font-family:var(--font-body); color:var(--fg-1);
+  --course:var(--accent-course); --course-soft:var(--accent-course-soft,#ece8f6); --td-lift:0 1px 3px rgba(26,23,16,.05),0 6px 20px rgba(26,23,16,.05); }
+.ch-host * { box-sizing:border-box; } .ch-host button { font-family:inherit; cursor:pointer; }
+.ch-host .yn-scroll { padding:0 18px; }
+.ch-tools { margin-left:auto; display:flex; gap:6px; } .ch-tool { width:36px; height:36px; border-radius:50%; border:0; background:var(--bg-subtle); color:var(--fg-3); display:grid; place-items:center; } .ch-tool svg { width:17px; height:17px; }
+.ch-scroll-pad { height:100px; }
+
+/* identity + progress */
+.ch-id { padding:6px 2px 0; }
+.ch-id-eye { display:inline-flex; align-items:center; gap:7px; font-size:11.5px; font-weight:600; color:var(--course); } .ch-id-dot { width:6px; height:6px; border-radius:50%; background:var(--course); }
+.ch-id-title { font-family:var(--font-body); font-weight:300; font-size:27px; letter-spacing:-.022em; color:var(--fg-1); margin:8px 0 0; }
+.ch-id-row { margin-top:10px; } .ch-id-prac { display:inline-flex; align-items:center; gap:8px; font-size:12.5px; color:var(--fg-4); } .ch-id-prac img { width:24px; height:24px; border-radius:50%; object-fit:cover; }
+.ch-id-prog { display:flex; align-items:center; gap:11px; margin-top:14px; } .ch-id-bar { flex:1; height:6px; border-radius:100px; background:var(--bg-mute); overflow:hidden; } .ch-id-bar-fill { height:100%; border-radius:100px; background:var(--course); } .ch-id-prog-t { font-size:12px; color:var(--fg-4); } .ch-id-prog-t strong { color:var(--fg-1); font-weight:600; }
+
+/* CONTINUE HERO */
+.ch-hero { position:relative; height:380px; border-radius:24px; overflow:hidden; margin-top:18px; box-shadow:var(--td-lift); }
+.ch-hero-bg { width:100%; height:100%; object-fit:cover; display:block; }
+.ch-hero-scrim { position:absolute; inset:0; background:linear-gradient(180deg, rgba(40,24,70,.15) 0%, transparent 35%, rgba(30,18,52,.55) 70%, rgba(22,14,40,.85) 100%); }
+.ch-hero-badge { position:absolute; top:16px; left:16px; display:inline-flex; align-items:center; gap:7px; padding:7px 13px; border-radius:100px; background:rgba(253,250,255,.92); backdrop-filter:blur(6px); font-size:11.5px; font-weight:600; color:var(--course); } .ch-hero-bdot { width:6px; height:6px; border-radius:50%; background:var(--course); }
+.ch-hero-play { position:absolute; top:50%; left:50%; transform:translate(-50%,-60%); width:64px; height:64px; border-radius:50%; background:rgba(253,250,255,.94); color:var(--course); display:grid; place-items:center; box-shadow:0 8px 30px -6px rgba(40,24,70,.5); } .ch-hero-play svg { width:26px; height:26px; margin-left:2px; }
+.ch-hero-body { position:absolute; left:0; right:0; bottom:0; padding:20px; color:#fff; }
+.ch-hero-eye { font-size:12px; font-weight:600; color:rgba(255,255,255,.9); } .ch-hero-type { display:inline-flex; align-items:center; gap:7px; } .ch-hero-type svg { width:15px; height:15px; }
+.ch-hero-title { font-family:var(--font-body); font-weight:500; font-size:23px; line-height:1.18; letter-spacing:-.01em; margin-top:6px; text-shadow:0 1px 12px rgba(0,0,0,.3); } .ch-hero-title em { font-family:var(--font-heart,Georgia,serif); font-style:italic; }
+.ch-hero-meta { font-size:13px; line-height:1.5; color:rgba(255,255,255,.88); margin-top:8px; text-wrap:pretty; }
+
+/* about */
+.ch-about { margin-top:24px; }
+.ch-about-eye { font-size:11.5px; font-weight:600; letter-spacing:.04em; color:var(--fg-4); }
+.ch-about p { font-size:14px; line-height:1.65; color:var(--fg-3); margin:10px 0 0; text-wrap:pretty; }
+.ch-about-facts { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; } .ch-about-facts span { padding:7px 13px; border-radius:100px; background:var(--bg-subtle); font-size:12px; color:var(--fg-3); } .ch-about-facts strong { color:var(--fg-1); font-weight:600; }
+
+/* then peek */
+.ch-then { margin-top:26px; }
+.ch-then-l { font-size:11.5px; font-weight:600; letter-spacing:.03em; color:var(--fg-4); margin-bottom:12px; }
+.ch-then-row { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+.ch-then-card { display:flex; flex-direction:column; gap:0; border:0; padding:0; background:var(--bg-page); border-radius:16px; box-shadow:var(--td-lift); overflow:hidden; text-align:left; }
+.ch-then-thumb { position:relative; height:84px; } .ch-then-thumb img { width:100%; height:100%; object-fit:cover; } .ch-then-live { position:absolute; top:8px; left:8px; width:24px; height:24px; border-radius:50%; background:rgba(253,250,255,.92); color:var(--course); display:grid; place-items:center; } .ch-then-live svg { width:13px; height:13px; }
+.ch-then-info { padding:11px 12px 13px; } .ch-then-t { display:block; font-size:13px; font-weight:600; color:var(--fg-1); line-height:1.25; } .ch-then-m { display:inline-flex; align-items:center; gap:5px; font-size:11px; color:var(--fg-4); margin-top:5px; } .ch-then-m svg { width:13px; height:13px; } .ch-then-m.live { color:var(--course); font-weight:600; }
+
+/* THE PATH (accordion) */
+.ch-path { margin-top:30px; }
+.ch-path-head { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:14px; } .ch-path-head h2 { font-family:var(--font-body); font-weight:300; font-size:22px; letter-spacing:-.02em; color:var(--fg-1); margin:0; } .ch-path-head h2 em { font-family:var(--font-heart,Georgia,serif); font-style:italic; font-weight:500; } .ch-path-meta { font-size:11px; color:var(--fg-4); }
+.ch-mods { display:flex; flex-direction:column; gap:10px; }
+.ch-mod { border-radius:16px; background:var(--bg-page); box-shadow:var(--td-lift); overflow:hidden; }
+.ch-mod.current { box-shadow:0 0 0 1.5px var(--course), var(--td-lift); }
+.ch-mod-head { display:flex; align-items:center; gap:13px; width:100%; padding:15px; background:0; border:0; text-align:left; }
+.ch-mod-num { width:34px; height:34px; flex-shrink:0; border-radius:11px; background:var(--bg-subtle); color:var(--fg-4); display:grid; place-items:center; font-size:14px; font-weight:600; } .ch-mod.done .ch-mod-num { background:var(--course-soft); color:var(--course); } .ch-mod.current .ch-mod-num { background:var(--course); color:#fff; } .ch-mod-num svg { width:16px; height:16px; }
+.ch-mod-info { flex:1; min-width:0; } .ch-mod-eye { font-size:10.5px; font-weight:600; letter-spacing:.04em; color:var(--course); } .ch-mod.done .ch-mod-eye { color:var(--fg-4); } .ch-mod.ahead .ch-mod-eye { color:var(--fg-5); } .ch-mod-title { display:block; font-size:14.5px; font-weight:600; color:var(--fg-1); margin-top:1px; }
+.ch-mod-right { display:flex; align-items:center; gap:8px; flex-shrink:0; } .ch-mod-count { font-size:12px; color:var(--fg-4); } .ch-mod-chev { color:var(--fg-5); transition:transform var(--dur-base) var(--ease,ease); } .ch-mod-chev svg { width:18px; height:18px; } .ch-mod.open .ch-mod-chev { transform:rotate(180deg); }
+.ch-mod-wrap { display:grid; grid-template-rows:0fr; transition:grid-template-rows var(--dur-slow) var(--ease,ease); } .ch-mod.open .ch-mod-wrap { grid-template-rows:1fr; }
+.ch-mod-lessons { overflow:hidden; padding:0 15px; }
+.ch-lesson { display:flex; align-items:center; gap:12px; width:100%; padding:12px 0; border-top:1px solid var(--sand-100); background:0; border-left:0; border-right:0; border-bottom:0; text-align:left; }
+.ch-lesson.ahead { opacity:.6; } .ch-lesson:last-child { padding-bottom:15px; }
+.ch-l-dot { width:30px; height:30px; flex-shrink:0; border-radius:50%; display:grid; place-items:center; background:var(--bg-subtle); color:var(--fg-5); } .ch-l-dot svg { width:15px; height:15px; }
+.ch-l-dot.done { background:var(--course-soft); color:var(--course); } .ch-l-dot.next { background:var(--course); color:#fff; } .ch-l-dot.live { background:color-mix(in oklab,var(--course) 14%,var(--bg-surface)); color:var(--course); }
+.ch-l-mid { flex:1; min-width:0; } .ch-l-title { display:block; font-size:14px; font-weight:500; color:var(--fg-1); } .ch-lesson.ahead .ch-l-title { font-weight:400; }
+.ch-l-meta { display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:11.5px; color:var(--fg-4); margin-top:2px; } .ch-l-type { display:inline-flex; align-items:center; gap:4px; } .ch-l-type svg { width:12px; height:12px; } .ch-l-type.live { color:var(--course); font-weight:600; }
+.ch-l-free { padding:1px 7px; border-radius:100px; background:var(--course-soft); color:var(--course); font-size:10px; font-weight:600; }
+.ch-l-tag { flex-shrink:0; padding:4px 10px; border-radius:100px; background:var(--course); color:#fff; font-size:10.5px; font-weight:600; }
+
+/* credential */
+.ch-cred { display:flex; align-items:center; gap:14px; margin-top:24px; padding:18px 16px; border-radius:16px; box-shadow:var(--td-lift);
+  background:linear-gradient(160deg, color-mix(in oklab,var(--course) 12%, var(--sand-50)) 0%, var(--sand-50) 65%); }
+.ch-cred.locked { background:var(--bg-subtle); box-shadow:none; }
+.ch-cred-seal { width:48px; height:48px; flex-shrink:0; border-radius:50%; background:var(--bg-page); color:var(--course); display:grid; place-items:center; box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--course) 30%,transparent); } .ch-cred.locked .ch-cred-seal { color:var(--fg-5); box-shadow:inset 0 0 0 1.5px var(--sand-300); } .ch-cred-seal svg { width:26px; height:26px; }
+.ch-cred-info { flex:1; min-width:0; } .ch-cred-eye { font-size:11px; font-weight:600; letter-spacing:.04em; color:var(--course); } .ch-cred.locked .ch-cred-eye { color:var(--fg-4); }
+.ch-cred-t { font-size:16px; font-weight:600; color:var(--fg-1); margin-top:3px; } .ch-cred-t em { font-family:var(--font-heart,Georgia,serif); font-style:italic; font-weight:500; }
+.ch-cred-p { font-size:12px; line-height:1.5; color:var(--fg-3); margin-top:4px; text-wrap:pretty; }
+.ch-cred-arr { color:var(--course); flex-shrink:0; } .ch-cred-arr svg { width:18px; height:18px; }
+
+/* thumb-zone resume bar */
+.ch-resumebar { position:relative; z-index:6; flex-shrink:0; display:flex; align-items:center; gap:14px; padding:12px 16px 26px; background:color-mix(in oklab, var(--bg-page) 94%, transparent); backdrop-filter:blur(14px); border-top:1px solid var(--border-soft); }
+.ch-resume-mid { flex:1; min-width:0; display:flex; flex-direction:column; } .ch-resume-l { font-size:11px; color:var(--fg-4); } .ch-resume-v { font-size:13px; font-weight:600; color:var(--fg-1); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px; }
+.ch-resume-btn { flex-shrink:0; display:inline-flex; align-items:center; gap:8px; padding:14px 22px; border-radius:100px; background:var(--course); color:#fff; border:0; font-size:14.5px; font-weight:600; } .ch-resume-btn svg { width:16px; height:16px; }
+.ch-resume-btn:active { transform:scale(.97); }
+
+@media (prefers-reduced-motion: reduce){ .ch-host *, .ch-mod-wrap { transition:none !important; } }
+
+/* ── unavailable lesson — the C3 restriction ripple, honest mid-path ── */
+.ch-lesson.gone { opacity:.66; cursor:default; }
+.ch-lesson.gone .ch-l-dot { background:color-mix(in srgb, var(--amber,#B45309) 12%, transparent); color:var(--amber,#B45309); }
+.ch-l-gone { font-size:11.5px; color:var(--amber,#B45309); line-height:1.45; }
+.ch-l-tag.gone { background:color-mix(in srgb, var(--amber,#B45309) 12%, transparent); color:var(--amber,#B45309); }
+
+/* V4: falling-behind banner · complete 'where this leads' · drip unlock */
+.yn-host .ch-cohort { display:flex; gap:12px; padding:14px 16px; border-radius:16px; background:var(--sand-100); margin-bottom:16px; }
+.yn-host .ch-cohort-ico { width:30px; height:30px; flex-shrink:0; color:var(--accent-course,#462E8A); } .yn-host .ch-cohort-ico svg { width:30px; height:30px; }
+.yn-host .ch-cohort-t { font-size:14px; font-weight:600; color:var(--ink-900); } .yn-host .ch-cohort-t em { font-style:italic; }
+.yn-host .ch-cohort-s { font-size:12.5px; line-height:1.55; color:var(--ink-700); margin-top:3px; }
+/* withdrawn-course banner — amber warning framing, calm reassuring body */
+.yn-host .ch-cohort.ch-withdrawn { background:var(--error-soft,#FEF3E2); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--amber,#B45309) 28%, transparent); }
+.yn-host .ch-cohort.ch-withdrawn .ch-cohort-ico { color:var(--amber,#B45309); }
+.yn-host .ch-cohort.ch-withdrawn .ch-cohort-s strong { color:var(--royale-green); }
+.yn-host .ch-hero-lead { font-size:12.5px; line-height:1.5; color:rgba(255,255,255,.86); margin-top:8px; } .yn-host .ch-hero-lead strong { font-weight:600; color:#fff; }
+.yn-host .ch-mod-drip { color:var(--accent-course,#462E8A); font-weight:600; }

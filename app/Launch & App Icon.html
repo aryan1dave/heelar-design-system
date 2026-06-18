@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Launch screen + App icon (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-launch.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); position:relative; }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; }
+  .panel { background:var(--sand-50,#fdfcfa); border:1px solid var(--sand-200,#f0ece5); border-radius:24px; padding:34px; }
+  .panel.dark { background:#171310; border-color:#2c251c; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/app-launch.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, DCPostIt, LaunchScreen, ColdLaunch, AppIcon, HomeScreen, QuickActions } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Launch screen + App icon (the quiet entry)"
+      subtitle={<>App-only polish — the first thing every user sees, and the icon on their home screen. The discipline is counterintuitive: <strong>the launch is boring on purpose</strong> (Apple HIG). A <strong>static</strong> sand ground + the North Star mark — <em>no logo animation, no tagline, no loading bar, no version</em> — that hands off to a Today first-view matching it exactly, with a <strong>≤200ms fade</strong>. The brand moment is the <strong>arrival star in the tab bar</strong>, never the splash. A <strong>dark-mode variant</strong> means no light flash for dark-mode users; if data isn’t ready, Today shows <strong>skeletons</strong> — the launch never waits visibly. The <strong>icon</strong> is the North Star — calm, distinct from the sea of gradient-blob wellness icons — supplied for light / dark / clear &amp; tinted (iOS 26 Liquid Glass). <strong>Quick Actions</strong> are our own: Arrive · A practice. <em>(Engineering: static LaunchScreen + matching first-view illusion; layered icon assets.)</em></>}
+      defaultZoom={0.46}>
+
+      <DCSection id="launch" title="The launch — boring on purpose, instant-feeling" subtitle="The static launch screen IS the illusion: identical ground to Today, just the mark, then a ≤200ms fade and it’s gone. These boards auto-play the cold launch — tap ‘Replay’ to watch the handoff again. There is deliberately nothing to animate, no tagline, no spinner.">
+        <DCArtboard id="lx-static" label="Static launch screen — the only thing it shows" width={404} height={858}><Phone><LaunchScreen /></Phone></DCArtboard>
+        <DCArtboard id="lx-cold" label="Cold launch → ≤200ms fade → Today (auto-plays)" width={404} height={858}><Phone><ColdLaunch /></Phone></DCArtboard>
+        <DCArtboard id="lx-dark" label="Dark-mode launch → Today (no light flash)" width={404} height={858}><Phone><ColdLaunch dark /></Phone></DCArtboard>
+        <DCArtboard id="lx-slow" label="Slow network — launch instant, Today holds on skeletons" width={404} height={858}><Phone><ColdLaunch slow /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-70}>The brand moment is the North Star app icon and the calm launch — NOT the splash, and NOT a tab-bar star. Launch &lt;1.5s or ~12% of new users drop. So: nothing to wait for.</DCPostIt>
+      </DCSection>
+
+      <DCSection id="icon" title="The app icon — the North Star, calm and distinct" subtitle="The mark alone (no wordmark), warm not clinical — deliberately unlike the gradient-blob wellness crowd. Supplied so it reads in every iOS 26 appearance: light, dark, and clear / tinted (Liquid Glass, which the system renders from a layered asset). Legible from large down to home-screen size.">
+        <DCArtboard id="ic-modes" label="Light · Dark · Clear · Tinted (iOS 26)" width={520} height={520}>
+          <div className="panel" style={{height:'100%',display:'grid',placeItems:'center'}}>
+            <div className="lx-icon-grid">
+              <div className="lx-iconwrap"><AppIcon mode="light" size={150} /><span className="lx-icon-cap">Light</span></div>
+              <div className="lx-iconwrap"><AppIcon mode="dark" size={150} /><span className="lx-icon-cap">Dark</span></div>
+              <div className="lx-iconwrap"><div className="lx-glass-stage" style={{backgroundImage:`url(https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=400)`}}><AppIcon mode="clear" size={120} /></div><span className="lx-icon-cap">Clear (Liquid Glass)</span></div>
+              <div className="lx-iconwrap"><AppIcon mode="tint" size={150} /><span className="lx-icon-cap">Tinted</span></div>
+            </div>
+          </div>
+        </DCArtboard>
+        <DCArtboard id="ic-sizes" label="Legible from large to small" width={300} height={520}>
+          <div className="panel" style={{height:'100%',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:26}}>
+            <AppIcon mode="light" size={150} />
+            <AppIcon mode="light" size={84} />
+            <AppIcon mode="light" size={48} />
+            <AppIcon mode="light" size={29} />
+            <span className="lx-icon-cap">180 · 120 · 80 · 58px — the star holds at every size</span>
+          </div>
+        </DCArtboard>
+        <DCArtboard id="ic-home" label="On a busy home screen — it still reads" width={404} height={858}><Phone><HomeScreen /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="quick" title="Quick Actions — our own, not the defaults" subtitle="Long-press the icon. Instead of the system default ‘Share’, two taps to the things people return for: Arrive (the centre-star check-in) and A practice. Fast, thoughtful, on-brand.">
+        <DCArtboard id="qa" label="Long-press → Arrive · A practice" width={404} height={858}><Phone><QuickActions /></Phone></DCArtboard>
+        <DCPostIt x={20} y={-58}>Custom Home Screen Quick Actions — defaults like “Share” add nothing. Ours map to the two return-reasons: arrive, and practice.</DCPostIt>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

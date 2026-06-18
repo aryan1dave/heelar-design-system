@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Delivery &amp; attendance edge states (V3)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/delivery-edge.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .dlv-artboard { width: 100%; height: 100%; }
+  #themeToggle { position:fixed; inset-block-start:16px; inset-inline-end:16px; z-index:9999;
+    display:inline-flex; align-items:center; gap:8px; padding-block:8px; padding-inline:14px;
+    border-radius:100px; border:1px solid rgba(255,255,255,.16); background:rgba(20,18,12,.66);
+    color:#f3efe7; font-family:'Poppins',sans-serif; font-size:12.5px; font-weight:500; cursor:pointer;
+    backdrop-filter:blur(10px); transition:background .2s; }
+  #themeToggle:hover { background:rgba(20,18,12,.85); }
+  #themeToggle .tt-dot { width:9px; height:9px; border-radius:50%; background:#e9e2d4; box-shadow:inset -2px -2px 0 #b9b0a0; }
+  body.dark-on #themeToggle .tt-dot { background:#2f9e6b; box-shadow:none; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<button id="themeToggle" aria-pressed="false"><span class="tt-dot"></span><span class="tt-label">Dark mode</span></button>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/delivery-edge.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard } = window;
+const { DlvWaitingRoom, DlvDropRejoin, DlvRecordingConsent, DlvLateJoin, DlvRunningLate, DlvSessionWrapper, DlvWhoCame } = window;
+
+// dark room frame — the phone IS the stage (BBB lives inside)
+function Room({ children }) { return <div className="dlv-host" style={{height:'100%'}}><div className="dlv-roomframe"><span className="dlv-sample on-dark"><span className="dlv-sample-dot" />Sample</span>{children}</div></div>; }
+// sand card frame — Studio
+function Card({ children, mobile }) { return <div className="dlv-host"><div className={"dlv-cardframe" + (mobile ? ' is-mobile' : '')}><span className="dlv-sample"><span className="dlv-sample-dot" />Sample</span>{children}</div></div>; }
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Delivery &amp; attendance · V3 edge states"
+      subtitle={<>The live night, given screens. The client room wrapper (BBB plays inside) and the Studio session cards — each state <strong>extends</strong> an existing anatomy. The constants: <strong>the client never wonders alone, the session is protected, attendance always has a source, amber never red, never blaming.</strong></>}
+      defaultZoom={0.5}
+    >
+      {/* 1 */}
+      <DCSection id="waiting" title="1 · The waiting experience (client)" subtitle="Room opens 10 minutes before → Join enabled → if the host hasn't arrived, a calm holding state that escalates honestly at T+3 ('running late — we've let her know · your session is protected'). The client-side mirror of the admin host-absent machinery.">
+        <DCArtboard id="wa-count" label="T-10 · countdown" width={390} height={760}><Room><DlvWaitingRoom stage="countdown" /></Room></DCArtboard>
+        <DCArtboard id="wa-ready" label="Room open · join" width={390} height={760}><Room><DlvWaitingRoom stage="ready" /></Room></DCArtboard>
+        <DCArtboard id="wa-hold" label="Host settling · holding" width={390} height={760}><Room><DlvWaitingRoom stage="holding" /></Room></DCArtboard>
+        <DCArtboard id="wa-late" label="T+3 · protected, honest" width={390} height={760}><Room><DlvWaitingRoom stage="late" /></Room></DCArtboard>
+      </DCSection>
+
+      {/* 2 */}
+      <DCSection id="late-self" title="2 · Practitioner running-late self-service (Studio)" subtitle="The pairing for state 1: one tap — 'Running 5 min late — tell them' — feeds the client's holding copy directly ('Maya says: 5 minutes'). Grace, automated.">
+        <DCArtboard id="ls-card" label="The session card · one tap" width={520} height={300}><Card><DlvRunningLate /></Card></DCArtboard>
+        <DCArtboard id="ls-sent" label="Sent · 'Maya says: 5 minutes'" width={520} height={300}><Card><DlvRunningLate sent /></Card></DCArtboard>
+      </DCSection>
+
+      {/* 3 */}
+      <DCSection id="drop" title="3 · Drop &amp; rejoin (client)" subtitle="Connection lost → 'Reconnecting you…' auto-retry → on return, the room greets quietly ('you're back'). The group side shows 'Mia rejoined' without ceremony.">
+        <DCArtboard id="dr-recon" label="Dropped · reconnecting" width={390} height={760}><Room><DlvDropRejoin stage="dropped" /></Room></DCArtboard>
+        <DCArtboard id="dr-back" label="1:1 · you're back" width={390} height={760}><Room><DlvDropRejoin stage="back" /></Room></DCArtboard>
+        <DCArtboard id="dr-group" label="Group · 'Mia rejoined'" width={390} height={760}><Room><DlvDropRejoin stage="back" group /></Room></DCArtboard>
+      </DCSection>
+
+      {/* 4 */}
+      <DCSection id="consent" title="4 · The recording consent moment (client, at the threshold)" subtitle="Pre-join, per the offering's recording setting — 'This workshop is recorded · kept until 28 Jun' with acknowledge-to-join; 1:1s render the never-recorded policy line. Consent at the threshold, never buried.">
+        <DCArtboard id="co-group" label="Workshop · recorded, acknowledge" width={390} height={760}><Room><DlvRecordingConsent kind="workshop" /></Room></DCArtboard>
+        <DCArtboard id="co-1to1" label="1:1 · never recorded" width={390} height={760}><Room><DlvRecordingConsent kind="session" /></Room></DCArtboard>
+      </DCSection>
+
+      {/* 7 */}
+      <DCSection id="late-join" title="7 · Late join (client)" subtitle="Room underway — the mint window stays generous, the copy sets the entrance: 'Session's underway — join quietly'.">
+        <DCArtboard id="lj" label="Underway · join quietly" width={390} height={760}><Room><DlvLateJoin /></Room></DCArtboard>
+      </DCSection>
+
+      {/* 5 */}
+      <DCSection id="wrapper" title="5 · Practitioner pre/post wrapper (Studio)" subtitle="Pre: '3 of 4 confirmed · open your room' with the roster. Post: the close-out sheet — mark attendance/no-shows (charge/waive shown per policy), the private session note, the 'recording processing' line.">
+        <DCArtboard id="wr-pre" label="Pre · open your room" width={520} height={340}><Card><DlvSessionWrapper phase="pre" /></Card></DCArtboard>
+        <DCArtboard id="wr-post" label="Post · close-out sheet" width={520} height={640}><Card><DlvSessionWrapper phase="post" /></Card></DCArtboard>
+        <DCArtboard id="wr-m" label="Studio app · close-out" width={390} height={680}><Card mobile><DlvSessionWrapper phase="post" /></Card></DCArtboard>
+      </DCSection>
+
+      {/* 6 */}
+      <DCSection id="inperson" title="6 · In-person attendance — 'Who came?' (the missing machine)" subtitle="No BBB means no attendance source. Post-event the practitioner gets the roster with present/absent toggles, defaulting present — this IS the attendance record for in-person, feeding no-show machinery, completion, and the evidence trail.">
+        <DCArtboard id="wc-d" label="Who came? · roster toggles" width={520} height={680}><Card><DlvWhoCame /></Card></DCArtboard>
+        <DCArtboard id="wc-m" label="Studio app · who came?" width={390} height={720}><Card mobile><DlvWhoCame /></Card></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+<script>
+  (function () {
+    var on = false, btn = document.getElementById('themeToggle');
+    function apply() { document.querySelectorAll('.dlv-host').forEach(function (h) { h.classList.toggle('dark', on); }); }
+    btn.addEventListener('click', function () {
+      on = !on; document.body.classList.toggle('dark-on', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.querySelector('.tt-label').textContent = on ? 'Light mode' : 'Dark mode';
+      apply();
+    });
+    new MutationObserver(function () { if (on) apply(); }).observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
+</body>
+</html>

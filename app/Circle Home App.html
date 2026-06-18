@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Circle home (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,200;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/circle-home.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-100); }
+  .phone-screen .ci-host { position:absolute; inset:0; overflow-y:auto; }
+  .phone-screen .ci-host::-webkit-scrollbar { display:none; } .phone-screen .ci-host { scrollbar-width:none; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/circle-home-data.jsx"></script>
+<script type="text/babel" src="../client/former-member.jsx"></script>
+<script type="text/babel" src="../client/circle-home.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, CircleHome } = window;
+function Phone({ children, scroll }){
+  const ref = React.useRef(null);
+  React.useEffect(()=>{
+    if(!scroll||!ref.current) return;
+    const host = ref.current.querySelector('.ci-host');
+    const el = host && host.querySelector(scroll);
+    if(host && el){ const t=setTimeout(()=>{ host.scrollTop = el.offsetTop - 14; }, 450); return ()=>clearTimeout(t); }
+  });
+  return <div className="phone"><div className="phone-screen" ref={ref}>{children}</div></div>;
+}
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Circle home (native translation)"
+      subtitle={<>The second “inside the offering” consumption home (circle = teal) — and the most distinctive. <strong>A living room, not a feed</strong>: rhythm leads (the next gathering is the heartbeat), the room is <strong>known faces</strong> (not a count), the practitioner’s rituals + after-note are the container, and the gentle space is <strong>bounded — a prompt + single lines + light reactions, never reply-threads or DMs</strong> (“quiet is healthy”). Works with OR without an async space. The presence/navigation layer — it points into the live gathering, never rebuilds the room. Faithful translation of client/circle-home.jsx in phone conventions.</>}
+      defaultZoom={0.5}>
+      <DCSection id="states" title="The states · top of each" subtitle="Each circle-home state at the top of the phone (you scroll down to see the rest — the ‘section by section’ row below lays the full page out). Between gatherings is calm; as a gathering nears the anchor rises and the join path goes live; quiet reads restful not nagged; with no async space the home still holds whole; just-joined is calm anticipation; an open seat is a dignified invite.">
+        <DCArtboard id="ch-between" label="Between gatherings (default)" width={404} height={858}><Phone><CircleHome viewport="mobile" mode="between" /></Phone></DCArtboard>
+        <DCArtboard id="ch-soon" label="Gathering soon · join path live" width={404} height={858}><Phone><CircleHome viewport="mobile" mode="soon" /></Phone></DCArtboard>
+        <DCArtboard id="ch-quiet" label="Quiet · restful, not nagged" width={404} height={858}><Phone scroll=".ci-quiet"><CircleHome viewport="mobile" mode="quiet" /></Phone></DCArtboard>
+        <DCArtboard id="ch-report" label="V5 · report a line (the member's mouth into moderation)" width={404} height={858}><Phone scroll=".ci-space"><CircleHome viewport="mobile" mode="between" /></Phone></DCArtboard>
+        <DCArtboard id="ch-removed" label="V5 · a removed line · quiet, no tombstone" width={404} height={858}><Phone scroll=".ci-space"><CircleHome viewport="mobile" mode="removed" /></Phone></DCArtboard>
+        <DCArtboard id="ch-author-removed" label="V5 · your line removed · private, kind" width={404} height={858}><Phone scroll=".ci-space"><CircleHome viewport="mobile" mode="authorRemoved" /></Phone></DCArtboard>
+        <DCArtboard id="ch-nospace" label="No async space · still whole" width={404} height={858}><Phone><CircleHome viewport="mobile" mode="nospace" /></Phone></DCArtboard>
+        <DCArtboard id="ch-joined" label="Just joined · before the first" width={404} height={858}><Phone><CircleHome viewport="mobile" mode="joined" /></Phone></DCArtboard>
+        <DCArtboard id="ch-seat" label="An open seat · dignified invite" width={404} height={858}><Phone scroll=".ci-seat"><CircleHome viewport="mobile" mode="seat" /></Phone></DCArtboard>
+        <DCArtboard id="ch-after" label="Just after a gathering · note + replay" width={404} height={858}><Phone scroll=".ci-container"><CircleHome viewport="mobile" mode="between" /></Phone></DCArtboard>
+        <DCArtboard id="ch-loading" label="Loading · skeleton" width={404} height={858}><Phone><CircleHome viewport="mobile" mode="loading" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="cd28r" title="CD-28-R · paused membership & the closed circle" subtitle="The member's seat paused (read-along — everything resumes with you), the circle drawn to a close (the space stays readable until 30 Jul), and the composer's reflection placeholder.">
+        <DCArtboard id="ch-paused" label="Paused · read-along, resumes with you" width={404} height={858}><Phone><CircleHome viewport="mobile" mode="paused" /></Phone></DCArtboard>
+        <DCArtboard id="ch-paused-space" label="Paused · the space turns read-only" width={404} height={858}><Phone scroll=".ci-readonly"><CircleHome viewport="mobile" mode="paused" /></Phone></DCArtboard>
+        <DCArtboard id="ch-closed" label="Closed · grace, readable until 30 Jul" width={404} height={858}><Phone><CircleHome viewport="mobile" mode="closed" /></Phone></DCArtboard>
+        <DCArtboard id="ch-composer" label="Composer · 'A reflection, a link, a small note…'" width={404} height={858}><Phone scroll=".ci-addline"><CircleHome viewport="mobile" mode="between" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="bysection" title="Between gatherings · section by section" subtitle="The whole page laid out screen by screen as you scroll it — the next-gathering anchor, the room of known faces, the container (rituals + Theo’s after-note), the bounded gentle space (prompt + single lines + light reactions), the membership row, and past gatherings (the circle’s memory, with consented replay).">
+        <DCArtboard id="sc-anchor" label="1 · The next-gathering anchor" width={404} height={858}><Phone scroll=".ci-gather"><CircleHome viewport="mobile" mode="between" /></Phone></DCArtboard>
+        <DCArtboard id="sc-room" label="2 · The room of faces" width={404} height={858}><Phone scroll=".ci-room"><CircleHome viewport="mobile" mode="between" /></Phone></DCArtboard>
+        <DCArtboard id="sc-container" label="3 · Rituals + after-note" width={404} height={858}><Phone scroll=".ci-container"><CircleHome viewport="mobile" mode="between" /></Phone></DCArtboard>
+        <DCArtboard id="sc-space" label="4 · The bounded gentle space" width={404} height={858}><Phone scroll=".ci-space"><CircleHome viewport="mobile" mode="between" /></Phone></DCArtboard>
+        <DCArtboard id="sc-mem" label="5 · Membership" width={404} height={858}><Phone scroll=".ci-mem"><CircleHome viewport="mobile" mode="between" /></Phone></DCArtboard>
+        <DCArtboard id="sc-past" label="6 · Past gatherings (replay)" width={404} height={858}><Phone scroll=".ci-past"><CircleHome viewport="mobile" mode="between" /></Phone></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

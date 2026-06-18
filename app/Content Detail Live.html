@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Content detail &amp; reader · live</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/app-session.css" />
+<link rel="stylesheet" href="../client/app-content-detail.css" />
+<link rel="stylesheet" href="../client/app-blog.css" />
+<style>
+  html, body { margin:0; background:#2a2520; font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .wrap{ min-height:100vh; display:flex; flex-direction:column; align-items:center; gap:14px; padding:20px 16px 60px; }
+  .picker{ display:flex; flex-wrap:wrap; gap:7px; justify-content:center; max-width:1080px; position:sticky; top:8px; z-index:120;
+    background:rgba(20,18,15,.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); padding:10px 12px; border-radius:16px; }
+  .picker .lbl{ width:100%; text-align:center; font-size:11.5px; letter-spacing:.05em; color:#bdb5a8; font-weight:500; margin-bottom:1px; }
+  .picker .grp{ font-size:10px; color:#8d857a; align-self:center; margin-inline-start:4px; }
+  .picker button{ font-family:inherit; font-size:12px; font-weight:500; color:#d8d2c8; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
+    padding:6px 12px; border-radius:100px; cursor:pointer; transition:all .18s; }
+  .picker button:hover{ background:rgba(255,255,255,.14); }
+  .picker button.on{ background:#5b6470; border-color:#5b6470; color:#fff; }
+  .picker .sep{ width:1px; align-self:stretch; background:rgba(255,255,255,.14); margin:2px 4px; }
+  .stage{ width:100%; display:flex; justify-content:center; }
+  .frame{ background:var(--sand-150,#fdfcfa); border-radius:42px; overflow:hidden; position:relative; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.06); width:390px; height:844px; }
+  .frame .scroll{ position:absolute; inset:0; overflow-y:auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="picker" id="picker"></div>
+  <div class="stage"><div class="frame" id="frame"><div class="scroll" id="mount"></div></div></div>
+</div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/blog-data.jsx"></script>
+<script type="text/babel" src="../client/app-content-audio.jsx"></script>
+<script type="text/babel" src="../client/app-content-video.jsx"></script>
+<script type="text/babel" src="../client/app-blog.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { AudioDetail, VideoDetail, ReadingView } = window;
+const root = ReactDOM.createRoot(document.getElementById('mount'));
+let type = 'audio';
+let state = 'rest';
+let template = 'essay';
+
+const STATES = {
+  audio: [['rest','Rest'],['playing','Playing'],['chapters','Chapters'],['plus','Heelar+'],['fail','Failed'],['offline','Offline'],['loading','Loading']],
+  video: [['rest','Rest'],['along','Read-along'],['read','Read-instead'],['captions','Captions'],['plus','Heelar+'],['fail','Failed'],['loading','Loading']],
+  blog:  [['free','Free'],['plus','Heelar+ (soft)']],
+};
+const TEMPLATES = [['essay','Essay'],['letter','Letter'],['annotated','Annotated'],['broadside','Broadside'],['quiet','Quiet']];
+
+function render(){
+  let el;
+  if (type==='audio') el = <AudioDetail key={'a'+state} state={state} />;
+  else if (type==='video') el = <VideoDetail key={'v'+state} state={state} />;
+  else el = <ReadingView key={'b'+template+state} template={template} state={state==='plus'?'plus':'free'} />;
+  root.render(el);
+  document.querySelectorAll('[data-ty]').forEach(b=>b.classList.toggle('on', b.dataset.ty===type));
+  document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on', b.dataset.st===state));
+  document.querySelectorAll('[data-tp]').forEach(b=>b.classList.toggle('on', b.dataset.tp===template));
+  buildStateRow();
+}
+
+const picker = document.getElementById('picker');
+function buildStateRow(){
+  let row = document.getElementById('staterow');
+  if (row) row.remove();
+  row = document.createElement('span'); row.id='staterow'; row.style.display='contents';
+  const sep=document.createElement('span'); sep.className='sep'; row.appendChild(sep);
+  const g=document.createElement('span'); g.className='grp'; g.textContent= type==='blog'?'access:':'state:'; row.appendChild(g);
+  STATES[type].forEach(([v,l])=>{ const b=document.createElement('button'); b.textContent=l; b.dataset.st=v; b.classList.toggle('on', v===state); b.onclick=()=>{state=v;render();}; row.appendChild(b); });
+  if (type==='blog'){ const sep2=document.createElement('span'); sep2.className='sep'; row.appendChild(sep2);
+    const g2=document.createElement('span'); g2.className='grp'; g2.textContent='template:'; row.appendChild(g2);
+    TEMPLATES.forEach(([v,l])=>{ const b=document.createElement('button'); b.textContent=l; b.dataset.tp=v; b.classList.toggle('on', v===template); b.onclick=()=>{template=v;render();}; row.appendChild(b); });
+  }
+  picker.appendChild(row);
+}
+
+picker.innerHTML = '<span class="lbl">★ Landing-first — see who it’s with &amp; what it is, then <em>choose</em> to begin. Audio/video summarise &amp; launch the immersive player; blog is the reading (5 templates). Reactions, not reviews.</span>';
+const g0=document.createElement('span'); g0.className='grp'; g0.textContent='type:'; picker.appendChild(g0);
+[['audio','Audio'],['video','Video'],['blog','Blog']].forEach(([v,l])=>{ const b=document.createElement('button'); b.textContent=l; b.dataset.ty=v; b.onclick=()=>{ type=v; state=STATES[v][0][0]; render(); }; picker.appendChild(b); });
+render();
+</script>
+</body>
+</html>

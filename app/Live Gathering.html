@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Live gathering (native)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/live-gathering.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px; box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; }
+  .phone-screen .lg-host { position:absolute; inset:0; overflow-y:auto; }
+  .phone-screen .lg-host::-webkit-scrollbar { display:none; } .phone-screen .lg-host { scrollbar-width:none; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/live-gathering-data.jsx"></script>
+<script type="text/babel" src="../client/live-gathering.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, LiveThreshold, LiveReturn } = window;
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+function App(){
+  return (
+    <DesignCanvas title="Heelar — Live gathering (native translation)"
+      subtitle={<>Heelar <strong>around the room</strong> — the <strong>threshold</strong> (before: arrive, settle, ready your device, enter) and the <strong>return</strong> (after: land softly, reflect, what’s next). The actual video room runs elsewhere and is <strong>out of scope</strong> — this is the lobby before and the return after; entering hands off to the room. Dark, calm, immersive (chrome falls away), the enter CTA in the thumb zone, permission primers gentle and pre-system-ask. <strong>Format-aware</strong>: a 1:1 hour (solo) vs a circle gathering (group). Faithful translation of client/live-gathering.jsx.</>}
+      defaultZoom={0.5}>
+      <DCSection id="threshold-solo" title="The threshold · solo (your 1:1 hour)" subtitle="Arrive → device & connection check (tested on your device only) → waiting to be admitted → the calm handoff into the room. A 1:1 hour is intimate; ‘this hour is never recorded’ is held throughout. Cam/mic stay off until you choose to join.">
+        <DCArtboard id="lg-arrival" label="Arrival · a few quiet minutes" width={404} height={858}><Phone><LiveThreshold stage="arrival" format="solo" /></Phone></DCArtboard>
+        <DCArtboard id="lg-device" label="Device check · all working" width={404} height={858}><Phone><LiveThreshold stage="device" format="solo" /></Phone></DCArtboard>
+        <DCArtboard id="lg-waiting" label="Waiting room · admitted shortly" width={404} height={858}><Phone><LiveThreshold stage="waiting" format="solo" /></Phone></DCArtboard>
+        <DCArtboard id="lg-handoff" label="Handoff · stepping into the room" width={404} height={858}><Phone><LiveThreshold stage="handoff" format="solo" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="threshold-group" title="The threshold · group (the circle gathering)" subtitle="Format-aware: the orb becomes a cluster of arriving faces, copy shifts to ‘the circle is gathering / opens together’. The early state (before the join window) lets you run the device check while you wait.">
+        <DCArtboard id="lg-arrival-g" label="Group arrival · the room is filling" width={404} height={858}><Phone><LiveThreshold stage="arrival" format="group" /></Phone></DCArtboard>
+        <DCArtboard id="lg-early-g" label="Too early · countdown, check now" width={404} height={858}><Phone><LiveThreshold stage="early" format="group" /></Phone></DCArtboard>
+        <DCArtboard id="lg-waiting-g" label="Group waiting · opens together" width={404} height={858}><Phone><LiveThreshold stage="waiting" format="group" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="readiness" title="Device & permission readiness · gentle" subtitle="A failed mic is a real harm in a gathering, so it’s caught calmly before entry. Permission primers are gentle and pre-system-ask (guide to ‘Allow’, never a cold browser wall). A dropped connection holds your place and offers a calm rejoin — never left stuck.">
+        <DCArtboard id="lg-devicefail" label="Device · let’s sort your mic" width={404} height={858}><Phone><LiveThreshold stage="devicefail" format="solo" /></Phone></DCArtboard>
+        <DCArtboard id="lg-permission" label="Permission primer · pre-system-ask" width={404} height={858}><Phone><LiveThreshold stage="permission" format="solo" /></Phone></DCArtboard>
+        <DCArtboard id="lg-joinfailed" label="Connection dropped · place held" width={404} height={858}><Phone><LiveThreshold stage="joinfailed" format="group" /></Phone></DCArtboard>
+        <DCArtboard id="lg-loading" label="Loading · skeleton" width={404} height={858}><Phone><LiveThreshold stage="loading" format="solo" /></Phone></DCArtboard>
+      </DCSection>
+
+      <DCSection id="return" title="The return · after the room" subtitle="On exit, land softly — ‘however it landed, you showed up.’ A line for after (into your journal), what’s next (book again, or the next circle date), and a quiet note that it’s moved to your past bookings. Format-aware: a 1:1 closes, a circle has closed.">
+        <DCArtboard id="lg-return-solo" label="Return · solo (your hour complete)" width={404} height={858}><Phone><LiveReturn format="solo" /></Phone></DCArtboard>
+        <DCArtboard id="lg-return-group" label="Return · group (the circle closed)" width={404} height={858}><Phone><LiveReturn format="group" /></Phone></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Today (the post-login home)</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/today.css">
+
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2520; min-height: 100vh; }
+  body { font-family: 'Poppins', system-ui, sans-serif; color: #eee; }
+  .t-artboard { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="../client/today-data.jsx"></script>
+<script type="text/babel" src="../client/today-checkin.jsx"></script>
+<script type="text/babel" src="../client/today-page.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, TodayPage, TweaksPanel, TweakSection, TweakRadio, TweakToggle, useTweaks } = window;
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "time": "midday",
+  "state": "full",
+  "distressOn": false
+}/*EDITMODE-END*/;
+
+function App() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  return (
+    <DesignCanvas
+      title="Today · the post-login home"
+      subtitle={<>
+        Five layers, top to bottom: <strong>arrival</strong> · <strong>the one thing</strong> · <strong>where you are</strong> · <strong>reflect</strong> · <strong>one wander</strong>.
+        Action-forward, not magazine. Warm photography, breathing 10s rhythm, North Star at 6% behind the arrival.
+        The check-in is the spine — <em>sense → mirror once → route to a human</em>, never the guru.
+        Open Tweaks to re-weight by time of day or collapse to launch-sparse.
+      </>}
+      defaultZoom={0.45}
+    >
+
+      {/* ─── 1 · INTERACTIVE LEAD (Tweaks-controlled) ─── */}
+      <DCSection
+        id="lead"
+        title="Today — desktop + mobile · interactive"
+        subtitle="The canonical screen. Mood taps, voice input, distress route all live. Drive time-of-day + sparse via the Tweaks panel (top-right)."
+      >
+        <DCArtboard id="lead-desktop" label="Desktop · default" width={1280} height={1960}>
+          <div className="t-artboard"><TodayPage viewport="desktop" time={t.time} state={t.state} distressOn={t.distressOn} /></div>
+        </DCArtboard>
+        <DCArtboard id="lead-mobile" label="Mobile · default" width={390} height={2150}>
+          <div className="t-artboard"><TodayPage viewport="mobile" time={t.time} state={t.state} distressOn={t.distressOn} /></div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 2 · TIME-OF-DAY RE-WEIGHTING ─── */}
+      <DCSection
+        id="time"
+        title="Time-of-day · the surface re-weights itself"
+        subtitle="Same five layers, different weights — and the ambient warmth of the page shifts too. Morning leads with a practice in a warm dawn; midday promotes the booked session as it nears; evening softens into amber dusk, the recording arrives, reflect rises."
+      >
+        <DCArtboard id="time-morning" label="Morning · 7:42am · warm dawn" width={390} height={2150}>
+          <div className="t-artboard"><TodayPage viewport="mobile" time="morning" /></div>
+        </DCArtboard>
+        <DCArtboard id="time-midday" label="Midday · 1:36pm · session in 3h 24m" width={390} height={2150}>
+          <div className="t-artboard"><TodayPage viewport="mobile" time="midday" /></div>
+        </DCArtboard>
+        <DCArtboard id="time-evening" label="Evening · 9:20pm · amber dusk · recording waiting" width={390} height={2080}>
+          <div className="t-artboard"><TodayPage viewport="mobile" time="evening" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 3 · CHECK-IN SPINE ─── */}
+      <DCSection
+        id="checkin"
+        title="The check-in · speak → reflect once → route"
+        subtitle="AI as mirror and matchmaker, never guru. Bounded to a single turn — it does not open a chat thread. Mood tap or voice; Today reflects one warm line in Lora-italic, then quietly rearranges and surfaces a real human."
+      >
+        <DCArtboard id="ci-idle" label="1 · Idle — mood taps + voice" width={390} height={620}>
+          <div className="t-artboard"><TodayPage viewport="mobile" truncate="checkin" /></div>
+        </DCArtboard>
+        <DCArtboard id="ci-listening" label="2 · Listening — one bounded turn" width={390} height={680}>
+          <div className="t-artboard"><TodayPage viewport="mobile" truncate="checkin" checkinFreeze="listening" /></div>
+        </DCArtboard>
+        <DCArtboard id="ci-reflected" label="3 · Reflected — one warm line" width={390} height={620}>
+          <div className="t-artboard"><TodayPage viewport="mobile" truncate="checkin" checkinFreeze="reflected" /></div>
+        </DCArtboard>
+        <DCArtboard id="ci-routed" label="4 · Routed — the room rearranged" width={390} height={700}>
+          <div className="t-artboard"><TodayPage viewport="mobile" truncate="checkin" checkinFreeze="routed" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 4 · ACUTE DISTRESS — the hard guardrail ─── */}
+      <DCSection
+        id="distress"
+        title="Acute distress · the hard guardrail (build from day one)"
+        subtitle="If the input signals acute distress, the system MUST NOT attempt to soothe, counsel, or continue the reflection. It calmly routes to real human help. This protects the user and protects Heelar's standing as enablement, not advisor."
+      >
+        <DCArtboard id="distress-mobile" label="Mobile · route to real help" width={390} height={840}>
+          <div className="t-artboard"><TodayPage viewport="mobile" truncate="checkin" checkinFreeze="distress" distressOn={true} /></div>
+        </DCArtboard>
+        <DCArtboard id="distress-desktop" label="Desktop · same calm voice, never panicky" width={1280} height={820}>
+          <div className="t-artboard"><TodayPage viewport="desktop" truncate="checkin" checkinFreeze="distress" distressOn={true} /></div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 5 · SPARSE / LAUNCH STATE ─── */}
+      <DCSection
+        id="sparse"
+        title="Sparse · the launch (prelaunch) state"
+        subtitle="Most users will have no bookings, no active courses. The dream-state lies. Each layer degrades gracefully: hero defaults to a 'start here today' short practice; 'where you are' becomes a warm invitation, not an empty shelf; wander still works."
+      >
+        <DCArtboard id="sparse-desktop" label="Desktop · sparse" width={1280} height={1640}>
+          <div className="t-artboard"><TodayPage viewport="desktop" time="morning" state="sparse" /></div>
+        </DCArtboard>
+        <DCArtboard id="sparse-mobile" label="Mobile · sparse" width={390} height={1880}>
+          <div className="t-artboard"><TodayPage viewport="mobile" time="morning" state="sparse" /></div>
+        </DCArtboard>
+      </DCSection>
+
+      {/* ─── 6 · SEARCH RESHAPE ─── */}
+      <DCSection
+        id="search"
+        title="Search · reshapes the feed, never a results page"
+        subtitle="A header action, not a destination. The query rearranges Today itself — different practices come forward, different practitioners surface. No AI advice, no answers — search is search."
+      >
+        <DCArtboard id="search-desktop" label="Desktop · search active, page reshaped" width={1280} height={2080}>
+          <div className="t-artboard"><TodayPage viewport="desktop" time="midday" searchOpen={true} /></div>
+        </DCArtboard>
+      </DCSection>
+
+      <TweaksPanel title="Today · Tweaks">
+        <TweakSection label="Lead pair · time of day" />
+        <TweakRadio label="Time" value={t.time}
+                    options={['morning', 'midday', 'evening']}
+                    onChange={(v) => setTweak('time', v)} />
+        <TweakSection label="Lead pair · state" />
+        <TweakRadio label="State" value={t.state}
+                    options={['full', 'sparse']}
+                    onChange={(v) => setTweak('state', v)} />
+        <TweakToggle label="Test the distress route" value={t.distressOn}
+                     onChange={(v) => setTweak('distressOn', v)} />
+      </TweaksPanel>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+/* ════════════════════════════════════════════════════════════
+   HEELAR — Practitioner Earnings (web + mobile). Money-clarity: calm,
+   transparent, never celebratory. Reuses prac-calendar.css for pc-tabs/
+   pc-card/pc-empty/pc-skel. Royale-green + per-type accents, no mint.
+   ════════════════════════════════════════════════════════════ */
+.pe { font-family:var(--font-body); color:var(--fg-1); }
+.pe * { box-sizing:border-box; }
+.pe-wrap { padding:20px 18px 40px; }
+.pe.web .pe-wrap { max-width:1080px; margin:0 auto; padding:88px 40px 56px; }
+.pe-head { margin-bottom:18px; }
+.pe-eye { display:flex; align-items:center; gap:7px; font-size:11.5px; letter-spacing:.04em; color:var(--fg-4); margin-bottom:8px; }
+.pe-eye .dot { width:7px; height:7px; border-radius:var(--radius-full); background:var(--royale-green); }
+.pe-h { font-size:25px; font-weight:300; letter-spacing:-.01em; color:var(--fg-1); margin:0 0 6px; } .pe.web .pe-h { font-size:28px; }
+.pe-h em { font-style:italic; font-family:var(--font-heart); font-weight:500; }
+.pe-sub { font-size:14px; color:var(--fg-3); margin:0; font-family:var(--font-heart); font-style:italic; }
+
+/* ── balance glance (primary, calm) ── */
+.pe-balances { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+.pe.web .pe-balances { grid-template-columns:1fr 1fr auto; }
+.pe-bal { padding:18px; border-radius:var(--radius-3xl); background:var(--bg-surface); box-shadow:var(--shadow-card); }
+.pe-bal.primary { background:var(--royale-green); color:var(--fg-on-green); }
+.pe-bal-l { font-size:12px; letter-spacing:.02em; opacity:.9; margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+.pe-bal.primary .pe-bal-l { color:rgba(255,255,255,.85); }
+.pe-bal-v { font-size:30px; font-weight:600; letter-spacing:-.015em; line-height:1; }
+.pe-bal-v .cur { font-size:20px; font-weight:500; opacity:.7; }
+.pe-bal-sub { font-size:12px; margin-top:9px; opacity:.8; }
+.pe-bal.primary .pe-bal-sub { color:rgba(255,255,255,.82); }
+.pe-bal-pay { display:flex; flex-direction:column; justify-content:center; min-width:180px; }
+.pe-bal-pay .pe-bal-v { font-size:18px; }
+.pe-payout-btn { margin-top:12px; padding:11px 16px; border:0; border-radius:var(--radius-full); background:#fff; color:var(--royale-green);
+  font-size:13px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  transition:transform var(--dur-press) var(--ease); } .pe-payout-btn:active { transform:scale(.97); } .pe-payout-btn svg { width:15px; height:15px; }
+.pe-next { font-size:12px; color:var(--fg-4); margin-bottom:18px; display:flex; align-items:center; gap:7px; }
+.pe-next svg { width:14px; height:14px; color:var(--royale-green); } .pe-next strong { color:var(--fg-1); font-weight:600; }
+
+/* ── how earnings work — the transparent 85/15 (a trust moment) ── */
+.pe-how { border-radius:var(--radius-3xl); background:var(--bg-surface); box-shadow:var(--shadow-card); padding:20px; margin-bottom:14px; }
+.pe-how-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:5px; }
+.pe-how-t { font-size:15px; font-weight:600; color:var(--fg-1); }
+.pe-how-sub { font-family:var(--font-heart); font-style:italic; font-size:14px; color:var(--fg-3); margin:0 0 16px; }
+/* the split bar */
+.pe-split { height:14px; border-radius:var(--radius-full); overflow:hidden; display:flex; margin-bottom:14px; background:var(--bg-mute); }
+.pe-split-keep { background:var(--royale-green); }
+.pe-split-fee { background:var(--accent-workshop); }
+.pe-split-rows { display:flex; flex-direction:column; gap:1px; }
+.pe-split-row { display:flex; align-items:center; justify-content:space-between; padding:11px 0; border-bottom:1px solid var(--border-soft); font-size:13.5px; }
+.pe-split-row:last-child { border-bottom:0; }
+.pe-split-row .k { display:flex; align-items:center; gap:9px; color:var(--fg-2); }
+.pe-split-row .k .sw { width:10px; height:10px; border-radius:3px; flex:0 0 auto; }
+.pe-split-row .k .sub { display:block; font-size:11.5px; color:var(--fg-4); margin-top:1px; }
+.pe-split-row .v { font-weight:600; color:var(--fg-1); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.pe-split-row.net { padding-top:13px; } .pe-split-row.net .k { color:var(--royale-green); font-weight:600; } .pe-split-row.net .v { color:var(--royale-green); }
+.pe-how-foot { font-size:12px; color:var(--fg-4); margin-top:13px; line-height:1.5; display:flex; align-items:flex-start; gap:8px; }
+.pe-how-foot svg { width:14px; height:14px; color:var(--fg-5); flex:0 0 auto; margin-top:1px; }
+
+/* ── this period: chart + by-type ── */
+.pe.web .pe-period { display:grid; grid-template-columns:1.3fr 1fr; gap:14px; }
+.pe-card { border-radius:var(--radius-3xl); background:var(--bg-surface); box-shadow:var(--shadow-card); padding:18px; margin-bottom:14px; }
+.pe-card-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:16px; }
+.pe-card-t { font-size:14px; font-weight:600; color:var(--fg-1); }
+.pe-card-meta { font-size:12px; color:var(--fg-4); } .pe-card-meta strong { color:var(--fg-1); font-weight:600; }
+.pe-chart { display:flex; align-items:flex-end; gap:8px; height:120px; }
+.pe-chart-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end; }
+.pe-chart-bar { width:100%; max-width:26px; border-radius:6px 6px 3px 3px; background:var(--accent-session-soft); min-height:5px;
+  transition:height var(--dur-slow) var(--ease); }
+.pe-chart-col.last .pe-chart-bar { background:var(--royale-green); }
+.pe-chart-lbl { font-size:9.5px; color:var(--fg-5); white-space:nowrap; }
+/* by-type rows */
+.pe-type { display:flex; flex-direction:column; gap:13px; }
+.pe-type-row .pe-type-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+.pe-type-name { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--fg-2); } .pe-type-name .sw { width:9px; height:9px; border-radius:var(--radius-full); }
+.pe-type-v { font-size:13px; font-weight:600; color:var(--fg-1); font-variant-numeric:tabular-nums; }
+.pe-type-track { height:7px; border-radius:var(--radius-full); background:var(--bg-mute); overflow:hidden; }
+.pe-type-fill { height:100%; border-radius:var(--radius-full); }
+
+/* ── tabs (reuse pc-tabs from prac-calendar.css) — earnings just uses them ── */
+
+/* ── ledger (transactions) ── */
+.pe-ledger { display:flex; flex-direction:column; }
+.pe-ledger-card { background:var(--bg-surface); border-radius:var(--radius-3xl); box-shadow:var(--shadow-card); overflow:hidden; }
+.pe-row { display:flex; align-items:center; gap:13px; padding:14px 16px; border-bottom:1px solid var(--border-soft); width:100%; border-left:0; border-right:0; border-top:0; background:0; text-align:left; cursor:pointer; transition:background var(--dur-fast) var(--ease); }
+.pe-row:last-child { border-bottom:0; } .pe-row:hover { background:var(--bg-subtle); }
+.pe-row-ic { width:38px; height:38px; border-radius:var(--radius-full); display:grid; place-items:center; flex:0 0 auto; background:var(--bg-subtle); }
+.pe-row-ic svg { width:17px; height:17px; }
+.pe-row-ic.revenue { color:var(--royale-green); } .pe-row-ic.payout { color:var(--fg-3); } .pe-row-ic.refund { color:var(--amber); }
+.pe-row-mid { flex:1; min-width:0; }
+.pe-row-desc { font-size:13.5px; font-weight:600; color:var(--fg-1); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pe-row-sub { font-size:12px; color:var(--fg-4); margin-top:2px; }
+.pe-row-r { display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex:0 0 auto; }
+.pe-row-amt { font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; color:var(--fg-1); }
+.pe-row-amt.pos { color:var(--royale-green); } .pe-row-amt.neg { color:var(--fg-3); }
+.pe-row-receipt { font-size:11px; color:var(--fg-4); display:inline-flex; align-items:center; gap:4px; } .pe-row-receipt svg { width:12px; height:12px; }
+/* desktop ledger as a clean table-ish; reuse rows */
+.pe-ledger-filter { display:inline-flex; gap:2px; padding:3px; border-radius:var(--radius-full); background:var(--bg-subtle); margin-bottom:14px; }
+.pe-ledger-filter button { padding:6px 13px; border:0; background:0; border-radius:var(--radius-full); font-size:12px; font-weight:500; color:var(--fg-3); cursor:pointer; }
+.pe-ledger-filter button.on { background:var(--bg-surface); color:var(--royale-green); font-weight:600; box-shadow:var(--shadow-card); }
+
+/* ── payouts ── */
+.pe-connect { display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius:var(--radius-xl); margin-bottom:14px; }
+.pe-connect.ok { background:var(--bg-surface); box-shadow:var(--shadow-card); }
+.pe-connect.todo { background:var(--error-soft); border:1px solid color-mix(in srgb, var(--amber) 26%, transparent); }
+.pe-connect-ic { width:36px; height:36px; border-radius:var(--radius-full); display:grid; place-items:center; flex:0 0 auto; }
+.pe-connect.ok .pe-connect-ic { background:var(--accent-session-soft); color:var(--royale-green); }
+.pe-connect.todo .pe-connect-ic { background:#fff; color:var(--amber); }
+.pe-connect-ic svg { width:18px; height:18px; }
+.pe-connect-tx { flex:1; min-width:0; } .pe-connect-t { font-size:13.5px; font-weight:600; color:var(--fg-1); } .pe-connect-s { font-size:12px; color:var(--fg-4); margin-top:1px; }
+.pe-connect-cta { font-size:12.5px; font-weight:600; color:var(--royale-green); flex:0 0 auto; cursor:pointer; }
+.pe-connect.todo .pe-connect-cta { color:var(--amber); }
+.pe-payout-row { display:flex; align-items:center; gap:13px; padding:14px 16px; border-bottom:1px solid var(--border-soft); }
+.pe-payout-row:last-child { border-bottom:0; }
+.pe-payout-when { font-size:13.5px; font-weight:600; color:var(--fg-1); flex:1; }
+.pe-payout-method { font-size:12px; color:var(--fg-4); margin-top:2px; font-weight:400; }
+.pe-payout-amt { font-size:14px; font-weight:600; color:var(--fg-1); font-variant-numeric:tabular-nums; }
+.pe-pill { font-size:10.5px; font-weight:600; padding:3px 9px; border-radius:var(--radius-full); white-space:nowrap; }
+.pe-pill.paid { background:var(--accent-session-soft); color:var(--royale-green); }
+.pe-pill.in_transit { background:var(--bg-mute); color:var(--fg-3); }
+.pe-pill.scheduled { background:var(--accent-session-soft); color:var(--royale-green); }
+
+/* statement / receipt download affordance */
+.pe-statement { display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius:var(--radius-xl); background:var(--bg-subtle); margin-top:14px; cursor:pointer; }
+.pe-statement svg { width:18px; height:18px; color:var(--royale-green); flex:0 0 auto; }
+.pe-statement-tx { flex:1; } .pe-statement-t { font-size:13px; font-weight:600; color:var(--fg-1); } .pe-statement-s { font-size:11.5px; color:var(--fg-4); margin-top:1px; }
+.pe-statement-arr { color:var(--fg-4); } .pe-statement-arr svg { width:16px; height:16px; }
+
+.pe.mobile .pe-wrap { padding-top:74px; padding-bottom:104px; }
+.pe.mobile { height:100%; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+.pe.mobile::-webkit-scrollbar { width:0; }
+.pe.mobile .pe-period { display:flex; flex-direction:column; gap:0; }
+.pe.mobile .pe-balances { grid-template-columns:1fr 1fr; }
+.pe.mobile .pe-bal-pay { grid-column:1 / -1; }
+
+/* desktop richer overview: KPI strip + payout banner + taller chart */
+.pe-kpistrip { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:12px; }
+.pe-payout-banner { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 20px;
+  border-radius:var(--radius-3xl); background:var(--bg-surface); box-shadow:var(--shadow-card); margin-bottom:18px; }
+.pe-pb-t { font-size:14px; font-weight:600; color:var(--fg-1); } .pe-pb-s { font-size:12.5px; color:var(--fg-4); margin-top:2px; }
+.pe-payout-btn.dark { background:var(--royale-green); color:var(--fg-on-green); margin-top:0; padding:12px 18px; flex:0 0 auto; }
+.pe-payout-btn.dark:hover { background:var(--green-800); }
+.pe.web .pe-chart { height:160px; }
+
+
+/* ── money edge-state card (failed payout · cooling · error) — stacks cleanly on mobile ── */
+.pe-money { border-radius:var(--radius-3xl); padding:18px; margin-bottom:14px; background:var(--bg-surface); box-shadow:var(--shadow-card); }
+.pe-money.amber { background:var(--error-soft); border:1px solid color-mix(in srgb, var(--amber) 22%, transparent); box-shadow:none; }
+.pe-money-head { display:flex; align-items:center; gap:11px; margin-bottom:9px; }
+.pe-money-ic { width:38px; height:38px; border-radius:var(--radius-full); display:grid; place-items:center; flex:0 0 auto; background:var(--accent-session-soft); color:var(--royale-green); }
+.pe-money.amber .pe-money-ic { background:#fff; color:var(--amber); }
+.pe-money-ic svg { width:17px; height:17px; }
+.pe-money-t { font-size:14.5px; font-weight:600; color:var(--fg-1); line-height:1.35; }
+.pe-money-b { font-size:13px; color:var(--fg-2); line-height:1.6; margin:0; text-wrap:pretty; }
+.pe-money-acts { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+.pe-money-btn { min-height:46px; padding:0 22px; border:0; border-radius:var(--radius-full); background:var(--royale-green); color:var(--fg-on-green); font-family:var(--font-body); font-size:13.5px; font-weight:600; cursor:pointer; transition:transform var(--dur-press) var(--ease); }
+.pe-money-btn:active { transform:scale(.97); }
+.pe-money-btn.ghost { background:var(--bg-subtle); color:var(--fg-1); }
+.pe.mobile .pe-money-acts { flex-direction:column; }
+.pe.mobile .pe-money-btn { width:100%; }
+.pe-money-sub { font-size:11.5px; color:var(--fg-4); margin-top:11px; line-height:1.5; }
+.pe-money-sub .warnlink { color:var(--amber); font-weight:600; cursor:pointer; }
+
+/* ════ CD-29 folds ════ */
+/* B1 · first-payout seasoning banner — calm green, never amber */
+.pe-season { display:flex; gap:13px; padding:16px 17px; border-radius:var(--radius-3xl); background:var(--accent-session-soft); margin-bottom:16px; }
+.pe-season-ic { width:22px; height:22px; flex:0 0 auto; color:var(--royale-green); margin-top:1px; } .pe-season-ic svg { width:22px; height:22px; }
+.pe-season-t { font-size:14.5px; font-weight:600; color:var(--fg-1); margin-bottom:4px; }
+.pe-season-s { font-size:12.5px; line-height:1.55; color:var(--fg-2); }
+.pe-season-chip { display:inline-flex; align-items:center; gap:7px; margin-top:11px; padding:6px 12px; border-radius:var(--radius-full); background:var(--bg-surface); box-shadow:var(--shadow-card); font-size:12px; font-weight:600; color:var(--royale-green); }
+.pe-season-chip svg { width:13px; height:13px; }
+.pe-season-chip.muted { color:var(--fg-3); box-shadow:none; background:color-mix(in srgb, var(--fg-5) 12%, transparent); }
+
+/* A2 · the pro-rated refund math, expanded under its ledger row */
+.pe-promath { margin:-2px 0 6px; padding:15px 16px; border-radius:var(--radius-xl); background:var(--bg-subtle); }
+.pe-promath-eye { font-size:10.5px; font-weight:600; letter-spacing:.04em; color:var(--fg-4); margin-bottom:8px; }
+.pe-promath-lead { font-size:13px; line-height:1.5; color:var(--fg-2); margin-bottom:11px; } .pe-promath-lead strong { color:var(--fg-1); font-weight:600; }
+.pe-promath-rows { display:flex; flex-direction:column; gap:7px; padding:13px 14px; border-radius:var(--radius-lg); background:var(--bg-surface); box-shadow:var(--shadow-card); margin-bottom:11px; }
+.pe-promath-row { display:flex; align-items:baseline; justify-content:space-between; gap:12px; font-size:13px; color:var(--fg-3); font-variant-numeric:tabular-nums; } .pe-promath-row strong { color:var(--fg-1); font-weight:600; }
+.pe-promath-basis { font-size:11.5px; line-height:1.5; color:var(--fg-4); }
+.pe-promath-policy { display:inline-flex; align-items:center; gap:7px; margin-top:10px; padding:2px 0; border:0; background:0; font-family:var(--font-body); font-size:12.5px; font-weight:600; color:var(--royale-green); cursor:pointer; }
+.pe-promath-policy svg { width:13px; height:13px; }
+
+/* B2 · the payout-method-change flow */
+.pe-chg { border-radius:var(--radius-3xl); padding:18px; margin-bottom:14px; background:var(--bg-surface); box-shadow:var(--shadow-card); }
+.pe-chg-ic { display:inline-grid; place-items:center; width:42px; height:42px; border-radius:var(--radius-lg); background:var(--accent-session-soft); color:var(--royale-green); margin-bottom:13px; } .pe-chg-ic svg { width:21px; height:21px; }
+.pe-chg-t { font-size:15.5px; font-weight:600; color:var(--fg-1); margin-bottom:6px; }
+.pe-chg-s { font-size:13px; line-height:1.55; color:var(--fg-3); margin-bottom:14px; }
+.pe-otp { display:flex; gap:9px; margin-bottom:16px; }
+.pe-otp-box { flex:1; min-width:0; aspect-ratio:1/1.15; text-align:center; font-family:var(--font-body); font-size:21px; font-weight:500; color:var(--fg-1); background:var(--bg-subtle); border:1px solid var(--border-soft); border-radius:var(--radius-lg); outline:0; }
+.pe-otp-box.filled { border-color:var(--royale-green); }
+.pe-chg-methods { display:flex; flex-direction:column; gap:8px; margin-bottom:14px; }
+.pe-chg-old, .pe-chg-new { display:flex; align-items:center; gap:11px; padding:12px 14px; border-radius:var(--radius-lg); font-size:13px; } .pe-chg-old svg, .pe-chg-new svg { width:17px; height:17px; flex:0 0 auto; }
+.pe-chg-old { background:var(--bg-subtle); color:var(--fg-4); text-decoration:line-through; }
+.pe-chg-new { background:var(--accent-session-soft); color:var(--fg-1); font-weight:500; } .pe-chg-new svg { color:var(--royale-green); }
+.pe-chg-list { list-style:none; margin:0 0 16px; padding:0; display:flex; flex-direction:column; }
+.pe-chg-list li { display:flex; gap:11px; align-items:flex-start; padding:11px 0; border-top:1px solid var(--border-soft); font-size:13px; line-height:1.5; color:var(--fg-2); } .pe-chg-list li:first-child { border-top:0; }
+.pe-chg-list li svg { width:17px; height:17px; flex:0 0 auto; color:var(--royale-green); margin-top:1px; } .pe-chg-list li strong { color:var(--fg-1); font-weight:600; }
+.pe-chg-acts { display:flex; gap:10px; }
+.pe.mobile .pe-chg-acts { flex-direction:column; } .pe.mobile .pe-chg-acts .pe-money-btn { width:100%; }
+/* the conditional 48h hold chip on a payout row */
+.pe-holdchip { display:flex; align-items:flex-start; gap:10px; padding:11px 14px; margin:2px 0 6px; border-radius:var(--radius-lg); background:var(--accent-session-soft); font-size:12.5px; line-height:1.5; color:var(--fg-2); }
+.pe-holdchip svg { width:16px; height:16px; flex:0 0 auto; color:var(--royale-green); margin-top:1px; } .pe-holdchip strong { color:var(--fg-1); font-weight:600; }

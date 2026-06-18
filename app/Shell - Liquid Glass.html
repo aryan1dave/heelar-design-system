@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heelar — Shell · iOS 26 Liquid Glass (the master)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../client/heelar-tokens.css" />
+<link rel="stylesheet" href="../client/glass-shell.css" />
+<link rel="stylesheet" href="../client/glass-content.css" />
+<style>
+  html, body { margin:0; padding:0; background:#2a2520; }
+  body { font-family:'Poppins',system-ui,sans-serif; color:#eee; }
+  .phone { width:390px; height:844px; border-radius:46px; overflow:hidden; background:#000; padding:5px;
+    box-shadow:0 30px 80px -28px rgba(0,0,0,.7); border:1px solid rgba(255,255,255,.08); position:relative; }
+  .phone-screen { width:100%; height:100%; border-radius:41px; overflow:hidden; position:relative; background:var(--sand-100); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="../client/design-canvas.jsx"></script>
+<script type="text/babel" src="../client/heelar-mark.jsx"></script>
+<script type="text/babel" src="../client/glass-shell.jsx"></script>
+<script type="text/babel" src="../client/glass-content.jsx"></script>
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, DCPostIt,
+  GlassShell, TodaySurface, HeroDetail, ImmersivePlayer, RefineSheet } = window;
+
+function Phone({ children }){ return <div className="phone"><div className="phone-screen">{children}</div></div>; }
+
+const TRACK = { title:'A slow exhale', by:'Priya Anand', cover:'../assets/tile-2.jpg', pct:42 };
+
+function App(){
+  return (
+    <DesignCanvas
+      title="Heelar — the shell · iOS 26 Liquid Glass (the master)"
+      subtitle={<>Settled law, not a per-screen choice. <strong>Glass = the navigation layer only</strong> — the header and the tab bar (and their accessories). It <strong>never touches content</strong>: the content layer stays warm-sand ground, white cards, soft shadows, per-type accents — exactly as built. One header, one tab bar, <strong>identical on every screen</strong>. Five equal tabs — <strong>Today · Discover · Find (centre) · Practice · You</strong> — no raised centre star. The header is content-aware: <strong>clear over a hero → glass once you scroll past the title → collapses on deep scroll</strong>. Five fixed chrome states behave exactly as drawn, everywhere. First phone in each row is live — scroll it, tap the tabs.</>}
+      defaultZoom={0.46}
+    >
+
+      <DCSection id="law" title="The one law — glass is the nav layer, never the content"
+        subtitle="Faint warm tint, never heavy / coloured / opaque / hard-shadowed. The same header (brand + avatar) and the same floating tab bar sit over warm-sand content that scrolls UNDER them with the native scroll-edge blur. Accessibility and dark mode fall back cleanly — they never break.">
+        <DCArtboard id="law-std" label="Standard · header glass + floating tab bar, content scrolls under (live)" width={404} height={858}>
+          <Phone><GlassShell tab="today" scroll={70}><TodaySurface /></GlassShell></Phone>
+        </DCArtboard>
+        <DCArtboard id="law-dark" label="Dark mode · glass adapts to the evening palette, no light flash" width={404} height={858}>
+          <Phone><GlassShell tab="today" scroll={70} dark><TodaySurface /></GlassShell></Phone>
+        </DCArtboard>
+        <DCArtboard id="law-rt" label="Reduced transparency · solid sand bar — fully legible" width={404} height={858}>
+          <Phone><GlassShell tab="today" scroll={70} rt><TodaySurface /></GlassShell></Phone>
+        </DCArtboard>
+        <DCArtboard id="law-rt-dark" label="Reduced transparency · dark · solid ink bar" width={404} height={858}>
+          <Phone><GlassShell tab="today" scroll={70} rt dark><TodaySurface /></GlassShell></Phone>
+        </DCArtboard>
+        <DCPostIt x={20} y={-66}>Native system materials, not a hand-rolled blur — so the bars adapt to content and behave correctly. Glass-on-content is the one thing we never do.</DCPostIt>
+      </DCSection>
+
+      <DCSection id="tabbar" title="The bottom tab bar — five equal tabs, Find central, You right-anchored"
+        subtitle="A floating, translucent Liquid Glass container sitting just ABOVE the bottom edge (Instagram-style), not pinned flat. No raised centre button, no FAB, no centre star. Find is the marketplace, prominent by position only (3rd / centre). The active tab is a distinct state — a soft glass capsule lifts behind it, the icon fills, the label goes semibold — never colour alone. Identical bar on every screen.">
+        <DCArtboard id="tab-today" label="Today active — the home, leftmost (live)" width={404} height={858}>
+          <Phone><GlassShell tab="today" scroll={70}><TodaySurface /></GlassShell></Phone>
+        </DCArtboard>
+        <DCArtboard id="tab-find" label="Find active — marketplace, centre / 3rd" width={404} height={858}>
+          <Phone><GlassShell tab="find" scroll={70}><TodaySurface /></GlassShell></Phone>
+        </DCArtboard>
+        <DCArtboard id="tab-mini" label="Practice active + the docking mini-player (its own glass, floats above)" width={404} height={858}>
+          <Phone><GlassShell tab="practice" scroll={70} mini={TRACK}><TodaySurface /></GlassShell></Phone>
+        </DCArtboard>
+        <DCArtboard id="tab-you" label="You active — the hub, right-anchored (also opened by the avatar)" width={404} height={858}>
+          <Phone><GlassShell tab="you" scroll={70}><TodaySurface /></GlassShell></Phone>
+        </DCArtboard>
+        <DCPostIt x={20} y={-58}>Content scrolls UNDER the floating bar with the scroll-edge blur (content fades through the glass at the edge). The mini-player survives navigation and floats just above.</DCPostIt>
+      </DCSection>
+
+      <DCSection id="header" title="The header — content-aware (the AllTrails pattern)"
+        subtitle="When a screen's top is a key visual (hero image, practitioner cover, player), the header is CLEAR over the hero — no blur on the image, just a faint protection wash for the marks. As you scroll past the title the scroll-edge glass blur ENGAGES; on deep scroll it collapses to a compact glass bar with the contextual title. Scroll the first phone to watch it switch.">
+        <DCArtboard id="hd-clear" label="Clear over the hero — no blur on the image (live · scroll me)" width={404} height={858}>
+          <Phone><GlassShell tab="find" hero title="Priya Anand"><HeroDetail /></GlassShell></Phone>
+        </DCArtboard>
+        <DCArtboard id="hd-glass" label="Past the title → scroll-edge glass engages" width={404} height={858}>
+          <Phone><GlassShell tab="find" hero scroll={215} title="Priya Anand"><HeroDetail /></GlassShell></Phone>
+        </DCArtboard>
+        <DCArtboard id="hd-collapsed" label="Deep scroll → collapsed compact bar, title appears" width={404} height={858}>
+          <Phone><GlassShell tab="find" hero scroll={400} title="Priya Anand"><HeroDetail /></GlassShell></Phone>
+        </DCArtboard>
+        <DCPostIt x={20} y={-58}>Recessive — brand mark left, avatar→You right. Never holds frequently-tapped actions; those stay in the thumb zone / on the screen.</DCPostIt>
+      </DCSection>
+
+      <DCSection id="states" title="The receding states — immersive & modal"
+        subtitle="Immersive (arrival check-in, the player, the reel, live gathering, Heelar Talk speak): BOTH header and tab bar recede entirely — the chrome falls away, glass returns cleanly on exit. Modal / sheet (booking, refine, returns): the sheet is its OWN glass layer with system rounded corners; the tab bar dims and defers beneath — no glass-on-glass clash.">
+        <DCArtboard id="st-immersive" label="Immersive · the player — chrome falls away entirely" width={404} height={858}>
+          <Phone><GlassShell tab="practice" immersive><ImmersivePlayer /></GlassShell></Phone>
+        </DCArtboard>
+        <DCArtboard id="st-modal" label="Modal · the refine sheet — its own glass, tab bar dims beneath" width={404} height={858}>
+          <Phone><GlassShell tab="find" scroll={70} sheet={<RefineSheet />}><TodaySurface /></GlassShell></Phone>
+        </DCArtboard>
+        <DCPostIt x={20} y={-58}>Reduced motion: no morph animation — the chrome appears/disappears instantly. Glass always returns cleanly on exit; nothing lingers.</DCPostIt>
+      </DCSection>
+
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
